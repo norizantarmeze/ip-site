@@ -33,7 +33,15 @@ button{font:inherit}
 .top{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
 .say{align-self:center;display:grid;gap:26px;max-width:1100px}
 .words{position:relative;height:clamp(96px,17vw,210px)}
-.words span{position:absolute;left:0;top:0;font:700 clamp(60px,12vw,156px)/1.05 "Open Sans",Arial,sans-serif;letter-spacing:-.025em;white-space:nowrap;transition:opacity .7s,transform .7s}
+.words span{position:absolute;left:0;top:0;font:700 clamp(50px,12vw,156px)/1.05 "Open Sans",Arial,sans-serif;letter-spacing:-.025em;white-space:nowrap;transition:opacity .7s,transform .7s}
+.words span.long{font-size:clamp(38px,8.6vw,124px);top:.12em}
+.gate h2{font-size:clamp(26px,3.2vw,36px);font-weight:700;letter-spacing:-.01em;margin-bottom:6px}
+#cid{text-transform:uppercase;letter-spacing:.04em}.gbtn{display:flex;gap:10px;flex-wrap:wrap;margin-top:6px}
+select{width:100%;font:inherit;padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:#fff;color:inherit}
+#mnew{color:var(--b);font-weight:600}
+.cidtag{display:inline-block;background:#FFF1E6;color:#B4500C;border-radius:999px;padding:4px 12px;font-size:13px;font-weight:600;margin-bottom:14px}
+.words span.xl{font-size:clamp(29px,7.4vw,98px);top:.2em}
+#cid::placeholder{text-transform:none;letter-spacing:0}
 .words span.off{opacity:0;transform:translateY(18px)}
 .words{overflow:hidden}
 .sub{font-size:clamp(18px,2.2vw,24px);max-width:30em;margin:0;color:#FFF1E6}
@@ -99,7 +107,7 @@ textarea{min-height:110px;resize:vertical}
     <div class="lang" role="group" aria-label="Language"><button data-l="en" class="on">English</button><button data-l="bm">Bahasa Melayu</button></div>
   </div>
   <div class="say">
-    <div class="words" aria-live="polite"><span id="w1">Let’s talk.</span><span id="w2" class="off" aria-hidden="true">Jom bincang.</span></div>
+    <div class="words" aria-live="polite"><span id="w1">Let’s talk.</span><span id="w2" class="off long" aria-hidden="true">Already with us?</span><span id="w3" class="off" aria-hidden="true">Jom bincang.</span><span id="w4" class="off long xl" aria-hidden="true">Sudah bersama kami?</span></div>
     <p class="sub" data-t="sub"></p>
     <a class="go" href="#ask" data-t="go"></a>
   </div>
@@ -108,6 +116,31 @@ textarea{min-height:110px;resize:vertical}
 
 <section class="q" id="ask">
   <div class="qbox">
+    <div class="gate" id="gate">
+      <h2 data-t="gt"></h2><p class="hint" data-t="gh"></p>
+      <form id="gf" novalidate>
+        <div class="grid2" style="margin-top:20px"><label><span data-t="cid"></span><input id="cid" autocomplete="off" spellcheck="false" maxlength="40"></label><label><span data-t="gem"></span><input id="gem" type="email" autocomplete="email" maxlength="200"></label></div>
+        <p class="err" id="gerr" role="alert"></p>
+        <div class="gbtn"><button class="btn o" type="submit" id="genter" data-t="genter" disabled></button><button class="btn ghost" type="button" id="gskip" data-t="gskip"></button></div></form>
+    </div>
+    <div class="gate" id="meet" hidden>
+      <span class="cidtag" id="mtag"></span>
+      <h2 data-t="mt"></h2><p class="hint" data-t="mh"></p>
+      <form id="mf" novalidate>
+        <div class="grid2" style="margin-top:20px"><label><span data-t="mdate"></span><input id="mdate" type="date"></label>
+          <label><span data-t="mslot"></span><select id="mslot"><option value="AM" data-t="am"></option><option value="PM" data-t="pm"></option></select></label></div>
+        <div class="grid2" style="margin-top:14px"><label><span data-t="mmode"></span><select id="mmode"><option value="office" data-t="moff"></option><option value="meet" data-t="mgm"></option><option value="phone" data-t="mph"></option></select></label>
+          <label><span data-t="phone"></span><input id="mphone" type="tel" autocomplete="tel" maxlength="40"></label></div>
+        <label style="margin-top:14px"><span data-t="mtopic"></span><textarea id="mtopic" maxlength="800" data-tp="mtph"></textarea></label>
+        <p class="err" id="merr" role="alert"></p>
+        <div class="nav"><button type="button" class="btn ghost" id="mback" data-t="back"></button><button class="btn o" type="submit" id="msend" data-t="msend"></button></div>
+      </form>
+      <p class="small" style="margin-top:18px"><a href="#ask" id="mnew" data-t="mnew"></a></p>
+    </div>
+    <div class="gate" id="mdone" hidden><div class="done">
+      <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="m7 12.5 3.2 3.2L17 9"/></svg>
+      <h3 data-t="mok"></h3><p class="hint" data-t="mokh"></p><p class="small" id="mref"></p></div></div>
+    <div id="qs" hidden>
     <div class="qhead"><div><h2 data-t="qtitle"></h2><p data-t="qsub"></p></div><span class="small" id="cnt"></span></div>
     <div class="bar"><i id="prog"></i></div>
 
@@ -131,6 +164,7 @@ textarea{min-height:110px;resize:vertical}
       <button class="btn ghost" id="again" data-t="again"></button></div></div>
 
     <div class="nav" id="nav"><button class="btn ghost" data-back data-t="back"></button><button class="btn" id="next" data-t="next" disabled></button></div>
+    </div>
   </div>
 </section>
 
@@ -148,24 +182,26 @@ textarea{min-height:110px;resize:vertical}
 const ADDRESS = ['5A, Jalan Padi Emas 6/2', 'Bandar Baru Uda', '81200 Johor Bahru', 'Johor Darul Ta\'zim, Malaysia'];
 
 const T = {
- en:{sub:'Invented something, built a brand or designed a product? Tell us in four quick steps and our IP team will get back to you.',go:'Start here  →',
+ en:{sub:'Invented something, built a brand or designed a product? Tell us in four quick steps.',go:'Start here  →',
   chips:['Patents','Utility innovations','Trademarks','Industrial designs'],
+  gt:'Already with us?',gh:'Enter your client ID and the email we have for you to request a meeting with our team. New to NTA? Just skip.',cid:'Client ID',cidph:'e.g. PT-1A2B3C4D',gem:'Email registered with us',genter:'Enter',checking:'Checking…',gno:'We could not match that client ID and email. Please check both, or skip to continue.',glock:'Too many tries. Please wait an hour, or call us on 07-237 8878.',gbusy:'Our system is busy. Please try again shortly.',mt:'Welcome back. Request a meeting',mh:'Choose a day and time that suits you. Our team will confirm by email.',mdate:'Preferred date',mslot:'Time',am:'Morning (9am – 12pm)',pm:'Afternoon (2pm – 5pm)',mmode:'Meet by',moff:'At our office, Johor Bahru',mgm:'Google Meet',mph:'Phone call',mtopic:'What would you like to discuss? (optional)',mtph:'For example: renewal of my trademark, status of my patent application.',msend:'Request meeting',mbad:'Please choose a weekday from tomorrow onwards.',mnew:'Something new to protect? Tell us here →',mok:'Thank you — your request is in.',mokh:'Our team will email you to confirm the meeting time.',mref:'Reference',mmail:'Your email app has opened with your request. Press send to complete it.',gskip:'Skip  →',cidl:'Client ID',
   qtitle:'Tell us what you have',qsub:'Four short questions. No forms to download.',step:'Step',of:'of',
   s1:'What have you created?',s1h:'Choose the one closest to you.',s2:'What would you like to know?',s2h:'Pick your main question. We will cover the rest when we talk.',
   s3:'Where are you now?',s3h:'This helps us plan the timing.',s4:'How can we reach you?',s4h:'We reply within one working day.',
   name:'Your name',email:'Email',phone:'Phone (optional)',company:'Company (optional)',note:'Anything else? (optional)',noteph:'A few lines in your own words. Please keep technical secrets for our first call.',
   conf:'Please do not send confidential technical details until we have confirmed engagement.',back:'Back',next:'Next',send:'Send to NTA',
   need:'Please add your name and a valid email address.',thanks:'Thank you — we have your answers.',thanksh:'Your email app has opened with everything filled in. Press send and our IP team will reply within one working day.',again:'Start again',
-  you:'You',want:'Question',stage:'Stage',practice:['Advocates & Solicitors','Patent & Trade Mark Agent','Shariah Counsel'],office:'Office',reach:'Get in touch',tel:'Tel',fax:'Fax'},
- bm:{sub:'Mencipta sesuatu, membina jenama atau mereka bentuk produk? Ceritakan kepada kami dalam empat langkah mudah dan pasukan IP kami akan menghubungi anda.',go:'Mula di sini  →',
+  you:'You',want:'Question',stage:'Stage',practice:['Advocates & Solicitors','IP Agent','Shariah Counsel'],office:'Office',reach:'Get in touch',tel:'Tel',fax:'Fax'},
+ bm:{sub:'Mencipta sesuatu, membina jenama atau mereka bentuk produk? Ceritakan kepada kami dalam empat langkah mudah.',go:'Mula di sini  →',
   chips:['Paten','Inovasi utiliti','Cap dagangan','Reka bentuk perindustrian'],
+  gt:'Sudah bersama kami?',gh:'Masukkan ID klien dan e-mel yang berdaftar dengan kami untuk memohon sesi pertemuan. Klien baharu? Langkau sahaja.',cid:'ID klien',cidph:'cth. PT-1A2B3C4D',gem:'E-mel yang berdaftar dengan kami',genter:'Masuk',checking:'Menyemak…',gno:'ID klien dan e-mel tidak sepadan dengan rekod kami. Sila semak, atau langkau untuk teruskan.',glock:'Terlalu banyak cubaan. Sila tunggu sejam, atau hubungi kami di 07-237 8878.',gbusy:'Sistem kami sibuk. Sila cuba sebentar lagi.',mt:'Selamat kembali. Mohon sesi pertemuan',mh:'Pilih hari dan masa yang sesuai. Pasukan kami akan mengesahkan melalui e-mel.',mdate:'Tarikh pilihan',mslot:'Masa',am:'Pagi (9 pg – 12 tgh)',pm:'Petang (2 ptg – 5 ptg)',mmode:'Kaedah pertemuan',moff:'Di pejabat kami, Johor Bahru',mgm:'Google Meet',mph:'Panggilan telefon',mtopic:'Apa yang ingin dibincangkan? (pilihan)',mtph:'Contohnya: pembaharuan cap dagangan saya, status permohonan paten saya.',msend:'Mohon pertemuan',mbad:'Sila pilih hari bekerja mulai esok.',mnew:'Ada ciptaan baharu untuk dilindungi? Beritahu kami di sini →',mok:'Terima kasih — permohonan anda telah diterima.',mokh:'Pasukan kami akan menghubungi anda melalui e-mel untuk mengesahkan masa pertemuan.',mref:'Rujukan',mmail:'Aplikasi e-mel anda telah dibuka dengan permohonan anda. Tekan hantar untuk melengkapkannya.',gskip:'Langkau  →',cidl:'ID klien',
   qtitle:'Ceritakan kepada kami',qsub:'Empat soalan ringkas. Tiada borang untuk dimuat turun.',step:'Langkah',of:'daripada',
   s1:'Apa yang anda hasilkan?',s1h:'Pilih yang paling hampir dengan anda.',s2:'Apa yang anda ingin tahu?',s2h:'Pilih soalan utama anda. Selebihnya kita bincang nanti.',
   s3:'Di peringkat mana anda sekarang?',s3h:'Ini membantu kami merancang masa.',s4:'Bagaimana kami boleh menghubungi anda?',s4h:'Kami akan membalas dalam satu hari bekerja.',
   name:'Nama anda',email:'E-mel',phone:'Telefon (pilihan)',company:'Syarikat (pilihan)',note:'Ada apa-apa lagi? (pilihan)',noteph:'Beberapa baris dengan perkataan anda sendiri. Rahsia teknikal boleh dikongsi semasa perbincangan pertama.',
   conf:'Sila jangan hantar butiran teknikal sulit sehingga kami mengesahkan pelantikan.',back:'Kembali',next:'Seterusnya',send:'Hantar kepada NTA',
   need:'Sila isi nama dan alamat e-mel yang sah.',thanks:'Terima kasih — jawapan anda telah kami terima.',thanksh:'Aplikasi e-mel anda telah dibuka dengan semua maklumat. Tekan hantar dan pasukan IP kami akan membalas dalam satu hari bekerja.',again:'Mula semula',
-  you:'Anda',want:'Soalan',stage:'Peringkat',practice:['Peguam Bela & Peguam Cara','Ejen Paten & Cap Dagangan','Peguam Syarie'],office:'Pejabat',reach:'Hubungi kami',tel:'Tel',fax:'Faks'}
+  you:'Anda',want:'Soalan',stage:'Peringkat',practice:['Peguam Bela & Peguam Cara','Ejen Harta Intelek','Peguam Syarie'],office:'Pejabat',reach:'Hubungi kami',tel:'Tel',fax:'Faks'}
 };
 const ICON = {
  bulb:'<path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.5c.8.8 1 1.5 1 2.5h6c0-1 .2-1.7 1-2.5A6 6 0 0 0 12 3Z"/>',
@@ -190,7 +226,9 @@ const CAT = [
   q:[['Is my improvement protectable?','Bolehkah penambahbaikan saya dilindungi?'],['Am I free to make and sell it?','Bebaskah saya membuat dan menjualnya?'],['Patent or utility innovation?','Paten atau inovasi utiliti?']]}];
 const STAGE = [['It is still an idea','Masih di peringkat idea'],['I am developing it','Saya sedang membangunkannya'],['It is ready or already on sale','Sudah siap atau sudah dijual'],['I am ready to take the next step','Saya bersedia untuk langkah seterusnya']];
 
-let L = 'en', step = 0, pick = [null, null, null];
+let L = 'en', step = 0, pick = [null, null, null], view = 'gate', CID = '';
+/* Client Desk lookup (separate public Apps Script). Leave blank to fall back to email. */
+const CLIENT_DESK_URL = 'https://script.google.com/macros/s/AKfycbxcT1UOBXDOm5mna3XENZTx8J8otyO3awhKML2HfhUos0iBmzSguQpKVi70B523gSr_/exec';
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const svg = k => '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' + ICON[k] + '</svg>';
@@ -205,7 +243,8 @@ function text() {
   });
   document.querySelectorAll('[data-tp]').forEach(el => el.placeholder = T[L][el.dataset.tp]);
   document.querySelectorAll('.lang button').forEach(b => b.classList.toggle('on', b.dataset.l === L));
-  if (typeof show === 'function') { k = L === 'bm' ? 1 : 0; show(k); }
+  if (typeof show === 'function') { k = 0; show(L === 'bm' ? 2 : 0); }
+  $('cid').placeholder = T[L].cidph;
   $('address').innerHTML = ADDRESS.map(esc).join('<br>');
   $('address').parentNode.style.display = ADDRESS.length ? '' : 'none';
   draw();
@@ -218,13 +257,14 @@ function draw() {
   opts('o0', CAT, o => o[L], pick[0], o => o.ic);
   opts('o1', pick[0] == null ? [] : CAT[pick[0]].q, tx, pick[1]);
   opts('o2', STAGE, tx, pick[2]);
+  ['gate', 'meet', 'mdone', 'qs'].forEach(v => { $(v).hidden = view !== v; });
   document.querySelectorAll('.step').forEach(s => s.classList.toggle('on', +s.dataset.s === step));
   $('prog').style.width = (Math.min(step, 3) + 1) * 25 + '%';
   $('cnt').textContent = step < 4 ? T[L].step + ' ' + (step + 1) + ' ' + T[L].of + ' 4' : '';
   $('nav').style.display = step < 3 ? 'flex' : 'none';
-  $('nav').querySelector('[data-back]').style.visibility = step === 0 ? 'hidden' : 'visible';
+  
   $('next').disabled = pick[step] == null;
-  if (step === 3) $('sum').innerHTML = '<b>' + esc(T[L].you) + ':</b> ' + esc(CAT[pick[0]][L]) + '<br><b>' + esc(T[L].want) + ':</b> ' +
+  if (step === 3) $('sum').innerHTML = (CID ? '<b>' + esc(T[L].cidl) + ':</b> ' + esc(CID) + '<br>' : '') + '<b>' + esc(T[L].you) + ':</b> ' + esc(CAT[pick[0]][L]) + '<br><b>' + esc(T[L].want) + ':</b> ' +
     esc(tx(CAT[pick[0]].q[pick[1]])) + '<br><b>' + esc(T[L].stage) + ':</b> ' + esc(tx(STAGE[pick[2]]));
 }
 ['o0', 'o1', 'o2'].forEach((id, s) => $(id).addEventListener('click', ev => {
@@ -233,26 +273,71 @@ function draw() {
   draw(); setTimeout(() => { step = s + 1; draw(); }, 220);
 }));
 $('next').addEventListener('click', () => { if (pick[step] != null) { step++; draw(); } });
-document.querySelectorAll('[data-back]').forEach(b => b.addEventListener('click', () => { step = Math.max(0, step - 1); draw(); }));
+document.querySelectorAll('[data-back]').forEach(b => b.addEventListener('click', () => { if (step === 0) view = 'gate'; else step--; draw(); }));
+const go = v => { view = v; draw(); $('ask').scrollIntoView({behavior:'smooth'}); };
+const EMAIL_RE = /^\S+@\S+\.\S+$/;
+const gv = () => ({ id: $('cid').value.trim().toUpperCase().replace(/\s+/g, ''), email: $('gem').value.trim().toLowerCase() });
+const gok = () => { const g = gv(); $('genter').disabled = !(g.id && EMAIL_RE.test(g.email)); };
+$('cid').addEventListener('input', gok); $('gem').addEventListener('input', gok);
+const desk = body => fetch(CLIENT_DESK_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(body) }).then(r => r.json());
+const deskErr = (r, el) => { $(el).textContent = T[L][r && r.error === 'locked' ? 'glock' : r && r.error === 'busy' ? 'gbusy' : el === 'gerr' ? 'gno' : 'gbusy']; };
+function openMeet(id) {
+  CID = id; $('mtag').textContent = T[L].cidl + ': ' + id;
+  const t = new Date(); t.setDate(t.getDate() + 1); const x = new Date(); x.setDate(x.getDate() + 90);
+  const iso = d => new Date(d.getTime() - d.getTimezoneOffset() * 6e4).toISOString().slice(0, 10);
+  $('mdate').min = iso(t); $('mdate').max = iso(x); $('merr').textContent = '';
+  go('meet');
+}
+$('gf').addEventListener('submit', ev => {
+  ev.preventDefault(); const g = gv(); if (!g.id || !EMAIL_RE.test(g.email)) return;
+  $('gerr').textContent = '';
+  if (!CLIENT_DESK_URL) { openMeet(g.id); return; }
+  const b = $('genter'); b.disabled = true; b.textContent = T[L].checking;
+  desk({ a: 'check', id: g.id, email: g.email })
+    .then(r => { if (r.ok) openMeet(g.id); else deskErr(r, 'gerr'); })
+    .catch(() => deskErr(null, 'gerr'))
+    .finally(() => { b.textContent = T[L].genter; gok(); });
+});
+$('gskip').addEventListener('click', () => { CID = ''; $('gerr').textContent = ''; step = 0; go('qs'); });
+$('mback').addEventListener('click', () => go('gate'));
+$('mnew').addEventListener('click', ev => { ev.preventDefault(); step = 0; go('qs'); });
+$('mf').addEventListener('submit', ev => {
+  ev.preventDefault(); const g = gv(); const date = $('mdate').value;
+  const day = date ? new Date(date + 'T00:00').getDay() : 0;
+  if (!date || date < $('mdate').min || date > $('mdate').max || day === 0 || day === 6) { $('merr').textContent = T[L].mbad; return; }
+  $('merr').textContent = '';
+  const req = { a: 'meet', id: g.id, email: g.email, date, slot: $('mslot').value, mode: $('mmode').value, phone: $('mphone').value.trim(), topic: $('mtopic').value.trim(), lang: L };
+  if (!CLIENT_DESK_URL) {
+    const opt = id => $(id).options[$(id).selectedIndex].textContent;
+    const body = ['Meeting request (ip.norizantarmeze.com)', '', 'Client ID: ' + g.id, 'Email: ' + g.email, 'Phone: ' + (req.phone || '-'),
+      'Preferred: ' + date + ', ' + opt('mslot'), 'Meet by: ' + opt('mmode'), '', 'Topic:', req.topic || '-'].join('\n');
+    location.href = 'mailto:ipteam@norizantarmeze.com?subject=' + encodeURIComponent('Meeting request [' + g.id + ']') + '&body=' + encodeURIComponent(body);
+    $('mref').textContent = T[L].mmail; go('mdone'); return;
+  }
+  const b = $('msend'); b.disabled = true; b.textContent = T[L].checking;
+  desk(req).then(r => {
+    if (r.ok) { $('mref').textContent = T[L].mref + ': ' + r.ref; go('mdone'); }
+    else if (r.error === 'date') $('merr').textContent = T[L].mbad; else deskErr(r, 'merr');
+  }).catch(() => deskErr(null, 'merr')).finally(() => { b.disabled = false; b.textContent = T[L].msend; });
+});
 document.querySelectorAll('.lang button').forEach(b => b.addEventListener('click', () => { L = b.dataset.l; text(); }));
-$('again').addEventListener('click', () => { pick = [null, null, null]; step = 0; $('f').reset(); draw(); });
+$('again').addEventListener('click', () => { pick = [null, null, null]; step = 0; view = 'gate'; CID = ''; $('gf').reset(); $('genter').disabled = true; $('f').reset(); draw(); });
 $('f').addEventListener('submit', ev => {
   ev.preventDefault();
   const v = id => $(id).value.trim();
   if (!v('n') || !/^\S+@\S+\.\S+$/.test(v('e'))) { $('err').textContent = T[L].need; return; }
   $('err').textContent = '';
   const c = CAT[pick[0]];
-  const body = ["Let's Talk enquiry (ip.norizantarmeze.com)", '', 'Category: ' + c.en, 'Goal: ' + c.q[pick[1]][0], 'Stage: ' + STAGE[pick[2]][0],
+  const body = ["Let's Talk enquiry (ip.norizantarmeze.com)", '', 'Client ID: ' + (CID || 'New enquiry (skipped)'), 'Category: ' + c.en, 'Goal: ' + c.q[pick[1]][0], 'Stage: ' + STAGE[pick[2]][0],
     'Suggested matter: ' + c.k, '', 'Name: ' + v('n'), 'Email: ' + v('e'), 'Phone: ' + (v('p') || '-'), 'Company: ' + (v('c') || '-'),
     'Language: ' + (L === 'en' ? 'English' : 'Bahasa Melayu'), '', 'Note:', v('m') || '-'].join('\n');
-  location.href = 'mailto:ipteam@norizantarmeze.com?subject=' + encodeURIComponent("Let's Talk: " + c.en) + '&body=' + encodeURIComponent(body);
+  location.href = 'mailto:ipteam@norizantarmeze.com?subject=' + encodeURIComponent("Let's Talk: " + c.en + (CID ? ' [' + CID + ']' : '')) + '&body=' + encodeURIComponent(body);
   step = 4; draw();
 });
-/* tagline: Let's talk <-> Jom bincang */
-/* tagline: English page alternates Let's talk / Jom bincang; Malay page shows Jom bincang */
-const w = [$('w1'), $('w2')]; let k = 0;
+/* tagline: English alternates Let's talk / Already with us?; Malay alternates Jom bincang / Sudah bersama kami? */
+const w = [$('w1'), $('w2'), $('w3'), $('w4')]; let k = 0;
 const show = i => w.forEach((el, j) => { el.classList.toggle('off', j !== i); el.toggleAttribute('aria-hidden', j !== i); });
-if (!matchMedia('(prefers-reduced-motion: reduce)').matches) setInterval(() => { if (L === 'en') { k = 1 - k; show(k); } }, 2600);
+if (!matchMedia('(prefers-reduced-motion: reduce)').matches) setInterval(() => { k = 1 - k; show((L === 'bm' ? 2 : 0) + k); }, 2600);
 $('yr').textContent = new Date().getFullYear();
 text();
 }</script>
