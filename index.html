@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Let's Talk · NTA</title>
+<meta name="description" content="Tell Norizan Tarmeze & Associates about your invention, brand or design. Patents, trademarks, industrial designs and utility innovations in Malaysia.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: warm and direct — a door that is already open; bilingual, Malaysian.
+   IDEA: a conversation starter, then a short guided chat about what you made.
+   PICTURE: page one is the words themselves, huge on NTA orange, swapping English and Malay.
+   COLOUR and TYPE: NTA orange first screen, white questionnaire, warm grey footer; Open Sans throughout (as on the business card).
+   LAYOUT: screen 1 orange tagline; screen 2 four-step questionnaire; address and contact underneath. */
+:root{color-scheme:light;--o:#EE6A12;--od:#C9560A;--b:#1E5BD8;--bd:#1747A8;--navy:#1F2A44;--soft:#F3F6FC;--line:#E2E7EF;--mut:#5F6B7A}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:#fff;color:var(--navy);font:16px/1.6 "Open Sans",Arial,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Open Sans",Arial,sans-serif;margin:0;line-height:1.08;text-wrap:balance}
+button{font:inherit}
+.wm{display:flex;align-items:center;gap:11px;color:inherit;text-decoration:none}
+.wm i{width:5px;height:40px;border-radius:1px;background:currentColor;flex:none}
+.wm b{display:block;font:800 19px/1.1 "Open Sans",Arial,sans-serif}
+.wm small{display:block;font-size:12px;opacity:.85;margin-top:2px}
+:focus-visible{outline:3px solid #9CC0FF;outline-offset:3px}
+/* screen 1 */
+.hero{min-height:100svh;background:radial-gradient(120% 90% at 0% 0%,#F7941D 0%,rgba(247,148,29,0) 60%),linear-gradient(160deg,#F28A1E 0%,var(--o) 55%,#E35F0B 100%);color:#fff;display:grid;grid-template-rows:auto 1fr auto;padding:22px max(5vw,18px)}
+.hero .wm i{background:#fff}
+.lang{margin-left:auto;display:flex;gap:4px;background:rgba(255,255,255,.18);border-radius:999px;padding:4px}
+.lang button{border:0;background:none;color:#fff;font-weight:600;font-size:14px;padding:8px 14px;border-radius:999px;cursor:pointer;min-height:36px}
+.lang button.on{background:#fff;color:var(--od)}
+.top{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.say{align-self:center;display:grid;gap:26px;max-width:1100px}
+.words{position:relative;height:clamp(96px,17vw,210px)}
+.words span{position:absolute;left:0;top:0;font:700 clamp(60px,12vw,156px)/1.05 "Open Sans",Arial,sans-serif;letter-spacing:-.025em;white-space:nowrap;transition:opacity .7s,transform .7s}
+.words span.off{opacity:0;transform:translateY(18px)}
+.words{overflow:hidden}
+.sub{font-size:clamp(18px,2.2vw,24px);max-width:30em;margin:0;color:#FFF1E6}
+.go{display:inline-flex;align-items:center;gap:10px;background:#fff;color:var(--b);border:0;border-radius:12px;font-weight:700;font-size:18px;padding:0 26px;min-height:56px;cursor:pointer;text-decoration:none;width:max-content;box-shadow:0 10px 24px rgba(31,42,68,.18)}
+.go:hover{background:var(--navy);color:#fff}
+.chips{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:15px;color:#FFE3CF}
+.chips span::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:#fff;margin-right:8px;vertical-align:2px}
+/* screen 2 */
+.q{padding:clamp(40px,6vw,80px) max(5vw,18px);background:#fff}
+.qbox{max-width:860px;margin:0 auto}
+.qwm{margin-bottom:26px}.qwm i{background:var(--o)}.qwm small{color:var(--mut);opacity:1}
+.qhead{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin-bottom:18px}
+.qhead h2{font-size:clamp(26px,3.2vw,36px);font-weight:700;letter-spacing:-.01em}
+.qhead p{margin:8px 0 0;color:var(--mut);font-size:17px}
+.bar{height:8px;background:#DCE4F3;border-radius:99px;overflow:hidden;margin:6px 0 24px}
+.bar i{display:block;height:100%;width:25%;background:var(--o);border-radius:99px;transition:width .4s}
+.step{display:none;background:#fff;border:1px solid var(--line);border-radius:16px;padding:clamp(20px,3.4vw,34px)}
+.step.on{display:block}
+.step h3{font-size:clamp(20px,2.2vw,24px);font-weight:700;margin-bottom:6px}
+.step .hint{color:var(--mut);margin:0 0 18px}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.opt{display:flex;gap:14px;align-items:center;text-align:left;border:2px solid var(--line);background:#fff;border-radius:14px;padding:14px 16px;cursor:pointer;min-height:64px;color:var(--navy);font-size:16px;font-weight:500}
+.opt:hover{border-color:var(--b)}
+.opt.on{border-color:var(--b);background:#EEF3FE}
+.opt em{flex:none;width:40px;height:40px;border-radius:10px;display:grid;place-items:center;background:#FFF0E5;color:var(--o);font-style:normal}
+.opt.on em{background:var(--b);color:#fff}
+.nav{display:flex;justify-content:space-between;gap:12px;margin-top:22px}
+.btn{border:2px solid var(--b);background:var(--b);color:#fff;border-radius:12px;font-weight:700;font-size:16px;padding:0 22px;min-height:48px;cursor:pointer}
+.btn:hover{background:var(--bd);border-color:var(--bd)}
+.btn.ghost{background:transparent;color:var(--b)}
+.btn.ghost:hover{background:#EEF3FE}
+.btn:disabled{opacity:.4;cursor:default}
+.btn.o{background:var(--o);border-color:var(--o)}.btn.o:hover{background:var(--od);border-color:var(--od)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+label{display:grid;gap:6px;font-weight:600;font-size:14px}
+input,textarea{font:16px "Open Sans",Arial,sans-serif;padding:12px 13px;border:1px solid #CBD5E6;border-radius:10px;width:100%;color:var(--navy);background:#fff}
+input:focus,textarea:focus{outline:none;border-color:var(--b);box-shadow:0 0 0 3px #DCE7FD}
+textarea{min-height:110px;resize:vertical}
+.sum{background:var(--soft);border-radius:12px;padding:12px 14px;font-size:15px;margin-bottom:16px}
+.sum b{color:var(--b)}
+.err{color:#B3261E;font-size:14px;min-height:20px;margin:8px 0 0}
+.done{text-align:center;padding:12px 0}
+.done svg{color:var(--o)}
+.small{font-size:13.5px;color:var(--mut)}
+/* address */
+.addr{background:#F2F2F2;color:#3A3A3A;padding:clamp(36px,5vw,64px) max(5vw,18px);border-top:4px solid var(--o)}
+.agrid{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:28px}
+.addr .wm{color:#1F1F1F}.addr .wm i{background:var(--o)}.addr .wm b{font-size:20px;font-weight:700}.addr .wm small{color:#555;opacity:1;font-size:13px;margin-top:4px}
+.addr h3{color:#1F1F1F;font-size:15px;font-weight:700;margin-bottom:8px}
+.addr p{margin:0;font-size:15px}
+.addr a{color:#1F1F1F;text-decoration:none}.addr a:hover{color:var(--o)}
+.addr .dot{color:var(--o);padding:0 4px}
+.addr .foot{max-width:1100px;margin:30px auto 0;border-top:1px solid #DADADA;padding-top:16px;font-size:13px;color:#6B6B6B}
+@media(max-width:820px){.agrid{grid-template-columns:1fr}}
+@media(max-width:600px){.opts,.grid2{grid-template-columns:1fr}.wm small{display:none}.go{width:100%;justify-content:center}}
+@media(prefers-reduced-motion:reduce){.words span{transition:none}}
+</style>
+</head>
+<body>
+
+<section class="hero" id="top">
+  <div class="top">
+    <div class="lang" role="group" aria-label="Language"><button data-l="en" class="on">English</button><button data-l="bm">Bahasa Melayu</button></div>
+  </div>
+  <div class="say">
+    <div class="words" aria-live="polite"><span id="w1">Let’s talk.</span><span id="w2" class="off" aria-hidden="true">Jom bincang.</span></div>
+    <p class="sub" data-t="sub"></p>
+    <a class="go" href="#ask" data-t="go"></a>
+  </div>
+  <div class="chips" data-t="chips"></div>
+</section>
+
+<section class="q" id="ask">
+  <div class="qbox">
+    <div class="qhead"><div><h2 data-t="qtitle"></h2><p data-t="qsub"></p></div><span class="small" id="cnt"></span></div>
+    <div class="bar"><i id="prog"></i></div>
+
+    <div class="step on" data-s="0"><h3 data-t="s1"></h3><p class="hint" data-t="s1h"></p><div class="opts" id="o0"></div></div>
+    <div class="step" data-s="1"><h3 data-t="s2"></h3><p class="hint" data-t="s2h"></p><div class="opts" id="o1"></div></div>
+    <div class="step" data-s="2"><h3 data-t="s3"></h3><p class="hint" data-t="s3h"></p><div class="opts" id="o2"></div></div>
+    <div class="step" data-s="3"><h3 data-t="s4"></h3><p class="hint" data-t="s4h"></p>
+      <div class="sum" id="sum"></div>
+      <form id="f" novalidate>
+        <div class="grid2"><label><span data-t="name"></span><input id="n" autocomplete="name"></label><label><span data-t="email"></span><input id="e" type="email" autocomplete="email"></label></div>
+        <div class="grid2" style="margin-top:14px"><label><span data-t="phone"></span><input id="p" type="tel" autocomplete="tel"></label><label><span data-t="company"></span><input id="c" autocomplete="organization"></label></div>
+        <label style="margin-top:14px"><span data-t="note"></span><textarea id="m" data-tp="noteph"></textarea></label>
+        <p class="small" data-t="conf"></p>
+        <p class="err" id="err" role="alert"></p>
+        <div class="nav"><button type="button" class="btn ghost" data-back data-t="back"></button><button class="btn o" type="submit" data-t="send"></button></div>
+      </form>
+    </div>
+    <div class="step" data-s="4"><div class="done">
+      <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="m7 12.5 3.2 3.2L17 9"/></svg>
+      <h3 data-t="thanks"></h3><p class="hint" data-t="thanksh"></p>
+      <button class="btn ghost" id="again" data-t="again"></button></div></div>
+
+    <div class="nav" id="nav"><button class="btn ghost" data-back data-t="back"></button><button class="btn" id="next" data-t="next" disabled></button></div>
+  </div>
+</section>
+
+<section class="addr" id="contact">
+  <div class="agrid">
+    <div><a class="wm" href="#top"><i></i><span><b>Norizan Tarmeze &amp; Associates</b><small data-t="practice"></small></span></a></div>
+    <div><h3 data-t="office"></h3><p id="address"></p></div>
+    <div><h3 data-t="reach"></h3><p><span data-t="tel"></span> <a href="tel:+6072378878">07-237 8878</a><span class="dot">|</span><a href="tel:+6072440598">07-244 0598</a><br><span data-t="fax"></span> 07-234 8878<br><a href="mailto:ipteam@norizantarmeze.com">ipteam@norizantarmeze.com</a><br>ip.norizantarmeze.com</p></div>
+  </div>
+  <p class="foot">© <span id="yr">2026</span> Norizan Tarmeze &amp; Associates</p>
+</section>
+
+<script>{
+/* Office address: replace these lines when confirmed. */
+const ADDRESS = ['5A, Jalan Padi Emas 6/2', 'Bandar Baru Uda', '81200 Johor Bahru', 'Johor Darul Ta\'zim, Malaysia'];
+
+const T = {
+ en:{sub:'Invented something, built a brand or designed a product? Tell us in four quick steps and our IP team will get back to you.',go:'Start here  →',
+  chips:['Patents','Utility innovations','Trademarks','Industrial designs'],
+  qtitle:'Tell us what you have',qsub:'Four short questions. No forms to download.',step:'Step',of:'of',
+  s1:'What have you created?',s1h:'Choose the one closest to you.',s2:'What would you like to know?',s2h:'Pick your main question. We will cover the rest when we talk.',
+  s3:'Where are you now?',s3h:'This helps us plan the timing.',s4:'How can we reach you?',s4h:'We reply within one working day.',
+  name:'Your name',email:'Email',phone:'Phone (optional)',company:'Company (optional)',note:'Anything else? (optional)',noteph:'A few lines in your own words. Please keep technical secrets for our first call.',
+  conf:'Please do not send confidential technical details until we have confirmed engagement.',back:'Back',next:'Next',send:'Send to NTA',
+  need:'Please add your name and a valid email address.',thanks:'Thank you — we have your answers.',thanksh:'Your email app has opened with everything filled in. Press send and our IP team will reply within one working day.',again:'Start again',
+  you:'You',want:'Question',stage:'Stage',practice:['Advocates & Solicitors','Patent & Trade Mark Agent','Shariah Counsel'],office:'Office',reach:'Get in touch',tel:'Tel',fax:'Fax'},
+ bm:{sub:'Mencipta sesuatu, membina jenama atau mereka bentuk produk? Ceritakan kepada kami dalam empat langkah mudah dan pasukan IP kami akan menghubungi anda.',go:'Mula di sini  →',
+  chips:['Paten','Inovasi utiliti','Cap dagangan','Reka bentuk perindustrian'],
+  qtitle:'Ceritakan kepada kami',qsub:'Empat soalan ringkas. Tiada borang untuk dimuat turun.',step:'Langkah',of:'daripada',
+  s1:'Apa yang anda hasilkan?',s1h:'Pilih yang paling hampir dengan anda.',s2:'Apa yang anda ingin tahu?',s2h:'Pilih soalan utama anda. Selebihnya kita bincang nanti.',
+  s3:'Di peringkat mana anda sekarang?',s3h:'Ini membantu kami merancang masa.',s4:'Bagaimana kami boleh menghubungi anda?',s4h:'Kami akan membalas dalam satu hari bekerja.',
+  name:'Nama anda',email:'E-mel',phone:'Telefon (pilihan)',company:'Syarikat (pilihan)',note:'Ada apa-apa lagi? (pilihan)',noteph:'Beberapa baris dengan perkataan anda sendiri. Rahsia teknikal boleh dikongsi semasa perbincangan pertama.',
+  conf:'Sila jangan hantar butiran teknikal sulit sehingga kami mengesahkan pelantikan.',back:'Kembali',next:'Seterusnya',send:'Hantar kepada NTA',
+  need:'Sila isi nama dan alamat e-mel yang sah.',thanks:'Terima kasih — jawapan anda telah kami terima.',thanksh:'Aplikasi e-mel anda telah dibuka dengan semua maklumat. Tekan hantar dan pasukan IP kami akan membalas dalam satu hari bekerja.',again:'Mula semula',
+  you:'Anda',want:'Soalan',stage:'Peringkat',practice:['Peguam Bela & Peguam Cara','Ejen Paten & Cap Dagangan','Peguam Syarie'],office:'Pejabat',reach:'Hubungi kami',tel:'Tel',fax:'Faks'}
+};
+const ICON = {
+ bulb:'<path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.5c.8.8 1 1.5 1 2.5h6c0-1 .2-1.7 1-2.5A6 6 0 0 0 12 3Z"/>',
+ tool:'<path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18v3h3l6.3-6.3a4 4 0 0 0 5.4-5.4l-2.6 2.6-2.4-.6-.6-2.4Z"/>',
+ shape:'<path d="M12 3 3 8l9 5 9-5-9-5Z"/><path d="m3 13 9 5 9-5"/>',
+ tag:'<path d="M3 12V3h9l9 9-9 9-9-9Z"/><circle cx="8" cy="8" r="1.5"/>',
+ flask:'<path d="M9 3h6M10 3v6L4 19a1.5 1.5 0 0 0 1.3 2h13.4A1.5 1.5 0 0 0 20 19l-6-10V3"/>',
+ up:'<path d="M4 17 10 11l4 4 6-7"/><path d="M15 8h5v5"/>'};
+/* Step 1 choices, each with its own questions (step 2). The English wording matches the Let's Talk enquiries already read by the IPMS. */
+const CAT = [
+ {ic:'bulb',k:'P',en:"I've invented something",bm:'Saya mencipta sesuatu',
+  q:[['Can my invention be patented?','Bolehkah ciptaan saya dipatenkan?'],['Has someone already done this?','Adakah orang lain sudah melakukannya?'],['How much will it cost to protect?','Berapakah kos untuk melindunginya?'],['Can I file outside Malaysia?','Bolehkah saya memfailkan di luar Malaysia?']]},
+ {ic:'tool',k:'U',en:"I've solved a problem in a simple way",bm:'Saya menyelesaikan masalah dengan cara mudah',
+  q:[['Is a utility innovation right for me?','Adakah inovasi utiliti sesuai untuk saya?'],['How is it different from a patent?','Apakah bezanya dengan paten?'],['How much will it cost to protect?','Berapakah kos untuk melindunginya?']]},
+ {ic:'shape',k:'D',en:"I've designed something I love",bm:'Saya mereka bentuk sesuatu yang saya suka',
+  q:[['Can I protect its appearance?','Bolehkah saya melindungi rupanya?'],['Has a similar design been registered?','Adakah reka bentuk serupa sudah didaftarkan?'],['How long does protection last?','Berapa lamakah perlindungan berkuat kuasa?']]},
+ {ic:'tag',k:'T',en:"I've created a brand, name or logo",bm:'Saya mencipta jenama, nama atau logo',
+  q:[['Can I register my trademark?','Bolehkah saya mendaftarkan cap dagangan saya?'],['Is someone already using a similar mark?','Adakah orang lain menggunakan cap yang serupa?'],['Which classes do I need?','Kelas manakah yang saya perlukan?'],['My registration is due for renewal','Pendaftaran saya perlu diperbaharui']]},
+ {ic:'flask',k:'P',en:"I've discovered something in research",bm:'Saya menemui sesuatu dalam penyelidikan',
+  q:[['Can my research be protected?','Bolehkah penyelidikan saya dilindungi?'],['Should I file before I publish?','Patutkah saya memfailkan sebelum menerbitkan?'],['Who owns it — me or my institution?','Siapakah pemiliknya — saya atau institusi saya?']]},
+ {ic:'up',k:'P',en:"I've improved something that exists",bm:'Saya menambah baik sesuatu yang sedia ada',
+  q:[['Is my improvement protectable?','Bolehkah penambahbaikan saya dilindungi?'],['Am I free to make and sell it?','Bebaskah saya membuat dan menjualnya?'],['Patent or utility innovation?','Paten atau inovasi utiliti?']]}];
+const STAGE = [['It is still an idea','Masih di peringkat idea'],['I am developing it','Saya sedang membangunkannya'],['It is ready or already on sale','Sudah siap atau sudah dijual'],['I am ready to take the next step','Saya bersedia untuk langkah seterusnya']];
+
+let L = 'en', step = 0, pick = [null, null, null];
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const svg = k => '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' + ICON[k] + '</svg>';
+const tx = (pair) => L === 'en' ? pair[0] : pair[1];
+
+function text() {
+  document.documentElement.lang = L === 'en' ? 'en' : 'ms';
+  document.querySelectorAll('[data-t]').forEach(el => {
+    const v = T[L][el.dataset.t];
+    if (Array.isArray(v)) el.innerHTML = el.dataset.t === 'practice' ? v.map(esc).join('<span class="dot">•</span>') : v.map(x => '<span>' + esc(x) + '</span>').join('');
+    else el.textContent = v;
+  });
+  document.querySelectorAll('[data-tp]').forEach(el => el.placeholder = T[L][el.dataset.tp]);
+  document.querySelectorAll('.lang button').forEach(b => b.classList.toggle('on', b.dataset.l === L));
+  if (typeof show === 'function') { k = L === 'bm' ? 1 : 0; show(k); }
+  $('address').innerHTML = ADDRESS.map(esc).join('<br>');
+  $('address').parentNode.style.display = ADDRESS.length ? '' : 'none';
+  draw();
+}
+function opts(id, list, label, sel, icon) {
+  $(id).innerHTML = list.map((o, i) => '<button type="button" class="opt' + (sel === i ? ' on' : '') + '" data-i="' + i + '">' +
+    (icon ? '<em>' + svg(icon(o)) + '</em>' : '<em>' + (i + 1) + '</em>') + '<span>' + esc(label(o)) + '</span></button>').join('');
+}
+function draw() {
+  opts('o0', CAT, o => o[L], pick[0], o => o.ic);
+  opts('o1', pick[0] == null ? [] : CAT[pick[0]].q, tx, pick[1]);
+  opts('o2', STAGE, tx, pick[2]);
+  document.querySelectorAll('.step').forEach(s => s.classList.toggle('on', +s.dataset.s === step));
+  $('prog').style.width = (Math.min(step, 3) + 1) * 25 + '%';
+  $('cnt').textContent = step < 4 ? T[L].step + ' ' + (step + 1) + ' ' + T[L].of + ' 4' : '';
+  $('nav').style.display = step < 3 ? 'flex' : 'none';
+  $('nav').querySelector('[data-back]').style.visibility = step === 0 ? 'hidden' : 'visible';
+  $('next').disabled = pick[step] == null;
+  if (step === 3) $('sum').innerHTML = '<b>' + esc(T[L].you) + ':</b> ' + esc(CAT[pick[0]][L]) + '<br><b>' + esc(T[L].want) + ':</b> ' +
+    esc(tx(CAT[pick[0]].q[pick[1]])) + '<br><b>' + esc(T[L].stage) + ':</b> ' + esc(tx(STAGE[pick[2]]));
+}
+['o0', 'o1', 'o2'].forEach((id, s) => $(id).addEventListener('click', ev => {
+  const b = ev.target.closest('.opt'); if (!b) return;
+  pick[s] = +b.dataset.i; if (s === 0) pick[1] = null;
+  draw(); setTimeout(() => { step = s + 1; draw(); }, 220);
+}));
+$('next').addEventListener('click', () => { if (pick[step] != null) { step++; draw(); } });
+document.querySelectorAll('[data-back]').forEach(b => b.addEventListener('click', () => { step = Math.max(0, step - 1); draw(); }));
+document.querySelectorAll('.lang button').forEach(b => b.addEventListener('click', () => { L = b.dataset.l; text(); }));
+$('again').addEventListener('click', () => { pick = [null, null, null]; step = 0; $('f').reset(); draw(); });
+$('f').addEventListener('submit', ev => {
+  ev.preventDefault();
+  const v = id => $(id).value.trim();
+  if (!v('n') || !/^\S+@\S+\.\S+$/.test(v('e'))) { $('err').textContent = T[L].need; return; }
+  $('err').textContent = '';
+  const c = CAT[pick[0]];
+  const body = ["Let's Talk enquiry (ip.norizantarmeze.com)", '', 'Category: ' + c.en, 'Goal: ' + c.q[pick[1]][0], 'Stage: ' + STAGE[pick[2]][0],
+    'Suggested matter: ' + c.k, '', 'Name: ' + v('n'), 'Email: ' + v('e'), 'Phone: ' + (v('p') || '-'), 'Company: ' + (v('c') || '-'),
+    'Language: ' + (L === 'en' ? 'English' : 'Bahasa Melayu'), '', 'Note:', v('m') || '-'].join('\n');
+  location.href = 'mailto:ipteam@norizantarmeze.com?subject=' + encodeURIComponent("Let's Talk: " + c.en) + '&body=' + encodeURIComponent(body);
+  step = 4; draw();
+});
+/* tagline: Let's talk <-> Jom bincang */
+/* tagline: English page alternates Let's talk / Jom bincang; Malay page shows Jom bincang */
+const w = [$('w1'), $('w2')]; let k = 0;
+const show = i => w.forEach((el, j) => { el.classList.toggle('off', j !== i); el.toggleAttribute('aria-hidden', j !== i); });
+if (!matchMedia('(prefers-reduced-motion: reduce)').matches) setInterval(() => { if (L === 'en') { k = 1 - k; show(k); } }, 2600);
+$('yr').textContent = new Date().getFullYear();
+text();
+}</script>
+</body>
+</html>
