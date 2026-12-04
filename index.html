@@ -137,7 +137,7 @@ textarea{min-height:110px;resize:vertical}
           <form id="gf" novalidate>
             <label><span data-t="cid"></span><input id="cid" autocomplete="off" spellcheck="false" maxlength="40"></label>
             <label style="margin-top:12px"><span data-t="gem"></span><input id="gem" type="email" autocomplete="email" maxlength="200"></label>
-            <p class="err" id="gerr" role="alert"></p>
+            <div id="otpPanel" hidden><label><span id="otpLabel">Email verification code</span><input id="otp" inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="[0-9]{6}" disabled></label><button type="button" class="btn" id="otpResend">Resend code</button><button type="button" class="btn" id="otpCancel">Start again</button></div><p class="err" id="gerr" role="alert"></p>
             <button class="btn o wide" type="submit" id="genter" data-t="genter" disabled></button></form>
         </div>
         <div class="gcard alt">
@@ -316,9 +316,39 @@ document.querySelectorAll('[data-back]').forEach(b => b.addEventListener('click'
 const go = v => { view = v; draw(); $('ask').scrollIntoView({behavior:'smooth'}); };
 const EMAIL_RE = /^\S+@\S+\.\S+$/;
 const gv = () => ({ id: $('cid').value.trim().toUpperCase().replace(/\s+/g, ''), email: $('gem').value.trim().toLowerCase() });
-const gok = () => { const g = gv(); $('genter').disabled = !(g.id && EMAIL_RE.test(g.email)); };
+let challenge = '', session = '', sessionUntil = 0, idleUntil = 0, authBusy = false, resendAfter = 0;
+const authText = (en, bm) => L === 'en' ? en : bm;
+const gok = () => { const g = gv(); $('genter').disabled = authBusy || !!session || !(g.id && EMAIL_RE.test(g.email)) || (challenge && !/^\d{6}$/.test($('otp').value)); };
+function authUI() {
+  $('otpPanel').hidden = !challenge; $('otp').disabled = !challenge || authBusy;
+  $('cid').readOnly = $('gem').readOnly = authBusy || !!challenge || !!session;
+  $('otpLabel').textContent = authText('Email verification code','Kod pengesahan e-mel');
+  $('otpResend').textContent = authText('Resend code','Hantar semula kod');
+  $('otpCancel').textContent = authText('Start again','Mula semula');
+  $('otpResend').disabled = authBusy || Date.now() < resendAfter;
+  $('otpCancel').disabled = authBusy;
+  $('genter').textContent = authBusy ? T[L].checking : challenge ? authText('Verify code','Sahkan kod') : authText('Send verification code','Hantar kod pengesahan');
+  gok();
+}
+$('otp').addEventListener('input', gok);
+function clearAuth() { challenge = ''; session = ''; sessionUntil = idleUntil = resendAfter = 0; $('otp').value = ''; authUI(); }
+$('otpCancel').addEventListener('click', () => { clearAuth(); $('gerr').textContent = ''; });
 $('cid').addEventListener('input', gok); $('gem').addEventListener('input', gok);
-const desk = body => fetch(CLIENT_DESK_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(body) }).then(r => r.json());
+const desk = body => {
+  if (!CLIENT_DESK_URL) return Promise.reject(new Error('Backend unavailable'));
+  return fetch(CLIENT_DESK_URL, { method: 'POST', credentials:'omit', cache:'no-store', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(body) }).then(r => r.json());
+};
+async function protectedDesk(body) {
+  if (!session || Date.now() >= Math.min(sessionUntil, idleUntil)) { signOut(); return {ok:false,error:'unauthorized'}; }
+  const {id,email,...payload} = body;
+  const token = session;
+  const r = await desk({...payload, token});
+  if (session !== token) return {ok:false,error:'unauthorized'};
+  if (r.error === 'unauthorized' || r.error === 'expired') signOut();
+  else if (r.ok) idleUntil = Date.now() + 15*60000;
+  return r;
+}
+setInterval(() => { if (session && Date.now() >= Math.min(sessionUntil,idleUntil)) signOut(); if(challenge) $('otpResend').disabled = authBusy || Date.now() < resendAfter; }, 1000);
 const deskErr = (r, el) => { $(el).textContent = T[L][r && r.error === 'locked' ? 'glock' : r && r.error === 'busy' ? 'gbusy' : el === 'gerr' ? 'gno' : 'gbusy']; };
 function openMeet(id) {
   CID = id; $('mtag').textContent = T[L].cidl + ': ' + id;
@@ -327,20 +357,37 @@ function openMeet(id) {
   $('mdate').min = iso(t); $('mdate').max = iso(x); $('merr').textContent = '';
   tab('pm'); go('meet');
 }
-$('gf').addEventListener('submit', ev => {
-  ev.preventDefault(); const g = gv(); if (!g.id || !EMAIL_RE.test(g.email)) return;
-  $('gerr').textContent = '';
-  if (!CLIENT_DESK_URL) { openMeet(g.id); return; }
-  const b = $('genter'); b.disabled = true; b.textContent = T[L].checking;
-  desk({ a: 'check', id: g.id, email: g.email })
-    .then(r => { if (r.ok) openMeet(g.id); else deskErr(r, 'gerr'); })
-    .catch(() => deskErr(null, 'gerr'))
-    .finally(() => { b.textContent = T[L].genter; gok(); });
-});
-$('gskip').addEventListener('click', () => { CID = ''; $('gerr').textContent = ''; step = 0; pick = [null, null, null]; go('qs'); });
+async function authenticate(resend = false) {
+  if (authBusy || session || (resend && Date.now() < resendAfter)) return;
+  const g = gv(); if (!g.id || !EMAIL_RE.test(g.email)) return;
+  authBusy = true; $('gskip').disabled = true; $('gerr').textContent = ''; authUI();
+  try {
+    if (!challenge || resend) {
+      const r = await desk({a:'otp_start',id:g.id,email:g.email});
+      if (!r.ok || typeof r.challenge !== 'string' || !r.challenge) { deskErr(r,'gerr'); return; }
+      challenge = r.challenge; resendAfter = Date.now()+60000; $('otp').value = '';
+      $('gerr').textContent = authText('If the details match, a code has been sent to your registered email.','Jika maklumat sepadan, kod telah dihantar ke e-mel berdaftar anda.');
+      authUI(); 
+    } else {
+      const code = $('otp').value;
+      if (!/^\d{6}$/.test(code)) return;
+      const r = await desk({a:'otp_verify',challenge,code});
+      if (!r.ok || typeof r.token !== 'string' || !r.token || !Number.isFinite(r.expiresAt) || r.expiresAt <= Date.now()) {
+        $('gerr').textContent = authText('Code invalid or expired. Try again or resend.','Kod tidak sah atau tamat tempoh. Cuba lagi atau hantar semula.');
+        return;
+      }
+      session = r.token; sessionUntil = Math.min(r.expiresAt,Date.now()+60*60000); idleUntil = Date.now()+15*60000;
+      challenge = ''; $('otp').value = ''; openMeet(g.id);
+    }
+  } catch (_) { $('gerr').textContent = T[L].gbusy; }
+  finally { authBusy = false; $('gskip').disabled = false; authUI(); if(challenge) $('otp').focus(); }
+}
+$('gf').addEventListener('submit', ev => { ev.preventDefault(); authenticate(); });
+$('otpResend').addEventListener('click', () => authenticate(true));
+$('gskip').addEventListener('click', () => { clearAuth(); CID = ''; $('gerr').textContent = ''; step = 0; pick = [null, null, null]; go('qs'); });
 const tab = p => { document.querySelectorAll('.tab').forEach(b => b.classList.toggle('on', b.dataset.p === p)); $('pm').hidden = p !== 'pm'; $('pu').hidden = p !== 'pu'; };
 document.querySelectorAll('.tab').forEach(b => b.addEventListener('click', () => tab(b.dataset.p)));
-const signOut = () => { CID = ''; $('gf').reset(); $('mf').reset(); $('uf').reset(); FILES = []; flist(); $('gerr').textContent = ''; $('uerr').textContent = ''; gok(); go('gate'); };
+const signOut = () => { const token = session; clearAuth(); if (token) desk({a:'logout',token}).catch(()=>{}); CID = ''; $('gf').reset(); $('mf').reset(); $('uf').reset(); FILES = []; flist(); $('gerr').textContent = ''; $('uerr').textContent = ''; gok(); go('gate'); };
 document.querySelectorAll('[data-out]').forEach(b => b.addEventListener('click', signOut));
 const doneMsg = (h, p, ref) => { $('dok').textContent = T[L][h]; $('dokh').textContent = T[L][p]; $('mref').textContent = ref; go('mdone'); };
 $('dback').addEventListener('click', () => go('meet'));
@@ -372,12 +419,12 @@ $('uf').addEventListener('submit', async ev => {
   try {
     for (let i = 0; i < FILES.length; i++) {
       const f = FILES[i]; b.textContent = T[L].uing.replace('{i}', i + 1).replace('{n}', FILES.length);
-      const r = await desk({ a: 'upload', id: g.id, email: g.email, name: f.name, mime: f.type, data: await b64(f), note }).catch(() => null);
+      const r = await protectedDesk({ a: 'upload', id: g.id, email: g.email, name: f.name, mime: f.type, data: await b64(f), note }).catch(() => null);
       if (!r || !r.ok) { failed = true; if (r && (r.error === 'locked' || r.error === 'busy')) deskErr(r, 'uerr'); else $('uerr').textContent = T[L].ufail.replace('{f}', f.name); break; }
       sent.push(f.name);
     }
     if (sent.length) {
-      const r = await desk({ a: 'sent', id: g.id, email: g.email, files: sent, note, ref, lang: L }).catch(() => null);
+      const r = await protectedDesk({ a: 'sent', id: g.id, email: g.email, files: sent, note, ref, lang: L }).catch(() => null);
       FILES = FILES.filter(f => !sent.includes(f.name)); flist();
       if (!failed) { $('uf').reset(); doneMsg('uok', 'uokh', r && r.ok ? T[L].mref + ': ' + r.ref : ''); }
     }
@@ -390,21 +437,15 @@ $('mf').addEventListener('submit', ev => {
   if (!date || date < $('mdate').min || date > $('mdate').max || day === 0 || day === 6) { $('merr').textContent = T[L].mbad; return; }
   $('merr').textContent = '';
   const req = { a: 'meet', id: g.id, email: g.email, date, slot: $('mslot').value, mode: $('mmode').value, phone: $('mphone').value.trim(), topic: $('mtopic').value.trim(), lang: L };
-  if (!CLIENT_DESK_URL) {
-    const opt = id => $(id).options[$(id).selectedIndex].textContent;
-    const body = ['Meeting request (ip.norizantarmeze.com)', '', 'Client ID: ' + g.id, 'Email: ' + g.email, 'Phone: ' + (req.phone || '-'),
-      'Preferred: ' + date + ', ' + opt('mslot'), 'Meet by: ' + opt('mmode'), '', 'Topic:', req.topic || '-'].join('\n');
-    location.href = 'mailto:ipteam@norizantarmeze.com?subject=' + encodeURIComponent('Meeting request [' + g.id + ']') + '&body=' + encodeURIComponent(body);
-    doneMsg('mok', 'mokh', T[L].mmail); return;
-  }
+  if (!CLIENT_DESK_URL) { $('merr').textContent = T[L].gbusy; return; }
   const b = $('msend'); b.disabled = true; b.textContent = T[L].checking;
-  desk(req).then(r => {
+  protectedDesk(req).then(r => {
     if (r.ok) { $('mf').reset(); doneMsg('mok', 'mokh', T[L].mref + ': ' + r.ref); }
     else if (r.error === 'date') $('merr').textContent = T[L].mbad; else deskErr(r, 'merr');
   }).catch(() => deskErr(null, 'merr')).finally(() => { b.disabled = false; b.textContent = T[L].msend; });
 });
-document.querySelectorAll('.lang button').forEach(b => b.addEventListener('click', () => { L = b.dataset.l; text(); }));
-$('again').addEventListener('click', () => { pick = [null, null, null]; step = 0; view = 'gate'; CID = ''; $('gf').reset(); $('genter').disabled = true; $('f').reset(); draw(); });
+document.querySelectorAll('.lang button').forEach(b => b.addEventListener('click', () => { L = b.dataset.l; text(); authUI(); }));
+$('again').addEventListener('click', () => { pick = [null, null, null]; step = 0; view = 'gate'; signOut(); CID = ''; $('gf').reset(); $('genter').disabled = true; $('f').reset(); draw(); });
 $('f').addEventListener('submit', ev => {
   ev.preventDefault();
   const v = id => $(id).value.trim();
@@ -422,7 +463,7 @@ const w = [$('w1'), $('w2'), $('w3'), $('w4')]; let k = 0;
 const show = i => w.forEach((el, j) => { el.classList.toggle('off', j !== i); el.toggleAttribute('aria-hidden', j !== i); });
 if (!matchMedia('(prefers-reduced-motion: reduce)').matches) setInterval(() => { k = 1 - k; show((L === 'bm' ? 2 : 0) + k); }, 2600);
 $('yr').textContent = new Date().getFullYear();
-text();
+text(); authUI();
 }</script>
 </body>
 </html>
