@@ -178,7 +178,13 @@ textarea{min-height:110px;resize:vertical}
 .client-card svg{width:34px;height:34px;color:var(--od)}
 .client-card strong{font-size:20px;font-weight:600}
 .client-card small{font-size:14px;color:var(--mut)}
-.client-foot{border-top:1px solid var(--line);padding-top:18px;margin-top:30px;font-size:12px;color:var(--mut)}
+.client-foot{border-top:1px solid var(--line);padding-top:18px;margin-top:30px;font-size:12px;color:var(--mut);text-align:center;line-height:1.8}
+.client-foot svg{width:15px;height:15px;vertical-align:middle;color:var(--od);margin-right:5px}
+#dashDialog{box-sizing:border-box;width:min(460px,calc(100% - 32px));max-width:460px;border:1px solid #e5e7eb;border-radius:16px;padding:28px;background:#fff;color:#19283e;box-shadow:0 16px 60px #0003}
+#dashDialog::backdrop{background:rgba(20,30,45,.42)}
+#dashDialog h2{margin:0 0 14px}
+#dashDialog p{line-height:1.6}
+#dashDialog .nav{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:10px;margin-top:24px}
 #meet .tabs,#meet #mnew{display:none}
 @media(max-width:520px){.client-grid{grid-template-columns:1fr}.client-card{min-height:130px;padding:18px}}
 </style>
@@ -257,12 +263,12 @@ textarea{min-height:110px;resize:vertical}
   <span class="cidtag" id="dashCid"></span>
   <h2 data-t="wb"></h2><p data-t="assist"></p>
   <div class="client-grid"><button type="button" class="client-card" id="dash-clinic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11a8 8 0 0 1-8 8H4l2-4a8 8 0 1 1 14-4Z"/><path d="M9 10h6m-6 4h4"/></svg><strong data-t="clinicTitle"></strong><small data-t="clinicHint"></small></button><button type="button" class="client-card" id="dash-meeting"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 10h18m-14 5h4"/></svg><strong data-t="tmeet"></strong><small data-t="meetingHint"></small></button><button type="button" class="client-card" id="dash-documents"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H5v18h14V8l-5-5v5h5M12 17v-6m-3 3 3-3 3 3"/></svg><strong data-t="tdocs"></strong><small data-t="documentsHint"></small></button><button type="button" class="client-card" id="dash-new"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6m-5 3h4M12 3a6 6 0 0 0-4 10.5c1 1 1 2 1 2.5h6c0-.5 0-1.5 1-2.5A6 6 0 0 0 12 3Z"/></svg><strong data-t="newTitle"></strong><small data-t="newHint"></small></button></div>
-  <p id="dashNotice" role="status" hidden></p>
-  <footer class="client-foot">◎ ip.norizantarmeze.com · © <span id="dashYear"></span> Norizan Tarmeze &amp; Associates</footer>
+  <dialog id="dashDialog" aria-labelledby="dashDialogTitle" aria-describedby="dashDialogText"><h2 id="dashDialogTitle"></h2><p id="dashDialogText"></p><div class="nav"><button type="button" class="btn ghost" id="dashClose" data-t="dialogClose"></button><button type="button" class="btn o" id="dashRequest" data-t="tmeet"></button></div></dialog>
+  <footer class="client-foot"><div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18M5 7h14M5 17h14"/></svg>ip.norizantarmeze.com</div><div>© <span id="dashYear"></span> Norizan Tarmeze &amp; Associates</div></footer>
 </div>
 <div class="gate" id="meet" hidden>
       <p><button type="button" class="btn ghost" id="serviceBack" data-t="dback"></button></p><span class="cidtag" id="mtag"></span>
-      <h2 data-t="wb"></h2>
+      <h2 id="serviceHeading" data-t="tmeet"></h2>
       <div class="tabs" role="tablist"><button type="button" role="tab" class="tab on" data-p="pm" data-t="tmeet"></button><button type="button" role="tab" class="tab" data-p="pu" data-t="tdocs"></button></div>
       <div id="pm" class="pane">
       <p class="hint" data-t="mh"></p>
@@ -362,6 +368,8 @@ Object.assign(T.en,{exclusive:'Exclusively IP by',credentials:'Advocates & Solic
 Object.assign(T.bm,{exclusive:'Khusus IP oleh',credentials:'Peguam Bela & Peguam Cara · Ejen Harta Intelek · Peguam Syarie',iptypes:'Paten · Inovasi Utiliti · Cap Dagangan · Reka Bentuk Perindustrian',loginChoice:'Log masuk',loginHint:'Klien berdaftar',inviteHint:'Melalui jemputan sahaja',gt:'Log masuk',gh:'Masukkan ID klien dan e-mel berdaftar anda.',gno:'Butiran anda tidak dapat disahkan. Sila semak dan cuba lagi.'});
 Object.assign(T.en,{assist:'How can we assist you today?',clinicTitle:'IP Clinic',clinicHint:'Have a quick question? Coming soon.',meetingHint:'Arrange a dedicated consultation with us.',documentsHint:'Submit documents relating to your IP matters.',newTitle:'Something New?',newHint:'Let’s explore your new ideas together.',clinicPending:'IP Clinic is not yet available in this test version. You can request a meeting instead.',newPending:'The new enquiry service is being developed. Please request a meeting to discuss your new ideas.',tmeet:'Request a Meeting',tdocs:'Send us Documents',dback:'Back to dashboard'});
 Object.assign(T.bm,{assist:'Bagaimana kami boleh membantu anda hari ini?',clinicTitle:'Klinik IP',clinicHint:'Ada soalan ringkas? Akan datang.',meetingHint:'Aturkan sesi perundingan bersama kami.',documentsHint:'Hantar dokumen berkaitan urusan IP anda.',newTitle:'Ada yang baharu?',newHint:'Mari terokai idea baharu anda bersama.',clinicPending:'Klinik IP belum tersedia dalam versi ujian ini. Anda boleh memohon sesi pertemuan.',newPending:'Perkhidmatan pertanyaan baharu sedang dibangunkan. Sila mohon sesi pertemuan untuk membincangkan idea anda.',dback:'Kembali ke papan pemuka'});
+Object.assign(T.en,{dialogClose:'Close',clinicPending:'IP Clinic is coming soon. In the meantime, you may request a meeting with us.',newPending:'We are preparing this service for you. In the meantime, you may request a meeting to discuss your new ideas with us.'});
+Object.assign(T.bm,{dialogClose:'Tutup',tmeet:'Mohon Pertemuan',tdocs:'Hantar Dokumen',clinicPending:'Klinik IP akan datang. Sementara itu, anda boleh memohon pertemuan dengan kami.',newPending:'Kami sedang menyediakan perkhidmatan ini untuk anda. Sementara itu, anda boleh memohon pertemuan untuk membincangkan idea baharu anda bersama kami.'});
 const ICON = {
  bulb:'<path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.5c.8.8 1 1.5 1 2.5h6c0-1 .2-1.7 1-2.5A6 6 0 0 0 12 3Z"/>',
  tool:'<path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18v3h3l6.3-6.3a4 4 0 0 0 5.4-5.4l-2.6 2.6-2.4-.6-.6-2.4Z"/>',
@@ -418,7 +426,7 @@ function draw() {
   opts('o2', STAGE, tx, pick[2]);
   ['gate', 'dashboard', 'meet', 'mdone', 'qs'].forEach(v => { $(v).hidden = view !== v; });
   $('dashCid').textContent = CID ? T[L].cidl + ': ' + CID : '';
-  $('dashNotice').hidden = true;
+  if(view !== 'dashboard' && $('dashDialog').open) $('dashDialog').close();
   document.querySelectorAll('.step').forEach(s => s.classList.toggle('on', +s.dataset.s === step));
   $('prog').style.width = (Math.min(step, 3) + 1) * 25 + '%';
   $('cnt').textContent = step < 4 ? T[L].step + ' ' + (step + 1) + ' ' + T[L].of + ' 4' : '';
@@ -583,7 +591,7 @@ async function authenticate(resend = false) {
 $('gf').addEventListener('submit', ev => { ev.preventDefault(); authenticate(); });
 $('otpResend').addEventListener('click', () => authenticate(true));
 // Public enquiry disabled until invitation verification is implemented.
-const tab = p => { document.querySelectorAll('.tab').forEach(b => b.classList.toggle('on', b.dataset.p === p)); $('pm').hidden = p !== 'pm'; $('pu').hidden = p !== 'pu'; };
+const tab = p => { $('serviceHeading').dataset.t=p==='pu'?'tdocs':'tmeet'; $('serviceHeading').textContent=T[L][$('serviceHeading').dataset.t]; document.querySelectorAll('.tab').forEach(b => b.classList.toggle('on', b.dataset.p === p)); $('pm').hidden = p !== 'pm'; $('pu').hidden = p !== 'pu'; };
 document.querySelectorAll('.tab').forEach(b => b.addEventListener('click', () => tab(b.dataset.p)));
 const signOut = () => { const token = session; clearAuth(); if (token) desk({a:'logout',token}).catch(()=>{}); CID = ''; $('gf').reset(); $('mf').reset(); $('uf').reset(); FILES = []; flist(); $('gerr').textContent = ''; $('uerr').textContent = ''; gok(); go('gate'); };
 document.querySelectorAll('[data-out]').forEach(b => b.addEventListener('click', signOut));
@@ -592,8 +600,11 @@ $('dback').addEventListener('click', () => go(session ? 'dashboard' : 'gate'));
 $('serviceBack').addEventListener('click', () => go(session ? 'dashboard' : 'gate'));
 $('dash-meeting').addEventListener('click', () => { if(session){tab('pm');go('meet');} });
 $('dash-documents').addEventListener('click', () => { if(session){tab('pu');go('meet');} });
-$('dash-clinic').addEventListener('click', () => { if(session){$('dashNotice').textContent=T[L].clinicPending;$('dashNotice').hidden=false;} });
-$('dash-new').addEventListener('click', () => { if(session){$('dashNotice').textContent=T[L].newPending;$('dashNotice').hidden=false;} });
+const dashNotice = (title,message) => { if(!session || view!=='dashboard')return; $('dashDialogTitle').textContent=T[L][title]; $('dashDialogText').textContent=T[L][message]; if(!$('dashDialog').open) $('dashDialog').showModal(); };
+$('dash-clinic').addEventListener('click',()=>dashNotice('clinicTitle','clinicPending'));
+$('dash-new').addEventListener('click',()=>dashNotice('newTitle','newPending'));
+$('dashClose').addEventListener('click',()=>$('dashDialog').close());
+$('dashRequest').addEventListener('click',()=>{ $('dashDialog').close(); if(session){tab('pm');go('meet');} });
 /* documents */
 let FILES = [];
 const OKTYPE = /\.(pdf|docx?|xlsx?|pptx?|jpe?g|png|tiff?|zip|txt|rtf|odt)$/i, MAXB = 10 * 1048576;
