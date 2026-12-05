@@ -248,8 +248,8 @@ textarea{min-height:110px;resize:vertical}
 <p class="hint" id="invHint"></p>
 <form id="invAuth">
 <label><span data-t="invCode"></span><input id="invCode" required maxlength="24" autocomplete="off" spellcheck="false" style="text-transform:uppercase"></label>
-<label style="margin-top:14px"><span data-t="gem"></span><input id="invEmail" required type="email" maxlength="200" autocomplete="email"></label>
-<div id="invOtpPanel" hidden><label style="margin-top:14px"><span data-t="invOtp"></span><input id="invOtp" inputmode="numeric" maxlength="6" autocomplete="one-time-code" pattern="[0-9]{6}" disabled></label>
+<label style="margin-top:14px"><span data-t="invEmailLabel"></span><input id="invEmail" required type="email" maxlength="200" autocomplete="email"></label>
+<div id="invOtpPanel" hidden><label style="margin-top:14px"><span data-t="invOtp"></span><span class="hint" style="font-weight:400;margin:0" id="invOtpHelp" data-t="invOtpHelp"></span><input id="invOtp" aria-describedby="invOtpHelp" inputmode="numeric" maxlength="6" autocomplete="one-time-code" pattern="[0-9]{6}" disabled></label>
 <p><button class="btn ghost" type="button" id="invResend" data-t="invResend"></button> <button class="btn ghost" type="button" id="invReset" data-t="invReset"></button></p></div>
 <button type="submit" class="btn wide" id="invVerify"></button>
 </form>
@@ -279,7 +279,7 @@ textarea{min-height:110px;resize:vertical}
           <form id="gf" novalidate>
             <label><span data-t="cid"></span><input id="cid" autocomplete="off" spellcheck="false" maxlength="40"></label>
             <label style="margin-top:12px"><span data-t="gem"></span><input id="gem" type="email" autocomplete="email" maxlength="200"></label>
-            <div id="otpPanel" hidden><label><span id="otpLabel">Email verification code</span><input id="otp" inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="[0-9]{6}" disabled></label><button style="margin:6px 8px 6px 0" type="button" class="btn" id="otpResend">Resend code</button><button type="button" class="btn" id="otpCancel">Start again</button></div><p class="err" id="gerr" role="alert"></p>
+            <div id="otpPanel" hidden><label><span id="otpLabel">Verification code</span><span id="otpHelp" class="hint" style="font-weight:400;margin:0"></span><input id="otp" aria-describedby="otpHelp" inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="[0-9]{6}" disabled></label><button style="margin:6px 8px 6px 0" type="button" class="btn" id="otpResend">Resend code</button><button type="button" class="btn" id="otpCancel">Start again</button></div><p class="err" id="gerr" role="alert"></p>
             <button class="btn o wide" type="submit" id="genter" data-t="genter" disabled></button></form>
         </div>
         <div class="gcard alt">
@@ -506,7 +506,8 @@ const gok = () => { const g = gv(); $('genter').disabled = authBusy || !!session
 function authUI() {
   $('otpPanel').hidden = !challenge; $('otp').disabled = !challenge || authBusy;
   $('cid').readOnly = $('gem').readOnly = authBusy || !!challenge || !!session;
-  $('otpLabel').textContent = authText('Email verification code','Kod pengesahan e-mel');
+  $('otpLabel').textContent = authText('Verification code','Kod pengesahan');
+  $('otpHelp').textContent = authText('Please check your email for the six-digit verification code.','Sila semak e-mel anda untuk mendapatkan kod pengesahan enam digit.');
   $('otpResend').textContent = authText('Resend code','Hantar semula kod');
   $('otpCancel').textContent = authText('Start again','Mula semula');
   $('otpResend').disabled = authBusy || Date.now() < resendAfter;
@@ -733,8 +734,8 @@ $('accessEnquiry').addEventListener('click', () => {
 });
 
 $('yr').textContent = new Date().getFullYear();
-Object.assign(T.en,{invTitle:'Enquiry',invCode:'Invitation code',invOtp:'Email verification code',invResend:'Resend code',invReset:'Start again',invCategory:'IP category',invGoal:'How can we help you?',invPhone:'Phone number (optional)',invNote:'Additional information (optional)',invPrivacy:'Please do not disclose confidential technical details at this stage.',invThanks:'Thank you for your enquiry.',invStay:'Stay signed in',nrh:'Access by invitation only.'});
-Object.assign(T.bm,{invTitle:'Pertanyaan',invCode:'Kod jemputan',invOtp:'Kod pengesahan e-mel',invResend:'Hantar semula kod',invReset:'Mula semula',invCategory:'Kategori IP',invGoal:'Bagaimana kami boleh membantu?',invPhone:'Nombor telefon (pilihan)',invNote:'Maklumat tambahan (pilihan)',invPrivacy:'Sila jangan dedahkan butiran teknikal sulit pada peringkat ini.',invThanks:'Terima kasih atas pertanyaan anda.',invStay:'Kekal log masuk',nrh:'Akses melalui jemputan sahaja.'});
+Object.assign(T.en,{invTitle:'Enquiry',invCode:'Invitation code',invOtp:'Verification code',invEmailLabel:'Email address to which the invitation was sent',invOtpHelp:'Please check your email for the six-digit verification code.',invResend:'Resend code',invReset:'Start again',invCategory:'IP category',invGoal:'How can we help you?',invPhone:'Phone number (optional)',invNote:'Additional information (optional)',invPrivacy:'Please do not disclose confidential technical details at this stage.',invThanks:'Thank you for your enquiry.',invStay:'Stay signed in',nrh:'Access by invitation only.'});
+Object.assign(T.bm,{invTitle:'Pertanyaan',invCode:'Kod jemputan',invOtp:'Kod pengesahan',invEmailLabel:'Alamat e-mel yang menerima jemputan',invOtpHelp:'Sila semak e-mel anda untuk mendapatkan kod pengesahan enam digit.',invResend:'Hantar semula kod',invReset:'Mula semula',invCategory:'Kategori IP',invGoal:'Bagaimana kami boleh membantu?',invPhone:'Nombor telefon (pilihan)',invNote:'Maklumat tambahan (pilihan)',invPrivacy:'Sila jangan dedahkan butiran teknikal sulit pada peringkat ini.',invThanks:'Terima kasih atas pertanyaan anda.',invStay:'Kekal log masuk',nrh:'Akses melalui jemputan sahaja.'});
 const invCats=[['Patent','Paten'],['Utility Innovation','Inovasi Utiliti'],['Trademark','Cap Dagangan'],['Industrial Design','Reka Bentuk Perindustrian'],['Copyright','Hak Cipta'],['Other','Lain-lain'],['Not sure','Tidak pasti']];
 let invChallenge='',invToken='',invExp=0,invIdle=0,invResendAt=0,invBusy=false,invStage='auth',invLastSync=0,invActivity=0,invPulseBusy=false,invReference='',invNotified=false;
 const invTr=(a,b)=>L==='en'?a:b;
@@ -759,7 +760,7 @@ function invClear(){
 }
 function invError(r){const e=r&&r.error;$('invError').textContent=e==='cooldown'||e==='locked'&&r.retryAfter?invTr('Please wait before requesting another code.','Sila tunggu sebelum meminta kod baharu.')+' ('+Math.ceil(r.retryAfter||60)+'s)':e==='busy'?T[L].gbusy:e==='invalid_input'?invTr('Please check your enquiry details.','Sila semak butiran pertanyaan anda.'):invTr('Unable to verify or complete the request. Please check your details or contact NTA.','Permintaan tidak dapat disahkan atau diselesaikan. Sila semak butiran atau hubungi NTA.');}
 async function invAuthenticate(resend=false){
- if(invBusy||invStage!=='auth')return;const code=$('invCode').value.trim().toUpperCase(),email=$('invEmail').value.trim().toLowerCase();
+ if(invBusy||invStage!=='auth'||(resend&&Date.now()<invResendAt))return;const code=$('invCode').value.trim().toUpperCase(),email=$('invEmail').value.trim().toLowerCase();
  if(!/^[A-F0-9]{24}$/.test(code)||!EMAIL_RE.test(email)){invError(null);return;}
  const verify=!!invChallenge&&!resend;
  if(verify&&!/^\d{6}$/.test($('invOtp').value)){invError(null);return;}
