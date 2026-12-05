@@ -544,6 +544,7 @@ setInterval(()=>{
   if(remaining<=0){expireSession();return;}
   if(remaining<=60000){
     const absolute=sessionUntil-Date.now()<=60000;
+    if($('dashDialog').open) $('dashDialog').close();
     $('sessionWarning').hidden=false;
     $('sessionWarningTitle').textContent=authText('Are you still there?','Adakah anda masih di sini?');
     $('sessionWarningText').textContent=absolute
