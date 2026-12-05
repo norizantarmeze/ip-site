@@ -3,7 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Let's Talk · NTA</title>
+<title>IP Portal · NTA</title>
+<meta name="robots" content="noindex, nofollow">
 <meta name="description" content="Tell Norizan Tarmeze & Associates about your invention, brand or design. Patents, trademarks, industrial designs and utility innovations in Malaysia.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -112,20 +113,41 @@ textarea{min-height:110px;resize:vertical}
 @media(max-width:820px){.agrid{grid-template-columns:1fr}}
 @media(max-width:600px){.opts,.grid2{grid-template-columns:1fr}.wm small{display:none}.go{width:100%;justify-content:center}}
 @media(prefers-reduced-motion:reduce){.words span{transition:none}}
+/* V3 entrance preview; existing authenticated forms retained. */
+.hero{background:linear-gradient(150deg,#C45108 0%,#B44704 54%,#A53C00 100%);padding:24px max(5vw,18px);gap:24px}
+.hero .top{justify-content:space-between;gap:12px}
+.tagline{font-size:clamp(14px,2vw,19px);font-weight:400;letter-spacing:.07em;color:#fff}
+.hero .lang{background:transparent;border-radius:0;padding:0;gap:6px;align-items:center}
+.hero .lang button{color:#fff;background:transparent;border-radius:0;padding:4px 8px;font-weight:400}
+.hero .lang button.on{background:transparent;color:#fff;text-decoration:underline;text-underline-offset:5px}
+.hero .say{justify-self:center;text-align:center;width:100%;max-width:950px;justify-items:center;gap:30px}
+.hero .words{height:auto;overflow:visible;display:grid;gap:12px;width:100%}
+.hero .words h1{font-size:clamp(40px,8vw,104px);font-weight:400;line-height:1.12;overflow-wrap:anywhere}
+.hero .words p{font-size:clamp(24px,4.5vw,56px);font-weight:400;line-height:1.25;margin:0;min-height:2.5em;color:#fff}
+.hero .go{border:1px solid #fff;color:#fff;background:transparent;box-shadow:none;font-weight:400;border-radius:7px;min-height:52px;justify-content:center}
+.hero .go:hover{background:#ffffff22;color:#fff}
+.herofoot{display:flex;flex-wrap:wrap;gap:10px 20px;align-items:center;justify-content:space-between;color:#fff;font-size:12px}
+.herofoot a{color:#fff;text-decoration:underline;text-underline-offset:3px}
+.herofoot .site{display:inline-flex;align-items:center;gap:7px}
+@media(max-width:600px){.hero .go{width:auto}.herofoot{justify-content:center;text-align:center}.hero .top{flex-wrap:wrap}}
 </style>
 </head>
 <body>
 
 <section class="hero" id="top">
   <div class="top">
-    <div class="lang" role="group" aria-label="Language"><button data-l="en" class="on">English</button><button data-l="bm">Bahasa Melayu</button></div>
+    <div class="tagline" data-t="tagline"></div>
+    <div class="lang" role="group" aria-label="Language"><button data-l="en" class="on" aria-label="English">EN</button><span aria-hidden="true">|</span><button data-l="bm" aria-label="Bahasa Melayu">BM</button></div>
   </div>
   <div class="say">
-    <div class="words" aria-live="polite"><span id="w1">Hello.</span><span id="w2" class="off long" aria-hidden="true">Glad you’re here.</span><span id="w3" class="off" aria-hidden="true">Salam.</span><span id="w4" class="off long xl" aria-hidden="true">Seronok anda singgah.</span></div>
-    <p class="sub" data-t="sub"></p>
+    <div class="words"><h1 id="v3Greeting">Hello.</h1><p id="v3Typed" aria-hidden="true"></p><span id="v3Accessible" style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap"></span></div>
     <a class="go" href="#ask" data-t="go"></a>
   </div>
-  <div class="chips" data-t="chips"></div>
+  <footer class="herofoot">
+    <span class="site"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4" ry="10"/><path d="M2 12h20"/></svg>ip.norizantarmeze.com</span>
+    <span>© <span id="heroYear">2026</span> Norizan Tarmeze &amp; Associates</span>
+    <a href="https://www.malaysianbar.org.my/" target="_blank" rel="noopener noreferrer">Malaysian Bar</a>
+  </footer>
 </section>
 
 <section class="q" id="ask"><div id="sessionWarning" hidden role="alert" style="position:fixed;bottom:16px;left:16px;right:16px;max-width:520px;margin:auto;z-index:1000;background:white;border:2px solid #EE6A12;border-radius:12px;padding:16px;box-shadow:0 4px 24px #0003"><strong id="sessionWarningTitle"></strong><p id="sessionWarningText"></p><button type="button" class="btn ghost" id="sessionEnd"></button> <button type="button" class="btn o" id="sessionContinue"></button></div>
@@ -142,7 +164,7 @@ textarea{min-height:110px;resize:vertical}
         </div>
         <div class="gcard alt">
           <h3 data-t="nr"></h3><p class="hint" data-t="nrh"></p>
-          <button class="btn wide" type="button" id="gskip" data-t="gskip"></button>
+          <button class="btn wide" type="button" id="gskip" data-t="gskip" disabled></button>
         </div>
       </div>
     </div>
@@ -242,6 +264,8 @@ const T = {
   need:'Sila isi nama dan alamat e-mel yang sah.',thanks:'Terima kasih — jawapan anda telah kami terima.',thanksh:'Aplikasi e-mel anda telah dibuka dengan semua maklumat. Tekan hantar dan pasukan IP kami akan membalas dalam satu hari bekerja.',again:'Mula semula',
   you:'Anda',want:'Soalan',stage:'Peringkat',practice:['Peguam Bela & Peguam Cara','Ejen Harta Intelek','Peguam Syarie'],office:'Pejabat',reach:'Hubungi kami',tel:'Tel',fax:'Faks'}
 };
+Object.assign(T.en,{tagline:'Culturing Innovation',go:'Start here',nr:'Enquiry',nrh:'Invitation access is not yet available in this preview.',gskip:'Coming soon'});
+Object.assign(T.bm,{tagline:'Membudayakan Inovasi',go:'Jemput masuk',nr:'Pertanyaan',nrh:'Akses jemputan belum tersedia dalam pratonton ini.',gskip:'Akan datang'});
 const ICON = {
  bulb:'<path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.5c.8.8 1 1.5 1 2.5h6c0-1 .2-1.7 1-2.5A6 6 0 0 0 12 3Z"/>',
  tool:'<path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18v3h3l6.3-6.3a4 4 0 0 0 5.4-5.4l-2.6 2.6-2.4-.6-.6-2.4Z"/>',
@@ -282,7 +306,7 @@ function text() {
   });
   document.querySelectorAll('[data-tp]').forEach(el => el.placeholder = T[L][el.dataset.tp]);
   document.querySelectorAll('.lang button').forEach(b => b.classList.toggle('on', b.dataset.l === L));
-  if (typeof show === 'function') { k = 0; show(L === 'bm' ? 2 : 0); }
+  renderEntrance();
   $('cid').placeholder = T[L].cidph;
   $('address').innerHTML = ADDRESS.map(esc).join('<br>');
   $('address').parentNode.style.display = ADDRESS.length ? '' : 'none';
@@ -434,11 +458,11 @@ async function authenticate(resend = false) {
       challenge = ''; $('otp').value = ''; openMeet(g.id);
     }
   } catch (_) { $('gerr').textContent = T[L].gbusy; }
-  finally { authBusy = false; $('gskip').disabled = false; authUI(); if(challenge) $('otp').focus(); }
+  finally { authBusy = false; $('gskip').disabled = true; authUI(); if(challenge) $('otp').focus(); }
 }
 $('gf').addEventListener('submit', ev => { ev.preventDefault(); authenticate(); });
 $('otpResend').addEventListener('click', () => authenticate(true));
-$('gskip').addEventListener('click', () => { clearAuth(); CID = ''; $('gerr').textContent = ''; step = 0; pick = [null, null, null]; go('qs'); });
+// Public enquiry disabled until invitation verification is implemented.
 const tab = p => { document.querySelectorAll('.tab').forEach(b => b.classList.toggle('on', b.dataset.p === p)); $('pm').hidden = p !== 'pm'; $('pu').hidden = p !== 'pu'; };
 document.querySelectorAll('.tab').forEach(b => b.addEventListener('click', () => tab(b.dataset.p)));
 const signOut = () => { const token = session; clearAuth(); if (token) desk({a:'logout',token}).catch(()=>{}); CID = ''; $('gf').reset(); $('mf').reset(); $('uf').reset(); FILES = []; flist(); $('gerr').textContent = ''; $('uerr').textContent = ''; gok(); go('gate'); };
@@ -512,10 +536,27 @@ $('f').addEventListener('submit', ev => {
   location.href = 'mailto:ipteam@norizantarmeze.com?subject=' + encodeURIComponent("Let's Talk: " + c.en + (CID ? ' [' + CID + ']' : '')) + '&body=' + encodeURIComponent(body);
   step = 4; draw();
 });
-/* tagline: English alternates Hello. / Glad you're here.; Malay alternates Salam. / Seronok anda singgah. */
-const w = [$('w1'), $('w2'), $('w3'), $('w4')]; let k = 0;
-const show = i => w.forEach((el, j) => { el.classList.toggle('off', j !== i); el.toggleAttribute('aria-hidden', j !== i); });
-if (!matchMedia('(prefers-reduced-motion: reduce)').matches) setInterval(() => { k = 1 - k; show((L === 'bm' ? 2 : 0) + k); }, 2600);
+let entranceTimer = null;
+const entranceSeen = new Set();
+function renderEntrance() {
+  clearTimeout(entranceTimer);
+  const greeting = L === 'bm' ? 'Assalamualaikum.' : 'Hello.';
+  const message = L === 'bm' ? 'Seronok anda di sini.' : 'Glad you are here.';
+  $('v3Greeting').textContent = greeting;
+  $('v3Accessible').textContent = message;
+  if (entranceSeen.has(L) || matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    $('v3Typed').textContent = message; return;
+  }
+  entranceSeen.add(L);
+  $('v3Typed').textContent = '';
+  let i = 0;
+  function typeNext() {
+    $('v3Typed').textContent = message.slice(0, ++i);
+    if (i < message.length) entranceTimer = setTimeout(typeNext, 65);
+  }
+  entranceTimer = setTimeout(typeNext, 350);
+}
+$('heroYear').textContent = new Date().getFullYear();
 $('yr').textContent = new Date().getFullYear();
 text(); authUI();
 }</script>
