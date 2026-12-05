@@ -130,6 +130,23 @@ textarea{min-height:110px;resize:vertical}
 .herofoot a{color:#fff;text-decoration:underline;text-underline-offset:3px}
 .herofoot .site{display:inline-flex;align-items:center;gap:7px}
 @media(max-width:600px){.hero .go{width:auto}.herofoot{justify-content:center;text-align:center}.hero .top{flex-wrap:wrap}}
+/* V3 access selection screen */
+.access-page .say{gap:24px;max-width:800px}
+.access-brand{display:grid;gap:12px;text-align:center}
+.access-brand h2{font-size:clamp(25px,4.5vw,52px);font-weight:400;line-height:1.2;color:#fff}
+.access-brand p{margin:0;color:#fff;font-weight:400;font-size:clamp(13px,1.8vw,18px)}
+.access-brand .by{font-size:15px;letter-spacing:.04em}
+.access-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;width:min(100%,580px)}
+.access-option{display:grid;justify-items:center;align-content:center;gap:10px;border:1px solid #fff;border-radius:10px;padding:26px 15px;color:#fff;background:transparent;text-decoration:none;font-weight:400;cursor:pointer;min-height:148px}
+.access-option:hover{background:#ffffff20;color:#fff}
+.access-option strong{font-weight:500;font-size:22px}
+.access-option small{font-size:13px;color:#fff}
+.access-option svg{width:36px;height:36px}
+.access-back{color:#fff;font-size:14px;text-decoration:underline;text-underline-offset:4px}
+#invitationNotice{max-width:580px;color:#fff;margin:0;font-size:15px}
+#gate .gcards{grid-template-columns:minmax(0,480px);justify-content:center}
+#gate .gcard.alt{display:none}
+@media(max-width:500px){.access-options{gap:10px}.access-option{padding:18px 8px;min-height:132px}.access-option strong{font-size:19px}}
 </style>
 </head>
 <body>
@@ -141,7 +158,7 @@ textarea{min-height:110px;resize:vertical}
   </div>
   <div class="say">
     <div class="words"><h1 id="v3Greeting">Hello.</h1><p id="v3Typed" aria-hidden="true"></p><span id="v3Accessible" style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap"></span></div>
-    <a class="go" href="#ask" data-t="go"></a>
+    <a class="go" href="#access" data-t="go"></a>
   </div>
   <footer class="herofoot">
     <span class="site"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4" ry="10"/><path d="M2 12h20"/></svg>ip.norizantarmeze.com</span>
@@ -150,6 +167,38 @@ textarea{min-height:110px;resize:vertical}
   </footer>
 </section>
 
+<section class="hero access-page" id="access" aria-label="Portal access">
+  <div class="top">
+    <div class="tagline" data-t="tagline"></div>
+    <div class="lang" role="group" aria-label="Language"><button data-l="en" class="on" aria-label="English">EN</button><span aria-hidden="true">|</span><button data-l="bm" aria-label="Bahasa Melayu">BM</button></div>
+  </div>
+  
+  <div class="say">
+    <div class="access-brand">
+      <p class="by" data-t="exclusive"></p>
+      <h2>Norizan Tarmeze &amp; Associates</h2>
+      <p data-t="credentials"></p>
+      <p data-t="iptypes"></p>
+    </div>
+    <div class="access-options">
+      <a class="access-option" href="#ask" id="accessLogin">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 3h6a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-6M3 12h12m-5-5 5 5-5 5"/></svg>
+        <strong data-t="loginChoice"></strong><small data-t="loginHint"></small>
+      </a>
+      <button class="access-option" type="button" id="accessEnquiry" aria-controls="invitationNotice" aria-expanded="false">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-8.5 8.5H4l2-4a8.5 8.5 0 1 1 15-4.5Z"/><path d="M9 9h7M9 13h5"/></svg>
+        <strong data-t="nr"></strong><small data-t="inviteHint"></small>
+      </button>
+    </div>
+    <p id="invitationNotice" data-t="nrh" role="status" hidden></p>
+    <a class="access-back" href="#top" data-t="back"></a>
+  </div>
+  <footer class="herofoot">
+    <span class="site"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4" ry="10"/><path d="M2 12h20"/></svg>ip.norizantarmeze.com</span>
+    <span>© <span id="accessYear">2026</span> Norizan Tarmeze &amp; Associates</span>
+    <a href="https://www.malaysianbar.org.my/" target="_blank" rel="noopener noreferrer">Malaysian Bar</a>
+  </footer>
+</section>
 <section class="q" id="ask"><div id="sessionWarning" hidden role="alert" style="position:fixed;bottom:16px;left:16px;right:16px;max-width:520px;margin:auto;z-index:1000;background:white;border:2px solid #EE6A12;border-radius:12px;padding:16px;box-shadow:0 4px 24px #0003"><strong id="sessionWarningTitle"></strong><p id="sessionWarningText"></p><button type="button" class="btn ghost" id="sessionEnd"></button> <button type="button" class="btn o" id="sessionContinue"></button></div>
   <div class="qbox">
     <div class="gate" id="gate">
@@ -266,6 +315,8 @@ const T = {
 };
 Object.assign(T.en,{tagline:'Culturing Innovation',go:'Start here',nr:'Enquiry',nrh:'Invitation access is not yet available in this preview.',gskip:'Coming soon'});
 Object.assign(T.bm,{tagline:'Membudayakan Inovasi',go:'Jemput masuk',nr:'Pertanyaan',nrh:'Akses jemputan belum tersedia dalam pratonton ini.',gskip:'Akan datang'});
+Object.assign(T.en,{exclusive:'Exclusively IP by',credentials:'Advocates & Solicitors · IP Agents · Shariah Counsel',iptypes:'Patents · Utility Innovations · Trademarks · Industrial Designs',loginChoice:'Login',loginHint:'Registered clients',inviteHint:'By invitation only',gt:'Login',gh:'Enter your Client ID and registered email.',gno:'Unable to verify your details. Please check and try again.'});
+Object.assign(T.bm,{exclusive:'Khusus IP oleh',credentials:'Peguam Bela & Peguam Cara · Ejen Harta Intelek · Peguam Syarie',iptypes:'Paten · Inovasi Utiliti · Cap Dagangan · Reka Bentuk Perindustrian',loginChoice:'Log masuk',loginHint:'Klien berdaftar',inviteHint:'Melalui jemputan sahaja',gt:'Log masuk',gh:'Masukkan ID klien dan e-mel berdaftar anda.',gno:'Butiran anda tidak dapat disahkan. Sila semak dan cuba lagi.'});
 const ICON = {
  bulb:'<path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.5c.8.8 1 1.5 1 2.5h6c0-1 .2-1.7 1-2.5A6 6 0 0 0 12 3Z"/>',
  tool:'<path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18v3h3l6.3-6.3a4 4 0 0 0 5.4-5.4l-2.6 2.6-2.4-.6-.6-2.4Z"/>',
@@ -305,7 +356,7 @@ function text() {
     else el.textContent = v;
   });
   document.querySelectorAll('[data-tp]').forEach(el => el.placeholder = T[L][el.dataset.tp]);
-  document.querySelectorAll('.lang button').forEach(b => b.classList.toggle('on', b.dataset.l === L));
+  document.querySelectorAll('.lang button').forEach(b => { b.classList.toggle('on', b.dataset.l === L); b.setAttribute('aria-pressed', String(b.dataset.l === L)); });
   renderEntrance();
   $('cid').placeholder = T[L].cidph;
   $('address').innerHTML = ADDRESS.map(esc).join('<br>');
@@ -557,6 +608,13 @@ function renderEntrance() {
   entranceTimer = setTimeout(typeNext, 350);
 }
 $('heroYear').textContent = new Date().getFullYear();
+$('accessYear').textContent = new Date().getFullYear();
+$('accessEnquiry').addEventListener('click', () => {
+  const notice = $('invitationNotice');
+  notice.hidden = !notice.hidden;
+  $('accessEnquiry').setAttribute('aria-expanded', String(!notice.hidden));
+});
+
 $('yr').textContent = new Date().getFullYear();
 text(); authUI();
 }</script>
