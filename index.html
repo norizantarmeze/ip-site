@@ -153,8 +153,12 @@ textarea{min-height:110px;resize:vertical}
 @keyframes screenEnter{from{opacity:.35;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
 .screen-enter{animation:screenEnter .22s ease-out}
 @media(prefers-reduced-motion:reduce){.screen-enter{animation:none}html{scroll-behavior:auto}}
-/* Final entrance greeting: stable layout, one-time typing and gentle fade. */
+/* Final entrance greeting: stable layout and sequential one-time fades. */
 .hero .words #v3Typed{min-height:1.25em}
+.hero .words .fade-second{animation:greetingFade 1.2s .4s both}
+.hero .words .fade-third{animation:greetingFade 1.2s 1.3s both}
+@keyframes greetingFade{from{opacity:0}to{opacity:1}}
+@media(prefers-reduced-motion:reduce){.hero .words .fade-second,.hero .words .fade-third{animation:none}}
 .hero .words #v3Third{font-size:clamp(17px,2.3vw,28px);min-height:1.5em;line-height:1.5;opacity:0;transition:opacity .85s ease}
 .hero .words #v3Third.visible{opacity:1}
 @media(prefers-reduced-motion:reduce){.hero .words #v3Third{transition:none}}
@@ -621,35 +625,27 @@ $('f').addEventListener('submit', ev => {
   location.href = 'mailto:ipteam@norizantarmeze.com?subject=' + encodeURIComponent("Let's Talk: " + c.en + (CID ? ' [' + CID + ']' : '')) + '&body=' + encodeURIComponent(body);
   step = 4; draw();
 });
-let entranceTimer = null;
 const entranceSeen = new Set();
 let entranceLanguage = '';
 function renderEntrance() {
   if (entranceLanguage === L) return;
   entranceLanguage = L;
-  clearTimeout(entranceTimer);
   const greeting = L === 'bm' ? 'Assalamualaikum' : 'Hello';
   const message = L === 'bm' ? 'Bertemu lagi kita' : 'Glad you are here';
   const question = L === 'bm' ? 'Apa khabar anda hari ini?' : 'How are you today?';
   $('v3Greeting').textContent = greeting;
   $('v3Accessible').textContent = message + ' ' + question;
-  const third = $('v3Third');
+  const second = $('v3Typed'), third = $('v3Third');
+  second.classList.remove('fade-second');
+  third.classList.remove('fade-third');
+  second.textContent = message;
   third.textContent = question;
-  third.classList.remove('visible');
-  if (entranceSeen.has(L) || matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    $('v3Typed').textContent = message;
-    third.classList.add('visible');
-    return;
-  }
+  third.classList.add('visible');
+  if (entranceSeen.has(L) || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   entranceSeen.add(L);
-  $('v3Typed').textContent = '';
-  let i = 0;
-  function typeNext() {
-    $('v3Typed').textContent = message.slice(0, ++i);
-    if (i < message.length) entranceTimer = setTimeout(typeNext, 65);
-    else entranceTimer = setTimeout(() => third.classList.add('visible'), 250);
-  }
-  entranceTimer = setTimeout(typeNext, 350);
+  void second.offsetWidth;
+  second.classList.add('fade-second');
+  third.classList.add('fade-third');
 }
 $('heroYear').textContent = new Date().getFullYear();
 $('accessYear').textContent = new Date().getFullYear();
