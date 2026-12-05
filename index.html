@@ -147,6 +147,12 @@ textarea{min-height:110px;resize:vertical}
 #gate .gcards{grid-template-columns:minmax(0,480px);justify-content:center}
 #gate .gcard.alt{display:none}
 @media(max-width:500px){.access-options{gap:10px}.access-option{padding:18px 8px;min-height:132px}.access-option strong{font-size:19px}}
+/* Screen navigation: only the selected entrance or service is visible. */
+[hidden]{display:none!important}
+#ask{min-height:100svh}
+@keyframes screenEnter{from{opacity:.35;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
+.screen-enter{animation:screenEnter .22s ease-out}
+@media(prefers-reduced-motion:reduce){.screen-enter{animation:none}html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
@@ -167,7 +173,7 @@ textarea{min-height:110px;resize:vertical}
   </footer>
 </section>
 
-<section class="hero access-page" id="access" aria-label="Portal access">
+<section class="hero access-page" id="access" aria-label="Portal access" hidden>
   <div class="top">
     <div class="tagline" data-t="tagline"></div>
     <div class="lang" role="group" aria-label="Language"><button data-l="en" class="on" aria-label="English">EN</button><span aria-hidden="true">|</span><button data-l="bm" aria-label="Bahasa Melayu">BM</button></div>
@@ -199,9 +205,10 @@ textarea{min-height:110px;resize:vertical}
     <a href="https://www.malaysianbar.org.my/" target="_blank" rel="noopener noreferrer">Malaysian Bar</a>
   </footer>
 </section>
-<section class="q" id="ask"><div id="sessionWarning" hidden role="alert" style="position:fixed;bottom:16px;left:16px;right:16px;max-width:520px;margin:auto;z-index:1000;background:white;border:2px solid #EE6A12;border-radius:12px;padding:16px;box-shadow:0 4px 24px #0003"><strong id="sessionWarningTitle"></strong><p id="sessionWarningText"></p><button type="button" class="btn ghost" id="sessionEnd"></button> <button type="button" class="btn o" id="sessionContinue"></button></div>
+<section class="q" id="ask" hidden><div id="sessionWarning" hidden role="alert" style="position:fixed;bottom:16px;left:16px;right:16px;max-width:520px;margin:auto;z-index:1000;background:white;border:2px solid #EE6A12;border-radius:12px;padding:16px;box-shadow:0 4px 24px #0003"><strong id="sessionWarningTitle"></strong><p id="sessionWarningText"></p><button type="button" class="btn ghost" id="sessionEnd"></button> <button type="button" class="btn o" id="sessionContinue"></button></div>
   <div class="qbox">
     <div class="gate" id="gate">
+      <p style="margin:0 0 20px"><a href="#access" id="loginBack" data-t="back"></a></p>
       <div class="gcards">
         <div class="gcard">
           <h3 data-t="gt"></h3><p class="hint" data-t="gh"></p>
@@ -278,7 +285,7 @@ textarea{min-height:110px;resize:vertical}
   </div>
 </section>
 
-<section class="addr" id="contact">
+<section class="addr" id="contact" hidden>
   <div class="agrid">
     <div><a class="wm" href="#top"><i></i><span><b>Norizan Tarmeze &amp; Associates</b><small data-t="practice"></small></span></a></div>
     <div><h3 data-t="office"></h3><p id="address"></p></div>
@@ -388,7 +395,29 @@ function draw() {
 }));
 $('next').addEventListener('click', () => { if (pick[step] != null) { step++; draw(); } });
 document.querySelectorAll('[data-back]').forEach(b => b.addEventListener('click', () => { if (step === 0) view = 'gate'; else step--; draw(); }));
-const go = v => { view = v; draw(); $('ask').scrollIntoView({behavior:'smooth'}); };
+let activeScreen = 'top';
+function showScreen(id, focus = true) {
+  if (!['top','access','ask'].includes(id)) return;
+  if (activeScreen === id && !$(id).hidden) return;
+  activeScreen = id;
+  ['top','access','ask'].forEach(key => {
+    const node = $(key);
+    node.hidden = key !== id;
+    node.classList.remove('screen-enter');
+  });
+  const node = $(id);
+  node.classList.add('screen-enter');
+  window.scrollTo({top:0,left:0,behavior:'instant'});
+  if (focus) {
+    const target = node.querySelector('h1,h2,h3');
+    if (target) { target.setAttribute('tabindex','-1'); target.focus({preventScroll:true}); }
+  }
+}
+const go = v => { view = v; draw(); showScreen('ask'); };
+document.querySelector('#top .go').addEventListener('click', e => { e.preventDefault(); showScreen('access'); });
+document.querySelector('#access .access-back').addEventListener('click', e => { e.preventDefault(); showScreen('top'); });
+$('accessLogin').addEventListener('click', e => { e.preventDefault(); go(session ? 'meet' : 'gate'); });
+$('loginBack').addEventListener('click', e => { e.preventDefault(); if (!authBusy && !session) { clearAuth(); $('gf').reset(); $('gerr').textContent=''; authUI(); showScreen('access'); } });
 const EMAIL_RE = /^\S+@\S+\.\S+$/;
 const gv = () => ({ id: $('cid').value.trim().toUpperCase().replace(/\s+/g, ''), email: $('gem').value.trim().toLowerCase() });
 let challenge = '', session = '', sessionUntil = 0, idleUntil = 0, authBusy = false, resendAfter = 0;
