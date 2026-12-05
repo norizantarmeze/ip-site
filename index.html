@@ -225,12 +225,12 @@ textarea{min-height:110px;resize:vertical}
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 3h6a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-6M3 12h12m-5-5 5 5-5 5"/></svg>
         <strong data-t="loginChoice"></strong><small data-t="loginHint"></small>
       </a>
-      <button class="access-option" type="button" id="accessEnquiry" aria-controls="invitationNotice" aria-expanded="false">
+      <button class="access-option" type="button" id="accessEnquiry" aria-controls="inviteScreen">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-8.5 8.5H4l2-4a8.5 8.5 0 1 1 15-4.5Z"/><path d="M9 9h7M9 13h5"/></svg>
         <strong data-t="nr"></strong><small data-t="inviteHint"></small>
       </button>
     </div>
-    <p id="invitationNotice" data-t="nrh" role="status" hidden></p>
+    
     <a class="access-back" href="#top" data-t="back"></a>
   </div>
   <footer class="herofoot">
@@ -238,6 +238,36 @@ textarea{min-height:110px;resize:vertical}
     <span>© <span id="accessYear">2026</span> Norizan Tarmeze &amp; Associates</span>
     <a href="https://www.malaysianbar.org.my/" target="_blank" rel="noopener noreferrer">Malaysian Bar</a>
   </footer>
+</section>
+<section class="q" id="inviteScreen" hidden>
+<div class="qbox" style="max-width:620px">
+<div class="top" style="margin-bottom:24px"><span style="color:var(--od);font-weight:700" data-t="tagline"></span><div class="lang" style="background:#FFF0E5"><button style="color:var(--od)" data-l="en">EN</button><button style="color:var(--od)" data-l="bm">BM</button></div></div>
+<p><button class="btn ghost" id="invBack" type="button" data-t="back"></button></p>
+<div class="gcard">
+<h2 data-t="invTitle"></h2>
+<p class="hint" id="invHint"></p>
+<form id="invAuth">
+<label><span data-t="invCode"></span><input id="invCode" required maxlength="24" autocomplete="off" spellcheck="false" style="text-transform:uppercase"></label>
+<label style="margin-top:14px"><span data-t="gem"></span><input id="invEmail" required type="email" maxlength="200" autocomplete="email"></label>
+<div id="invOtpPanel" hidden><label style="margin-top:14px"><span data-t="invOtp"></span><input id="invOtp" inputmode="numeric" maxlength="6" autocomplete="one-time-code" pattern="[0-9]{6}" disabled></label>
+<p><button class="btn ghost" type="button" id="invResend" data-t="invResend"></button> <button class="btn ghost" type="button" id="invReset" data-t="invReset"></button></p></div>
+<button type="submit" class="btn wide" id="invVerify"></button>
+</form>
+<form id="invForm" hidden>
+<p class="hint" id="invIdentity"></p>
+<label><span data-t="invCategory"></span><select id="invCategory" required></select></label>
+<label style="margin-top:14px"><span data-t="invGoal"></span><input id="invGoal" required maxlength="300"></label>
+<label style="margin-top:14px"><span data-t="invPhone"></span><input id="invPhone" type="tel" maxlength="40" autocomplete="tel"></label>
+<label style="margin-top:14px"><span data-t="invNote"></span><textarea id="invNote" maxlength="5000"></textarea></label>
+<p class="hint" data-t="invPrivacy"></p>
+<p id="invClock" role="status" class="small"></p>
+<button type="button" class="btn ghost" id="invStay" data-t="invStay" hidden></button>
+<button class="btn wide" type="submit" id="invSend" data-t="send"></button>
+</form>
+<div id="invDone" hidden><h3 data-t="invThanks"></h3><p id="invRef"></p><p class="hint" id="invReceipt"></p><button class="btn" type="button" id="invFinish" data-t="back"></button></div>
+<p id="invError" class="err" role="alert"></p>
+</div>
+</div>
 </section>
 <section class="q" id="ask" hidden><div id="sessionWarning" hidden role="alert" style="position:fixed;bottom:16px;left:16px;right:16px;max-width:520px;margin:auto;z-index:1000;background:white;border:2px solid #EE6A12;border-radius:12px;padding:16px;box-shadow:0 4px 24px #0003"><strong id="sessionWarningTitle"></strong><p id="sessionWarningText"></p><button type="button" class="btn ghost" id="sessionEnd"></button> <button type="button" class="btn o" id="sessionContinue"></button></div>
   <div class="qbox">
@@ -395,7 +425,7 @@ const STAGE = [['It is still an idea','Masih di peringkat idea'],['I am developi
 
 let L = 'en', step = 0, pick = [null, null, null], view = 'gate', CID = '';
 /* Client Desk lookup (separate public Apps Script). Leave blank to fall back to email. */
-const CLIENT_DESK_URL = 'https://script.google.com/macros/s/AKfycbyQaBnqQBNpN4uMxSLuhqQwLoE09Ir42CA9UuKYbNhBoKe2ye5zDQQEoMtGJ-ZRvYsviQ/exec';
+const CLIENT_DESK_URL = 'https://script.google.com/macros/s/AKfycbysSzpmTvCdE2tXd-xS-LuIQGQEzmUfzj2_xeDEV7r8e9dmXFwI7gb6qbIMsOLU1IzBag/exec';
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const svg = k => '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' + ICON[k] + '</svg>';
@@ -445,10 +475,10 @@ $('next').addEventListener('click', () => { if (pick[step] != null) { step++; dr
 document.querySelectorAll('[data-back]').forEach(b => b.addEventListener('click', () => { if (step === 0) view = 'gate'; else step--; draw(); }));
 let activeScreen = 'top';
 function showScreen(id, focus = true) {
-  if (!['top','access','ask'].includes(id)) return;
+  if (!['top','access','ask','inviteScreen'].includes(id)) return;
   if (activeScreen === id && !$(id).hidden) return;
   activeScreen = id;
-  ['top','access','ask'].forEach(key => {
+  ['top','access','ask','inviteScreen'].forEach(key => {
     const node = $(key);
     node.hidden = key !== id;
     node.classList.remove('screen-enter');
@@ -699,13 +729,73 @@ $('dashYear').textContent = new Date().getFullYear();
 $('heroYear').textContent = new Date().getFullYear();
 $('accessYear').textContent = new Date().getFullYear();
 $('accessEnquiry').addEventListener('click', () => {
-  const notice = $('invitationNotice');
-  notice.hidden = !notice.hidden;
-  $('accessEnquiry').setAttribute('aria-expanded', String(!notice.hidden));
+  if(session) return; invClear(); showScreen('inviteScreen'); invUI();
 });
 
 $('yr').textContent = new Date().getFullYear();
-text(); authUI();
+Object.assign(T.en,{invTitle:'Enquiry',invCode:'Invitation code',invOtp:'Email verification code',invResend:'Resend code',invReset:'Start again',invCategory:'IP category',invGoal:'How can we help you?',invPhone:'Phone number (optional)',invNote:'Additional information (optional)',invPrivacy:'Please do not disclose confidential technical details at this stage.',invThanks:'Thank you for your enquiry.',invStay:'Stay signed in',nrh:'Access by invitation only.'});
+Object.assign(T.bm,{invTitle:'Pertanyaan',invCode:'Kod jemputan',invOtp:'Kod pengesahan e-mel',invResend:'Hantar semula kod',invReset:'Mula semula',invCategory:'Kategori IP',invGoal:'Bagaimana kami boleh membantu?',invPhone:'Nombor telefon (pilihan)',invNote:'Maklumat tambahan (pilihan)',invPrivacy:'Sila jangan dedahkan butiran teknikal sulit pada peringkat ini.',invThanks:'Terima kasih atas pertanyaan anda.',invStay:'Kekal log masuk',nrh:'Akses melalui jemputan sahaja.'});
+const invCats=[['Patent','Paten'],['Utility Innovation','Inovasi Utiliti'],['Trademark','Cap Dagangan'],['Industrial Design','Reka Bentuk Perindustrian'],['Copyright','Hak Cipta'],['Other','Lain-lain'],['Not sure','Tidak pasti']];
+let invChallenge='',invToken='',invExp=0,invIdle=0,invResendAt=0,invBusy=false,invStage='auth',invLastSync=0,invActivity=0,invPulseBusy=false,invReference='',invNotified=false;
+const invTr=(a,b)=>L==='en'?a:b;
+function invUI(){
+ const auth=invStage==='auth',form=invStage==='form';
+ $('invAuth').hidden=!auth;$('invForm').hidden=!form;$('invDone').hidden=invStage!=='done';
+ $('invHint').textContent=auth?invTr('Enter your invitation code and invited email address.','Masukkan kod jemputan dan alamat e-mel yang dijemput.'):form?invTr('Tell us how we can assist you.','Beritahu kami bagaimana kami boleh membantu.'): '';
+ $('invOtpPanel').hidden=!invChallenge;$('invOtp').disabled=!invChallenge||invBusy;
+ $('invCode').readOnly=$('invEmail').readOnly=!!invChallenge||invBusy;
+ $('invVerify').disabled=invBusy;$('invResend').disabled=invBusy||Date.now()<invResendAt;$('invReset').disabled=invBusy;
+ $('invVerify').textContent=invBusy?T[L].checking:invChallenge?invTr('Verify code','Sahkan kod'):invTr('Send verification code','Hantar kod pengesahan');
+ $('invBack').disabled=invBusy;$('invSend').disabled=invBusy;
+ $('invIdentity').textContent=form?invTr('Verified email: ','E-mel disahkan: ')+$('invEmail').value:'';
+ const sel=$('invCategory'),old=sel.value;sel.replaceChildren();const empty=new Option(invTr('Please select','Sila pilih'),'');empty.disabled=true;sel.add(empty);invCats.forEach(x=>sel.add(new Option(L==='en'?x[0]:x[1],x[0])));sel.value=old||'';
+ $('invRef').textContent=invReference?invTr('Reference: ','Rujukan: ')+invReference:'';
+ $('invReceipt').textContent=invNotified?invTr('Your enquiry has been recorded.','Pertanyaan anda telah direkodkan.'):invTr('Your enquiry has been recorded. Please retain this reference.','Pertanyaan anda telah direkodkan. Sila simpan rujukan ini.');
+}
+function invClear(){
+ const token=invToken;invToken=invChallenge=invReference='';invExp=invIdle=invResendAt=invLastSync=invActivity=0;invStage='auth';invNotified=false;
+ $('invAuth').reset();$('invForm').reset();$('invError').textContent='';$('invClock').textContent='';$('invStay').hidden=true;invUI();
+ if(token)desk({a:'inv_logout',token}).catch(()=>{});
+}
+function invError(r){const e=r&&r.error;$('invError').textContent=e==='cooldown'||e==='locked'&&r.retryAfter?invTr('Please wait before requesting another code.','Sila tunggu sebelum meminta kod baharu.')+' ('+Math.ceil(r.retryAfter||60)+'s)':e==='busy'?T[L].gbusy:e==='invalid_input'?invTr('Please check your enquiry details.','Sila semak butiran pertanyaan anda.'):invTr('Unable to verify or complete the request. Please check your details or contact NTA.','Permintaan tidak dapat disahkan atau diselesaikan. Sila semak butiran atau hubungi NTA.');}
+async function invAuthenticate(resend=false){
+ if(invBusy||invStage!=='auth')return;const code=$('invCode').value.trim().toUpperCase(),email=$('invEmail').value.trim().toLowerCase();
+ if(!/^[A-F0-9]{24}$/.test(code)||!EMAIL_RE.test(email)){invError(null);return;}
+ const verify=!!invChallenge&&!resend;
+ if(verify&&!/^\d{6}$/.test($('invOtp').value)){invError(null);return;}
+ invBusy=true;$('invError').textContent='';invUI();
+ try{
+ const result=await desk(verify?{a:'inv_otp_verify',challenge:invChallenge,otp:$('invOtp').value}:{a:'inv_otp_start',code,email});
+ if(!result.ok){if(!verify&&result.retryAfter)invResendAt=Date.now()+result.retryAfter*1000;invError(result);return;}
+ if(verify){
+ if(result.scope!=='ENQUIRY'||!(/^[a-f0-9]{64}$/.test(result.token||''))||!Number.isFinite(result.expiresAt)||!Number.isFinite(result.idleExpiresAt)||Math.min(result.expiresAt,result.idleExpiresAt)<=Date.now()){invError(null);return;}
+ invToken=result.token;invExp=result.expiresAt;invIdle=Math.min(invExp,result.idleExpiresAt);invLastSync=invActivity=Date.now();invChallenge='';$('invOtp').value='';$('invCode').value='';invStage='form';
+ }else{if(!/^[a-f0-9]{64}$/.test(result.challenge||'')){invError(null);return;}invChallenge=result.challenge;invResendAt=Date.now()+60000;$('invOtp').value='';}
+ }catch(_){invError({error:'busy'});}finally{invBusy=false;invUI();if(invChallenge)$('invOtp').focus();}
+}
+function invExpire(){invClear();$('invError').textContent=invTr('Your session ended. Please contact NTA for a new invitation.','Sesi anda tamat. Sila hubungi NTA untuk jemputan baharu.');}
+async function invPulse(force=false){
+ if(!invToken||invPulseBusy||invBusy)return;const now=Date.now();if(now>=Math.min(invExp,invIdle)){invExpire();return;}if(!force&&(invActivity<=invLastSync||now-invLastSync<120000))return;
+ const token=invToken;invPulseBusy=true;try{const r=await desk({a:'inv_keepalive',token});if(token!==invToken)return;if(r.ok&&Number.isFinite(r.idleExpiresAt)&&Number.isFinite(r.expiresAt)){invExp=Math.min(invExp,r.expiresAt);invIdle=Math.min(invExp,r.idleExpiresAt);invLastSync=now;}else if(r.error==='unauthorized'||r.ok)invExpire();}catch(_){}finally{invPulseBusy=false;}
+}
+$('invAuth').addEventListener('submit',e=>{e.preventDefault();invAuthenticate();});
+$('invResend').addEventListener('click',()=>invAuthenticate(true));
+$('invReset').addEventListener('click',()=>{if(!invBusy)invClear();});
+$('invBack').addEventListener('click',()=>{if(!invBusy&&(!invToken||confirm(invTr('Leaving will end this single-use invitation session. Continue?','Keluar akan menamatkan sesi jemputan sekali guna ini. Teruskan?')))){invClear();showScreen('access');}});
+$('invFinish').addEventListener('click',()=>{invClear();showScreen('access');});
+$('invStay').addEventListener('click',()=>invPulse(true));
+$('invForm').addEventListener('submit',async e=>{
+ e.preventDefault();if(invBusy||!invToken)return;if(Date.now()>=Math.min(invExp,invIdle)){invExpire();return;}
+ const token=invToken;invBusy=true;$('invError').textContent='';invUI();
+ try{const r=await desk({a:'inv_submit',token,category:$('invCategory').value,goal:$('invGoal').value.trim(),phone:$('invPhone').value.trim(),note:$('invNote').value.trim()});
+ if(r.ok&&typeof r.enquiryId==='string'){invToken='';invReference=r.enquiryId;invNotified=r.notificationSent===true;$('invForm').reset();$('invAuth').reset();invStage='done';}
+ else if(r.error==='unauthorized')invExpire();else invError(r);
+ }catch(_){$('invError').textContent=invTr('Submission could not be confirmed. Please contact NTA before retrying.','Penghantaran tidak dapat disahkan. Sila hubungi NTA sebelum mencuba semula.');}finally{invBusy=false;invUI();}
+});
+['input','pointerdown','keydown'].forEach(event=>$('inviteScreen').addEventListener(event,e=>{if(e.isTrusted&&invToken){invActivity=Date.now();invPulse();}},{passive:true}));
+document.querySelectorAll('.lang button').forEach(b=>b.addEventListener('click',invUI));
+setInterval(()=>{if(invChallenge)$('invResend').disabled=invBusy||Date.now()<invResendAt;if(!invToken||invBusy)return;const remain=Math.min(invIdle,invExp)-Date.now();if(remain<=0){invExpire();return;} $('invStay').hidden=remain>60000||invExp-Date.now()<=60000;$('invClock').textContent=remain<=60000?invTr('Session ends in ','Sesi tamat dalam ')+Math.ceil(remain/1000)+'s':'';if(remain>60000)invPulse();},1000);
+text(); authUI(); invUI();
 }</script>
 </body>
 </html>
