@@ -128,7 +128,7 @@ textarea{min-height:110px;resize:vertical}
   <div class="chips" data-t="chips"></div>
 </section>
 
-<section class="q" id="ask">
+<section class="q" id="ask"><div id="sessionWarning" hidden role="alert" style="position:fixed;bottom:16px;left:16px;right:16px;max-width:520px;margin:auto;z-index:1000;background:white;border:2px solid #EE6A12;border-radius:12px;padding:16px;box-shadow:0 4px 24px #0003"><strong id="sessionWarningTitle"></strong><p id="sessionWarningText"></p><button type="button" class="btn ghost" id="sessionEnd"></button> <button type="button" class="btn o" id="sessionContinue"></button></div>
   <div class="qbox">
     <div class="gate" id="gate">
       <div class="gcards">
@@ -137,7 +137,7 @@ textarea{min-height:110px;resize:vertical}
           <form id="gf" novalidate>
             <label><span data-t="cid"></span><input id="cid" autocomplete="off" spellcheck="false" maxlength="40"></label>
             <label style="margin-top:12px"><span data-t="gem"></span><input id="gem" type="email" autocomplete="email" maxlength="200"></label>
-            <div id="otpPanel" hidden><label><span id="otpLabel">Email verification code</span><input id="otp" inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="[0-9]{6}" disabled></label><button type="button" class="btn" id="otpResend">Resend code</button><button type="button" class="btn" id="otpCancel">Start again</button></div><p class="err" id="gerr" role="alert"></p>
+            <div id="otpPanel" hidden><label><span id="otpLabel">Email verification code</span><input id="otp" inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="[0-9]{6}" disabled></label><button style="margin:6px 8px 6px 0" type="button" class="btn" id="otpResend">Resend code</button><button type="button" class="btn" id="otpCancel">Start again</button></div><p class="err" id="gerr" role="alert"></p>
             <button class="btn o wide" type="submit" id="genter" data-t="genter" disabled></button></form>
         </div>
         <div class="gcard alt">
@@ -178,7 +178,7 @@ textarea{min-height:110px;resize:vertical}
     <div class="gate" id="mdone" hidden><div class="done">
       <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="m7 12.5 3.2 3.2L17 9"/></svg>
       <h3 id="dok"></h3><p class="hint" id="dokh"></p><p class="small" id="mref"></p>
-      <button class="btn ghost" id="dback" data-t="dback"></button></div></div>
+      <button class="btn ghost" id="dback" data-t="dback"></button> <button class="btn ghost" data-out data-t="out"></button></div></div>
     <div id="qs" hidden>
     <div class="qhead"><div><h2 data-t="qtitle"></h2><p data-t="qsub"></p></div><span class="small" id="cnt"></span></div>
     <div class="bar"><i id="prog"></i></div>
@@ -317,6 +317,8 @@ const go = v => { view = v; draw(); $('ask').scrollIntoView({behavior:'smooth'})
 const EMAIL_RE = /^\S+@\S+\.\S+$/;
 const gv = () => ({ id: $('cid').value.trim().toUpperCase().replace(/\s+/g, ''), email: $('gem').value.trim().toLowerCase() });
 let challenge = '', session = '', sessionUntil = 0, idleUntil = 0, authBusy = false, resendAfter = 0;
+const IDLE_MS=10*60000, PULSE_MS=2*60000;
+let lastActivity=0,lastSync=0,serverIdle=0,pulseBusy=false;
 const authText = (en, bm) => L === 'en' ? en : bm;
 const gok = () => { const g = gv(); $('genter').disabled = authBusy || !!session || !(g.id && EMAIL_RE.test(g.email)) || (challenge && !/^\d{6}$/.test($('otp').value)); };
 function authUI() {
@@ -331,7 +333,7 @@ function authUI() {
   gok();
 }
 $('otp').addEventListener('input', gok);
-function clearAuth() { challenge = ''; session = ''; sessionUntil = idleUntil = resendAfter = 0; $('otp').value = ''; authUI(); }
+function clearAuth() { challenge = ''; session = ''; sessionUntil = idleUntil = resendAfter = lastActivity = lastSync = serverIdle = 0; $('sessionWarning').hidden=true; $('otp').value = ''; authUI(); }
 $('otpCancel').addEventListener('click', () => { clearAuth(); $('gerr').textContent = ''; });
 $('cid').addEventListener('input', gok); $('gem').addEventListener('input', gok);
 const desk = body => {
@@ -339,16 +341,67 @@ const desk = body => {
   return fetch(CLIENT_DESK_URL, { method: 'POST', credentials:'omit', cache:'no-store', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(body) }).then(r => r.json());
 };
 async function protectedDesk(body) {
-  if (!session || Date.now() >= Math.min(sessionUntil, idleUntil)) { signOut(); return {ok:false,error:'unauthorized'}; }
+  if (!session || Date.now() >= Math.min(sessionUntil, idleUntil, serverIdle)) { signOut(); return {ok:false,error:'unauthorized'}; }
   const {id,email,...payload} = body;
   const token = session;
   const r = await desk({...payload, token});
   if (session !== token) return {ok:false,error:'unauthorized'};
-  if (r.error === 'unauthorized' || r.error === 'expired') signOut();
-  else if (r.ok) idleUntil = Date.now() + 15*60000;
+  if (r.error === 'unauthorized' || r.error === 'expired') expireSession();
+  else if (r.ok && body.a !== 'keepalive') { lastSync = Date.now(); serverIdle = Math.min(sessionUntil, lastSync + IDLE_MS - 5000); recordActivity(); }
   return r;
 }
-setInterval(() => { if (session && Date.now() >= Math.min(sessionUntil,idleUntil)) signOut(); if(challenge) $('otpResend').disabled = authBusy || Date.now() < resendAfter; }, 1000);
+function expireSession() {
+  signOut();
+  $('gerr').textContent=authText('Your session ended. Please sign in again. Unsaved input was cleared.','Sesi anda tamat. Sila log masuk semula. Maklumat yang belum disimpan telah dipadam.');
+}
+function recordActivity() {
+  if (!session) return;
+  const now=Date.now();
+  if(now>=Math.min(sessionUntil,idleUntil,serverIdle)) {expireSession();return;}
+  lastActivity=now; idleUntil=Math.min(sessionUntil,now+IDLE_MS);
+}
+async function pulse(force=false) {
+  if(!session || pulseBusy) return;
+  const now=Date.now();
+  if(now>=Math.min(sessionUntil,idleUntil,serverIdle)) {expireSession();return;}
+  if(!force && (lastActivity<=lastSync || now-lastSync<PULSE_MS)) return;
+  const token=session;
+  pulseBusy=true;
+  try {
+    const r=await protectedDesk({a:'keepalive'});
+    if(session!==token) return;
+    if(r.ok && Number.isFinite(r.idleExpiresAt)) {
+      lastSync=now; serverIdle=Math.min(sessionUntil,r.idleExpiresAt);
+    } else if(r.ok) {expireSession();}
+  } catch(_) { /* never extend server deadline on failed requests */ }
+  finally {pulseBusy=false;}
+}
+['input','keydown','pointerdown','scroll','change','drop'].forEach(event=>document.addEventListener(event,e=>{
+  if(!e.isTrusted || !session || !$('sessionWarning').hidden) return;
+  recordActivity(); pulse();
+},{capture:true,passive:true}));
+$('sessionEnd').addEventListener('click',()=>signOut());
+$('sessionContinue').addEventListener('click',async()=>{
+  if(Date.now()>=sessionUntil-60000) return;
+  recordActivity(); await pulse(true);
+});
+setInterval(()=>{
+  if(challenge) $('otpResend').disabled=authBusy||Date.now()<resendAfter;
+  if(!session)return;
+  const remaining=Math.min(sessionUntil,idleUntil,serverIdle)-Date.now();
+  if(remaining<=0){expireSession();return;}
+  if(remaining<=60000){
+    const absolute=sessionUntil-Date.now()<=60000;
+    $('sessionWarning').hidden=false;
+    $('sessionWarningTitle').textContent=authText('Are you still there?','Adakah anda masih di sini?');
+    $('sessionWarningText').textContent=absolute
+      ? authText('Maximum session duration reached shortly. Submit your work if possible; sign in again after expiry.','Tempoh maksimum sesi hampir tamat. Hantar maklumat jika boleh; log masuk semula selepas tamat.')
+      : authText('For your security, you will be signed out in '+Math.ceil(remaining/1000)+' seconds.','Demi keselamatan, anda akan dilog keluar dalam '+Math.ceil(remaining/1000)+' saat.');
+    $('sessionEnd').textContent=authText('Sign out','Log keluar');
+    $('sessionContinue').textContent=authText('Stay signed in','Kekal log masuk');
+    $('sessionContinue').disabled=absolute||pulseBusy;
+  }else{$('sessionWarning').hidden=true; pulse();}
+},1000);
 const deskErr = (r, el) => { $(el).textContent = T[L][r && r.error === 'locked' ? 'glock' : r && r.error === 'busy' ? 'gbusy' : el === 'gerr' ? 'gno' : 'gbusy']; };
 function openMeet(id) {
   CID = id; $('mtag').textContent = T[L].cidl + ': ' + id;
@@ -376,7 +429,8 @@ async function authenticate(resend = false) {
         $('gerr').textContent = authText('Code invalid or expired. Try again or resend.','Kod tidak sah atau tamat tempoh. Cuba lagi atau hantar semula.');
         return;
       }
-      session = r.token; sessionUntil = Math.min(r.expiresAt,Date.now()+60*60000); idleUntil = Date.now()+15*60000;
+      if (!Number.isFinite(r.idleExpiresAt)) { desk({a:'logout',token:r.token}).catch(()=>{}); $('gerr').textContent=authText('Test backend requires an update.','Pelayan ujian perlu dikemas kini.'); return; }
+      session = r.token; sessionUntil = Math.min(r.expiresAt,Date.now()+60*60000); lastActivity=lastSync=Date.now(); serverIdle=Math.min(sessionUntil,r.idleExpiresAt); idleUntil=Math.min(sessionUntil,lastActivity+IDLE_MS);
       challenge = ''; $('otp').value = ''; openMeet(g.id);
     }
   } catch (_) { $('gerr').textContent = T[L].gbusy; }
@@ -426,7 +480,7 @@ $('uf').addEventListener('submit', async ev => {
     if (sent.length) {
       const r = await protectedDesk({ a: 'sent', id: g.id, email: g.email, files: sent, note, ref, lang: L }).catch(() => null);
       FILES = FILES.filter(f => !sent.includes(f.name)); flist();
-      if (!failed) { $('uf').reset(); doneMsg('uok', 'uokh', r && r.ok ? T[L].mref + ': ' + r.ref : ''); }
+      if (!failed && r && r.ok) { $('uf').reset(); doneMsg('uok', 'uokh', T[L].mref + ': ' + r.ref); } else if (!failed) { $('uerr').textContent=authText('Files uploaded, but confirmation failed. Contact the IP team.','Fail dimuat naik, tetapi pengesahan gagal. Hubungi pasukan IP.'); }
     }
   } finally { b.textContent = T[L].usend; b.disabled = !FILES.length; }
 });
