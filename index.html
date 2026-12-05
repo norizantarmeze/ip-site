@@ -116,8 +116,8 @@ textarea{min-height:110px;resize:vertical}
 /* V3 entrance preview; existing authenticated forms retained. */
 .hero{background:linear-gradient(150deg,#FF962B 0%,#F77B15 54%,#EE6A12 100%);padding:24px max(5vw,18px);gap:24px}
 /* Gentle movement on the two entrance screens only. */
-#top.hero,#access.hero{background-size:180% 180%;animation:orangeFlow 10s ease-in-out infinite}
-@keyframes orangeFlow{0%,100%{background-position:0% 40%}50%{background-position:100% 60%}}
+#top.hero,#access.hero{background:linear-gradient(135deg,#FFAA40,#FF8A1F,#EE6A12,#FFAA40);background-size:250% 250%;animation:orangeFlow 5s ease-in-out infinite}
+@keyframes orangeFlow{0%,100%{background-position:0% 30%}50%{background-position:100% 70%}}
 @media(prefers-reduced-motion:reduce){#top.hero,#access.hero{animation:none;background-size:100% 100%}}
 .hero .top{justify-content:space-between;gap:12px}
 .tagline{font-size:clamp(14px,2vw,19px);font-weight:400;letter-spacing:.07em;color:#fff}
