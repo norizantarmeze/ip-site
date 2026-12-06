@@ -202,14 +202,13 @@ textarea{min-height:110px;resize:vertical}
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 3h6a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-6M3 12h12m-5-5 5 5-5 5"/></svg>
         <strong data-t="loginChoice"></strong>
       </a>
-      <button class="access-option" type="button" id="accessEnquiry" aria-controls="invitationNotice" aria-expanded="false">
+      <button class="access-option" type="button" id="accessEnquiry" aria-controls="qs">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-8.5 8.5H4l2-4a8.5 8.5 0 1 1 15-4.5Z"/><path d="M9 9h7M9 13h5"/></svg>
         <strong data-t="nr"></strong>
       </button>
     </div>
     <p class="access-services" data-t="iptypes"></p>
     
-    <p id="invitationNotice" data-t="invitePending" role="status" hidden></p>
     <a class="access-back" href="#top" data-t="back"></a>
   </div>
   <footer class="herofoot">
@@ -403,7 +402,7 @@ function draw() {
   draw(); setTimeout(() => { step = s + 1; draw(); }, 220);
 }));
 $('next').addEventListener('click', () => { if (pick[step] != null) { step++; draw(); } });
-document.querySelectorAll('[data-back]').forEach(b => b.addEventListener('click', () => { if (step === 0) view = 'gate'; else step--; draw(); }));
+document.querySelectorAll('[data-back]').forEach(b => b.addEventListener('click', () => { if (step === 0) { showEntrance('access'); return; } else step--; draw(); }));
 function showEntrance(id) {
  ['top','access','ask'].forEach(key => { $(key).hidden=key!==id; });
  $('contact').hidden=id!=='ask';
@@ -415,7 +414,7 @@ document.querySelector('#top .go').addEventListener('click',e=>{e.preventDefault
 document.querySelector('#access .access-back').addEventListener('click',e=>{e.preventDefault();showEntrance('top');});
 $('accessLogin').addEventListener('click',e=>{e.preventDefault();go('gate');});
 $('loginBack').addEventListener('click',e=>{e.preventDefault();showEntrance('access');});
-$('accessEnquiry').addEventListener('click',()=>{const n=$('invitationNotice');n.hidden=!n.hidden;$('accessEnquiry').setAttribute('aria-expanded',String(!n.hidden));});
+$('accessEnquiry').addEventListener('click',()=>{ CID=''; $('f').reset(); $('err').textContent=''; step=0; pick=[null,null,null]; go('qs'); });
 const EMAIL_RE = /^\S+@\S+\.\S+$/;
 const gv = () => ({ id: $('cid').value.trim().toUpperCase().replace(/\s+/g, ''), email: $('gem').value.trim().toLowerCase() });
 const gok = () => { const g = gv(); $('genter').disabled = !(g.id && EMAIL_RE.test(g.email)); };
@@ -547,6 +546,8 @@ function renderEntrance() {
 $('heroYear').textContent=new Date().getFullYear();
 $('accessYear').textContent=new Date().getFullYear();
 $('yr').textContent=new Date().getFullYear();
+Object.assign(T.en,{thanksh:'Your email application should open with your enquiry. Please press Send there to complete your enquiry.',thanks:'Your enquiry is ready to send.',conf:'Please do not include confidential information in this enquiry.'});
+Object.assign(T.bm,{thanksh:'Aplikasi e-mel anda sepatutnya dibuka dengan pertanyaan anda. Sila tekan Hantar di sana untuk melengkapkan pertanyaan.',thanks:'Pertanyaan anda sedia untuk dihantar.',conf:'Sila jangan sertakan maklumat sulit dalam pertanyaan ini.'});
 text();
 }</script>
 </body>
