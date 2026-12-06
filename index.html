@@ -244,6 +244,11 @@ textarea{min-height:110px;resize:vertical}
 .consultant-grid p{margin:0 0 1em}
 .consultant-grid img{width:100%;height:auto;border-radius:14px;-webkit-touch-callout:none;user-select:none}
 @media(max-width:650px){.consultant-grid{grid-template-columns:1fr}.consultant-grid img{max-width:380px}}
+.consultant-mini{display:flex;align-items:center;gap:18px;margin-bottom:20px}.consultant-mini img{border-radius:12px;object-fit:cover}
+#clinicMessages{max-height:320px;overflow:auto;margin-bottom:15px}#clinicMessages p{padding:10px 12px;background:#fff5ec;border-radius:8px;overflow-wrap:anywhere}
+#insightDialog{max-width:min(720px,92vw);max-height:90vh;overflow:auto;border:1px solid var(--line);border-radius:14px;padding:18px}
+#insightDialog::backdrop{background:#17243a99}#insightPoster{max-width:100%;max-height:68vh;object-fit:contain;-webkit-touch-callout:none}#insightPoster:not([src]){display:none}
+#insightPanel{margin-block:24px}#insightList{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
 </style>
 </head>
 <body>
@@ -324,6 +329,17 @@ textarea{min-height:110px;resize:vertical}
     <button class="opt" id="clinicProfile" type="button" data-t="clinicProfile"></button>
   </div>
 </section>
+<section id="clinicConversation" class="gate" hidden>
+  <p><button type="button" class="btn ghost" id="chatBack" data-t="back"></button></p>
+  <div class="consultant-mini"><img id="chatPortrait" alt="" width="64" height="64" decoding="async" draggable="false">
+    <div><h2>Mohd Faizul Mohd Yin</h2><p data-t="consultantRole"></p><p id="clinicAvailability" role="status"></p></div></div>
+  <div id="clinicMessages" role="log" aria-live="polite"></div>
+  <form id="clinicMessageForm">
+    <label><span data-t="chatMessage"></span><textarea id="clinicMessage" required maxlength="2000"></textarea></label>
+    <button class="btn" type="submit" id="clinicSend" data-t="send"></button>
+  </form>
+  <p id="chatFeedback" role="status"></p>
+</section>
 <section id="consultant" class="gate" hidden>
   <p><button type="button" class="btn ghost" id="consultantBack" data-t="back"></button></p>
   <div class="consultant-grid">
@@ -361,6 +377,12 @@ textarea{min-height:110px;resize:vertical}
   <h2 data-t="wb"></h2><p data-t="assist"></p>
   <div class="client-grid"><button type="button" class="client-card" id="dash-clinic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11a8 8 0 0 1-8 8H4l2-4a8 8 0 1 1 14-4Z"/><path d="M9 10h6m-6 4h4"/></svg><strong data-t="clinicTitle"></strong><small data-t="clinicHint"></small></button><button type="button" class="client-card" id="dash-meeting"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 10h18m-14 5h4"/></svg><strong data-t="tmeet"></strong><small data-t="meetingHint"></small></button><button type="button" class="client-card" id="dash-documents"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H5v18h14V8l-5-5v5h5M12 17v-6m-3 3 3-3 3 3"/></svg><strong data-t="tdocs"></strong><small data-t="documentsHint"></small></button><button type="button" class="client-card" id="dash-new"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6m-5 3h4M12 3a6 6 0 0 0-4 10.5c1 1 1 2 1 2.5h6c0-.5 0-1.5 1-2.5A6 6 0 0 0 12 3Z"/></svg><strong data-t="newTitle"></strong><small data-t="newHint"></small></button></div>
   <dialog id="dashDialog" aria-labelledby="dashDialogTitle" aria-describedby="dashDialogText"><h2 id="dashDialogTitle"></h2><p id="dashDialogText"></p><div class="nav"><button type="button" class="btn ghost" id="dashClose" data-t="dialogClose"></button><button type="button" class="btn o" id="dashRequest" data-t="tmeet"></button></div></dialog>
+  <section id="insightPanel"><h2>IP Insights</h2>
+    <button class="btn ghost" id="insightToggle" type="button" data-t="insightOpen"></button>
+    <div id="insightList" hidden></div></section>
+  <dialog id="insightDialog"><h2 id="insightTitle"></h2><p id="insightDescription"></p>
+    <img id="insightPoster" alt="" draggable="false" decoding="async">
+    <p><button id="insightClose" class="btn" type="button" data-t="dialogClose"></button></p></dialog>
   <footer class="client-foot"><div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18M5 7h14M5 17h14"/></svg>ip.norizantarmeze.com</div><div>© <span id="dashYear"></span> Norizan Tarmeze &amp; Associates</div></footer>
 </div>
 <div class="gate" id="meet" hidden>
@@ -371,18 +393,20 @@ textarea{min-height:110px;resize:vertical}
       <p class="hint" data-t="mh"></p>
       <form id="mf" novalidate>
         <div class="grid2" style="margin-top:20px"><label><span data-t="mdate"></span><input id="mdate" type="date"></label>
-          <label><span data-t="mslot"></span><select id="mslot"><option value="AM" data-t="am"></option><option value="PM" data-t="pm"></option></select></label></div>
-        <div class="grid2" style="margin-top:14px"><label><span data-t="mmode"></span><select id="mmode"><option value="office" data-t="moff"></option><option value="kl" data-t="mkl"></option><option value="meet" data-t="mgm"></option><option value="phone" data-t="mph"></option></select></label>
-          <label><span data-t="phone"></span><input id="mphone" type="tel" autocomplete="tel" maxlength="40"></label></div>
-        <label style="margin-top:14px"><span data-t="mtopic"></span><textarea id="mtopic" maxlength="800" data-tp="mtph"></textarea></label>
+          <label><span data-t="mslot"></span><select id="mslot"><option value="morning" data-t="am"></option><option value="afternoon" data-t="pm"></option><option value="flexible" data-t="flexible"></option></select></label></div>
+        <div class="grid2" style="margin-top:14px"><label><span data-t="mmode"></span><select id="mmode"><option value="online" data-t="online"></option><option value="in_person" data-t="inPerson"></option></select></label>
+          <label id="meetingLocation" hidden><span data-t="meetingLocation"></span><input id="mlocation" maxlength="120"></label></div>
+        <label style="margin-top:14px"><span data-t="meetingPurpose"></span><input id="mtopic" maxlength="240" required></label><label><span data-t="note"></span><textarea id="meetingNote" maxlength="1500"></textarea></label>
         <p class="err" id="merr" role="alert"></p>
         <div class="nav"><button type="button" class="btn ghost" data-out data-t="out"></button><button class="btn o" type="submit" id="msend" data-t="msend"></button></div>
       </form>
       </div>
       <div id="pu" class="pane" hidden>
       <p class="hint" data-t="uh"></p>
+      <p class="hint" data-t="documentNotice"></p>
       <form id="uf" novalidate>
-        <label class="drop" id="drop"><input id="ufile" type="file" multiple accept=".pdf,.doc,.docx,.xls,.xlsx,.ppt,.pptx,.jpg,.jpeg,.png,.tif,.tiff,.zip,.txt,.rtf,.odt"><span class="dico"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4M7 9l5-5 5 5"/><path d="M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg></span><b data-t="upick"></b><span class="small" data-t="ulim"></span></label>
+        <label><span data-t="matterType"></span><select id="documentMatter"><option value="existing" data-t="existingMatter"></option><option value="new" data-t="newMatter"></option><option value="other" data-t="otherMatter"></option></select></label>
+        <label class="drop" id="drop"><input id="ufile" type="file" multiple accept=".pdf,.jpg,.jpeg,.png"><span class="dico"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4M7 9l5-5 5 5"/><path d="M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg></span><b data-t="upick"></b><span class="small" data-t="ulim"></span></label>
         <ul class="flist" id="flist"></ul>
         <label style="margin-top:14px"><span data-t="uref"></span><input id="uref" maxlength="80" data-tp="urefph"></label>
         <label style="margin-top:14px"><span data-t="umsg"></span><textarea id="umsg" maxlength="800" data-tp="umsgph"></textarea></label>
@@ -544,7 +568,7 @@ function draw() {
   opts('o2', STAGE, tx, pick[2],o=>['bulb','tool','shape','up'][STAGE.indexOf(o)]);
   $('ask').classList.toggle('enquiry-mode',view==='qs');
   document.querySelectorAll('#qs .bar span').forEach((el,i)=>{el.hidden=!!session&&i===4;el.classList.toggle('done',i<=step);});
-  ['gate', 'dashboard', 'meet', 'mdone', 'qs','clinic','consultant'].forEach(v => { $(v).hidden = view !== v; });
+  ['gate', 'dashboard', 'meet', 'mdone', 'qs','clinic','consultant','clinicConversation'].forEach(v => { $(v).hidden = view !== v; });
   $('dashCid').textContent = CID ? T[L].cidl + ': ' + CID : '';
   $('dash-documents').hidden = sessionScope === 'VISITOR';
   if(view === 'consultant') drawConsultant();
@@ -590,7 +614,13 @@ function showScreen(id, focus = true) {
     if (target) { target.setAttribute('tabindex','-1'); target.focus({preventScroll:true}); }
   }
 }
-const go = v => { view = v; draw(); showScreen('ask'); };
+const go = v => {
+ if(v!=='clinicConversation')clearTimeout(chatTimer);
+ if(v!=='dashboard'&&$('insightDialog').open)$('insightDialog').close();
+ view=v; draw(); showScreen('ask');
+ if(v==='dashboard'&&session)showFeaturedInsight();
+};
+let chatTimer;
 document.querySelector('#top .go').addEventListener('click', e => { e.preventDefault(); showScreen('access'); });
 document.querySelector('#access .access-back').addEventListener('click', e => { e.preventDefault(); showScreen('top'); });
 $('accessLogin').addEventListener('click', e => { e.preventDefault(); go(session ? 'dashboard' : 'gate'); });
@@ -725,7 +755,7 @@ $('otpResend').addEventListener('click', () => authenticate(true));
 // Public enquiry disabled until invitation verification is implemented.
 const tab = p => { $('serviceHeading').dataset.t=p==='pu'?'tdocs':'tmeet'; $('serviceHeading').textContent=T[L][$('serviceHeading').dataset.t]; document.querySelectorAll('.tab').forEach(b => b.classList.toggle('on', b.dataset.p === p)); $('pm').hidden = p !== 'pm'; $('pu').hidden = p !== 'pu'; };
 document.querySelectorAll('.tab').forEach(b => b.addEventListener('click', () => tab(b.dataset.p)));
-const signOut = () => { const token = session, scope = sessionScope; clearAuth(); if (token) desk({a:scope==='VISITOR'?'inv_logout':'logout',token}).catch(()=>{}); CID = ''; $('gf').reset(); $('mf').reset(); $('uf').reset(); FILES = []; flist(); $('gerr').textContent = ''; $('uerr').textContent = ''; gok(); go('gate'); };
+const signOut = () => { clearTimeout(chatTimer); $('clinicMessages').replaceChildren(); $('clinicMessageForm').reset(); $('insightList').replaceChildren(); $('insightList').hidden=true; const token = session, scope = sessionScope; clearAuth(); if (token) desk({a:scope==='VISITOR'?'inv_logout':'logout',token}).catch(()=>{}); CID = ''; $('gf').reset(); $('mf').reset(); $('uf').reset(); FILES = []; flist(); $('gerr').textContent = ''; $('uerr').textContent = ''; gok(); go('gate'); };
 document.querySelectorAll('[data-out]').forEach(b => b.addEventListener('click', signOut));
 const doneMsg = (h, p, ref) => { $('dok').textContent = T[L][h]; $('dokh').textContent = T[L][p]; $('mref').textContent = ref; go('mdone'); };
 $('dback').addEventListener('click', () => go(session ? 'dashboard' : 'gate'));
@@ -744,63 +774,160 @@ $('clinicBack').addEventListener('click',()=>go('dashboard'));
 $('consultantBack').addEventListener('click',()=>go('clinic'));
 $('clinicProfile').addEventListener('click',()=>{if(session)go('consultant');});
 for(const id of ['clinicMeet','consultantMeet'])$(id).addEventListener('click',openClinicMeeting);
-for(const id of ['clinicChat','consultantChat'])$(id).addEventListener('click',()=>{if(session){go('dashboard');dashNotice('clinicTitle','clinicPending');}});
+for(const id of ['clinicChat','consultantChat'])$(id).addEventListener('click',()=>{
+ if(!session)return;
+ $('chatPortrait').src='./assets/consultant.webp';
+ $('clinicMessages').replaceChildren(); $('chatFeedback').textContent='';
+ go('clinicConversation'); loadClinic();
+});
+$('chatBack').addEventListener('click',()=>go('clinic'));
+let chatFetching=false, chatSignature='', chatInterval=12000, chatRequestId='';
+async function loadClinic(){
+ clearTimeout(chatTimer);
+ if(!session||view!=='clinicConversation'||document.hidden||chatFetching)return;
+ const token=session;
+ chatFetching=true;
+ try {
+  const result=await protectedDesk({a:'clinic_read'});
+  if(!result.ok||session!==token||view!=='clinicConversation')return;
+  $('clinicAvailability').textContent=T[L]['state'+result.availability]||T[L].stateOFFLINE;
+  const signature=result.messages.map(message=>message.id).join(':')+L;
+  if(signature!==chatSignature||!$('clinicMessages').children.length){
+   chatSignature=signature;chatInterval=12000;
+   $('clinicMessages').replaceChildren(...result.messages.map(message=>{
+    const line=document.createElement('p'), author=document.createElement('strong');
+    author.textContent=message.from==='CONSULTANT'?'Mohd Faizul Mohd Yin':T[L].you;
+    line.append(author,document.createTextNode(' · '+message.text)); return line;
+   }));
+  }else chatInterval=Math.min(60000,chatInterval+8000);
+ }catch(_){$('chatFeedback').textContent=T[L].gbusy;}
+ finally{chatFetching=false;if(session===token&&view==='clinicConversation'&&!document.hidden)chatTimer=setTimeout(loadClinic,chatInterval);}
+}
+document.addEventListener('visibilitychange',()=>{if(document.hidden)clearTimeout(chatTimer);else if(view==='clinicConversation')loadClinic();});
+$('clinicMessage').addEventListener('input',()=>{if(!$('clinicSend').disabled)chatRequestId='';});
+$('clinicMessageForm').addEventListener('submit',async event=>{
+ event.preventDefault();
+ const button=$('clinicSend'), message=$('clinicMessage').value.trim();
+ if(!session||view!=='clinicConversation'||button.disabled||!message)return;
+ chatRequestId ||= crypto.randomUUID(); button.disabled=true;
+ try{
+  const result=await protectedDesk({a:'clinic_send',requestId:chatRequestId,message});
+  if(result.ok){chatRequestId='';$('clinicMessage').value='';$('chatFeedback').textContent='';loadClinic();}
+  else $('chatFeedback').textContent=T[L].gbusy;
+ }catch(_){$('chatFeedback').textContent=T[L].gbusy;}
+ finally{button.disabled=false;}
+});
+let featuredSession='', activeInsight='', currentInsight=null;
+async function showFeaturedInsight(){
+ if(featuredSession===session)return;
+ const token=session; featuredSession=token;
+ try {
+  const result=await protectedDesk({a:'insight_featured'});
+  if(session===token&&view==='dashboard'&&result.ok&&result.items.length)await displayInsight(result.items[0],true);
+ }catch(_){}
+}
+async function displayInsight(item,featured){
+ if(!session||view!=='dashboard')return;
+ const token=session;
+ currentInsight=item; activeInsight=featured?item.id:'';
+ $('insightTitle').textContent=L==='bm'?item.titleBm:item.titleEn;
+ $('insightDescription').textContent=(L==='bm'?item.descriptionBm:item.descriptionEn)||'';
+ $('insightPoster').removeAttribute('src');
+ $('insightPoster').alt=$('insightTitle').textContent;
+ if(item.image){
+  const result=await protectedDesk({a:'insight_image',reference:item.id});
+  if(session!==token||view!=='dashboard'||currentInsight!==item)return;
+  if(result.ok&&/^image\/(webp|png|jpeg)$/.test(result.mime)&&/^[A-Za-z0-9+/]+={0,2}$/.test(result.data))
+   $('insightPoster').src='data:'+result.mime+';base64,'+result.data;
+ }
+ if(!$('insightDialog').open)$('insightDialog').showModal();
+}
+$('insightToggle').addEventListener('click',async()=>{
+ if(!session)return;
+ const list=$('insightList');
+ if(!list.hidden){list.hidden=true;return;}
+ try{
+  const result=await protectedDesk({a:'insight_list'});
+  if(!result.ok||view!=='dashboard')return;
+  const buttons=result.items.map(item=>{
+   const button=document.createElement('button');button.type='button';button.className='btn ghost';
+   button.textContent=L==='bm'?item.titleBm:item.titleEn;
+   button.addEventListener('click',()=>displayInsight(item,false).catch(()=>{}));return button;
+  });
+  list.replaceChildren(...(buttons.length?buttons:[document.createTextNode(T[L].insightEmpty)]));list.hidden=false;
+ }catch(_){list.textContent=T[L].gbusy;list.hidden=false;}
+});
+$('insightClose').addEventListener('click',()=>$('insightDialog').close());
+$('insightDialog').addEventListener('close',()=>{
+ const reference=activeInsight;activeInsight='';currentInsight=null;$('insightPoster').removeAttribute('src');
+ if(reference&&session&&view==='dashboard')protectedDesk({a:'insight_dismiss',reference}).catch(()=>{});
+});
+$('insightPoster').addEventListener('contextmenu',event=>event.preventDefault());
 $('consultantPortrait').addEventListener('contextmenu',event=>event.preventDefault());
 $('dash-new').addEventListener('click',()=>{if(session)openEnquiry();});
 $('dashClose').addEventListener('click',()=>$('dashDialog').close());
 $('dashRequest').addEventListener('click',()=>{ $('dashDialog').close(); if(session){tab('pm');go('meet');} });
 /* documents */
 let FILES = [];
-const OKTYPE = /\.(pdf|docx?|xlsx?|pptx?|jpe?g|png|tiff?|zip|txt|rtf|odt)$/i, MAXB = 10 * 1048576;
+let documentRequestId='', meetingRequestId='';
+const OKTYPE = /\.(pdf|jpe?g|png)$/i, MAXB = 10 * 1048576;
 const kb = n => n > 1048576 ? (n / 1048576).toFixed(1) + ' MB' : Math.max(1, Math.round(n / 1024)) + ' KB';
 function flist() {
   $('flist').innerHTML = FILES.map((f, i) => '<li><span>' + esc(f.name) + '</span><span class="small">' + kb(f.size) + ' <button type="button" data-rm="' + i + '">' + esc(T[L].rm) + '</button></span></li>').join('');
   $('usend').disabled = !FILES.length;
 }
 function addFiles(list) {
+  documentRequestId='';
   let bad = false;
   [...list].forEach(f => { if (OKTYPE.test(f.name) && f.size > 0 && f.size <= MAXB && FILES.length < 10 && !FILES.some(x => x.name === f.name && x.size === f.size)) FILES.push(f); else bad = true; });
   $('uerr').textContent = bad ? T[L].ubad : ''; flist();
 }
 $('ufile').addEventListener('change', e => { addFiles(e.target.files); e.target.value = ''; });
-$('flist').addEventListener('click', e => { const b = e.target.closest('[data-rm]'); if (b) { e.preventDefault(); FILES.splice(+b.dataset.rm, 1); flist(); } });
+$('flist').addEventListener('click', e => { const b = e.target.closest('[data-rm]'); if (b) { e.preventDefault(); documentRequestId=''; FILES.splice(+b.dataset.rm, 1); flist(); } });
 ['dragover', 'dragenter'].forEach(ev => $('drop').addEventListener(ev, e => { e.preventDefault(); $('drop').classList.add('over'); }));
 ['dragleave', 'drop'].forEach(ev => $('drop').addEventListener(ev, e => { e.preventDefault(); $('drop').classList.remove('over'); }));
 $('drop').addEventListener('drop', e => addFiles(e.dataTransfer.files));
 const b64 = f => new Promise((ok, no) => { const r = new FileReader(); r.onload = () => ok(String(r.result).split(',')[1] || ''); r.onerror = no; r.readAsDataURL(f); });
-$('uf').addEventListener('submit', async ev => {
-  ev.preventDefault(); if (!FILES.length) return;
-  const g = gv(), b = $('usend'), note = $('umsg').value.trim(), ref = $('uref').value.trim();
-  if (!CLIENT_DESK_URL) { $('uerr').textContent = T[L].ufail.replace('{f}', FILES[0].name); return; }
-  b.disabled = true; $('uerr').textContent = '';
-  const sent = []; let failed = false;
-  try {
-    for (let i = 0; i < FILES.length; i++) {
-      const f = FILES[i]; b.textContent = T[L].uing.replace('{i}', i + 1).replace('{n}', FILES.length);
-      const r = await protectedDesk({ a: 'upload', id: g.id, email: g.email, name: f.name, mime: f.type, data: await b64(f), note }).catch(() => null);
-      if (!r || !r.ok) { failed = true; if (r && (r.error === 'locked' || r.error === 'busy')) deskErr(r, 'uerr'); else $('uerr').textContent = T[L].ufail.replace('{f}', f.name); break; }
-      sent.push(f.name);
-    }
-    if (sent.length) {
-      const r = await protectedDesk({ a: 'sent', id: g.id, email: g.email, files: sent, note, ref, lang: L }).catch(() => null);
-      FILES = FILES.filter(f => !sent.includes(f.name)); flist();
-      if (!failed && r && r.ok) { $('uf').reset(); doneMsg('uok', 'uokh', T[L].mref + ': ' + r.ref); } else if (!failed) { $('uerr').textContent=authText('Files uploaded, but confirmation failed. Contact the IP team.','Fail dimuat naik, tetapi pengesahan gagal. Hubungi pasukan IP.'); }
-    }
-  } finally { b.textContent = T[L].usend; b.disabled = !FILES.length; }
+$('uf').addEventListener('input',()=>{if(!$('usend').disabled)documentRequestId='';});
+$('uf').addEventListener('submit', async event => {
+ event.preventDefault();
+ if(!FILES.length||sessionScope!=='CLIENT'||$('usend').disabled)return;
+ const error=$('uerr'), button=$('usend'), files=[...FILES];
+ if(files.reduce((sum,file)=>sum+file.size,0)>18*1024*1024){error.textContent=T[L].ulim;return;}
+ documentRequestId ||= crypto.randomUUID();
+ button.disabled=true; error.textContent='';
+ try {
+  const payload=await Promise.all(files.map(async file=>({name:file.name,data:await b64(file)})));
+  const result=await protectedDesk({a:'facility_documents',requestId:documentRequestId,files:payload,
+    matter:$('documentMatter').value,reference:$('uref').value.trim(),note:$('umsg').value.trim()});
+  if(result.ok&&result.status==='DISPATCHED'){
+    documentRequestId=''; $('uf').reset(); FILES=[]; flist();
+    doneMsg('uok','uokh',T[L].mref+': '+result.ref);
+  }else{
+    error.textContent=authText('Dispatch was not confirmed.','Penghantaran belum disahkan.')+(result.ref?' '+T[L].mref+': '+result.ref:'');
+  }
+ }catch(_){error.textContent=T[L].gbusy;}
+ finally{button.disabled=!FILES.length;}
 });
 $('mnew').addEventListener('click', ev => { ev.preventDefault(); step = 0; go('qs'); });
-$('mf').addEventListener('submit', ev => {
-  ev.preventDefault(); const g = gv(); const date = $('mdate').value;
-  const day = date ? new Date(date + 'T00:00').getDay() : 0;
-  if (!date || date < $('mdate').min || date > $('mdate').max || day === 0 || day === 6) { $('merr').textContent = T[L].mbad; return; }
-  $('merr').textContent = '';
-  const req = { a: 'meet', id: g.id, email: g.email, date, slot: $('mslot').value, mode: $('mmode').value, phone: $('mphone').value.trim(), topic: $('mtopic').value.trim(), lang: L };
-  if (!CLIENT_DESK_URL) { $('merr').textContent = T[L].gbusy; return; }
-  const b = $('msend'); b.disabled = true; b.textContent = T[L].checking;
-  protectedDesk(req).then(r => {
-    if (r.ok) { $('mf').reset(); doneMsg('mok', 'mokh', T[L].mref + ': ' + r.ref); }
-    else if (r.error === 'date') $('merr').textContent = T[L].mbad; else deskErr(r, 'merr');
-  }).catch(() => deskErr(null, 'merr')).finally(() => { b.disabled = false; b.textContent = T[L].msend; });
+$('mmode').addEventListener('change',()=>{$('meetingLocation').hidden=$('mmode').value!=='in_person';});
+$('mf').addEventListener('input',()=>{if(!$('msend').disabled)meetingRequestId='';});
+$('mf').addEventListener('submit', async event => {
+ event.preventDefault();
+ if(!session||$('msend').disabled)return;
+ const get=id=>$(id).value.trim(), error=$('merr'), button=$('msend');
+ if(!get('mdate')||!get('mtopic')||(get('mmode')==='in_person'&&!get('mlocation'))){
+  error.textContent=authText('Add a date, purpose and location if meeting in person.','Masukkan tarikh, tujuan dan lokasi jika berjumpa secara bersemuka.');return;
+ }
+ meetingRequestId ||= crypto.randomUUID();
+ error.textContent='';button.disabled=true;
+ try{
+  const result=await protectedDesk({a:'facility_meeting',requestId:meetingRequestId,date:get('mdate'),
+    slot:get('mslot'),mode:get('mmode'),location:get('mlocation'),purpose:get('mtopic'),note:get('meetingNote')});
+  if(result.ok){meetingRequestId='';$('mf').reset();$('meetingLocation').hidden=true;doneMsg('mok','mokh',T[L].mref+': '+result.ref);}
+  else error.textContent=result.error==='invalid_input'?authText('Check the requested meeting details.','Semak butiran permohonan pertemuan.'):T[L].gbusy;
+ }catch(_){error.textContent=T[L].gbusy;}
+ finally{button.disabled=false;}
 });
 document.querySelectorAll('.lang button').forEach(b => b.addEventListener('click', () => { L = b.dataset.l; text(); authUI(); }));
 $('again').addEventListener('click', () => {if(session)go('dashboard');else openEnquiry();});
@@ -919,11 +1046,11 @@ $('invReset').addEventListener('click',invClear);
 $('invBack').addEventListener('click',()=>{invClear();go('gate');});
 document.querySelectorAll('.lang button').forEach(b=>b.addEventListener('click',invUI));
 setInterval(()=>{if(invChallenge)$('invResend').disabled=invBusy||Date.now()<invResendAt;},1000);
-Object.assign(T.en,{haveInvite:'I have an invitation',clinicChat:"Let's Chat",clinicMeet:"Let's Meet",clinicProfile:'Know Your IP Consultant',clinicHint:'Real people. Real conversations.',meetingHint:"Let's find a time to sit down and talk.",documentsHint:'Submit documents relating to your IP matters.',newHint:"A new idea? A new invention? Let's explore it together."});
-Object.assign(T.bm,{haveInvite:'Saya mempunyai jemputan',clinicChat:'Jom Berbual',clinicMeet:'Jom Berjumpa',clinicProfile:'Kenali Perunding Harta Intelek Anda',clinicHint:'Berbual terus dengan perunding kami.',meetingHint:'Mari pilih masa yang sesuai untuk berbincang.',documentsHint:'Hantar dokumen berkaitan urusan harta intelek anda.',newHint:'Idea baharu? Ciptaan baharu? Mari kita terokainya bersama.'});
+Object.assign(T.en,{consultantRole:'IP Consultant | Registered Patent Agent',chatMessage:'Message',stateAVAILABLE:'Available',stateBUSY:'Busy',stateOFFLINE:'Offline',insightOpen:'View announcements',insightEmpty:'No announcements are available.',documentNotice:'This facility is intended solely for document submission. Your documents will be forwarded to our IP team at ipteam@norizantarmeze.com and will not be retained in the portal for subsequent access or retrieval.',matterType:'Matter type',existingMatter:'Existing IP matter',newMatter:'New IP matter',otherMatter:'Other matter',online:'Online meeting',inPerson:'Face-to-face meeting',flexible:'Flexible',meetingLocation:'Preferred location',meetingPurpose:'Purpose of meeting',ulim:'PDF, PNG or JPEG. Up to 10 MB per file and 18 MB per submission.',ubad:'Choose PDF, PNG or JPEG files within the size limits.',uok:'Thank you.',uokh:'Your documents have been successfully submitted to our IP team. We will contact you should we require any further information.',mokh:'Your request is subject to confirmation by NTA.',haveInvite:'I have an invitation',clinicChat:"Let's Chat",clinicMeet:"Let's Meet",clinicProfile:'Know Your IP Consultant',clinicHint:'Real people. Real conversations.',meetingHint:"Let's find a time to sit down and talk.",documentsHint:'Submit documents relating to your IP matters.',newHint:"A new idea? A new invention? Let's explore it together."});
+Object.assign(T.bm,{consultantRole:'Perunding Harta Intelek | Ejen Paten Berdaftar',chatMessage:'Mesej',stateAVAILABLE:'Tersedia',stateBUSY:'Sibuk',stateOFFLINE:'Di luar talian',insightOpen:'Lihat pengumuman',insightEmpty:'Tiada pengumuman tersedia.',documentNotice:'Kemudahan ini hanya untuk penghantaran dokumen. Dokumen anda akan dihantar kepada pasukan IP kami di ipteam@norizantarmeze.com dan tidak akan disimpan dalam portal untuk akses atau capaian kemudian.',matterType:'Jenis perkara',existingMatter:'Perkara harta intelek sedia ada',newMatter:'Perkara harta intelek baharu',otherMatter:'Perkara lain',online:'Pertemuan dalam talian',inPerson:'Pertemuan bersemuka',flexible:'Fleksibel',meetingLocation:'Lokasi pilihan',meetingPurpose:'Tujuan pertemuan',ulim:'PDF, PNG atau JPEG. Maksimum 10 MB setiap fail dan 18 MB setiap penghantaran.',ubad:'Pilih fail PDF, PNG atau JPEG dalam had saiz.',uok:'Terima kasih.',uokh:'Dokumen anda telah berjaya dihantar kepada pasukan IP kami. Kami akan menghubungi anda sekiranya maklumat lanjut diperlukan.',mokh:'Permohonan anda tertakluk kepada pengesahan NTA.',haveInvite:'Saya mempunyai jemputan',clinicChat:'Jom Berbual',clinicMeet:'Jom Berjumpa',clinicProfile:'Kenali Perunding Harta Intelek Anda',clinicHint:'Berbual terus dengan perunding kami.',meetingHint:'Mari pilih masa yang sesuai untuk berbincang.',documentsHint:'Hantar dokumen berkaitan urusan harta intelek anda.',newHint:'Idea baharu? Ciptaan baharu? Mari kita terokainya bersama.'});
 Object.assign(T.en,{thanks:'Your enquiry was received.',thanksh:'Keep the reference below for follow-up.',qtitle:"Let's Talk",qsub:'Every great idea starts somewhere.',s1:'So, what brings you here today?',s1h:'Tell us a little about what you have in mind.',s2:'What would you like to achieve?',s2h:'Let’s see how we can help.',s3:'How far have you come?',s3h:'We can help at different stages of your journey.',s4:'How can we reach you?',s4h:'We would love to hear from you.'});
 Object.assign(T.bm,{thanks:'Pertanyaan anda diterima.',thanksh:'Simpan rujukan di bawah untuk tindakan susulan.',qtitle:'Jom Bicara',qsub:'Setiap idea hebat bermula di suatu tempat.',s1:'Apa yang membawa anda ke sini hari ini?',s1h:'Ceritakan sedikit tentang apa yang anda fikirkan.',s2:'Apakah yang ingin anda capai?',s2h:'Mari lihat bagaimana kami boleh membantu.',s3:'Sejauh manakah perkembangan anda?',s3h:'Kami boleh membantu pada pelbagai peringkat perjalanan anda.',s4:'Bagaimana kami boleh menghubungi anda?',s4h:'Kami ingin mendengar daripada anda.'});
-Object.assign(T.en,{qsub:'Five short steps.',haveInvite:'I have an invitation',invitePlaceholder:'Invitation code',inviteContinue:'Continue',inviteNotReady:'Invitation access is coming soon.',deadlineQ:'When do you need our assistance?',deadlineHint:'Tell us your preferred timing or any upcoming deadline.',deadlineLabel:'Preferred timing',deadlineChoose:'Select an option',deadlineUrgent:'Urgent — as soon as possible',deadlineMonths:'Within the next two months',deadlineSpecific:'I have a specific target date',deadlineNone:'No fixed deadline',deadlineUnsure:'Not sure yet',deadlineDateLabel:'Target date',deadlineError:'Please select your preferred timing and provide a date if applicable.'});
+Object.assign(T.en,{qsub:'Five short steps.',haveInvite:'I have an invitation',invitePlaceholder:'Invitation code',inviteContinue:'Continue',inviteNotReady:'Invitation access is coming soon.',deadlineQ:'When do you need our assistance?',deadlineHint:'Tell us your preferred timing or any upcoming deadline.',deadlineLabel:'Preferred timing',deadlineChoose:'Select an option',deadlineUrgent:'Urgent — as soon as possible',deadlineMonths:'Within the next two months',deadlineSpecific:'A specific target date',deadlineNone:'No fixed deadline',deadlineUnsure:'Not sure yet',deadlineDateLabel:'Target date',deadlineError:'Please select your preferred timing and provide a date if applicable.'});
 Object.assign(T.bm,{qsub:'Lima langkah ringkas.',haveInvite:'Saya mempunyai jemputan',invitePlaceholder:'Kod jemputan',inviteContinue:'Teruskan',inviteNotReady:'Akses melalui jemputan akan tersedia tidak lama lagi.',deadlineQ:'Bilakah anda memerlukan bantuan kami?',deadlineHint:'Nyatakan tempoh pilihan anda atau sebarang tarikh akhir.',deadlineLabel:'Tempoh pilihan',deadlineChoose:'Pilih satu pilihan',deadlineUrgent:'Segera — secepat mungkin',deadlineMonths:'Dalam tempoh dua bulan akan datang',deadlineSpecific:'Saya mempunyai tarikh sasaran tertentu',deadlineNone:'Tiada tarikh akhir tetap',deadlineUnsure:'Belum pasti',deadlineDateLabel:'Tarikh sasaran',deadlineError:'Sila pilih tempoh pilihan dan nyatakan tarikh jika berkenaan.'});
 text(); authUI(); invUI();
 }</script>
