@@ -905,7 +905,7 @@ function confirmSignOut() {
   const dialog = $('signOutDialog');
   if (session && !dialog.open) dialog.showModal();
 }
-const signOut = () => { if ($('filingDialog').open) $('filingDialog').close(); if ($('signOutDialog').open) $('signOutDialog').close(); clearTimeout(chatTimer); $('clinicMessages').replaceChildren(); $('clinicMessageForm').reset(); clearDashboardPosters(); const token = session, scope = sessionScope; clearAuth(); if (token) desk({a:scope==='VISITOR'?'inv_logout':'logout',token}).catch(()=>{}); CID = ''; $('gf').reset(); $('mf').reset(); $('uf').reset(); FILES = []; flist(); $('gerr').textContent = ''; $('uerr').textContent = ''; gok(); go('gate'); };
+const signOut = () => { if ($('filingDialog').open) $('filingDialog').close(); if ($('signOutDialog').open) $('signOutDialog').close(); clearTimeout(chatTimer); $('clinicMessages').replaceChildren(); $('clinicMessageForm').reset(); clearDashboardPosters(); dashboardPosters=null; posterImages.clear(); const token = session, scope = sessionScope; clearAuth(); if (token) desk({a:scope==='VISITOR'?'inv_logout':'logout',token}).catch(()=>{}); CID = ''; $('gf').reset(); $('mf').reset(); $('uf').reset(); FILES = []; flist(); $('gerr').textContent = ''; $('uerr').textContent = ''; gok(); go('gate'); };
 document.querySelectorAll('[data-out]').forEach(b => b.addEventListener('click', confirmSignOut));
 $('signOutConfirm').addEventListener('click', signOut);
 const doneMsg = (h, p, ref) => { $('dok').textContent = T[L][h]; $('dokh').textContent = T[L][p]; $('mref').textContent = ref; go('mdone'); };
@@ -974,9 +974,10 @@ $('clinicMessageForm').addEventListener('submit',async event=>{
  }catch(_){$('chatFeedback').textContent=T[L].gbusy;}
  finally{button.disabled=false;}
 });
-let dashboardPosters=[], posterIndex=0, posterRequest=0;
+let dashboardPosters=null, posterIndex=0, posterRequest=0;
+const posterImages=new Map();
 function renderPosterLabels(){
- const item=dashboardPosters[posterIndex];
+ const item=dashboardPosters?.[posterIndex];
  if(!item)return;
  const title=(L==='bm'?item.titleBm:item.titleEn)||item.titleEn||item.titleBm;
  $('posterTitle').textContent=title;
@@ -987,24 +988,48 @@ function renderPosterLabels(){
  $('posterPage').textContent=(posterIndex+1)+' '+T[L].of+' '+dashboardPosters.length;
 }
 function clearDashboardPosters(){
- posterRequest++;dashboardPosters=[];posterIndex=0;
+ posterRequest++;posterIndex=0;
  if($('posterDialog').open)$('posterDialog').close();
  $('posterPanel').hidden=true;
  $('posterImage').removeAttribute('src');
  $('posterFull').removeAttribute('src');
 }
+function posterImageSource(result){
+ if(!result?.ok||!/^image\/(webp|png|jpeg)$/.test(result.mime)||!(/^[A-Za-z0-9+/]+={0,2}$/).test(result.data))throw Error('Poster unavailable');
+ return 'data:'+result.mime+';base64,'+result.data;
+}
+function getPosterImage(id){
+ if(!posterImages.has(id)){
+  const pending=protectedDesk({a:'insight_image',reference:id}).then(posterImageSource).catch(error=>{
+   if(posterImages.get(id)===pending)posterImages.delete(id);
+   throw error;
+  });
+  posterImages.set(id,pending);
+ }
+ return posterImages.get(id);
+}
 async function loadDashboardPosters(){
  clearDashboardPosters();
+ if(Date.now()>=Math.min(sessionUntil,idleUntil,serverIdle)){expireSession();return;}
+ if(dashboardPosters!==null){
+  if(dashboardPosters.length)showDashboardPoster(0);
+  return;
+ }
  const request=posterRequest;
  try{
   const result=await protectedDesk({a:'insight_list',includeFirstImage:true});
   if(request!==posterRequest||view!=='dashboard'||!result.ok)return;
   dashboardPosters=result.items.filter(item=>item.image);
-  if(dashboardPosters.length)showDashboardPoster(0,result.firstImage);
+  const first=dashboardPosters[0];
+  if(!first)return;
+  if(result.firstImage?.id===first.id){
+   try{posterImages.set(first.id,Promise.resolve(posterImageSource(result.firstImage)));}catch(_){}
+  }
+  showDashboardPoster(0);
  }catch(_){}
 }
-async function showDashboardPoster(index,firstImage){
- const item=dashboardPosters[index];
+async function showDashboardPoster(index){
+ const item=dashboardPosters?.[index];
  if(!item||view!=='dashboard'||!session)return;
  const request=++posterRequest;
  posterIndex=index;
@@ -1018,12 +1043,16 @@ async function showDashboardPoster(index,firstImage){
  $('posterNext').disabled=index===dashboardPosters.length-1;
  renderPosterLabels();
  try{
-  const result=firstImage?.id===item.id?firstImage:await protectedDesk({a:'insight_image',reference:item.id});
+  const source=await getPosterImage(item.id);
   if(request!==posterRequest||view!=='dashboard')return;
-  if(!result.ok||!/^image\/(webp|png|jpeg)$/.test(result.mime)||!(/^[A-Za-z0-9+/]+={0,2}$/).test(result.data))throw Error('Poster unavailable');
-  $('posterImage').src='data:'+result.mime+';base64,'+result.data;
+  const image=$('posterImage');
+  image.src=source;
   $('posterStatus').hidden=true;
   $('posterZoom').hidden=false;
+  const next=dashboardPosters[index+1];
+  if(next)image.decode().then(()=>{
+   if(request===posterRequest&&view==='dashboard')return getPosterImage(next.id);
+  }).catch(()=>{});
  }catch(_){
   if(request===posterRequest)$('posterStatus').textContent=T[L].posterUnavailable;
  }
