@@ -118,7 +118,9 @@ textarea{min-height:110px;resize:vertical}
 @keyframes orangeFlow{0%,100%{background-position:0% 30%}50%{background-position:100% 70%}}
 @media(prefers-reduced-motion:reduce){#top.hero,#access.hero{animation:none;background-size:100% 100%}}
 .hero .top{justify-content:space-between;gap:12px}
-.tagline{font-size:clamp(14px,2vw,19px);font-weight:400;letter-spacing:.07em;color:#fff}
+.tagline{font:700 clamp(14px,2vw,19px)/1.4 "Open Sans",Arial,sans-serif;letter-spacing:.02em;color:#a85a24}
+.hero .tagline{color:#fff}
+#askTagline{margin:0 0 20px}
 .hero .lang{background:transparent;border-radius:0;padding:0;gap:6px;align-items:center}
 .hero .lang button{color:#fff;background:transparent;border-radius:0;padding:4px 8px;font-weight:400}
 .hero .lang button.on{background:transparent;color:#fff;text-decoration:underline;text-underline-offset:5px}
@@ -172,7 +174,6 @@ textarea{min-height:110px;resize:vertical}
 @media(prefers-reduced-motion:reduce){.hero .words #v3Third{transition:none}}
 /* Authenticated client dashboard */
 .client-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:28px}
-.client-head .tagline{color:var(--od)}
 .client-head .lang{background:transparent;margin-left:auto;padding:0}
 .client-head .lang button{color:var(--od);background:transparent;padding:4px 8px}
 .client-head .lang button.on{color:var(--od);text-decoration:underline}
@@ -186,11 +187,11 @@ textarea{min-height:110px;resize:vertical}
 .client-card small{grid-column:2;font-size:13px;color:var(--mut)}
 .client-foot{border-top:1px solid var(--line);padding-top:18px;margin-top:30px;font-size:12px;color:var(--mut);text-align:center;line-height:1.8}
 .client-foot svg{width:15px;height:15px;vertical-align:middle;color:var(--od);margin-right:5px}
-#dashDialog{box-sizing:border-box;width:min(460px,calc(100% - 32px));max-width:460px;border:1px solid #e5e7eb;border-radius:16px;padding:28px;background:#fff;color:#19283e;box-shadow:0 16px 60px #0003}
-#dashDialog::backdrop{background:rgba(20,30,45,.42)}
-#dashDialog h2{margin:0 0 14px}
-#dashDialog p{line-height:1.6}
-#dashDialog .nav{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:10px;margin-top:24px}
+#dashDialog, #signOutDialog{box-sizing:border-box;width:min(460px,calc(100% - 32px));max-width:460px;border:1px solid #e5e7eb;border-radius:16px;padding:28px;background:#fff;color:#19283e;box-shadow:0 16px 60px #0003}
+#dashDialog::backdrop, #signOutDialog::backdrop{background:rgba(20,30,45,.42)}
+#dashDialog h2, #signOutDialog h2{margin:0 0 14px}
+#dashDialog p, #signOutDialog p{line-height:1.6}
+#dashDialog .nav, #signOutDialog .nav{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:10px;margin-top:24px}
 #meet .tabs,#meet #mnew{display:none}
 @media(max-width:620px){.client-layout{grid-template-columns:minmax(0,1fr);gap:18px}}
 
@@ -327,7 +328,7 @@ textarea{min-height:110px;resize:vertical}
 </section>
 <section class="q" id="inviteScreen" hidden>
 <div class="qbox" style="max-width:620px">
-<div class="top" style="margin-bottom:24px"><span style="color:var(--od);font-weight:700" data-t="tagline"></span><div class="lang" style="background:#FFF0E5"><button style="color:var(--od)" data-l="en">EN</button><button style="color:var(--od)" data-l="bm">BM</button></div></div>
+<div class="top" style="margin-bottom:24px"><span class="tagline" data-t="tagline"></span><div class="lang" style="background:#FFF0E5"><button style="color:var(--od)" data-l="en">EN</button><button style="color:var(--od)" data-l="bm">BM</button></div></div>
 <p><button class="btn ghost" id="invBack" type="button" data-t="back"></button></p>
 <div class="gcard">
 <h2 data-t="invTitle"></h2>
@@ -345,6 +346,7 @@ textarea{min-height:110px;resize:vertical}
 </section>
 <section class="q" id="ask" hidden><div id="sessionWarning" hidden role="alert" style="position:fixed;bottom:16px;left:16px;right:16px;max-width:520px;margin:auto;z-index:1000;background:white;border:2px solid #EE6A12;border-radius:12px;padding:16px;box-shadow:0 4px 24px #0003"><strong id="sessionWarningTitle"></strong><p id="sessionWarningText"></p><button type="button" class="btn ghost" id="sessionEnd"></button> <button type="button" class="btn o" id="sessionContinue"></button></div>
   <div class="qbox">
+<p class="tagline" id="askTagline" data-t="tagline"></p>
 <section id="clinic" class="gate" hidden>
   <p><button type="button" class="btn ghost" id="clinicBack" data-t="dback"></button></p>
   <h2 data-t="clinicTitle"></h2><p class="hint" data-t="clinicHint"></p>
@@ -448,7 +450,7 @@ textarea{min-height:110px;resize:vertical}
 </template>
 
     <div class="gate" id="gate">
-      <p style="margin:0 0 20px"><a href="#access" id="loginBack" data-t="back"></a></p>
+      <p style="margin:0 0 20px"><button type="button" class="btn ghost" id="loginBack" data-t="back"></button></p>
       <div class="gcards">
         <div class="gcard">
           <h3 data-t="gt"></h3><p class="hint" data-t="gh"></p>
@@ -569,6 +571,14 @@ textarea{min-height:110px;resize:vertical}
   <p class="foot">© <span id="yr">2026</span> Norizan Tarmeze &amp; Associates</p>
 </section>
 
+<dialog id="signOutDialog" aria-labelledby="signOutTitle" aria-describedby="signOutPrompt">
+  <h2 id="signOutTitle" data-t="signOutTitle"></h2>
+  <p id="signOutPrompt" data-t="signOutPrompt"></p>
+  <form class="nav" method="dialog">
+    <button type="submit" class="btn ghost" data-t="signOutCancel" autofocus></button>
+    <button type="button" class="btn" id="signOutConfirm" data-t="out"></button>
+  </form>
+</dialog>
 <script src="./portal-config.js"></script>
 <script>{
 /* Office address: replace these lines when confirmed. */
@@ -596,8 +606,8 @@ const T = {
   need:'Sila isi nama dan alamat e-mel yang sah.',thanks:'Terima kasih — jawapan anda telah kami terima.',thanksh:'Aplikasi e-mel anda telah dibuka dengan semua maklumat. Tekan hantar dan pasukan IP kami akan membalas dalam satu hari bekerja.',again:'Mula semula',
   you:'Anda',want:'Soalan',stage:'Peringkat',practice:['Peguam Bela & Peguam Cara','Ejen Harta Intelek','Peguam Syarie'],office:'Pejabat',reach:'Hubungi kami',tel:'Tel',fax:'Faks'}
 };
-Object.assign(T.en,{tagline:'Culturing Innovation',go:'Start here',nr:'Enquiry',nrh:'Invitation access is not yet available in this preview.',gskip:'Coming soon'});
-Object.assign(T.bm,{tagline:'Membudayakan Inovasi',go:'Jemput masuk',nr:'Pertanyaan',nrh:'Akses jemputan belum tersedia dalam pratonton ini.',gskip:'Akan datang'});
+Object.assign(T.en,{tagline:'Culturing Innovation',signOutTitle:'Sign out?',signOutPrompt:'Do you want to sign out of the portal?',signOutCancel:'Cancel',go:'Start here',nr:'Enquiry',nrh:'Invitation access is not yet available in this preview.',gskip:'Coming soon'});
+Object.assign(T.bm,{tagline:'Culturing Innovation',signOutTitle:'Log keluar?',signOutPrompt:'Adakah anda mahu log keluar daripada portal?',signOutCancel:'Batal',go:'Jemput masuk',nr:'Pertanyaan',nrh:'Akses jemputan belum tersedia dalam pratonton ini.',gskip:'Akan datang'});
 Object.assign(T.en,{exclusive:'Exclusively IP by',credentials:'Advocates & Solicitors · IP Agents · Shariah Counsel',iptypes:'Patents · Utility Innovations · Trademarks · Industrial Designs',loginChoice:'Login',loginHint:'Registered clients',inviteHint:'By invitation only',gt:'Login',gh:'Enter your Client ID and registered email.',gno:'Unable to verify your details. Please check and try again.'});
 Object.assign(T.bm,{exclusive:'Khusus IP oleh',credentials:'Peguam Bela & Peguam Cara · Ejen Harta Intelek · Peguam Syarie',iptypes:'Paten · Inovasi Utiliti · Cap Dagangan · Reka Bentuk Perindustrian',loginChoice:'Log masuk',loginHint:'Klien berdaftar',inviteHint:'Melalui jemputan sahaja',gt:'Log masuk',gh:'Masukkan ID klien dan e-mel berdaftar anda.',gno:'Butiran anda tidak dapat disahkan. Sila semak dan cuba lagi.'});
 Object.assign(T.en,{assist:'How can we assist you today?',clinicTitle:'IP Clinic',clinicHint:'Have a quick question? Coming soon.',meetingHint:'Arrange a dedicated consultation with us.',documentsHint:'Submit documents relating to your IP matters.',newTitle:'Something New?',newHint:'Let’s explore your new ideas together.',clinicPending:'IP Clinic is not yet available in this test version. You can request a meeting instead.',newPending:'The new enquiry service is being developed. Please request a meeting to discuss your new ideas.',tmeet:'Request a Meeting',tdocs:'Send us Documents',dback:'Back to dashboard'});
@@ -678,6 +688,7 @@ function draw() {
   $('ask').classList.toggle('enquiry-mode',view==='qs');
   document.querySelectorAll('#qs .bar span').forEach((el,i)=>{el.hidden=!!session&&i===4;el.classList.toggle('done',i<=step);});
   ['gate', 'dashboard', 'meet', 'mdone', 'qs','clinic','consultant','clinicConversation'].forEach(v => { $(v).hidden = view !== v; });
+  $('askTagline').hidden = view === 'dashboard';
   $('dashCid').textContent = CID ? T[L].cidl + ': ' + CID : '';
   $('dash-documents').hidden = sessionScope === 'VISITOR';
   for (const id of ['dash-meeting','dash-new','clinicMeet','clinicChat','consultantMeet','consultantChat']) $(id).hidden = demoSession;
@@ -808,7 +819,7 @@ async function pulse(force=false) {
   if(!e.isTrusted || !session || !$('sessionWarning').hidden) return;
   recordActivity(); pulse();
 },{capture:true,passive:true}));
-$('sessionEnd').addEventListener('click',()=>signOut());
+$('sessionEnd').addEventListener('click', confirmSignOut);
 $('sessionContinue').addEventListener('click',async()=>{
   if(Date.now()>=sessionUntil-60000) return;
   recordActivity(); await pulse(true);
@@ -871,8 +882,13 @@ $('otpResend').addEventListener('click', () => authenticate(true));
 // Public enquiry disabled until invitation verification is implemented.
 const tab = p => { $('serviceHeading').dataset.t=p==='pu'?'tdocs':'tmeet'; $('serviceHeading').textContent=T[L][$('serviceHeading').dataset.t]; document.querySelectorAll('.tab').forEach(b => b.classList.toggle('on', b.dataset.p === p)); $('pm').hidden = p !== 'pm'; $('pu').hidden = p !== 'pu'; };
 document.querySelectorAll('.tab').forEach(b => b.addEventListener('click', () => tab(b.dataset.p)));
-const signOut = () => { clearTimeout(chatTimer); $('clinicMessages').replaceChildren(); $('clinicMessageForm').reset(); clearDashboardPosters(); const token = session, scope = sessionScope; clearAuth(); if (token) desk({a:scope==='VISITOR'?'inv_logout':'logout',token}).catch(()=>{}); CID = ''; $('gf').reset(); $('mf').reset(); $('uf').reset(); FILES = []; flist(); $('gerr').textContent = ''; $('uerr').textContent = ''; gok(); go('gate'); };
-document.querySelectorAll('[data-out]').forEach(b => b.addEventListener('click', signOut));
+function confirmSignOut() {
+  const dialog = $('signOutDialog');
+  if (session && !dialog.open) dialog.showModal();
+}
+const signOut = () => { if ($('signOutDialog').open) $('signOutDialog').close(); clearTimeout(chatTimer); $('clinicMessages').replaceChildren(); $('clinicMessageForm').reset(); clearDashboardPosters(); const token = session, scope = sessionScope; clearAuth(); if (token) desk({a:scope==='VISITOR'?'inv_logout':'logout',token}).catch(()=>{}); CID = ''; $('gf').reset(); $('mf').reset(); $('uf').reset(); FILES = []; flist(); $('gerr').textContent = ''; $('uerr').textContent = ''; gok(); go('gate'); };
+document.querySelectorAll('[data-out]').forEach(b => b.addEventListener('click', confirmSignOut));
+$('signOutConfirm').addEventListener('click', signOut);
 const doneMsg = (h, p, ref) => { $('dok').textContent = T[L][h]; $('dokh').textContent = T[L][p]; $('mref').textContent = ref; go('mdone'); };
 $('dback').addEventListener('click', () => go(session ? 'dashboard' : 'gate'));
 $('serviceBack').addEventListener('click', () => go(session ? 'dashboard' : 'gate'));
