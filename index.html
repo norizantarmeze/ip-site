@@ -330,7 +330,8 @@ textarea{min-height:110px;resize:vertical}
     <div class="step on" data-s="0"><h3 data-t="s1"></h3><p class="hint" data-t="s1h"></p><div class="opts" id="o0"></div></div>
     <div class="step" data-s="1"><h3 data-t="s2"></h3><p class="hint" data-t="s2h"></p><div class="opts" id="o1"></div></div>
     <div class="step" data-s="2"><h3 data-t="s3"></h3><p class="hint" data-t="s3h"></p><div class="opts" id="o2"></div></div>
-    <div class="step" data-s="3"><h3 data-t="s4"></h3><p class="hint" data-t="s4h"></p>
+    <div class="step" data-s="3"><h3 data-t="deadlineQ"></h3><p class="hint" data-t="deadlineHint"></p><label><span data-t="deadlineLabel"></span><select id="deadline"><option value="" data-t="deadlineChoose"></option><option value="Urgent" data-t="deadlineUrgent"></option><option value="Within the next two months" data-t="deadlineMonths"></option><option value="Specific target date" data-t="deadlineSpecific"></option><option value="No fixed deadline" data-t="deadlineNone"></option><option value="Not sure" data-t="deadlineUnsure"></option></select></label><div id="deadlineCards" class="opts" style="margin-top:8px"></div><label id="deadlineDateWrap" style="margin-top:14px" hidden><span data-t="deadlineDateLabel"></span><input type="date" id="deadlineDate"></label><p class="err" id="deadlineErr" role="alert"></p><div class="nav"><button type="button" class="btn ghost" data-back data-t="back"></button><button type="button" class="btn o" id="finalEnquiry" data-t="next"></button></div></div>
+    <div class="step" data-s="4"><h3 data-t="s4"></h3><p class="hint" data-t="s4h"></p>
       <div class="sum" id="sum"></div>
       <form id="f" novalidate>
         <div class="grid2"><label><span data-t="name"></span><input id="n" autocomplete="name"></label><label><span data-t="email"></span><input id="e" type="email" autocomplete="email"></label></div>
@@ -338,10 +339,9 @@ textarea{min-height:110px;resize:vertical}
         <label style="margin-top:14px"><span data-t="note"></span><textarea id="m" data-tp="noteph"></textarea></label>
         <p class="small" data-t="conf"></p>
         <p class="err" id="err" role="alert"></p>
-        <div class="nav"><button type="button" class="btn ghost" data-back data-t="back"></button><button class="btn o" type="submit" data-t="next"></button></div>
+        <div class="nav"><button type="button" class="btn ghost" data-back data-t="back"></button><button class="btn o" type="submit" data-t="send"></button></div>
       </form>
     </div>
-    <div class="step" data-s="4"><h3 data-t="deadlineQ"></h3><p class="hint" data-t="deadlineHint"></p><label><span data-t="deadlineLabel"></span><select id="deadline"><option value="" data-t="deadlineChoose"></option><option value="Urgent" data-t="deadlineUrgent"></option><option value="Within the next two months" data-t="deadlineMonths"></option><option value="Specific target date" data-t="deadlineSpecific"></option><option value="No fixed deadline" data-t="deadlineNone"></option><option value="Not sure" data-t="deadlineUnsure"></option></select></label><div id="deadlineCards" class="opts" style="margin-top:8px"></div><label id="deadlineDateWrap" style="margin-top:14px" hidden><span data-t="deadlineDateLabel"></span><input type="date" id="deadlineDate"></label><p class="err" id="deadlineErr" role="alert"></p><div class="nav"><button type="button" class="btn ghost" data-back data-t="back"></button><button type="button" class="btn o" id="finalEnquiry" data-t="send"></button></div></div>
     <div class="step" data-s="5"><div class="done">
       <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="m7 12.5 3.2 3.2L17 9"/></svg>
       <h3 data-t="thanks"></h3><p class="hint" data-t="thanksh"></p>
@@ -466,7 +466,7 @@ function draw() {
   $('nav').style.display = step < 3 ? 'flex' : 'none';
   
   $('next').disabled = pick[step] == null;
-  if (step === 3) $('sum').innerHTML = (CID ? '<b>' + esc(T[L].cidl) + ':</b> ' + esc(CID) + '<br>' : '') + '<b>' + esc(T[L].you) + ':</b> ' + esc(CAT[pick[0]][L]) + '<br><b>' + esc(T[L].want) + ':</b> ' +
+  if (step === 4) $('sum').innerHTML = (CID ? '<b>' + esc(T[L].cidl) + ':</b> ' + esc(CID) + '<br>' : '') + '<b>' + esc(T[L].you) + ':</b> ' + esc(CAT[pick[0]][L]) + '<br><b>' + esc(T[L].want) + ':</b> ' +
     esc(tx(CAT[pick[0]].q[pick[1]])) + '<br><b>' + esc(T[L].stage) + ':</b> ' + esc(tx(STAGE[pick[2]]));
 }
 ['o0', 'o1', 'o2'].forEach((id, s) => $(id).addEventListener('click', ev => {
@@ -579,17 +579,18 @@ $('mf').addEventListener('submit', ev => {
 });
 document.querySelectorAll('.lang button').forEach(b => b.addEventListener('click', () => { L = b.dataset.l; text(); }));
 $('again').addEventListener('click', () => { pick = [null, null, null]; step = 0; view = 'gate'; CID = ''; $('gf').reset(); $('genter').disabled = true; $('f').reset(); draw(); });
-$('f').addEventListener('submit', ev => {
-  ev.preventDefault();
-  const v = id => $(id).value.trim();
-  if (!v('n') || !/^\S+@\S+\.\S+$/.test(v('e'))) { $('err').textContent = T[L].need; return; }
-  $('err').textContent = '';
-  step=4; draw();
-});
 $('deadline').addEventListener('change',()=>{$('deadlineDateWrap').hidden=$('deadline').value!=='Specific target date';$('deadlineErr').textContent='';});
+function validDeadline(){return !!$('deadline').value && ($('deadline').value!=='Specific target date'||!!$('deadlineDate').value);}
 $('finalEnquiry').addEventListener('click',()=>{
-  const v=id=>$(id).value.trim();
-  if(!v('deadline')||(v('deadline')==='Specific target date'&&!v('deadlineDate'))){$('deadlineErr').textContent=T[L].deadlineError;return;}
+ if(!validDeadline()){$('deadlineErr').textContent=T[L].deadlineError;return;}
+ step=4;draw();
+});
+$('f').addEventListener('submit', ev => {
+ ev.preventDefault();
+ const v=id=>$(id).value.trim();
+ if(!v('n')||!/^\S+@\S+\.\S+$/.test(v('e'))){$('err').textContent=T[L].need;return;}
+ if(!validDeadline()){step=3;draw();$('deadlineErr').textContent=T[L].deadlineError;return;}
+ $('err').textContent='';
   const c = CAT[pick[0]];
   const body = ["Let's Talk enquiry (ip.norizantarmeze.com)", '', 'Client ID: ' + (CID || 'New enquiry (skipped)'), 'Category: ' + c.en, 'Goal: ' + c.q[pick[1]][0], 'Stage: ' + STAGE[pick[2]][0], 'Deadline: ' + v('deadline') + (v('deadline')==='Specific target date'?' ('+v('deadlineDate')+')':''),
     'Suggested matter: ' + c.k, '', 'Name: ' + v('n'), 'Email: ' + v('e'), 'Phone: ' + (v('p') || '-'), 'Company: ' + (v('c') || '-'),
