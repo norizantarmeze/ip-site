@@ -308,8 +308,8 @@ textarea{min-height:110px;resize:vertical}
 <h2 data-t="invTitle"></h2>
 <p class="hint" id="invHint"></p>
 <form id="invAuth">
-<label><span data-t="invCode"></span><input id="invCode" required maxlength="24" autocomplete="off" spellcheck="false" style="text-transform:uppercase"></label>
-<label style="margin-top:14px"><span data-t="invEmailLabel"></span><input id="invEmail" required type="email" maxlength="200" autocomplete="email"></label>
+<label><span data-t="invCode"></span><input id="invCode" required maxlength="26" autocomplete="off" spellcheck="false" style="text-transform:uppercase"></label>
+<label id="invEmailField" style="margin-top:14px"><span data-t="invEmailLabel"></span><input id="invEmail" required type="email" maxlength="200" autocomplete="email"></label>
 <div id="invOtpPanel" hidden><label style="margin-top:14px"><span data-t="invOtp"></span><span class="hint" style="font-weight:400;margin:0" id="invOtpHelp" data-t="invOtpHelp"></span><input id="invOtp" aria-describedby="invOtpHelp" inputmode="numeric" maxlength="6" autocomplete="one-time-code" pattern="[0-9]{6}" disabled></label>
 <p><button class="btn ghost" type="button" id="invResend" data-t="invResend"></button> <button class="btn ghost" type="button" id="invReset" data-t="invReset"></button></p></div>
 <button type="submit" class="btn wide" id="invVerify"></button>
@@ -397,6 +397,7 @@ textarea{min-height:110px;resize:vertical}
         <div class="grid2" style="margin-top:14px"><label><span data-t="mmode"></span><select id="mmode"><option value="online" data-t="online"></option><option value="in_person" data-t="inPerson"></option></select></label>
           <label id="meetingLocation" hidden><span data-t="meetingLocation"></span><input id="mlocation" maxlength="120"></label></div>
         <label style="margin-top:14px"><span data-t="meetingPurpose"></span><input id="mtopic" maxlength="240" required></label><label><span data-t="note"></span><textarea id="meetingNote" maxlength="1500"></textarea></label>
+        <label id="meetingReplyEmail" hidden><span data-t="email"></span><input id="meetingEmail" type="email" maxlength="200" autocomplete="email"></label>
         <p class="err" id="merr" role="alert"></p>
         <div class="nav"><button type="button" class="btn ghost" data-out data-t="out"></button><button class="btn o" type="submit" id="msend" data-t="msend"></button></div>
       </form>
@@ -576,14 +577,16 @@ function draw() {
   if(view !== 'dashboard' && $('dashDialog').open) $('dashDialog').close();
   document.querySelectorAll('.step').forEach(s => s.classList.toggle('on', +s.dataset.s === step));
   $('prog').style.width = (Math.min(step, 4) + 1) * 20 + '%';
-  $('cnt').textContent = step < (session?4:5) ? T[L].step+' '+(step+1)+' '+T[L].of+' '+(session?4:5) : '';
+  const needsContact = !session || codeOnlySession;
+  $('cnt').textContent = step < (needsContact?5:4) ? T[L].step+' '+(step+1)+' '+T[L].of+' '+(needsContact?5:4) : '';
   $('nav').style.display = step < 3 ? 'flex' : 'none';
   
   $('next').disabled = pick[step] == null;
-  $('enquiryContacts').hidden=!!session;
-  if(session){$('enquiryOptional').append($('enquiryNote'));}else{$('enquiryContacts').after($('enquiryNote'));}
-  $('finalEnquiry').textContent=session?T[L].send:T[L].next;
-  $('n').required=$('e').required=!session;
+  $('enquiryContacts').hidden=!needsContact;
+  $('meetingReplyEmail').hidden=!codeOnlySession;
+  if(!needsContact){$('enquiryOptional').append($('enquiryNote'));}else{$('enquiryContacts').after($('enquiryNote'));}
+  $('finalEnquiry').textContent=needsContact?T[L].next:T[L].send;
+  $('n').required=!session; $('e').required=needsContact;
   $('enquiryRef').textContent=enquiryReference ? T[L].mref+': '+enquiryReference : '';
   $('enquiryAck').textContent=enquiryAcknowledged ? authText('We sent an email acknowledgement.','Kami telah menghantar pengesahan melalui e-mel.') : '';
   $('deadlineErr').textContent=session?$('err').textContent:$('deadlineErr').textContent;
@@ -629,6 +632,7 @@ $('loginBack').addEventListener('click', e => { e.preventDefault(); if (!authBus
 $('accessEnquiry').addEventListener('click',()=>{if(!session)openEnquiry();});
 const EMAIL_RE = /^\S+@\S+\.\S+$/;
 const gv = () => ({ id: $('cid').value.trim().toUpperCase().replace(/\s+/g, ''), email: $('gem').value.trim().toLowerCase() });
+let codeOnlySession = false;
 let sessionScope = '', challenge = '', session = '', sessionUntil = 0, idleUntil = 0, authBusy = false, resendAfter = 0;
 const IDLE_MS=10*60000, PULSE_MS=2*60000;
 let lastActivity=0,lastSync=0,serverIdle=0,pulseBusy=false;
@@ -647,7 +651,7 @@ function authUI() {
   gok();
 }
 $('otp').addEventListener('input', gok);
-function clearAuth() { sessionScope = ''; challenge = ''; session = ''; sessionUntil = idleUntil = resendAfter = lastActivity = lastSync = serverIdle = 0; $('sessionWarning').hidden=true; $('otp').value = ''; authUI(); }
+function clearAuth() { codeOnlySession = false; $('meetingEmail').value = ''; sessionScope = ''; challenge = ''; session = ''; sessionUntil = idleUntil = resendAfter = lastActivity = lastSync = serverIdle = 0; $('sessionWarning').hidden=true; $('otp').value = ''; authUI(); }
 $('otpCancel').addEventListener('click', () => { clearAuth(); $('gerr').textContent = ''; });
 $('cid').addEventListener('input', gok); $('gem').addEventListener('input', gok);
 const desk = body => {
@@ -917,6 +921,9 @@ $('mf').addEventListener('submit', async event => {
  event.preventDefault();
  if(!session||$('msend').disabled)return;
  const get=id=>$(id).value.trim(), error=$('merr'), button=$('msend');
+ if(codeOnlySession&&!EMAIL_RE.test(get('meetingEmail'))){
+  error.textContent=authText('Enter an email address for the meeting reply.','Masukkan alamat e-mel untuk maklum balas pertemuan.');return;
+ }
  if(!get('mdate')||!get('mtopic')||(get('mmode')==='in_person'&&!get('mlocation'))){
   error.textContent=authText('Add a date, purpose and location if meeting in person.','Masukkan tarikh, tujuan dan lokasi jika berjumpa secara bersemuka.');return;
  }
@@ -924,7 +931,7 @@ $('mf').addEventListener('submit', async event => {
  error.textContent='';button.disabled=true;
  try{
   const result=await protectedDesk({a:'facility_meeting',requestId:meetingRequestId,date:get('mdate'),
-    slot:get('mslot'),mode:get('mmode'),location:get('mlocation'),purpose:get('mtopic'),note:get('meetingNote')});
+    slot:get('mslot'),mode:get('mmode'),location:get('mlocation'),purpose:get('mtopic'),note:get('meetingNote'),email:codeOnlySession?get('meetingEmail'):undefined});
   if(result.ok){meetingRequestId='';$('mf').reset();$('meetingLocation').hidden=true;doneMsg('mok','mokh',T[L].mref+': '+result.ref);}
   else error.textContent=result.error==='invalid_input'?authText('Check the requested meeting details.','Semak butiran permohonan pertemuan.'):T[L].gbusy;
  }catch(_){error.textContent=T[L].gbusy;}
@@ -936,7 +943,7 @@ $('deadline').addEventListener('change',()=>{$('deadlineDateWrap').hidden=$('dea
 function validDeadline(){return !!$('deadline').value && ($('deadline').value!=='Specific target date'||!!$('deadlineDate').value);}
 $('finalEnquiry').addEventListener('click',()=>{
  if(!validDeadline()){$('deadlineErr').textContent=T[L].deadlineError;return;}
- if(session){$('f').requestSubmit();return;}
+ if(session&&!codeOnlySession){$('f').requestSubmit();return;}
  step=4;draw();
 });
 const enquiryTypes={P:'Patent',U:'Utility Innovation',D:'Industrial Design',T:'Trademark',C:'Copyright',O:'Other',N:'Not sure'};
@@ -951,7 +958,7 @@ $('f').addEventListener('submit', async event => {
  event.preventDefault();
  if(enquiryBusy) return;
  const get=id=>$(id).value.trim();
- if(!session&&(!get('n')||!EMAIL_RE.test(get('e')))){$('err').textContent=T[L].need;return;}
+ if((!session&&!get('n'))||((!session||codeOnlySession)&&!EMAIL_RE.test(get('e')))){$('err').textContent=T[L].need;return;}
  if(!validDeadline()){step=3;draw();$('deadlineErr').textContent=T[L].deadlineError;return;}
  enquiryRequestId ||= crypto.randomUUID();
  const category=CAT[pick[0]];
@@ -1001,14 +1008,19 @@ Object.assign(T.en,{invTitle:'Invited visitor login',invCode:'Invitation code',i
 Object.assign(T.bm,{invTitle:'Log masuk pelawat jemputan',invCode:'Kod jemputan',invOtp:'Kod pengesahan',invEmailLabel:'Alamat e-mel',invOtpHelp:'Sila semak e-mel anda untuk mendapatkan kod pengesahan enam digit.',invResend:'Hantar semula kod',invReset:'Mula semula',invCategory:'Kategori IP',invGoal:'Bagaimana kami boleh membantu?',invPhone:'Nombor telefon (pilihan)',invNote:'Maklumat tambahan (pilihan)',invPrivacy:'Sila jangan dedahkan butiran teknikal sulit pada peringkat ini.',invThanks:'Terima kasih atas pertanyaan anda.',invStay:'Kekal log masuk',nrh:'Akses melalui jemputan sahaja.'});
 let invChallenge='', invBusy=false, invResendAt=0;
 const invTr=(a,b)=>L==='en'?a:b;
+const isCodeOnlyInvite=code=>/^G-/i.test(code.trim());
 function invUI(){
- $('invHint').textContent=invTr('Enter your invitation code and the email address NTA invited.','Masukkan kod jemputan dan alamat e-mel yang dijemput oleh NTA.');
+ const codeOnly=isCodeOnlyInvite($('invCode').value);
+ $('invHint').textContent=invTr('Enter your invitation code. If asked, enter the email address NTA invited.','Masukkan kod jemputan. Jika diminta, masukkan alamat e-mel yang dijemput oleh NTA.');
+ $('invEmailField').hidden=codeOnly;
+ $('invEmail').required=!codeOnly;
+ $('invEmail').disabled=codeOnly;
  $('invOtpPanel').hidden=!invChallenge;
  $('invOtp').disabled=!invChallenge||invBusy;
  $('invCode').readOnly=$('invEmail').readOnly=!!invChallenge||invBusy;
  $('invVerify').disabled=$('invReset').disabled=$('invBack').disabled=invBusy;
  $('invResend').disabled=invBusy||Date.now()<invResendAt;
- $('invVerify').textContent=invBusy?T[L].checking:invChallenge?invTr('Verify code','Sahkan kod'):invTr('Send verification code','Hantar kod pengesahan');
+ $('invVerify').textContent=invBusy?T[L].checking:invChallenge?invTr('Verify code','Sahkan kod'):codeOnly?invTr('Enter guest area','Masuk ke ruang pelawat'):invTr('Send verification code','Hantar kod pengesahan');
 }
 function invClear(){
  invChallenge=''; invResendAt=0;
@@ -1017,21 +1029,21 @@ function invClear(){
 async function invAuthenticate(resend=false){
  if(invBusy||(resend&&Date.now()<invResendAt))return;
  const code=$('invCode').value.trim().toUpperCase(), email=$('invEmail').value.trim().toLowerCase();
- const otp=$('invOtp').value.trim(), verify=!!invChallenge&&!resend;
- if(!/^[A-F0-9]{24}$/.test(code)||!EMAIL_RE.test(email)||(verify&&!/^\d{6}$/.test(otp))){
+ const otp=$('invOtp').value.trim(), verify=!!invChallenge&&!resend, codeOnly=isCodeOnlyInvite(code);
+ if(codeOnly?!/^G-[A-F0-9]{24}$/.test(code):!(/^[A-F0-9]{24}$/.test(code)&&EMAIL_RE.test(email))||(verify&&!/^\d{6}$/.test(otp))){
   $('invError').textContent=invTr('Check your code and email address.','Semak kod dan alamat e-mel anda.');return;
  }
  invBusy=true; $('invError').textContent=''; invUI();
  try {
-  const result=await desk(verify?{a:'guest_otp_verify',challenge:invChallenge,otp}:{a:'guest_otp_start',code,email});
+  const result=await desk(codeOnly?{a:'guest_code_redeem',code}:verify?{a:'guest_otp_verify',challenge:invChallenge,otp}:{a:'guest_otp_start',code,email});
   if(!result.ok){
    if(result.retryAfter)invResendAt=Date.now()+result.retryAfter*1000;
    $('invError').textContent=invTr('Unable to verify. Check your details or try again later.','Tidak dapat disahkan. Semak butiran atau cuba lagi kemudian.');return;
   }
-  if(verify){
+  if(verify||codeOnly){
    if(result.scope!=='VISITOR'||!(/^[a-f0-9]{64}$/.test(result.token||''))||
        !Number.isFinite(result.expiresAt)||!Number.isFinite(result.idleExpiresAt))throw Error('Invalid login response');
-   sessionScope='VISITOR'; session=result.token; sessionUntil=result.expiresAt;
+   codeOnlySession=codeOnly; sessionScope='VISITOR'; session=result.token; sessionUntil=result.expiresAt;
    lastActivity=lastSync=Date.now(); idleUntil=serverIdle=Math.min(sessionUntil,result.idleExpiresAt);
    invClear(); tab('pm'); go('dashboard');
   } else {
@@ -1041,6 +1053,7 @@ async function invAuthenticate(resend=false){
  } catch (_) { $('invError').textContent=T[L].gbusy; }
  finally {invBusy=false;invUI();if(invChallenge)$('invOtp').focus();}
 }
+$('invCode').addEventListener('input',invUI);
 $('invAuth').addEventListener('submit',e=>{e.preventDefault();invAuthenticate();});
 $('invResend').addEventListener('click',()=>invAuthenticate(true));
 $('invReset').addEventListener('click',invClear);
