@@ -176,12 +176,14 @@ textarea{min-height:110px;resize:vertical}
 .client-head .lang{background:transparent;margin-left:auto;padding:0}
 .client-head .lang button{color:var(--od);background:transparent;padding:4px 8px}
 .client-head .lang button.on{color:var(--od);text-decoration:underline}
-.client-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:24px 0}
-.client-card{display:flex;flex-direction:column;align-items:flex-start;text-align:left;gap:10px;padding:24px;border:1px solid var(--line);border-radius:14px;background:#fff;color:var(--navy);cursor:pointer;min-height:175px}
+.client-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.45fr);gap:24px;align-items:start;margin:24px 0}
+.client-layout:not(:has(#posterPanel:not([hidden]))){grid-template-columns:minmax(0,1fr)}
+.client-grid{display:grid;gap:10px;min-width:0}
+.client-card{display:grid;grid-template-columns:24px minmax(0,1fr);align-items:center;text-align:left;gap:4px 12px;padding:13px 15px;border:1px solid var(--line);border-radius:12px;background:#fff;color:var(--navy);cursor:pointer;min-height:64px}
 .client-card:hover{border-color:var(--o);background:#fff8f3}
-.client-card svg{width:34px;height:34px;color:var(--od)}
-.client-card strong{font-size:20px;font-weight:600}
-.client-card small{font-size:14px;color:var(--mut)}
+.client-card svg{width:24px;height:24px;color:var(--od);grid-row:span 2}
+.client-card strong{font-size:16px;font-weight:600}
+.client-card small{grid-column:2;font-size:13px;color:var(--mut)}
 .client-foot{border-top:1px solid var(--line);padding-top:18px;margin-top:30px;font-size:12px;color:var(--mut);text-align:center;line-height:1.8}
 .client-foot svg{width:15px;height:15px;vertical-align:middle;color:var(--od);margin-right:5px}
 #dashDialog{box-sizing:border-box;width:min(460px,calc(100% - 32px));max-width:460px;border:1px solid #e5e7eb;border-radius:16px;padding:28px;background:#fff;color:#19283e;box-shadow:0 16px 60px #0003}
@@ -190,7 +192,7 @@ textarea{min-height:110px;resize:vertical}
 #dashDialog p{line-height:1.6}
 #dashDialog .nav{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:10px;margin-top:24px}
 #meet .tabs,#meet #mnew{display:none}
-@media(max-width:520px){.client-grid{grid-template-columns:1fr}.client-card{min-height:130px;padding:18px}}
+@media(max-width:620px){.client-layout{grid-template-columns:minmax(0,1fr);gap:18px}}
 
 /* Desktop entrance footer sizing */
 @media(min-width:821px){.herofoot{font-size:16px}.herofoot .site svg{width:20px;height:20px}}
@@ -241,9 +243,19 @@ textarea{min-height:110px;resize:vertical}
 @media(max-width:650px){.consultant-grid{grid-template-columns:1fr}.consultant-grid img{max-width:380px}}
 .consultant-mini{display:flex;align-items:center;gap:18px;margin-bottom:20px}.consultant-mini img{border-radius:12px;object-fit:cover}
 #clinicMessages{max-height:320px;overflow:auto;margin-bottom:15px}#clinicMessages p{padding:10px 12px;background:#fff5ec;border-radius:8px;overflow-wrap:anywhere}
-#insightDialog{max-width:min(720px,92vw);max-height:90vh;overflow:auto;border:1px solid var(--line);border-radius:14px;padding:18px}
-#insightDialog::backdrop{background:#17243a99}#insightPoster{max-width:100%;max-height:68vh;object-fit:contain;-webkit-touch-callout:none}#insightPoster:not([src]){display:none}
-#insightPanel{margin-block:24px}#insightList{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+#posterPanel{min-width:0;width:100%;max-width:460px;justify-self:center}
+#posterZoom{width:100%;padding:0;display:block;background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden;cursor:zoom-in;color:var(--navy)}
+#posterZoom:focus-visible{outline:2px solid var(--od);outline-offset:3px}
+#posterImage{display:block;width:100%;height:auto}
+#posterNav{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:10px}
+#posterNav .btn{padding:8px 12px}
+#posterPage{font-variant-numeric:tabular-nums}
+#posterDialog{width:min(720px,calc(100% - 24px));max-height:92vh;overflow:auto;border:1px solid var(--line);border-radius:14px;padding:12px;background:#fff}
+#posterDialog::backdrop{background:#17243a99}
+#posterDialog img{display:block;width:100%;height:auto}
+#posterDialog form{position:sticky;top:0;display:flex;justify-content:flex-end;padding-bottom:8px;background:#fff}
+#posterImage,#posterFull{-webkit-touch-callout:none;user-select:none}
 </style>
 </head>
 <body>
@@ -370,14 +382,25 @@ textarea{min-height:110px;resize:vertical}
   <div class="client-head"><span class="tagline" data-t="tagline"></span><div class="lang" role="group" aria-label="Language"><button data-l="en">EN</button><button data-l="bm">BM</button></div><button type="button" class="btn ghost" data-out data-t="out"></button></div>
   <span class="cidtag" id="dashCid"></span>
   <h2 data-t="wb"></h2><p data-t="assist"></p>
-  <div class="client-grid"><button type="button" class="client-card" id="dash-clinic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11a8 8 0 0 1-8 8H4l2-4a8 8 0 1 1 14-4Z"/><path d="M9 10h6m-6 4h4"/></svg><strong data-t="clinicTitle"></strong><small data-t="clinicHint"></small></button><button type="button" class="client-card" id="dash-meeting"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 10h18m-14 5h4"/></svg><strong data-t="tmeet"></strong><small data-t="meetingHint"></small></button><button type="button" class="client-card" id="dash-documents"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H5v18h14V8l-5-5v5h5M12 17v-6m-3 3 3-3 3 3"/></svg><strong data-t="tdocs"></strong><small data-t="documentsHint"></small></button><button type="button" class="client-card" id="dash-new"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6m-5 3h4M12 3a6 6 0 0 0-4 10.5c1 1 1 2 1 2.5h6c0-.5 0-1.5 1-2.5A6 6 0 0 0 12 3Z"/></svg><strong data-t="newTitle"></strong><small data-t="newHint"></small></button></div>
+  <div class="client-layout"><div class="client-grid"><button type="button" class="client-card" id="dash-clinic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11a8 8 0 0 1-8 8H4l2-4a8 8 0 1 1 14-4Z"/><path d="M9 10h6m-6 4h4"/></svg><strong data-t="clinicTitle"></strong><small data-t="clinicHint"></small></button><button type="button" class="client-card" id="dash-meeting"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 10h18m-14 5h4"/></svg><strong data-t="tmeet"></strong><small data-t="meetingHint"></small></button><button type="button" class="client-card" id="dash-documents"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H5v18h14V8l-5-5v5h5M12 17v-6m-3 3 3-3 3 3"/></svg><strong data-t="tdocs"></strong><small data-t="documentsHint"></small></button><button type="button" class="client-card" id="dash-new"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6m-5 3h4M12 3a6 6 0 0 0-4 10.5c1 1 1 2 1 2.5h6c0-.5 0-1.5 1-2.5A6 6 0 0 0 12 3Z"/></svg><strong data-t="newTitle"></strong><small data-t="newHint"></small></button></div>
+
+  <section id="posterPanel" hidden aria-labelledby="posterTitle">
+    <h3 id="posterTitle" class="sr-only"></h3>
+    <button id="posterZoom" type="button" aria-haspopup="dialog" hidden>
+      <img id="posterImage" alt="" draggable="false" decoding="async">
+    </button>
+    <p id="posterStatus" class="hint" role="status" hidden></p>
+    <div id="posterNav" hidden>
+      <button id="posterPrev" class="btn ghost" type="button" data-t="posterPrev"></button>
+      <span id="posterPage" class="small" aria-live="polite"></span>
+      <button id="posterNext" class="btn ghost" type="button" data-t="posterNext"></button>
+    </div>
+  </section></div>
   <dialog id="dashDialog" aria-labelledby="dashDialogTitle" aria-describedby="dashDialogText"><h2 id="dashDialogTitle"></h2><p id="dashDialogText"></p><div class="nav"><button type="button" class="btn ghost" id="dashClose" data-t="dialogClose"></button><button type="button" class="btn o" id="dashRequest" data-t="tmeet"></button></div></dialog>
-  <section id="insightPanel"><h2>IP Insights</h2>
-    <button class="btn ghost" id="insightToggle" type="button" data-t="insightOpen"></button>
-    <div id="insightList" hidden></div></section>
-  <dialog id="insightDialog"><h2 id="insightTitle"></h2><p id="insightDescription"></p>
-    <img id="insightPoster" alt="" draggable="false" decoding="async">
-    <p><button id="insightClose" class="btn" type="button" data-t="dialogClose"></button></p></dialog>
+  <dialog id="posterDialog" aria-label="Poster"><form method="dialog">
+    <button class="btn ghost" data-t="dialogClose"></button></form>
+    <img id="posterFull" alt="" draggable="false" decoding="async">
+  </dialog>
   <footer class="client-foot"><div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18M5 7h14M5 17h14"/></svg>ip.norizantarmeze.com</div><div>© <span id="dashYear"></span> Norizan Tarmeze &amp; Associates</div></footer>
 </div>
 <div class="gate" id="meet" hidden>
@@ -549,6 +572,7 @@ function text() {
   document.querySelectorAll('[data-tp]').forEach(el => el.placeholder = T[L][el.dataset.tp]);
   document.querySelectorAll('.lang button').forEach(b => { b.classList.toggle('on', b.dataset.l === L); b.setAttribute('aria-pressed', String(b.dataset.l === L)); });
   renderEntrance();
+  renderPosterLabels();
   $('cid').placeholder = T[L].cidph;
   $('address').innerHTML = ADDRESS.map(esc).join('<br>');
   $('address').parentNode.style.display = ADDRESS.length ? '' : 'none';
@@ -615,9 +639,9 @@ function showScreen(id, focus = true) {
 }
 const go = v => {
  if(v!=='clinicConversation')clearTimeout(chatTimer);
- if(v!=='dashboard'&&$('insightDialog').open)$('insightDialog').close();
+ if(v!=='dashboard')clearDashboardPosters();
  view=v; draw(); showScreen('ask');
- if(v==='dashboard'&&session)showFeaturedInsight();
+ if(v==='dashboard'&&session)loadDashboardPosters();
 };
 let chatTimer;
 document.querySelector('#top .go').addEventListener('click', e => { e.preventDefault(); showScreen('access'); });
@@ -706,6 +730,7 @@ setInterval(()=>{
   if(remaining<=60000){
     const absolute=sessionUntil-Date.now()<=60000;
     if($('dashDialog').open) $('dashDialog').close();
+    if($('posterDialog').open) $('posterDialog').close();
     $('sessionWarning').hidden=false;
     $('sessionWarningTitle').textContent=authText('Are you still there?','Adakah anda masih di sini?');
     $('sessionWarningText').textContent=absolute
@@ -755,7 +780,7 @@ $('otpResend').addEventListener('click', () => authenticate(true));
 // Public enquiry disabled until invitation verification is implemented.
 const tab = p => { $('serviceHeading').dataset.t=p==='pu'?'tdocs':'tmeet'; $('serviceHeading').textContent=T[L][$('serviceHeading').dataset.t]; document.querySelectorAll('.tab').forEach(b => b.classList.toggle('on', b.dataset.p === p)); $('pm').hidden = p !== 'pm'; $('pu').hidden = p !== 'pu'; };
 document.querySelectorAll('.tab').forEach(b => b.addEventListener('click', () => tab(b.dataset.p)));
-const signOut = () => { clearTimeout(chatTimer); $('clinicMessages').replaceChildren(); $('clinicMessageForm').reset(); $('insightList').replaceChildren(); $('insightList').hidden=true; const token = session, scope = sessionScope; clearAuth(); if (token) desk({a:scope==='VISITOR'?'inv_logout':'logout',token}).catch(()=>{}); CID = ''; $('gf').reset(); $('mf').reset(); $('uf').reset(); FILES = []; flist(); $('gerr').textContent = ''; $('uerr').textContent = ''; gok(); go('gate'); };
+const signOut = () => { clearTimeout(chatTimer); $('clinicMessages').replaceChildren(); $('clinicMessageForm').reset(); clearDashboardPosters(); const token = session, scope = sessionScope; clearAuth(); if (token) desk({a:scope==='VISITOR'?'inv_logout':'logout',token}).catch(()=>{}); CID = ''; $('gf').reset(); $('mf').reset(); $('uf').reset(); FILES = []; flist(); $('gerr').textContent = ''; $('uerr').textContent = ''; gok(); go('gate'); };
 document.querySelectorAll('[data-out]').forEach(b => b.addEventListener('click', signOut));
 const doneMsg = (h, p, ref) => { $('dok').textContent = T[L][h]; $('dokh').textContent = T[L][p]; $('mref').textContent = ref; go('mdone'); };
 $('dback').addEventListener('click', () => go(session ? 'dashboard' : 'gate'));
@@ -817,52 +842,68 @@ $('clinicMessageForm').addEventListener('submit',async event=>{
  }catch(_){$('chatFeedback').textContent=T[L].gbusy;}
  finally{button.disabled=false;}
 });
-let featuredSession='', activeInsight='', currentInsight=null;
-async function showFeaturedInsight(){
- if(featuredSession===session)return;
- const token=session; featuredSession=token;
- try {
-  const result=await protectedDesk({a:'insight_featured'});
-  if(session===token&&view==='dashboard'&&result.ok&&result.items.length)await displayInsight(result.items[0],true);
- }catch(_){}
+let dashboardPosters=[], posterIndex=0, posterRequest=0;
+function renderPosterLabels(){
+ const item=dashboardPosters[posterIndex];
+ if(!item)return;
+ const title=(L==='bm'?item.titleBm:item.titleEn)||item.titleEn||item.titleBm;
+ $('posterTitle').textContent=title;
+ $('posterImage').alt=title;
+ $('posterFull').alt=title;
+ $('posterZoom').setAttribute('aria-label',T[L].posterEnlarge+' '+title);
+ $('posterDialog').setAttribute('aria-label',title);
+ $('posterPage').textContent=(posterIndex+1)+' '+T[L].of+' '+dashboardPosters.length;
 }
-async function displayInsight(item,featured){
- if(!session||view!=='dashboard')return;
- const token=session;
- currentInsight=item; activeInsight=featured?item.id:'';
- $('insightTitle').textContent=L==='bm'?item.titleBm:item.titleEn;
- $('insightDescription').textContent=(L==='bm'?item.descriptionBm:item.descriptionEn)||'';
- $('insightPoster').removeAttribute('src');
- $('insightPoster').alt=$('insightTitle').textContent;
- if(item.image){
-  const result=await protectedDesk({a:'insight_image',reference:item.id});
-  if(session!==token||view!=='dashboard'||currentInsight!==item)return;
-  if(result.ok&&/^image\/(webp|png|jpeg)$/.test(result.mime)&&/^[A-Za-z0-9+/]+={0,2}$/.test(result.data))
-   $('insightPoster').src='data:'+result.mime+';base64,'+result.data;
- }
- if(!$('insightDialog').open)$('insightDialog').showModal();
+function clearDashboardPosters(){
+ posterRequest++;dashboardPosters=[];posterIndex=0;
+ if($('posterDialog').open)$('posterDialog').close();
+ $('posterPanel').hidden=true;
+ $('posterImage').removeAttribute('src');
+ $('posterFull').removeAttribute('src');
 }
-$('insightToggle').addEventListener('click',async()=>{
- if(!session)return;
- const list=$('insightList');
- if(!list.hidden){list.hidden=true;return;}
+async function loadDashboardPosters(){
+ clearDashboardPosters();
+ const request=posterRequest;
  try{
   const result=await protectedDesk({a:'insight_list'});
-  if(!result.ok||view!=='dashboard')return;
-  const buttons=result.items.map(item=>{
-   const button=document.createElement('button');button.type='button';button.className='btn ghost';
-   button.textContent=L==='bm'?item.titleBm:item.titleEn;
-   button.addEventListener('click',()=>displayInsight(item,false).catch(()=>{}));return button;
-  });
-  list.replaceChildren(...(buttons.length?buttons:[document.createTextNode(T[L].insightEmpty)]));list.hidden=false;
- }catch(_){list.textContent=T[L].gbusy;list.hidden=false;}
+  if(request!==posterRequest||view!=='dashboard'||!result.ok)return;
+  dashboardPosters=result.items.filter(item=>item.image);
+  if(dashboardPosters.length)showDashboardPoster(0);
+ }catch(_){}
+}
+async function showDashboardPoster(index){
+ const item=dashboardPosters[index];
+ if(!item||view!=='dashboard'||!session)return;
+ const request=++posterRequest;
+ posterIndex=index;
+ $('posterPanel').hidden=false;
+ $('posterZoom').hidden=true;
+ $('posterImage').removeAttribute('src');
+ $('posterStatus').hidden=false;
+ $('posterStatus').textContent=T[L].posterLoading;
+ $('posterNav').hidden=dashboardPosters.length<2;
+ $('posterPrev').disabled=index===0;
+ $('posterNext').disabled=index===dashboardPosters.length-1;
+ renderPosterLabels();
+ try{
+  const result=await protectedDesk({a:'insight_image',reference:item.id});
+  if(request!==posterRequest||view!=='dashboard')return;
+  if(!result.ok||!/^image\/(webp|png|jpeg)$/.test(result.mime)||!(/^[A-Za-z0-9+/]+={0,2}$/).test(result.data))throw Error('Poster unavailable');
+  $('posterImage').src='data:'+result.mime+';base64,'+result.data;
+  $('posterStatus').hidden=true;
+  $('posterZoom').hidden=false;
+ }catch(_){
+  if(request===posterRequest)$('posterStatus').textContent=T[L].posterUnavailable;
+ }
+}
+$('posterPrev').addEventListener('click',()=>showDashboardPoster(posterIndex-1));
+$('posterNext').addEventListener('click',()=>showDashboardPoster(posterIndex+1));
+$('posterZoom').addEventListener('click',()=>{
+ $('posterFull').src=$('posterImage').src;
+ $('posterDialog').showModal();
 });
-$('insightClose').addEventListener('click',()=>$('insightDialog').close());
-$('insightDialog').addEventListener('close',()=>{
- const reference=activeInsight;activeInsight='';currentInsight=null;$('insightPoster').removeAttribute('src');
- if(reference&&session&&view==='dashboard')protectedDesk({a:'insight_dismiss',reference}).catch(()=>{});
-});
-$('insightPoster').addEventListener('contextmenu',event=>event.preventDefault());
+$('posterDialog').addEventListener('close',()=>$('posterFull').removeAttribute('src'));
+for(const id of ['posterImage','posterFull'])$(id).addEventListener('contextmenu',event=>event.preventDefault());
 $('consultantPortrait').addEventListener('contextmenu',event=>event.preventDefault());
 $('dash-new').addEventListener('click',()=>{if(session)openEnquiry();});
 $('dashClose').addEventListener('click',()=>$('dashDialog').close());
@@ -1065,8 +1106,8 @@ $('invReset').addEventListener('click',invClear);
 $('invBack').addEventListener('click',()=>{invClear();go('gate');});
 document.querySelectorAll('.lang button').forEach(b=>b.addEventListener('click',invUI));
 setInterval(()=>{if(invChallenge)$('invResend').disabled=invBusy||Date.now()<invResendAt;},1000);
-Object.assign(T.en,{consultantRole:'IP Consultant | Registered Patent Agent',chatMessage:'Message',stateAVAILABLE:'Available',stateBUSY:'Busy',stateOFFLINE:'Offline',insightOpen:'View announcements',insightEmpty:'No announcements are available.',documentNotice:'This facility is intended solely for document submission. Your documents will be forwarded to our IP team at ipteam@norizantarmeze.com and will not be retained in the portal for subsequent access or retrieval.',matterType:'Matter type',existingMatter:'Existing IP matter',newMatter:'New IP matter',otherMatter:'Other matter',online:'Online meeting',inPerson:'Face-to-face meeting',flexible:'Flexible',meetingLocation:'Preferred location',meetingPurpose:'Purpose of meeting',ulim:'PDF, PNG or JPEG. Up to 10 MB per file and 18 MB per submission.',ubad:'Choose PDF, PNG or JPEG files within the size limits.',uok:'Thank you.',uokh:'Your documents have been successfully submitted to our IP team. We will contact you should we require any further information.',mokh:'Your request is subject to confirmation by NTA.',haveInvite:'I have an invitation',clinicChat:"Let's Chat",clinicMeet:"Let's Meet",clinicProfile:'Know Your IP Consultant',clinicHint:'Real people. Real conversations.',meetingHint:"Let's find a time to sit down and talk.",documentsHint:'Submit documents relating to your IP matters.',newHint:"A new idea? A new invention? Let's explore it together."});
-Object.assign(T.bm,{consultantRole:'Perunding Harta Intelek | Ejen Paten Berdaftar',chatMessage:'Mesej',stateAVAILABLE:'Tersedia',stateBUSY:'Sibuk',stateOFFLINE:'Di luar talian',insightOpen:'Lihat pengumuman',insightEmpty:'Tiada pengumuman tersedia.',documentNotice:'Kemudahan ini hanya untuk penghantaran dokumen. Dokumen anda akan dihantar kepada pasukan IP kami di ipteam@norizantarmeze.com dan tidak akan disimpan dalam portal untuk akses atau capaian kemudian.',matterType:'Jenis perkara',existingMatter:'Perkara harta intelek sedia ada',newMatter:'Perkara harta intelek baharu',otherMatter:'Perkara lain',online:'Pertemuan dalam talian',inPerson:'Pertemuan bersemuka',flexible:'Fleksibel',meetingLocation:'Lokasi pilihan',meetingPurpose:'Tujuan pertemuan',ulim:'PDF, PNG atau JPEG. Maksimum 10 MB setiap fail dan 18 MB setiap penghantaran.',ubad:'Pilih fail PDF, PNG atau JPEG dalam had saiz.',uok:'Terima kasih.',uokh:'Dokumen anda telah berjaya dihantar kepada pasukan IP kami. Kami akan menghubungi anda sekiranya maklumat lanjut diperlukan.',mokh:'Permohonan anda tertakluk kepada pengesahan NTA.',haveInvite:'Saya mempunyai jemputan',clinicChat:'Jom Berbual',clinicMeet:'Jom Berjumpa',clinicProfile:'Kenali Perunding Harta Intelek Anda',clinicHint:'Berbual terus dengan perunding kami.',meetingHint:'Mari pilih masa yang sesuai untuk berbincang.',documentsHint:'Hantar dokumen berkaitan urusan harta intelek anda.',newHint:'Idea baharu? Ciptaan baharu? Mari kita terokainya bersama.'});
+Object.assign(T.en,{consultantRole:'IP Consultant | Registered Patent Agent',chatMessage:'Message',stateAVAILABLE:'Available',stateBUSY:'Busy',stateOFFLINE:'Offline',posterPrev:'Previous',posterNext:'Next',posterEnlarge:'Enlarge poster:',posterLoading:'Loading poster…',posterUnavailable:'This poster could not be loaded.',documentNotice:'This facility is intended solely for document submission. Your documents will be forwarded to our IP team at ipteam@norizantarmeze.com and will not be retained in the portal for subsequent access or retrieval.',matterType:'Matter type',existingMatter:'Existing IP matter',newMatter:'New IP matter',otherMatter:'Other matter',online:'Online meeting',inPerson:'Face-to-face meeting',flexible:'Flexible',meetingLocation:'Preferred location',meetingPurpose:'Purpose of meeting',ulim:'PDF, PNG or JPEG. Up to 10 MB per file and 18 MB per submission.',ubad:'Choose PDF, PNG or JPEG files within the size limits.',uok:'Thank you.',uokh:'Your documents have been successfully submitted to our IP team. We will contact you should we require any further information.',mokh:'Your request is subject to confirmation by NTA.',haveInvite:'I have an invitation',clinicChat:"Let's Chat",clinicMeet:"Let's Meet",clinicProfile:'Know Your IP Consultant',clinicHint:'Real people. Real conversations.',meetingHint:"Let's find a time to sit down and talk.",documentsHint:'Submit documents relating to your IP matters.',newHint:"A new idea? A new invention? Let's explore it together."});
+Object.assign(T.bm,{consultantRole:'Perunding Harta Intelek | Ejen Paten Berdaftar',chatMessage:'Mesej',stateAVAILABLE:'Tersedia',stateBUSY:'Sibuk',stateOFFLINE:'Di luar talian',posterPrev:'Sebelumnya',posterNext:'Seterusnya',posterEnlarge:'Besarkan poster:',posterLoading:'Memuatkan poster…',posterUnavailable:'Poster ini tidak dapat dimuatkan.',documentNotice:'Kemudahan ini hanya untuk penghantaran dokumen. Dokumen anda akan dihantar kepada pasukan IP kami di ipteam@norizantarmeze.com dan tidak akan disimpan dalam portal untuk akses atau capaian kemudian.',matterType:'Jenis perkara',existingMatter:'Perkara harta intelek sedia ada',newMatter:'Perkara harta intelek baharu',otherMatter:'Perkara lain',online:'Pertemuan dalam talian',inPerson:'Pertemuan bersemuka',flexible:'Fleksibel',meetingLocation:'Lokasi pilihan',meetingPurpose:'Tujuan pertemuan',ulim:'PDF, PNG atau JPEG. Maksimum 10 MB setiap fail dan 18 MB setiap penghantaran.',ubad:'Pilih fail PDF, PNG atau JPEG dalam had saiz.',uok:'Terima kasih.',uokh:'Dokumen anda telah berjaya dihantar kepada pasukan IP kami. Kami akan menghubungi anda sekiranya maklumat lanjut diperlukan.',mokh:'Permohonan anda tertakluk kepada pengesahan NTA.',haveInvite:'Saya mempunyai jemputan',clinicChat:'Jom Berbual',clinicMeet:'Jom Berjumpa',clinicProfile:'Kenali Perunding Harta Intelek Anda',clinicHint:'Berbual terus dengan perunding kami.',meetingHint:'Mari pilih masa yang sesuai untuk berbincang.',documentsHint:'Hantar dokumen berkaitan urusan harta intelek anda.',newHint:'Idea baharu? Ciptaan baharu? Mari kita terokainya bersama.'});
 Object.assign(T.en,{thanks:'Your enquiry was received.',thanksh:'Keep the reference below for follow-up.',s1h:'Tell us a little about what you have in mind.',s2:'What would you like to achieve?',s2h:'Let’s see how we can help.',s3:'How far have you come?',s3h:'We can help at different stages of your journey.',s4:'How can we reach you?',s4h:'We would love to hear from you.'});
 Object.assign(T.bm,{thanks:'Pertanyaan anda diterima.',thanksh:'Simpan rujukan di bawah untuk tindakan susulan.',s1h:'Ceritakan sedikit tentang apa yang anda fikirkan.',s2:'Apakah yang ingin anda capai?',s2h:'Mari lihat bagaimana kami boleh membantu.',s3:'Sejauh manakah perkembangan anda?',s3h:'Kami boleh membantu pada pelbagai peringkat perjalanan anda.',s4:'Bagaimana kami boleh menghubungi anda?',s4h:'Kami ingin mendengar daripada anda.'});
 Object.assign(T.en,{haveInvite:'I have an invitation',invitePlaceholder:'Invitation code',inviteContinue:'Continue',inviteNotReady:'Invitation access is coming soon.',deadlineQ:'When do you need our assistance?',deadlineHint:'Tell us your preferred timing or any upcoming deadline.',deadlineLabel:'Preferred timing',deadlineChoose:'Select an option',deadlineUrgent:'Urgent — as soon as possible',deadlineMonths:'Within the next two months',deadlineSpecific:'A specific target date',deadlineNone:'No fixed deadline',deadlineUnsure:'Not sure yet',deadlineDateLabel:'Target date',deadlineError:'Please select your preferred timing and provide a date if applicable.'});
