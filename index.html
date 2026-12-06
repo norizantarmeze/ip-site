@@ -136,9 +136,9 @@ textarea{min-height:110px;resize:vertical}
 /* V3 access selection screen */
 .access-page .say{gap:24px;max-width:800px}
 .access-brand{display:grid;gap:12px;text-align:center}
-.access-brand h2{font-size:clamp(25px,4.5vw,52px);font-weight:400;line-height:1.2;color:#fff}
+.access-brand h2{font-size:clamp(25px,4.5vw,52px);font-weight:700;line-height:1.2;color:#fff}
 .access-brand p{margin:0;color:#fff;font-weight:400;font-size:clamp(13px,1.8vw,18px)}
-.access-brand .by{font-size:15px;letter-spacing:.04em}
+.access-services{margin:0;color:#fff;text-align:center;font-size:clamp(13px,1.8vw,18px);font-weight:400;line-height:1.6}
 .access-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;width:min(100%,580px)}
 .access-option{display:grid;justify-items:center;align-content:center;gap:10px;border:1px solid #fff;border-radius:10px;padding:26px 15px;color:#fff;background:transparent;text-decoration:none;font-weight:400;cursor:pointer;min-height:148px}
 .access-option:hover{background:#ffffff20;color:#fff}
@@ -194,21 +194,20 @@ textarea{min-height:110px;resize:vertical}
   
   <div class="say">
     <div class="access-brand">
-      <p class="by" data-t="exclusive"></p>
       <h2>Norizan Tarmeze &amp; Associates</h2>
       <p data-t="credentials"></p>
-      <p data-t="iptypes"></p>
     </div>
     <div class="access-options">
       <a class="access-option" href="#ask" id="accessLogin">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 3h6a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-6M3 12h12m-5-5 5 5-5 5"/></svg>
-        <strong data-t="loginChoice"></strong><small data-t="loginHint"></small>
+        <strong data-t="loginChoice"></strong>
       </a>
       <button class="access-option" type="button" id="accessEnquiry" aria-controls="invitationNotice" aria-expanded="false">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-8.5 8.5H4l2-4a8.5 8.5 0 1 1 15-4.5Z"/><path d="M9 9h7M9 13h5"/></svg>
-        <strong data-t="nr"></strong><small data-t="inviteHint"></small>
+        <strong data-t="nr"></strong>
       </button>
     </div>
+    <p class="access-services" data-t="iptypes"></p>
     
     <p id="invitationNotice" data-t="invitePending" role="status" hidden></p>
     <a class="access-back" href="#top" data-t="back"></a>
