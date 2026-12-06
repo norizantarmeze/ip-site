@@ -183,6 +183,11 @@ textarea{min-height:110px;resize:vertical}
 .invite-entry button:disabled{opacity:.65;cursor:not-allowed}
 .invite-entry p{margin:0;font-size:13px}
 @media(max-width:500px){#access .access-options{margin-top:12px}.invite-entry{width:min(100%,300px)}}
+
+#gate .invite-entry{width:100%;color:var(--navy);border-top:1px solid var(--line);margin-top:24px;padding-top:20px}
+#gate .invite-entry input{border:1px solid var(--line)}
+#gate .invite-entry button{background:var(--o);color:#fff}
+#gate .invite-entry p{color:var(--mut)}
 </style>
 </head>
 <body>
@@ -225,7 +230,7 @@ textarea{min-height:110px;resize:vertical}
       </button>
     </div>
     <p class="access-services" data-t="iptypes"></p>
-    <div class="invite-entry"><label for="guestCode" data-t="haveInvite"></label><input id="guestCode" data-tp="invitePlaceholder" autocomplete="off" maxlength="80" disabled><button type="button" disabled data-t="inviteContinue"></button><p data-t="inviteNotReady"></p></div>
+    
     
     <a class="access-back" href="#top" data-t="back"></a>
   </div>
@@ -247,6 +252,7 @@ textarea{min-height:110px;resize:vertical}
             <label style="margin-top:12px"><span data-t="gem"></span><input id="gem" type="email" autocomplete="email" maxlength="200"></label>
             <p class="err" id="gerr" role="alert"></p>
             <button class="btn o wide" type="submit" id="genter" data-t="genter" disabled></button></form>
+          <div class="invite-entry"><label for="guestCode" data-t="haveInvite"></label><input id="guestCode" data-tp="invitePlaceholder" autocomplete="off" maxlength="80" disabled><button type="button" disabled data-t="inviteContinue"></button><p data-t="inviteNotReady"></p></div>
         </div>
         <div class="gcard alt">
           <h3 data-t="nr"></h3><p class="hint" data-t="nrh"></p>
