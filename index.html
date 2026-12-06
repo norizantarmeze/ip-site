@@ -240,8 +240,7 @@ textarea{min-height:110px;resize:vertical}
 @media(max-width:600px){#qs .opts{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}#qs .opt,#qs .deadline-choice{min-height:108px;padding:12px;font-size:14px}}
 @media(prefers-reduced-motion:reduce){#qs .step.on{animation:none}#qs .opt,#qs .deadline-choice{transition:none}}
 .consultant-header{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:20px;padding-bottom:14px;border-bottom:1px solid var(--line)}
-.consultant-header .wm i{height:30px;background:var(--o)}
-.consultant-header .wm small{display:block}
+.consultant-header .wm small{display:block;font-size:14px}
 .consultant-header .wm b{font-size:clamp(16px,2.2vw,23px);line-height:1.15}
 .consultant-grid{display:grid;grid-template-columns:minmax(0,.82fr) minmax(0,1.2fr);gap:clamp(20px,4vw,42px);align-items:start}
 .consultant-sidebar{display:grid;gap:12px;min-width:0}
@@ -375,7 +374,7 @@ textarea{min-height:110px;resize:vertical}
 </section>
 <section id="consultant" class="gate" hidden>
   <header class="consultant-header">
-    <span class="wm"><i aria-hidden="true"></i><span><b>Norizan Tarmeze &amp; Associates</b><small data-t="credentials"></small></span></span>
+    <span class="wm"><span><b>Norizan Tarmeze &amp; Associates</b><small data-t="credentials"></small></span></span>
     <button type="button" class="btn ghost" id="consultantBack" data-t="back"></button>
   </header>
   <div class="consultant-grid">
