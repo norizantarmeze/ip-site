@@ -237,19 +237,28 @@ textarea{min-height:110px;resize:vertical}
 @keyframes talkFade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
 @media(max-width:600px){#qs .opts{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}#qs .opt,#qs .deadline-choice{min-height:108px;padding:12px;font-size:14px}}
 @media(prefers-reduced-motion:reduce){#qs .step.on{animation:none}#qs .opt,#qs .deadline-choice{transition:none}}
-.consultant-grid{display:grid;grid-template-columns:minmax(180px,.8fr) minmax(0,1.25fr);gap:clamp(20px,5vw,58px);align-items:start}
-.consultant-grid p{margin:0 0 1em}
-.consultant-grid img{width:100%;height:auto;border-radius:14px;-webkit-touch-callout:none;user-select:none}
-.consultant-sidebar{display:grid;gap:14px;min-width:0}
-.consultant-credentials{display:grid;gap:12px}
-.consultant-credentials section{padding:14px 16px;border:1px solid var(--line);border-radius:12px;background:#fff}
-.consultant-credentials h3{margin:0 0 8px;font-size:16px;color:var(--od)}
-.consultant-credentials ul{padding-inline-start:18px;margin:0;line-height:1.45}
-.consultant-credentials li+li{margin-top:5px}
-.consultant-approach{margin:18px 0;padding:16px 18px;border-radius:12px;border-inline-start:4px solid var(--o);background:#fff0e4;color:var(--navy)}
-.consultant-approach strong{color:#a64000}
-
-@media(max-width:650px){.consultant-grid{grid-template-columns:1fr}.consultant-grid img{max-width:380px}}
+.consultant-header{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:20px;padding-bottom:14px;border-bottom:1px solid var(--line)}
+.consultant-header .wm i{height:30px;background:var(--o)}
+.consultant-header .wm b{font:700 clamp(16px,2.2vw,23px)/1.15 Georgia,serif}
+.consultant-grid{display:grid;grid-template-columns:minmax(0,.82fr) minmax(0,1.2fr);gap:clamp(20px,4vw,42px);align-items:start}
+.consultant-sidebar{display:grid;gap:12px;min-width:0}
+.consultant-portrait-frame{position:relative;aspect-ratio:530/967;overflow:hidden;border-radius:14px;background:#f5efe8}
+.consultant-portrait-frame img{position:absolute;top:0;left:0;width:226.2264%;max-width:none;height:auto;transform:translateY(-9.6037%);user-select:none;-webkit-touch-callout:none}
+.consultant-credentials section{padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:#fff}
+.consultant-credentials h3{margin:0 0 7px;font-size:15px;color:var(--od)}
+.consultant-credentials ul{padding-inline-start:17px;margin:0;line-height:1.4;font-size:14px}
+.consultant-credentials li+li{margin-top:4px}
+.consultant-kicker{margin:0 0 10px;color:var(--od);font-weight:700;font-size:13px;text-transform:uppercase}
+#consultantCopy h2{font-family:Georgia,serif;margin:0 0 4px}
+.consultant-role{margin:0 0 10px;color:var(--od);font-weight:700}
+.consultant-intro{margin:0 0 15px;line-height:1.5}
+.consultant-services{list-style:none;padding:0;margin:8px 0 0}
+.consultant-services li{border-bottom:1px solid var(--line);padding:9px 0;line-height:1.4}
+.consultant-services strong{display:block;margin-bottom:2px}
+.consultant-services span{color:var(--mut);font-size:14px}
+.consultant-bottom{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-top:18px}
+.consultant-motto{padding:12px 15px;border-radius:10px;border-inline-start:4px solid var(--o);background:#fff0e4;color:var(--navy)}
+@media(max-width:640px){.consultant-grid{grid-template-columns:1fr}.consultant-sidebar{max-width:340px}.consultant-portrait-frame{aspect-ratio:530/680}}
 .consultant-mini{display:flex;align-items:center;gap:18px;margin-bottom:20px}.consultant-mini img{border-radius:12px;object-fit:cover}
 #clinicMessages{max-height:320px;overflow:auto;margin-bottom:15px}#clinicMessages p{padding:10px 12px;background:#fff5ec;border-radius:8px;overflow-wrap:anywhere}
 .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
@@ -357,39 +366,67 @@ textarea{min-height:110px;resize:vertical}
   <p id="chatFeedback" role="status"></p>
 </section>
 <section id="consultant" class="gate" hidden>
-  <p><button type="button" class="btn ghost" id="consultantBack" data-t="back"></button></p>
+  <header class="consultant-header">
+    <span class="wm"><i aria-hidden="true"></i><b>Norizan Tarmeze &amp; Associates</b></span>
+    <button type="button" class="btn ghost" id="consultantBack" data-t="back"></button>
+  </header>
   <div class="consultant-grid">
     <aside class="consultant-sidebar">
-      <img id="consultantPortrait" width="1254" height="1254" alt="Mohd Faizul Mohd Yin" loading="lazy" decoding="async" draggable="false">
+      <div class="consultant-portrait-frame">
+        <img id="consultantPortrait" width="1199" height="1312" alt="Mohd Faizul Mohd Yin" loading="lazy" decoding="async" draggable="false">
+      </div>
       <div class="consultant-credentials" id="consultantCredentials"></div>
     </aside>
     <article id="consultantCopy"></article>
   </div>
-  <div class="nav">
-    <button class="btn ghost" id="consultantChat" type="button" data-t="clinicChat"></button>
-    <button class="btn" id="consultantMeet" type="button" data-t="clinicMeet"></button>
+  <div class="consultant-bottom">
+    <strong class="consultant-motto">Culturing Innovation</strong>
+    <div class="nav">
+      <button class="btn" id="consultantChat" type="button" data-t="clinicChat"></button>
+      <button class="btn ghost" id="consultantMeet" type="button" data-t="clinicMeet"></button>
+    </div>
   </div>
 </section>
 <template id="consultant-credentials-en">
-  <section><h3>Areas of expertise</h3><ul>
-    <li>Patent Analytics</li><li>Patent drafting</li><li>Patent review</li><li>IP filing strategy</li><li>IP cost planning</li>
-  </ul></section>
   <section><h3>Qualifications</h3><ul>
-    <li><strong>MEng (Hons)</strong> in Mechanical Engineering, University of Bath</li>
-    <li><strong>Dip.</strong> in Aerospace Engineering, UiTM</li>
+    <li><strong>MEng (Hons)</strong>, Mechanical Engineering, University of Bath</li>
+    <li><strong>Dip.</strong>, Aerospace Engineering, UiTM</li>
   </ul></section>
 </template>
 <template id="consultant-credentials-bm">
-  <section><h3>Bidang kepakaran</h3><ul>
-    <li>Analitik paten</li><li>Penyediaan spesifikasi paten</li><li>Semakan paten</li><li>Strategi pemfailan harta intelek</li><li>Perancangan kos harta intelek</li>
-  </ul></section>
   <section><h3>Kelayakan</h3><ul>
-    <li><strong>MEng (Kepujian)</strong> dalam Kejuruteraan Mekanikal, University of Bath</li>
-    <li><strong>Dip.</strong> dalam Kejuruteraan Aeroangkasa, UiTM</li>
+    <li><strong>MEng (Kepujian)</strong>, Kejuruteraan Mekanikal, University of Bath</li>
+    <li><strong>Dip.</strong>, Kejuruteraan Aeroangkasa, UiTM</li>
   </ul></section>
 </template>
-<template id="consultant-en"><h2>Mohd Faizul Mohd Yin</h2><p><strong>IP Consultant | Registered Patent Agent</strong></p><p><strong>More than 20 years of experience in intellectual property.</strong></p><p>For more than 20 years, Faizul has been doing the work he enjoys most: finding out what makes an invention unique, and putting it into words that protect it. Close study of patent documents, careful writing and professional patent drawings are at the heart of his practice.</p><p>He spent 19 years with one of the oldest law firms in Malaysia, where he rose to head the team handling patent analytics and patent drafting, working on inventions in products, processes and systems across engineering and technology. He later served as a director of an IP firm before joining NTA.</p><p>His searches go beyond a list of documents. Whether it is a patentability, freedom-to-operate (FTO), validity or infringement search, he reads the prior art closely and explains in plain language what it means for the next step: to file, refine or rework the invention.</p><p>Turning an invention into a well-crafted patent application takes knowledge and skill that come only from years of hands-on practice. In drafting patent specifications, he works closely with inventors to understand the invention, then writes the claims and description needed to secure the best available protection. Using structured problem-solving methods, he often helps inventors see more in their work than they first described. He also advises on prosecution, including responses to complex objections in Malaysia and abroad, and provides technical opinions and analysis to assist lawyers in patent litigation.</p><p>At NTA, he advises inventors, enterprises, universities and government agencies on many aspects of IP, not only patents but also trade marks and industrial designs. He is approachable and patient with those new to IP, taking time to explain each step, answer questions and help teams build their own understanding of IP along the way.</p><p>Faizul earned a professional certificate in patent drafting through the SEAD course conducted by FICPI and the European Patent Office (EPO) in 2008, and in 2016 he was selected by MyIPO and the Japan Patent Office (JPO) for the Patent Experts programme in Tokyo. In April 2024, he was selected by WIPO to give feedback on improving its international patent search platform.</p><p>In 2026 he attended WIPO’s course on patent analytics to keep up with current methods and practice.</p><p class="consultant-approach">His approach can be summed up in one idea. <strong>Culturing Innovation</strong> – helping clients build a habit of identifying, protecting and growing their inventions into valuable IP assets. If you have an idea, come and see Faizul – he will surely be happy to walk you through it.</p></template>
-<template id="consultant-bm"><h2>Mohd Faizul Mohd Yin</h2><p><strong>Perunding Harta Intelek | Ejen Paten Berdaftar</strong></p><p><strong>Lebih daripada 20 tahun pengalaman dalam bidang harta intelek.</strong></p><p>Selama lebih 20 tahun, beliau melakukan kerjaya yang paling diminatinya, iaitu mengenal pasti apa yang menarik tentang sesuatu reka cipta dan menzahirkannya dalam bentuk penulisan yang melindunginya. Menelaah dokumen paten, seni penulisan yang teliti dan penghasilan lukisan paten secara profesional adalah teras amalannya.</p><p>Beliau berpengalaman selama 19 tahun di salah sebuah firma guaman tertua di Malaysia, dan kemudiannya dilantik mengetuai pasukan yang mengendalikan analitik paten dan penyediaan spesifikasi paten, melibatkan ciptaan berupa produk, proses dan sistem dalam pelbagai bidang kejuruteraan dan teknologi. Selepas itu, beliau berkhidmat sebagai pengarah di sebuah firma harta intelek sebelum menyertai NTA.</p><p>Carian yang dijalankannya bukan sekadar senarai dokumen. Sama ada carian kebolehpatenan, kebebasan beroperasi (FTO), kesahan atau pelanggaran, beliau meneliti dokumen terdahulu (prior art) secara terperinci dan menerangkan dalam bahasa yang mudah apa maksudnya bagi langkah seterusnya: sama ada untuk memfailkan, memperhalusi ciptaan atau mengubah semula reka cipta.</p><p>Mengubah sesuatu reka cipta menjadi permohonan paten yang dirangka dengan baik memerlukan gabungan ilmu dan kemahiran yang hanya diperoleh melalui pengalaman praktikal bertahun-tahun. Dalam penyediaan spesifikasi paten, beliau bekerjasama rapat dengan pencipta untuk memahami ciptaan, kemudian menyediakan tuntutan dan huraian yang diperlukan bagi mendapatkan perlindungan terbaik yang mungkin. Dengan kaedah penyelesaian masalah yang berstruktur, beliau sering membantu pencipta melihat lebih banyak nilai dalam hasil kerja mereka berbanding apa yang diterangkan pada awalnya. Beliau juga memberi nasihat mengenai strategi semasa proses permohonan paten, termasuk jawapan kepada bantahan yang kompleks di Malaysia dan di luar negara, serta memberikan pendapat dan analisis teknikal bagi membantu para peguam dalam litigasi paten.</p><p>Di NTA, beliau menasihati pencipta, perusahaan, universiti dan agensi kerajaan dalam pelbagai aspek harta intelek, dan tidak terhad kepada paten sahaja, malah termasuk cap dagangan dan reka bentuk perindustrian. Beliau mudah didekati dan sabar dengan mereka yang baharu dalam bidang harta intelek, sentiasa meluangkan masa untuk menerangkan setiap langkah, menjawab soalan dan membantu pasukan membina kefahaman mereka sendiri tentang harta intelek.</p><p>Faizul memperoleh sijil profesional dalam penyediaan spesifikasi paten melalui kursus SEAD anjuran FICPI dan Pejabat Paten Eropah (EPO) pada tahun 2008, dan pada tahun 2016 beliau dipilih oleh MyIPO dan Pejabat Paten Jepun (JPO) untuk menyertai program Patent Experts di Tokyo. Pada April 2024, beliau dipilih oleh WIPO untuk memberikan maklum balas bagi menambah baik platform carian paten antarabangsa.</p><p>Pada tahun 2026, beliau menghadiri kursus WIPO mengenai analitik paten bagi mengikuti perkembangan kaedah dan amalan terkini.</p><p class="consultant-approach">Pendekatan beliau boleh dirumuskan dalam satu idea. <strong>Culturing Innovation</strong> – membantu klien membina budaya mengenal pasti, melindungi dan mengembangkan ciptaan mereka menjadi aset harta intelek yang bernilai. Jika anda mempunyai idea, datanglah berjumpa Faizul – beliau pasti berbesar hati untuk membimbing anda.</p><p>E-mel faizul@norizantarmeze.com · ipteam@norizantarmeze.com H/P 016-337 3646 Laman Web ip.norizantarmeze.com</p><p>5A, Jalan Padi Emas 6/2, Bandar Baru Uda, 81200 Johor Bahru, Johor Darul Ta’zim Tel 07-237 8878 | 07-244 0598 Fax 07-234 8878 H/P 019-730 8891 E-mail ipteam@norizantarmeze.com Web ip.norizantarmeze.com</p></template>
+<template id="consultant-en">
+  <p class="consultant-kicker">Know your IP consultant</p>
+  <h2>Mohd Faizul Mohd Yin</h2>
+  <p class="consultant-role">IP Consultant · Registered Patent Agent</p>
+  <p class="consultant-intro">Over 21 years of experience helping inventors and organisations identify, protect and develop their innovations.</p>
+  <h3>How I can assist you</h3>
+  <ul class="consultant-services">
+    <li><strong>Patent Analytics</strong><span>Understand existing technologies and identify opportunities for protection.</span></li>
+    <li><strong>Patent Drafting</strong><span>Translate technical ideas into clear patent specifications.</span></li>
+    <li><strong>Patent Review</strong><span>Review patent documents, claims and technical findings to decide what to do next.</span></li>
+    <li><strong>IP Filing Strategy</strong><span>Plan intellectual property protection in Malaysia and internationally.</span></li>
+    <li><strong>IP Cost Planning</strong><span>Budget for searches, drafting, filings and renewals.</span></li>
+  </ul>
+</template>
+<template id="consultant-bm">
+  <p class="consultant-kicker">Kenali perunding harta intelek anda</p>
+  <h2>Mohd Faizul Mohd Yin</h2>
+  <p class="consultant-role">Perunding Harta Intelek · Ejen Paten Berdaftar</p>
+  <p class="consultant-intro">Lebih 21 tahun pengalaman membantu pencipta dan organisasi mengenal pasti, melindungi dan mengembangkan inovasi mereka.</p>
+  <h3>Bagaimana saya boleh membantu anda</h3>
+  <ul class="consultant-services">
+    <li><strong>Analitik Paten</strong><span>Memahami teknologi sedia ada dan mengenal pasti peluang untuk perlindungan.</span></li>
+    <li><strong>Penyediaan Spesifikasi Paten</strong><span>Menterjemahkan idea teknikal kepada spesifikasi paten yang jelas.</span></li>
+    <li><strong>Semakan Paten</strong><span>Menyemak dokumen paten, tuntutan dan dapatan teknikal untuk menentukan langkah seterusnya.</span></li>
+    <li><strong>Strategi Pemfailan Harta Intelek</strong><span>Merancang perlindungan harta intelek di Malaysia dan di peringkat antarabangsa.</span></li>
+    <li><strong>Perancangan Kos Harta Intelek</strong><span>Menyediakan bajet untuk carian, penyediaan spesifikasi, pemfailan dan pembaharuan.</span></li>
+  </ul>
+</template>
 
     <div class="gate" id="gate">
       <p style="margin:0 0 20px"><a href="#access" id="loginBack" data-t="back"></a></p>
@@ -825,7 +862,7 @@ function drawConsultant(){
  if(!session)return;
  $('consultantCopy').replaceChildren($('consultant-'+L).content.cloneNode(true));
  $('consultantCredentials').replaceChildren($('consultant-credentials-'+L).content.cloneNode(true));
- if(!$('consultantPortrait').hasAttribute('src'))$('consultantPortrait').src='./assets/consultant.webp';
+ if(!$('consultantPortrait').hasAttribute('src'))$('consultantPortrait').src='./assets/consultant-profile-reference.png';
 }
 $('clinicBack').addEventListener('click',()=>go('dashboard'));
 $('consultantBack').addEventListener('click',()=>go('clinic'));
