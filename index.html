@@ -309,7 +309,7 @@ textarea{min-height:110px;resize:vertical}
 <p class="hint" id="invHint"></p>
 <form id="invAuth">
 <label><span data-t="invCode"></span><input id="invCode" required maxlength="26" autocomplete="off" spellcheck="false" style="text-transform:uppercase"></label>
-<label id="invEmailField" style="margin-top:14px"><span data-t="invEmailLabel"></span><input id="invEmail" required type="email" maxlength="200" autocomplete="email"></label>
+<label id="invEmailField" style="margin-top:14px" hidden><span data-t="invEmailLabel"></span><input id="invEmail" disabled type="email" maxlength="200" autocomplete="email"></label>
 <div id="invOtpPanel" hidden><label style="margin-top:14px"><span data-t="invOtp"></span><span class="hint" style="font-weight:400;margin:0" id="invOtpHelp" data-t="invOtpHelp"></span><input id="invOtp" aria-describedby="invOtpHelp" inputmode="numeric" maxlength="6" autocomplete="one-time-code" pattern="[0-9]{6}" disabled></label>
 <p><button class="btn ghost" type="button" id="invResend" data-t="invResend"></button> <button class="btn ghost" type="button" id="invReset" data-t="invReset"></button></p></div>
 <button type="submit" class="btn wide" id="invVerify"></button>
@@ -1009,18 +1009,25 @@ Object.assign(T.bm,{invTitle:'Log masuk pelawat jemputan',invCode:'Kod jemputan'
 let invChallenge='', invBusy=false, invResendAt=0;
 const invTr=(a,b)=>L==='en'?a:b;
 const isCodeOnlyInvite=code=>/^G-/i.test(code.trim());
+const isEmailInvite=code=>/^[A-F0-9]{24}$/i.test(code.trim());
 function invUI(){
- const codeOnly=isCodeOnlyInvite($('invCode').value);
- $('invHint').textContent=invTr('Enter your invitation code. If asked, enter the email address NTA invited.','Masukkan kod jemputan. Jika diminta, masukkan alamat e-mel yang dijemput oleh NTA.');
- $('invEmailField').hidden=codeOnly;
- $('invEmail').required=!codeOnly;
- $('invEmail').disabled=codeOnly;
+ const code=$('invCode').value;
+ const emailRequired=isEmailInvite(code);
+ $('invHint').textContent=emailRequired
+   ? invTr('Enter the email address NTA invited.','Masukkan alamat e-mel yang dijemput oleh NTA.')
+   : invTr('Enter your invitation code.','Masukkan kod jemputan anda.');
+ $('invEmailField').hidden=!emailRequired;
+ $('invEmail').required=emailRequired;
+ $('invEmail').disabled=!emailRequired;
  $('invOtpPanel').hidden=!invChallenge;
  $('invOtp').disabled=!invChallenge||invBusy;
  $('invCode').readOnly=$('invEmail').readOnly=!!invChallenge||invBusy;
  $('invVerify').disabled=$('invReset').disabled=$('invBack').disabled=invBusy;
  $('invResend').disabled=invBusy||Date.now()<invResendAt;
- $('invVerify').textContent=invBusy?T[L].checking:invChallenge?invTr('Verify code','Sahkan kod'):codeOnly?invTr('Enter guest area','Masuk ke ruang pelawat'):invTr('Send verification code','Hantar kod pengesahan');
+ $('invVerify').textContent=invBusy?T[L].checking
+   :invChallenge?invTr('Verify code','Sahkan kod')
+   :emailRequired?invTr('Send verification code','Hantar kod pengesahan')
+   :invTr('Enter guest area','Masuk ke ruang pelawat');
 }
 function invClear(){
  invChallenge=''; invResendAt=0;
@@ -1030,8 +1037,11 @@ async function invAuthenticate(resend=false){
  if(invBusy||(resend&&Date.now()<invResendAt))return;
  const code=$('invCode').value.trim().toUpperCase(), email=$('invEmail').value.trim().toLowerCase();
  const otp=$('invOtp').value.trim(), verify=!!invChallenge&&!resend, codeOnly=isCodeOnlyInvite(code);
- if(codeOnly?!/^G-[A-F0-9]{24}$/.test(code):!(/^[A-F0-9]{24}$/.test(code)&&EMAIL_RE.test(email))||(verify&&!/^\d{6}$/.test(otp))){
-  $('invError').textContent=invTr('Check your code and email address.','Semak kod dan alamat e-mel anda.');return;
+ if(!isEmailInvite(code)&&!/^G-[A-F0-9]{24}$/.test(code)){
+  $('invError').textContent=invTr('Check your invitation code.','Semak kod jemputan anda.');return;
+ }
+ if(!codeOnly&&(!EMAIL_RE.test(email)||(verify&&!/^\d{6}$/.test(otp)))){
+  $('invError').textContent=invTr('Check your email address and verification details.','Semak alamat e-mel dan butiran pengesahan anda.');return;
  }
  invBusy=true; $('invError').textContent=''; invUI();
  try {
