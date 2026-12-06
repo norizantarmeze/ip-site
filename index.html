@@ -388,13 +388,13 @@ textarea{min-height:110px;resize:vertical}
 </section>
 <template id="consultant-credentials-en">
   <section><h3>Qualifications</h3><ul>
-    <li><strong>MEng (Hons)</strong>, Mechanical Engineering, University of Bath, Bath, United Kingdom</li>
+    <li><strong>MEng (Hons)</strong>, Mechanical Engineering, University of Bath, United Kingdom</li>
     <li><strong>Dip.</strong>, Aerospace Engineering, UiTM</li>
   </ul></section>
 </template>
 <template id="consultant-credentials-bm">
   <section><h3>Kelayakan</h3><ul>
-    <li><strong>MEng (Kepujian)</strong>, Kejuruteraan Mekanikal, University of Bath, Bath, United Kingdom</li>
+    <li><strong>MEng (Kepujian)</strong>, Kejuruteraan Mekanikal, University of Bath, United Kingdom</li>
     <li><strong>Dip.</strong>, Kejuruteraan Aeroangkasa, UiTM</li>
   </ul></section>
 </template>
@@ -732,7 +732,7 @@ const go = v => {
  if(v!=='clinicConversation')clearTimeout(chatTimer);
  if(v!=='dashboard')clearDashboardPosters();
  view=v; draw(); showScreen('ask');
- if(v==='dashboard'&&session&&!demoSession)loadDashboardPosters();
+ if(v==='dashboard'&&session)loadDashboardPosters();
 };
 let chatTimer;
 document.querySelector('#top .go').addEventListener('click', e => { e.preventDefault(); showScreen('access'); });
