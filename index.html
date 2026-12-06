@@ -430,7 +430,7 @@ function renderDeadlineCards(){
  const select=$('deadline');select.parentElement.hidden=true;
  const keys=['zap','calendar','calendar','clock','help'];
  $('deadlineCards').replaceChildren(...Array.from(select.options).slice(1).map((opt,i)=>{
- const b=document.createElement('button');b.type='button';b.className='deadline-choice'+(select.value===opt.value?' on':'');b.setAttribute('aria-pressed',String(select.value===opt.value));b.innerHTML='<em>'+svg(keys[i])+'</em><span>'+esc(T[L][opt.dataset.t])+'</span>';b.addEventListener('click',()=>{select.value=opt.value;select.dispatchEvent(new Event('change'));renderDeadlineCards();});return b;
+ const b=document.createElement('button');b.type='button';b.className='deadline-choice'+(select.value===opt.value?' on':'');b.setAttribute('aria-pressed',String(select.value===opt.value));b.innerHTML='<em>'+svg(keys[i])+'</em><span>'+esc(T[L][opt.dataset.t])+'</span>';b.addEventListener('click',()=>{select.value=opt.value;select.dispatchEvent(new Event('change'));renderDeadlineCards();if(opt.value==='Specific target date'){$('deadlineDate').focus();return;}setTimeout(()=>{if(view==='qs'&&step===3&&select.value===opt.value){step=4;draw();}},220);});return b;
  }));
 }
 function text() {
