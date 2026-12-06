@@ -530,7 +530,7 @@ const STAGE = [['It is still an idea','Masih di peringkat idea'],['I am developi
 let enquiryRequestId='', enquiryBusy=false, enquiryReference='', enquiryAcknowledged=false;
 let L = 'en', step = 0, pick = [null, null, null], view = 'gate', CID = '';
 /* Client Desk lookup (separate public Apps Script). Leave blank to fall back to email. */
-const CLIENT_DESK_URL = window.NTA_PILOT_BACKEND_URL || '';
+const CLIENT_DESK_URL = window.NTA_CLIENT_DESK_BACKEND_URL || '';
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const svg = k => '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' + ICON[k] + '</svg>';
