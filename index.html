@@ -188,6 +188,36 @@ textarea{min-height:110px;resize:vertical}
 #gate .invite-entry input{border:1px solid var(--line)}
 #gate .invite-entry button{background:var(--o);color:#fff}
 #gate .invite-entry p{color:var(--mut)}
+/* Let's Talk: public enquiry only */
+#ask.enquiry-mode{background:linear-gradient(145deg,#fff2e5 0%,#fffaf5 45%,#fff 100%)}
+#qs{max-width:860px;margin:auto}
+#qs .qhead{align-items:center}
+#qs .qhead h2{font-size:21px;color:#A64000;font-weight:600}
+#qs .qhead p{font-size:14px;margin-top:3px}
+#qs .lang{background:#fff1e5;padding:3px}
+#qs .lang button{color:#A64000;padding:5px 10px}
+#qs .lang button.on{background:#EE6A12;color:white}
+#qs .bar{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;height:5px;background:none;overflow:visible}
+#qs .bar i{display:none}
+#qs .bar span{background:#EADFD5;border-radius:10px}
+#qs .bar span.done{background:#EE6A12}
+#qs .step{border:0;background:transparent;padding:clamp(12px,2vw,20px) 0}
+#qs .step.on{animation:talkFade .35s ease both}
+#qs .step h3{font-size:clamp(28px,4vw,44px);font-weight:500;color:#A64000;line-height:1.22;margin-bottom:12px}
+#qs .step .hint{font-size:17px;margin-bottom:26px}
+#qs .opt,#qs .deadline-choice{display:flex;align-items:flex-start;flex-direction:column;gap:12px;min-height:120px;background:white;border:1px solid #E9DDD3;border-radius:14px;padding:18px;text-align:left;color:var(--navy);font-weight:500;cursor:pointer;transition:background .18s,border-color .18s,transform .18s}
+#qs .opt:hover,#qs .deadline-choice:hover{border-color:#EE6A12;transform:translateY(-2px)}
+#qs .opt.on,#qs .deadline-choice.on{border:2px solid #EE6A12;background:#FFF3E8}
+#qs .opt em,#qs .deadline-choice em{background:transparent;color:#C9560A;width:34px;height:34px;display:grid;place-items:center;font-style:normal}
+#qs .opt em svg,#qs .deadline-choice em svg{width:30px;height:30px}
+#qs .sum{background:#fff;border:1px solid #E9DDD3}
+#qs .sum b{color:#A64000}
+#qs .nav{margin-top:28px}
+#qs .btn{border-radius:9px}
+#qs .talk-footer{margin-top:42px;border-top:1px solid #E9DDD3;padding-top:14px;color:var(--mut);font-size:13px;text-align:center}
+@keyframes talkFade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:600px){#qs .opts{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}#qs .opt,#qs .deadline-choice{min-height:108px;padding:12px;font-size:14px}#qs .qhead{gap:8px}}
+@media(prefers-reduced-motion:reduce){#qs .step.on{animation:none}#qs .opt,#qs .deadline-choice{transition:none}}
 </style>
 </head>
 <body>
@@ -294,8 +324,8 @@ textarea{min-height:110px;resize:vertical}
       <h3 id="dok"></h3><p class="hint" id="dokh"></p><p class="small" id="mref"></p>
       <button class="btn ghost" id="dback" data-t="dback"></button></div></div>
     <div id="qs" hidden>
-    <div class="qhead"><div><h2 data-t="qtitle"></h2><p data-t="qsub"></p></div><span class="small" id="cnt"></span></div>
-    <div class="bar"><i id="prog"></i></div>
+    <div class="qhead"><div><h2 data-t="qtitle"></h2><p data-t="qsub"></p></div><div style="display:grid;gap:8px;justify-items:end"><div class="lang" role="group" aria-label="Language"><button data-l="en" class="on">EN</button><button data-l="bm">BM</button></div><span class="small" id="cnt"></span></div></div>
+    <div class="bar" aria-hidden="true"><i id="prog"></i><span></span><span></span><span></span><span></span><span></span></div>
 
     <div class="step on" data-s="0"><h3 data-t="s1"></h3><p class="hint" data-t="s1h"></p><div class="opts" id="o0"></div></div>
     <div class="step" data-s="1"><h3 data-t="s2"></h3><p class="hint" data-t="s2h"></p><div class="opts" id="o1"></div></div>
@@ -311,13 +341,14 @@ textarea{min-height:110px;resize:vertical}
         <div class="nav"><button type="button" class="btn ghost" data-back data-t="back"></button><button class="btn o" type="submit" data-t="next"></button></div>
       </form>
     </div>
-    <div class="step" data-s="4"><h3 data-t="deadlineQ"></h3><p class="hint" data-t="deadlineHint"></p><label><span data-t="deadlineLabel"></span><select id="deadline"><option value="" data-t="deadlineChoose"></option><option value="Urgent" data-t="deadlineUrgent"></option><option value="Within the next two months" data-t="deadlineMonths"></option><option value="Specific target date" data-t="deadlineSpecific"></option><option value="No fixed deadline" data-t="deadlineNone"></option><option value="Not sure" data-t="deadlineUnsure"></option></select></label><label id="deadlineDateWrap" style="margin-top:14px" hidden><span data-t="deadlineDateLabel"></span><input type="date" id="deadlineDate"></label><p class="err" id="deadlineErr" role="alert"></p><div class="nav"><button type="button" class="btn ghost" data-back data-t="back"></button><button type="button" class="btn o" id="finalEnquiry" data-t="send"></button></div></div>
+    <div class="step" data-s="4"><h3 data-t="deadlineQ"></h3><p class="hint" data-t="deadlineHint"></p><label><span data-t="deadlineLabel"></span><select id="deadline"><option value="" data-t="deadlineChoose"></option><option value="Urgent" data-t="deadlineUrgent"></option><option value="Within the next two months" data-t="deadlineMonths"></option><option value="Specific target date" data-t="deadlineSpecific"></option><option value="No fixed deadline" data-t="deadlineNone"></option><option value="Not sure" data-t="deadlineUnsure"></option></select></label><div id="deadlineCards" class="opts" style="margin-top:8px"></div><label id="deadlineDateWrap" style="margin-top:14px" hidden><span data-t="deadlineDateLabel"></span><input type="date" id="deadlineDate"></label><p class="err" id="deadlineErr" role="alert"></p><div class="nav"><button type="button" class="btn ghost" data-back data-t="back"></button><button type="button" class="btn o" id="finalEnquiry" data-t="send"></button></div></div>
     <div class="step" data-s="5"><div class="done">
       <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="m7 12.5 3.2 3.2L17 9"/></svg>
       <h3 data-t="thanks"></h3><p class="hint" data-t="thanksh"></p>
       <button class="btn ghost" id="again" data-t="again"></button></div></div>
 
     <div class="nav" id="nav"><button class="btn ghost" data-back data-t="back"></button><button class="btn" id="next" data-t="next" disabled></button></div>
+    <p class="talk-footer">Norizan Tarmeze &amp; Associates · ip.norizantarmeze.com</p>
     </div>
   </div>
 </section>
@@ -358,6 +389,13 @@ const T = {
   you:'Anda',want:'Soalan',stage:'Peringkat',practice:['Peguam Bela & Peguam Cara','Ejen Harta Intelek','Peguam Syarie'],office:'Pejabat',reach:'Hubungi kami',tel:'Tel',fax:'Faks'}
 };
 const ICON = {
+ shield:'<path d="M12 3 3 7v5c0 5 4 8 9 10 5-2 9-5 9-10V7Z"/><path d="m8 12 3 3 5-6"/>',
+ search:'<circle cx="10" cy="10" r="6"/><path d="m15 15 5 5"/>',
+ chat:'<path d="M20 11a8 8 0 0 1-8 8H4l2-4a8 8 0 1 1 14-4Z"/>',
+ calendar:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 10h18"/>',
+ clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l4 2"/>',
+ zap:'<path d="m13 2-9 12h7l-1 8 10-12h-7Z"/>',
+ help:'<circle cx="12" cy="12" r="9"/><path d="M9 9a3 3 0 1 1 4 3c-1 1-1 2-1 2m0 3h.01"/>',
  bulb:'<path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.5c.8.8 1 1.5 1 2.5h6c0-1 .2-1.7 1-2.5A6 6 0 0 0 12 3Z"/>',
  tool:'<path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18v3h3l6.3-6.3a4 4 0 0 0 5.4-5.4l-2.6 2.6-2.4-.6-.6-2.4Z"/>',
  shape:'<path d="M12 3 3 8l9 5 9-5-9-5Z"/><path d="m3 13 9 5 9-5"/>',
@@ -388,6 +426,13 @@ const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>'
 const svg = k => '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' + ICON[k] + '</svg>';
 const tx = (pair) => L === 'en' ? pair[0] : pair[1];
 
+function renderDeadlineCards(){
+ const select=$('deadline');select.parentElement.hidden=true;
+ const keys=['zap','calendar','calendar','clock','help'];
+ $('deadlineCards').replaceChildren(...Array.from(select.options).slice(1).map((opt,i)=>{
+ const b=document.createElement('button');b.type='button';b.className='deadline-choice'+(select.value===opt.value?' on':'');b.setAttribute('aria-pressed',String(select.value===opt.value));b.innerHTML='<em>'+svg(keys[i])+'</em><span>'+esc(T[L][opt.dataset.t])+'</span>';b.addEventListener('click',()=>{select.value=opt.value;select.dispatchEvent(new Event('change'));renderDeadlineCards();});return b;
+ }));
+}
 function text() {
   document.documentElement.lang = L === 'en' ? 'en' : 'ms';
   document.querySelectorAll('[data-t]').forEach(el => {
@@ -408,9 +453,12 @@ function opts(id, list, label, sel, icon) {
     (icon ? '<em>' + svg(icon(o)) + '</em>' : '<em>' + (i + 1) + '</em>') + '<span>' + esc(label(o)) + '</span></button>').join('');
 }
 function draw() {
+  if ($('deadlineCards')) renderDeadlineCards();
   opts('o0', CAT, o => o[L], pick[0], o => o.ic);
-  opts('o1', pick[0] == null ? [] : CAT[pick[0]].q, tx, pick[1]);
-  opts('o2', STAGE, tx, pick[2]);
+  opts('o1', pick[0] == null ? [] : CAT[pick[0]].q, tx, pick[1],o=>['shield','search','chat','calendar','help'][CAT[pick[0]].q.indexOf(o)%5]);
+  opts('o2', STAGE, tx, pick[2],o=>['bulb','tool','shape','up'][STAGE.indexOf(o)]);
+  $('ask').classList.toggle('enquiry-mode',view==='qs');
+  document.querySelectorAll('#qs .bar span').forEach((el,i)=>el.classList.toggle('done',i<=step));
   ['gate', 'meet', 'mdone', 'qs'].forEach(v => { $(v).hidden = view !== v; });
   document.querySelectorAll('.step').forEach(s => s.classList.toggle('on', +s.dataset.s === step));
   $('prog').style.width = (Math.min(step, 4) + 1) * 20 + '%';
@@ -581,6 +629,8 @@ Object.assign(T.en,{thanksh:'Your email application should open with your enquir
 Object.assign(T.bm,{thanksh:'Aplikasi e-mel anda sepatutnya dibuka dengan pertanyaan anda. Sila tekan Hantar di sana untuk melengkapkan pertanyaan.',thanks:'Pertanyaan anda sedia untuk dihantar.',conf:'Sila jangan sertakan maklumat sulit dalam pertanyaan ini.'});
 Object.assign(T.en,{qsub:'Five short steps.',haveInvite:'I have an invitation',invitePlaceholder:'Invitation code',inviteContinue:'Continue',inviteNotReady:'Invitation access is coming soon.',deadlineQ:'When do you need our assistance?',deadlineHint:'Tell us your preferred timing or any upcoming deadline.',deadlineLabel:'Preferred timing',deadlineChoose:'Select an option',deadlineUrgent:'Urgent — as soon as possible',deadlineMonths:'Within the next two months',deadlineSpecific:'I have a specific target date',deadlineNone:'No fixed deadline',deadlineUnsure:'Not sure yet',deadlineDateLabel:'Target date',deadlineError:'Please select your preferred timing and provide a date if applicable.'});
 Object.assign(T.bm,{qsub:'Lima langkah ringkas.',haveInvite:'Saya mempunyai jemputan',invitePlaceholder:'Kod jemputan',inviteContinue:'Teruskan',inviteNotReady:'Akses melalui jemputan akan tersedia tidak lama lagi.',deadlineQ:'Bilakah anda memerlukan bantuan kami?',deadlineHint:'Nyatakan tempoh pilihan anda atau sebarang tarikh akhir.',deadlineLabel:'Tempoh pilihan',deadlineChoose:'Pilih satu pilihan',deadlineUrgent:'Segera — secepat mungkin',deadlineMonths:'Dalam tempoh dua bulan akan datang',deadlineSpecific:'Saya mempunyai tarikh sasaran tertentu',deadlineNone:'Tiada tarikh akhir tetap',deadlineUnsure:'Belum pasti',deadlineDateLabel:'Tarikh sasaran',deadlineError:'Sila pilih tempoh pilihan dan nyatakan tarikh jika berkenaan.'});
+Object.assign(T.en,{qtitle:"Let's Talk",qsub:'Every great idea starts somewhere.',s1:'So, what brings you here today?',s1h:'Tell us a little about what you have in mind.',s2:'What would you like to achieve?',s2h:'Let’s see how we can help.',s3:'How far have you come?',s3h:'We can help at different stages of your journey.',s4:'How can we reach you?',s4h:'We would love to hear from you.'});
+Object.assign(T.bm,{qtitle:'Jom Bicara',qsub:'Setiap idea hebat bermula di suatu tempat.',s1:'Apa yang membawa anda ke sini hari ini?',s1h:'Ceritakan sedikit tentang apa yang anda fikirkan.',s2:'Apakah yang ingin anda capai?',s2h:'Mari lihat bagaimana kami boleh membantu.',s3:'Sejauh manakah perkembangan anda?',s3h:'Kami boleh membantu pada pelbagai peringkat perjalanan anda.',s4:'Bagaimana kami boleh menghubungi anda?',s4h:'Kami ingin mendengar daripada anda.'});
 text();
 }</script>
 </body>
