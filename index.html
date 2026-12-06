@@ -146,6 +146,12 @@ textarea{min-height:110px;resize:vertical}
 .access-option strong{font-weight:600;font-size:18px}
 .access-option small{font-size:13px;color:#fff}
 .access-option svg{width:28px;height:28px}
+/* Entrance knockout lettering: black blends through to the moving orange gradient; white remains white. */
+@supports (mix-blend-mode:screen){
+  #top .go,#access .access-option{mix-blend-mode:screen;color:#000;background:#fff;border-color:#fff}
+  #top .go:hover,#access .access-option:hover{color:#000;background:#fff;box-shadow:0 0 0 2px #fff}
+}
+@media(forced-colors:active){#top .go,#access .access-option{mix-blend-mode:normal;color:ButtonText;background:ButtonFace;border-color:ButtonText}}
 .access-back{color:#fff;font-size:14px;text-decoration:underline;text-underline-offset:4px}
 #invitationNotice{max-width:580px;color:#fff;margin:0;font-size:15px}
 #gate .gcards{grid-template-columns:minmax(0,480px);justify-content:center}
