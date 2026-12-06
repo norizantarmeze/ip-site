@@ -196,6 +196,54 @@ textarea{min-height:110px;resize:vertical}
 
 /* Desktop entrance footer sizing */
 @media(min-width:821px){.herofoot{font-size:16px}.herofoot .site svg{width:20px;height:20px}}
+
+#access .access-options{margin-top:24px}
+.invite-entry{width:min(100%,390px);display:grid;gap:8px;text-align:center;color:#fff}
+.invite-entry label{font-size:15px;font-weight:500}
+.invite-entry input{min-height:44px;text-align:center}
+.invite-entry button{background:#fff;color:#A64000;border:0;border-radius:7px;padding:10px 18px;font-weight:600;cursor:pointer}
+.invite-entry button:disabled{opacity:.65;cursor:not-allowed}
+.invite-entry p{margin:0;font-size:13px}
+@media(max-width:500px){#access .access-options{margin-top:12px}.invite-entry{width:min(100%,300px)}}
+
+#gate .invite-entry{width:100%;color:var(--navy);border-top:1px solid var(--line);margin-top:24px;padding-top:20px}
+#gate .invite-entry input{border:1px solid var(--line)}
+#gate .invite-entry button{background:var(--o);color:#fff}
+#gate .invite-entry p{color:var(--mut)}
+/* Let's Talk: public enquiry only */
+#ask.enquiry-mode{background:linear-gradient(145deg,#fff2e5 0%,#fffaf5 45%,#fff 100%)}
+#qs{max-width:860px;margin:auto}
+#qs .qhead{align-items:center}
+#qs .qhead h2{font-size:21px;color:#A64000;font-weight:600}
+#qs .qhead p{font-size:14px;margin-top:3px}
+#qs .lang{background:#fff1e5;padding:3px}
+#qs .lang button{color:#A64000;padding:5px 10px}
+#qs .lang button.on{background:#EE6A12;color:white}
+#qs .bar{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;height:5px;background:none;overflow:visible}
+#qs .bar i{display:none}
+#qs .bar span{background:#EADFD5;border-radius:10px}
+#qs .bar span.done{background:#EE6A12}
+#qs .step{border:0;background:transparent;padding:clamp(12px,2vw,20px) 0}
+#qs .step.on{animation:talkFade .35s ease both}
+#qs .step h3{font-size:clamp(28px,4vw,44px);font-weight:500;color:#A64000;line-height:1.22;margin-bottom:12px}
+#qs .step .hint{font-size:17px;margin-bottom:26px}
+#qs .opt,#qs .deadline-choice{display:flex;align-items:flex-start;flex-direction:column;gap:12px;min-height:120px;background:white;border:1px solid #E9DDD3;border-radius:14px;padding:18px;text-align:left;color:var(--navy);font-weight:500;cursor:pointer;transition:background .18s,border-color .18s,transform .18s}
+#qs .opt:hover,#qs .deadline-choice:hover{border-color:#EE6A12;transform:translateY(-2px)}
+#qs .opt.on,#qs .deadline-choice.on{border:2px solid #EE6A12;background:#FFF3E8}
+#qs .opt em,#qs .deadline-choice em{background:transparent;color:#C9560A;width:34px;height:34px;display:grid;place-items:center;font-style:normal}
+#qs .opt em svg,#qs .deadline-choice em svg{width:30px;height:30px}
+#qs .sum{background:#fff;border:1px solid #E9DDD3}
+#qs .sum b{color:#A64000}
+#qs .nav{margin-top:28px}
+#qs .btn{border-radius:9px}
+#qs .talk-footer{margin-top:42px;border-top:1px solid #E9DDD3;padding-top:14px;color:var(--mut);font-size:13px;text-align:center}
+@keyframes talkFade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:600px){#qs .opts{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}#qs .opt,#qs .deadline-choice{min-height:108px;padding:12px;font-size:14px}#qs .qhead{gap:8px}}
+@media(prefers-reduced-motion:reduce){#qs .step.on{animation:none}#qs .opt,#qs .deadline-choice{transition:none}}
+.consultant-grid{display:grid;grid-template-columns:minmax(180px,.8fr) minmax(0,1.25fr);gap:clamp(20px,5vw,58px);align-items:start}
+.consultant-grid p{margin:0 0 1em}
+.consultant-grid img{width:100%;height:auto;border-radius:14px;-webkit-touch-callout:none;user-select:none}
+@media(max-width:650px){.consultant-grid{grid-template-columns:1fr}.consultant-grid img{max-width:380px}}
 </style>
 </head>
 <body>
@@ -232,7 +280,7 @@ textarea{min-height:110px;resize:vertical}
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 3h6a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-6M3 12h12m-5-5 5 5-5 5"/></svg>
         <strong data-t="loginChoice"></strong>
       </a>
-      <button class="access-option" type="button" id="accessEnquiry" aria-controls="inviteScreen">
+      <button class="access-option" type="button" id="accessEnquiry" aria-controls="qs">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-8.5 8.5H4l2-4a8.5 8.5 0 1 1 15-4.5Z"/><path d="M9 9h7M9 13h5"/></svg>
         <strong data-t="nr"></strong>
       </button>
@@ -261,24 +309,34 @@ textarea{min-height:110px;resize:vertical}
 <p><button class="btn ghost" type="button" id="invResend" data-t="invResend"></button> <button class="btn ghost" type="button" id="invReset" data-t="invReset"></button></p></div>
 <button type="submit" class="btn wide" id="invVerify"></button>
 </form>
-<form id="invForm" hidden>
-<p class="hint" id="invIdentity"></p>
-<label><span data-t="invCategory"></span><select id="invCategory" required></select></label>
-<label style="margin-top:14px"><span data-t="invGoal"></span><input id="invGoal" required maxlength="300"></label>
-<label style="margin-top:14px"><span data-t="invPhone"></span><input id="invPhone" type="tel" maxlength="40" autocomplete="tel"></label>
-<label style="margin-top:14px"><span data-t="invNote"></span><textarea id="invNote" maxlength="5000"></textarea></label>
-<p class="hint" data-t="invPrivacy"></p>
-<p id="invClock" role="status" class="small"></p>
-<button type="button" class="btn ghost" id="invStay" data-t="invStay" hidden></button>
-<button class="btn wide" type="submit" id="invSend" data-t="send"></button>
-</form>
-<div id="invDone" hidden><h3 data-t="invThanks"></h3><p id="invRef"></p><p class="hint" id="invReceipt"></p><button class="btn" type="button" id="invFinish" data-t="back"></button></div>
 <p id="invError" class="err" role="alert"></p>
 </div>
 </div>
 </section>
 <section class="q" id="ask" hidden><div id="sessionWarning" hidden role="alert" style="position:fixed;bottom:16px;left:16px;right:16px;max-width:520px;margin:auto;z-index:1000;background:white;border:2px solid #EE6A12;border-radius:12px;padding:16px;box-shadow:0 4px 24px #0003"><strong id="sessionWarningTitle"></strong><p id="sessionWarningText"></p><button type="button" class="btn ghost" id="sessionEnd"></button> <button type="button" class="btn o" id="sessionContinue"></button></div>
   <div class="qbox">
+<section id="clinic" class="gate" hidden>
+  <p><button type="button" class="btn ghost" id="clinicBack" data-t="dback"></button></p>
+  <h2 data-t="clinicTitle"></h2><p class="hint" data-t="clinicHint"></p>
+  <div class="opts">
+    <button class="opt" id="clinicChat" type="button" data-t="clinicChat"></button>
+    <button class="opt" id="clinicMeet" type="button" data-t="clinicMeet"></button>
+    <button class="opt" id="clinicProfile" type="button" data-t="clinicProfile"></button>
+  </div>
+</section>
+<section id="consultant" class="gate" hidden>
+  <p><button type="button" class="btn ghost" id="consultantBack" data-t="back"></button></p>
+  <div class="consultant-grid">
+    <img id="consultantPortrait" width="1254" height="1254" alt="Mohd Faizul Mohd Yin" loading="lazy" decoding="async" draggable="false">
+    <article id="consultantCopy"></article>
+  </div>
+  <div class="nav">
+    <button class="btn ghost" id="consultantChat" type="button" data-t="clinicChat"></button>
+    <button class="btn" id="consultantMeet" type="button" data-t="clinicMeet"></button>
+  </div>
+</section><template id="consultant-en"><h2>Mohd Faizul Mohd Yin</h2><p><strong>IP Consultant | Registered Patent Agent</strong></p><p><strong>More than 20 years of experience in intellectual property.</strong></p><p>For more than 20 years, Faizul has been doing the work he enjoys most: finding out what makes an invention unique, and putting it into words that protect it. Close study of patent documents, careful writing and professional patent drawings are at the heart of his practice.</p><p>He spent 19 years with one of the oldest law firms in Malaysia, where he rose to head the team handling patent analytics and patent drafting, working on inventions in products, processes and systems across engineering and technology. He later served as a director of an IP firm before joining NTA.</p><p>His searches go beyond a list of documents. Whether it is a patentability, freedom-to-operate (FTO), validity or infringement search, he reads the prior art closely and explains in plain language what it means for the next step: to file, refine or rework the invention.</p><p>Turning an invention into a well-crafted patent application takes knowledge and skill that come only from years of hands-on practice. In drafting patent specifications, he works closely with inventors to understand the invention, then writes the claims and description needed to secure the best available protection. Using structured problem-solving methods, he often helps inventors see more in their work than they first described. He also advises on prosecution, including responses to complex objections in Malaysia and abroad, and provides technical opinions and analysis to assist lawyers in patent litigation.</p><p>At NTA, he advises inventors, enterprises, universities and government agencies on many aspects of IP, not only patents but also trade marks and industrial designs. He is approachable and patient with those new to IP, taking time to explain each step, answer questions and help teams build their own understanding of IP along the way.</p><p>Faizul holds a Master of Engineering (Hons) in Mechanical Engineering from the University of Bath, United Kingdom, and a Diploma in Aerospace Engineering from UiTM. He earned a professional certificate in patent drafting through the SEAD course conducted by FICPI and the European Patent Office (EPO) in 2008, and in 2016 he was selected by MyIPO and the Japan Patent Office (JPO) for the Patent Experts programme in Tokyo. In April 2024, he was selected by WIPO to give feedback on improving its international patent search platform.</p><p>In 2026 he attended WIPO’s course on patent analytics to keep up with current methods and practice.</p><p>Methods and practice may evolve, but his approach has always been the same, and can be summed up in one idea: Culturing Innovation – helping clients build a habit of identifying, protecting and growing their inventions into valuable IP assets. If you have an idea, come and see Faizul – he will surely be happy to walk you through it.</p></template>
+<template id="consultant-bm"><h2>Mohd Faizul Mohd Yin</h2><p><strong>Perunding Harta Intelek | Ejen Paten Berdaftar</strong></p><p><strong>Lebih daripada 20 tahun pengalaman dalam bidang harta intelek.</strong></p><p>Selama lebih 20 tahun, beliau melakukan kerjaya yang paling diminatinya, iaitu mengenal pasti apa yang menarik tentang sesuatu reka cipta dan menzahirkannya dalam bentuk penulisan yang melindunginya. Menelaah dokumen paten, seni penulisan yang teliti dan penghasilan lukisan paten secara profesional adalah teras amalannya.</p><p>Beliau berpengalaman selama 19 tahun di salah sebuah firma guaman tertua di Malaysia, dan kemudiannya dilantik mengetuai pasukan yang mengendalikan analitik paten dan penyediaan spesifikasi paten, melibatkan ciptaan berupa produk, proses dan sistem dalam pelbagai bidang kejuruteraan dan teknologi. Selepas itu, beliau berkhidmat sebagai pengarah di sebuah firma harta intelek sebelum menyertai NTA.</p><p>Carian yang dijalankannya bukan sekadar senarai dokumen. Sama ada carian kebolehpatenan, kebebasan beroperasi (FTO), kesahan atau pelanggaran, beliau meneliti dokumen terdahulu (prior art) secara terperinci dan menerangkan dalam bahasa yang mudah apa maksudnya bagi langkah seterusnya: sama ada untuk memfailkan, memperhalusi ciptaan atau mengubah semula reka cipta.</p><p>Mengubah sesuatu reka cipta menjadi permohonan paten yang dirangka dengan baik memerlukan gabungan ilmu dan kemahiran yang hanya diperoleh melalui pengalaman praktikal bertahun-tahun. Dalam penyediaan spesifikasi paten, beliau bekerjasama rapat dengan pencipta untuk memahami ciptaan, kemudian menyediakan tuntutan dan huraian yang diperlukan bagi mendapatkan perlindungan terbaik yang mungkin. Dengan kaedah penyelesaian masalah yang berstruktur, beliau sering membantu pencipta melihat lebih banyak nilai dalam hasil kerja mereka berbanding apa yang diterangkan pada awalnya. Beliau juga memberi nasihat mengenai strategi semasa proses permohonan paten, termasuk jawapan kepada bantahan yang kompleks di Malaysia dan di luar negara, serta memberikan pendapat dan analisis teknikal bagi membantu para peguam dalam litigasi paten.</p><p>Di NTA, beliau menasihati pencipta, perusahaan, universiti dan agensi kerajaan dalam pelbagai aspek harta intelek, dan tidak terhad kepada paten sahaja, malah termasuk cap dagangan dan reka bentuk perindustrian. Beliau mudah didekati dan sabar dengan mereka yang baharu dalam bidang harta intelek, sentiasa meluangkan masa untuk menerangkan setiap langkah, menjawab soalan dan membantu pasukan membina kefahaman mereka sendiri tentang harta intelek.</p><p>Faizul memiliki Ijazah Sarjana Kejuruteraan (Kepujian) dalam Kejuruteraan Mekanikal dari University of Bath, United Kingdom, dan Diploma Kejuruteraan Aeroangkasa dari UiTM. Beliau memperoleh sijil profesional dalam penyediaan spesifikasi paten melalui kursus SEAD anjuran FICPI dan Pejabat Paten Eropah (EPO) pada tahun 2008, dan pada tahun 2016 beliau dipilih oleh MyIPO dan Pejabat Paten Jepun (JPO) untuk menyertai program Patent Experts di Tokyo. Pada April 2024, beliau dipilih oleh WIPO untuk memberikan maklum balas bagi menambah baik platform carian paten antarabangsa.</p><p>Pada tahun 2026, beliau menghadiri kursus WIPO mengenai analitik paten bagi mengikuti perkembangan kaedah dan amalan terkini.</p><p>Kaedah dan amalan mungkin berubah, namun pendekatan beliau tetap sama dan boleh dirumuskan dalam satu idea: Membudayakan Inovasi – membantu klien membina budaya mengenal pasti, melindungi dan mengembangkan ciptaan mereka menjadi aset harta intelek yang bernilai. Jika anda mempunyai idea, datanglah berjumpa Faizul – beliau pasti berbesar hati untuk membimbing anda.</p><p>E-mel faizul@norizantarmeze.com · ipteam@norizantarmeze.com H/P 016-337 3646 Laman Web ip.norizantarmeze.com</p><p>5A, Jalan Padi Emas 6/2, Bandar Baru Uda, 81200 Johor Bahru, Johor Darul Ta’zim Tel 07-237 8878 | 07-244 0598 Fax 07-234 8878 H/P 019-730 8891 E-mail ipteam@norizantarmeze.com Web ip.norizantarmeze.com</p></template>
+
     <div class="gate" id="gate">
       <p style="margin:0 0 20px"><a href="#access" id="loginBack" data-t="back"></a></p>
       <div class="gcards">
@@ -289,6 +347,7 @@ textarea{min-height:110px;resize:vertical}
             <label style="margin-top:12px"><span data-t="gem"></span><input id="gem" type="email" autocomplete="email" maxlength="200"></label>
             <div id="otpPanel" hidden><label><span id="otpLabel">Verification code</span><span id="otpHelp" class="hint" style="font-weight:400;margin:0"></span><input id="otp" aria-describedby="otpHelp" inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="[0-9]{6}" disabled></label><button style="margin:6px 8px 6px 0" type="button" class="btn" id="otpResend">Resend code</button><button type="button" class="btn" id="otpCancel">Start again</button></div><p class="err" id="gerr" role="alert"></p>
             <button class="btn o wide" type="submit" id="genter" data-t="genter" disabled></button></form>
+          <button class="btn ghost wide" type="button" id="loginInvited" data-t="haveInvite"></button>
         </div>
         <div class="gcard alt">
           <h3 data-t="nr"></h3><p class="hint" data-t="nrh"></p>
@@ -338,29 +397,34 @@ textarea{min-height:110px;resize:vertical}
       <h3 id="dok"></h3><p class="hint" id="dokh"></p><p class="small" id="mref"></p>
       <button class="btn ghost" id="dback" data-t="dback"></button> <button class="btn ghost" data-out data-t="out"></button></div></div>
     <div id="qs" hidden>
-    <div class="qhead"><div><h2 data-t="qtitle"></h2><p data-t="qsub"></p></div><span class="small" id="cnt"></span></div>
-    <div class="bar"><i id="prog"></i></div>
+    <div class="qhead"><div><h2 data-t="qtitle"></h2><p data-t="qsub"></p></div><div style="display:grid;gap:8px;justify-items:end"><div class="lang" role="group" aria-label="Language"><button data-l="en" class="on">EN</button><button data-l="bm">BM</button></div><span class="small" id="cnt"></span></div></div>
+    <div class="bar" aria-hidden="true"><i id="prog"></i><span></span><span></span><span></span><span></span><span></span></div>
 
     <div class="step on" data-s="0"><h3 data-t="s1"></h3><p class="hint" data-t="s1h"></p><div class="opts" id="o0"></div></div>
     <div class="step" data-s="1"><h3 data-t="s2"></h3><p class="hint" data-t="s2h"></p><div class="opts" id="o1"></div></div>
     <div class="step" data-s="2"><h3 data-t="s3"></h3><p class="hint" data-t="s3h"></p><div class="opts" id="o2"></div></div>
-    <div class="step" data-s="3"><h3 data-t="s4"></h3><p class="hint" data-t="s4h"></p>
+    <div class="step" data-s="3"><h3 data-t="deadlineQ"></h3><p class="hint" data-t="deadlineHint"></p><label><span data-t="deadlineLabel"></span><select id="deadline"><option value="" data-t="deadlineChoose"></option><option value="As soon as possible" data-t="deadlineUrgent"></option><option value="Within the next two months" data-t="deadlineMonths"></option><option value="Specific target date" data-t="deadlineSpecific"></option><option value="No fixed deadline" data-t="deadlineNone"></option><option value="I'm not sure" data-t="deadlineUnsure"></option></select></label><div id="deadlineCards" class="opts" style="margin-top:8px"></div><label id="deadlineDateWrap" style="margin-top:14px" hidden><span data-t="deadlineDateLabel"></span><input type="date" id="deadlineDate"></label><div id="enquiryOptional"></div><p class="err" id="deadlineErr" role="alert"></p><div class="nav"><button type="button" class="btn ghost" data-back data-t="back"></button><button type="button" class="btn o" id="finalEnquiry" data-t="next"></button></div></div>
+    <div class="step" data-s="4"><h3 data-t="s4"></h3><p class="hint" data-t="s4h"></p>
       <div class="sum" id="sum"></div>
       <form id="f" novalidate>
+        <div id="enquiryContacts">
         <div class="grid2"><label><span data-t="name"></span><input id="n" autocomplete="name"></label><label><span data-t="email"></span><input id="e" type="email" autocomplete="email"></label></div>
         <div class="grid2" style="margin-top:14px"><label><span data-t="phone"></span><input id="p" type="tel" autocomplete="tel"></label><label><span data-t="company"></span><input id="c" autocomplete="organization"></label></div>
-        <label style="margin-top:14px"><span data-t="note"></span><textarea id="m" data-tp="noteph"></textarea></label>
+        </div>
+        <input id="enquiryWebsite" type="text" tabindex="-1" autocomplete="off" hidden>
+        <label id="enquiryNote" style="margin-top:14px"><span data-t="note"></span><textarea id="m" data-tp="noteph"></textarea></label>
         <p class="small" data-t="conf"></p>
         <p class="err" id="err" role="alert"></p>
-        <div class="nav"><button type="button" class="btn ghost" data-back data-t="back"></button><button class="btn o" type="submit" data-t="send"></button></div>
+        <div class="nav"><button type="button" class="btn ghost" data-back data-t="back"></button><button class="btn o" id="enquirySend" type="submit" data-t="send"></button></div>
       </form>
     </div>
-    <div class="step" data-s="4"><div class="done">
+    <div class="step" data-s="5"><div class="done">
       <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="m7 12.5 3.2 3.2L17 9"/></svg>
-      <h3 data-t="thanks"></h3><p class="hint" data-t="thanksh"></p>
+      <h3 data-t="thanks"></h3><p class="hint" data-t="thanksh"></p><p id="enquiryRef"></p><p id="enquiryAck" class="hint"></p>
       <button class="btn ghost" id="again" data-t="again"></button></div></div>
 
     <div class="nav" id="nav"><button class="btn ghost" data-back data-t="back"></button><button class="btn" id="next" data-t="next" disabled></button></div>
+    <p class="talk-footer">Norizan Tarmeze &amp; Associates · ip.norizantarmeze.com</p>
     </div>
   </div>
 </section>
@@ -379,9 +443,9 @@ textarea{min-height:110px;resize:vertical}
 const ADDRESS = ['5A, Jalan Padi Emas 6/2', 'Bandar Baru Uda', '81200 Johor Bahru', 'Johor Darul Ta\'zim, Malaysia'];
 
 const T = {
- en:{sub:'Invented something, built a brand or designed a product? Tell us in four quick steps.',go:'Start here  →',
+ en:{sub:'Invented something, built a brand or designed a product? Tell us in five quick steps.',go:'Start here  →',
   chips:['Patents','Utility innovations','Trademarks','Industrial designs'],
-  hi:'Hello',hi2:'Glad you are here',gt:'Already with us?',gh:'Enter your client ID and your registered email with us.',nr:'Not registered yet?',nrh:'We will walk you through in four quick steps.',wb:'Welcome back',tmeet:'Request a meeting',tdocs:'Send us documents',out:'Sign out',dback:'Back to your client area',uh:'Send signed forms, drawings, evidence or other papers. They go straight to your file with our IP team.',upick:'Choose files to send',ulim:'Up to 10 files, 10 MB each. PDF, Word, Excel, images or ZIP.',uref:'Your reference or application no. (optional)',urefph:'e.g. PI 2026001234 or your own reference',umsg:'Message (optional)',umsgph:'Tell us what these documents are for.',usend:'Send documents',ubad:'Some files were not added: only PDF, Word, Excel, PowerPoint, images, text or ZIP, up to 10 MB each, 10 files at most.',uing:'Sending {i} of {n}…',ufail:'We could not send {f}. Please try again, or email it to ipteam@norizantarmeze.com.',uok:'Thank you — your documents have arrived.',uokh:'Our IP team has been notified and will file them to your matter.',rm:'Remove',cid:'Client ID',cidph:'e.g. PT-1A2B3C4D',gem:'Your registered email with us',genter:'Enter client area',checking:'Checking…',gno:'We could not match that client ID and email. Please check both, or skip to continue.',glock:'Too many tries. Please wait an hour, or call us on 07-237 8878.',gbusy:'Our system is busy. Please try again shortly.',mt:'Welcome back. Request a meeting',mh:'Choose a day and time that suits you. Our team will confirm by email.',mdate:'Preferred date',mslot:'Time',am:'Morning (9am – 12pm)',pm:'Afternoon (2pm – 5pm)',mmode:'Meet by',moff:'At our office, Johor Bahru',mkl:'At our office, Kuala Lumpur',mgm:'Google Meet',mph:'Phone call',mtopic:'What would you like to discuss? (optional)',mtph:'For example: renewal of my trademark, status of my patent application.',msend:'Request meeting',mbad:'Please choose a weekday from tomorrow onwards.',mnew:'Something new to protect? Tell us here →',mok:'Thank you — your request is in.',mokh:'Our team will email you to confirm the meeting time.',mref:'Reference',mmail:'Your email app has opened with your request. Press send to complete it.',gskip:'Register with us  →',cidl:'Client ID',
+  hi:'Hello.',hi2:'Glad you’re here.',gt:'Already with us?',gh:'Enter your client ID and your registered email with us.',nr:'Not registered yet?',nrh:'We will walk you through in five quick steps.',wb:'Welcome back',tmeet:'Request a meeting',tdocs:'Send us documents',out:'Sign out',dback:'Back to your client area',uh:'Send signed forms, drawings, evidence or other papers. They go straight to your file with our IP team.',upick:'Choose files to send',ulim:'Up to 10 files, 10 MB each. PDF, Word, Excel, images or ZIP.',uref:'Your reference or application no. (optional)',urefph:'e.g. PI 2026001234 or your own reference',umsg:'Message (optional)',umsgph:'Tell us what these documents are for.',usend:'Send documents',ubad:'Some files were not added: only PDF, Word, Excel, PowerPoint, images, text or ZIP, up to 10 MB each, 10 files at most.',uing:'Sending {i} of {n}…',ufail:'We could not send {f}. Please try again, or email it to ipteam@norizantarmeze.com.',uok:'Thank you — your documents have arrived.',uokh:'Our IP team has been notified and will file them to your matter.',rm:'Remove',cid:'Client ID',cidph:'e.g. PT-1A2B3C4D',gem:'Your registered email with us',genter:'Enter client area',checking:'Checking…',gno:'We could not match that client ID and email. Please check both, or skip to continue.',glock:'Too many tries. Please wait an hour, or call us on 07-237 8878.',gbusy:'Our system is busy. Please try again shortly.',mt:'Welcome back. Request a meeting',mh:'Choose a day and time that suits you. Our team will confirm by email.',mdate:'Preferred date',mslot:'Time',am:'Morning (9am – 12pm)',pm:'Afternoon (2pm – 5pm)',mmode:'Meet by',moff:'At our office, Johor Bahru',mkl:'At our office, Kuala Lumpur',mgm:'Google Meet',mph:'Phone call',mtopic:'What would you like to discuss? (optional)',mtph:'For example: renewal of my trademark, status of my patent application.',msend:'Request meeting',mbad:'Please choose a weekday from tomorrow onwards.',mnew:'Something new to protect? Tell us here →',mok:'Thank you — your request is in.',mokh:'Our team will email you to confirm the meeting time.',mref:'Reference',mmail:'Your email app has opened with your request. Press send to complete it.',gskip:'Register with us  →',cidl:'Client ID',
   qtitle:'Tell us what you have',qsub:'Four short questions.',step:'Step',of:'of',
   s1:'What have you created?',s1h:'Choose the one closest to you.',s2:'What would you like to know?',s2h:'Pick your main question. We will cover the rest when we talk.',
   s3:'Where are you now?',s3h:'This helps us plan the timing.',s4:'How can we reach you?',s4h:'We reply within one working day.',
@@ -389,9 +453,9 @@ const T = {
   conf:'Please do not send confidential technical details until we have confirmed engagement.',back:'Back',next:'Next',send:'Send to NTA',
   need:'Please add your name and a valid email address.',thanks:'Thank you — we have your answers.',thanksh:'Your email app has opened with everything filled in. Press send and our IP team will reply within one working day.',again:'Start again',
   you:'You',want:'Question',stage:'Stage',practice:['Advocates & Solicitors','IP Agent','Shariah Counsel'],office:'Office',reach:'Get in touch',tel:'Tel',fax:'Fax'},
- bm:{sub:'Mencipta sesuatu, membina jenama atau mereka bentuk produk? Ceritakan kepada kami dalam empat langkah mudah.',go:'Mula di sini  →',
+ bm:{sub:'Mencipta sesuatu, membina jenama atau mereka bentuk produk? Ceritakan kepada kami dalam lima langkah mudah.',go:'Mula di sini  →',
   chips:['Paten','Inovasi utiliti','Cap dagangan','Reka bentuk perindustrian'],
-  hi:'Salam',hi2:'Bertemu lagi',gt:'Sudah bersama kami?',gh:'Masukkan ID klien dan e-mel anda yang berdaftar dengan kami.',nr:'Belum berdaftar?',nrh:'Kami akan membimbing anda dalam empat langkah mudah.',wb:'Selamat kembali',tmeet:'Mohon sesi pertemuan',tdocs:'Hantar dokumen',out:'Log keluar',dback:'Kembali ke ruang klien',uh:'Hantar borang bertandatangan, lukisan, bukti atau dokumen lain. Ia terus ke fail anda bersama pasukan IP kami.',upick:'Pilih fail untuk dihantar',ulim:'Sehingga 10 fail, 10 MB setiap satu. PDF, Word, Excel, imej atau ZIP.',uref:'Rujukan anda atau no. permohonan (pilihan)',urefph:'cth. PI 2026001234 atau rujukan anda sendiri',umsg:'Mesej (pilihan)',umsgph:'Beritahu kami tujuan dokumen ini.',usend:'Hantar dokumen',ubad:'Sesetengah fail tidak ditambah: hanya PDF, Word, Excel, PowerPoint, imej, teks atau ZIP, sehingga 10 MB setiap satu, maksimum 10 fail.',uing:'Menghantar {i} daripada {n}…',ufail:'Kami tidak dapat menghantar {f}. Sila cuba lagi, atau e-melkan kepada ipteam@norizantarmeze.com.',uok:'Terima kasih — dokumen anda telah diterima.',uokh:'Pasukan IP kami telah dimaklumkan dan akan memfailkannya ke perkara anda.',rm:'Buang',cid:'ID klien',cidph:'cth. PT-1A2B3C4D',gem:'E-mel anda yang berdaftar dengan kami',genter:'Masuk ruang klien',checking:'Menyemak…',gno:'ID klien dan e-mel tidak sepadan dengan rekod kami. Sila semak, atau langkau untuk teruskan.',glock:'Terlalu banyak cubaan. Sila tunggu sejam, atau hubungi kami di 07-237 8878.',gbusy:'Sistem kami sibuk. Sila cuba sebentar lagi.',mt:'Selamat kembali. Mohon sesi pertemuan',mh:'Pilih hari dan masa yang sesuai. Pasukan kami akan mengesahkan melalui e-mel.',mdate:'Tarikh pilihan',mslot:'Masa',am:'Pagi (9 pg – 12 tgh)',pm:'Petang (2 ptg – 5 ptg)',mmode:'Kaedah pertemuan',moff:'Di pejabat kami, Johor Bahru',mkl:'Di pejabat kami, Kuala Lumpur',mgm:'Google Meet',mph:'Panggilan telefon',mtopic:'Apa yang ingin dibincangkan? (pilihan)',mtph:'Contohnya: pembaharuan cap dagangan saya, status permohonan paten saya.',msend:'Mohon pertemuan',mbad:'Sila pilih hari bekerja mulai esok.',mnew:'Ada ciptaan baharu untuk dilindungi? Beritahu kami di sini →',mok:'Terima kasih — permohonan anda telah diterima.',mokh:'Pasukan kami akan menghubungi anda melalui e-mel untuk mengesahkan masa pertemuan.',mref:'Rujukan',mmail:'Aplikasi e-mel anda telah dibuka dengan permohonan anda. Tekan hantar untuk melengkapkannya.',gskip:'Daftar dengan kami  →',cidl:'ID klien',
+  hi:'Salam.',hi2:'Seronok anda di sini.',gt:'Sudah bersama kami?',gh:'Masukkan ID klien dan e-mel anda yang berdaftar dengan kami.',nr:'Belum berdaftar?',nrh:'Kami akan membimbing anda dalam lima langkah mudah.',wb:'Selamat kembali',tmeet:'Mohon sesi pertemuan',tdocs:'Hantar dokumen',out:'Log keluar',dback:'Kembali ke ruang klien',uh:'Hantar borang bertandatangan, lukisan, bukti atau dokumen lain. Ia terus ke fail anda bersama pasukan IP kami.',upick:'Pilih fail untuk dihantar',ulim:'Sehingga 10 fail, 10 MB setiap satu. PDF, Word, Excel, imej atau ZIP.',uref:'Rujukan anda atau no. permohonan (pilihan)',urefph:'cth. PI 2026001234 atau rujukan anda sendiri',umsg:'Mesej (pilihan)',umsgph:'Beritahu kami tujuan dokumen ini.',usend:'Hantar dokumen',ubad:'Sesetengah fail tidak ditambah: hanya PDF, Word, Excel, PowerPoint, imej, teks atau ZIP, sehingga 10 MB setiap satu, maksimum 10 fail.',uing:'Menghantar {i} daripada {n}…',ufail:'Kami tidak dapat menghantar {f}. Sila cuba lagi, atau e-melkan kepada ipteam@norizantarmeze.com.',uok:'Terima kasih — dokumen anda telah diterima.',uokh:'Pasukan IP kami telah dimaklumkan dan akan memfailkannya ke perkara anda.',rm:'Buang',cid:'ID klien',cidph:'cth. PT-1A2B3C4D',gem:'E-mel anda yang berdaftar dengan kami',genter:'Masuk ruang klien',checking:'Menyemak…',gno:'ID klien dan e-mel tidak sepadan dengan rekod kami. Sila semak, atau langkau untuk teruskan.',glock:'Terlalu banyak cubaan. Sila tunggu sejam, atau hubungi kami di 07-237 8878.',gbusy:'Sistem kami sibuk. Sila cuba sebentar lagi.',mt:'Selamat kembali. Mohon sesi pertemuan',mh:'Pilih hari dan masa yang sesuai. Pasukan kami akan mengesahkan melalui e-mel.',mdate:'Tarikh pilihan',mslot:'Masa',am:'Pagi (9 pg – 12 tgh)',pm:'Petang (2 ptg – 5 ptg)',mmode:'Kaedah pertemuan',moff:'Di pejabat kami, Johor Bahru',mkl:'Di pejabat kami, Kuala Lumpur',mgm:'Google Meet',mph:'Panggilan telefon',mtopic:'Apa yang ingin dibincangkan? (pilihan)',mtph:'Contohnya: pembaharuan cap dagangan saya, status permohonan paten saya.',msend:'Mohon pertemuan',mbad:'Sila pilih hari bekerja mulai esok.',mnew:'Ada ciptaan baharu untuk dilindungi? Beritahu kami di sini →',mok:'Terima kasih — permohonan anda telah diterima.',mokh:'Pasukan kami akan menghubungi anda melalui e-mel untuk mengesahkan masa pertemuan.',mref:'Rujukan',mmail:'Aplikasi e-mel anda telah dibuka dengan permohonan anda. Tekan hantar untuk melengkapkannya.',gskip:'Daftar dengan kami  →',cidl:'ID klien',
   qtitle:'Ceritakan kepada kami',qsub:'Empat soalan ringkas.',step:'Langkah',of:'daripada',
   s1:'Apa yang anda hasilkan?',s1h:'Pilih yang paling hampir dengan anda.',s2:'Apa yang anda ingin tahu?',s2h:'Pilih soalan utama anda. Selebihnya kita bincang nanti.',
   s3:'Di peringkat mana anda sekarang?',s3h:'Ini membantu kami merancang masa.',s4:'Bagaimana kami boleh menghubungi anda?',s4h:'Kami akan membalas dalam satu hari bekerja.',
@@ -409,6 +473,13 @@ Object.assign(T.bm,{assist:'Bagaimana kami boleh membantu anda hari ini?',clinic
 Object.assign(T.en,{dialogClose:'Close',clinicPending:'IP Clinic is coming soon. In the meantime, you may request a meeting with us.',newPending:'We are preparing this service for you. In the meantime, you may request a meeting to discuss your new ideas with us.'});
 Object.assign(T.bm,{dialogClose:'Tutup',tmeet:'Mohon Pertemuan',tdocs:'Hantar Dokumen',clinicPending:'Klinik IP akan datang. Sementara itu, anda boleh memohon pertemuan dengan kami.',newPending:'Kami sedang menyediakan perkhidmatan ini untuk anda. Sementara itu, anda boleh memohon pertemuan untuk membincangkan idea baharu anda bersama kami.'});
 const ICON = {
+ shield:'<path d="M12 3 3 7v5c0 5 4 8 9 10 5-2 9-5 9-10V7Z"/><path d="m8 12 3 3 5-6"/>',
+ search:'<circle cx="10" cy="10" r="6"/><path d="m15 15 5 5"/>',
+ chat:'<path d="M20 11a8 8 0 0 1-8 8H4l2-4a8 8 0 1 1 14-4Z"/>',
+ calendar:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 10h18"/>',
+ clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l4 2"/>',
+ zap:'<path d="m13 2-9 12h7l-1 8 10-12h-7Z"/>',
+ help:'<circle cx="12" cy="12" r="9"/><path d="M9 9a3 3 0 1 1 4 3c-1 1-1 2-1 2m0 3h.01"/>',
  bulb:'<path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.5c.8.8 1 1.5 1 2.5h6c0-1 .2-1.7 1-2.5A6 6 0 0 0 12 3Z"/>',
  tool:'<path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18v3h3l6.3-6.3a4 4 0 0 0 5.4-5.4l-2.6 2.6-2.4-.6-.6-2.4Z"/>',
  shape:'<path d="M12 3 3 8l9 5 9-5-9-5Z"/><path d="m3 13 9 5 9-5"/>',
@@ -431,14 +502,22 @@ const CAT = [
   q:[['Is my improvement protectable?','Bolehkah penambahbaikan saya dilindungi?'],['Am I free to make and sell it?','Bebaskah saya membuat dan menjualnya?'],['Patent or utility innovation?','Paten atau inovasi utiliti?']]}];
 const STAGE = [['It is still an idea','Masih di peringkat idea'],['I am developing it','Saya sedang membangunkannya'],['It is ready or already on sale','Sudah siap atau sudah dijual'],['I am ready to take the next step','Saya bersedia untuk langkah seterusnya']];
 
+let enquiryRequestId='', enquiryBusy=false, enquiryReference='', enquiryAcknowledged=false;
 let L = 'en', step = 0, pick = [null, null, null], view = 'gate', CID = '';
 /* Client Desk lookup (separate public Apps Script). Leave blank to fall back to email. */
-const CLIENT_DESK_URL = 'https://script.google.com/macros/s/AKfycbysSzpmTvCdE2tXd-xS-LuIQGQEzmUfzj2_xeDEV7r8e9dmXFwI7gb6qbIMsOLU1IzBag/exec';
+const CLIENT_DESK_URL = window.NTA_PILOT_BACKEND_URL || '';
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const svg = k => '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' + ICON[k] + '</svg>';
 const tx = (pair) => L === 'en' ? pair[0] : pair[1];
 
+function renderDeadlineCards(){
+ const select=$('deadline');select.parentElement.hidden=true;
+ const keys=['zap','calendar','calendar','clock','help'];
+ $('deadlineCards').replaceChildren(...Array.from(select.options).slice(1).map((opt,i)=>{
+ const b=document.createElement('button');b.type='button';b.className='deadline-choice'+(select.value===opt.value?' on':'');b.setAttribute('aria-pressed',String(select.value===opt.value));b.innerHTML='<em>'+svg(keys[i])+'</em><span>'+esc(T[L][opt.dataset.t])+'</span>';b.addEventListener('click',()=>{select.value=opt.value;select.dispatchEvent(new Event('change'));renderDeadlineCards();if(opt.value==='Specific target date'){$('deadlineDate').focus();return;}setTimeout(()=>{if(view==='qs'&&step===3&&select.value===opt.value){if(!session){step=4;draw();}}},220);});return b;
+ }));
+}
 function text() {
   document.documentElement.lang = L === 'en' ? 'en' : 'ms';
   document.querySelectorAll('[data-t]').forEach(el => {
@@ -459,19 +538,31 @@ function opts(id, list, label, sel, icon) {
     (icon ? '<em>' + svg(icon(o)) + '</em>' : '<em>' + (i + 1) + '</em>') + '<span>' + esc(label(o)) + '</span></button>').join('');
 }
 function draw() {
+  if ($('deadlineCards')) renderDeadlineCards();
   opts('o0', CAT, o => o[L], pick[0], o => o.ic);
-  opts('o1', pick[0] == null ? [] : CAT[pick[0]].q, tx, pick[1]);
-  opts('o2', STAGE, tx, pick[2]);
-  ['gate', 'dashboard', 'meet', 'mdone', 'qs'].forEach(v => { $(v).hidden = view !== v; });
+  opts('o1', pick[0] == null ? [] : CAT[pick[0]].q, tx, pick[1],o=>['shield','search','chat','calendar','help'][CAT[pick[0]].q.indexOf(o)%5]);
+  opts('o2', STAGE, tx, pick[2],o=>['bulb','tool','shape','up'][STAGE.indexOf(o)]);
+  $('ask').classList.toggle('enquiry-mode',view==='qs');
+  document.querySelectorAll('#qs .bar span').forEach((el,i)=>{el.hidden=!!session&&i===4;el.classList.toggle('done',i<=step);});
+  ['gate', 'dashboard', 'meet', 'mdone', 'qs','clinic','consultant'].forEach(v => { $(v).hidden = view !== v; });
   $('dashCid').textContent = CID ? T[L].cidl + ': ' + CID : '';
+  $('dash-documents').hidden = sessionScope === 'VISITOR';
+  if(view === 'consultant') drawConsultant();
   if(view !== 'dashboard' && $('dashDialog').open) $('dashDialog').close();
   document.querySelectorAll('.step').forEach(s => s.classList.toggle('on', +s.dataset.s === step));
-  $('prog').style.width = (Math.min(step, 3) + 1) * 25 + '%';
-  $('cnt').textContent = step < 4 ? T[L].step + ' ' + (step + 1) + ' ' + T[L].of + ' 4' : '';
+  $('prog').style.width = (Math.min(step, 4) + 1) * 20 + '%';
+  $('cnt').textContent = step < (session?4:5) ? T[L].step+' '+(step+1)+' '+T[L].of+' '+(session?4:5) : '';
   $('nav').style.display = step < 3 ? 'flex' : 'none';
   
   $('next').disabled = pick[step] == null;
-  if (step === 3) $('sum').innerHTML = (CID ? '<b>' + esc(T[L].cidl) + ':</b> ' + esc(CID) + '<br>' : '') + '<b>' + esc(T[L].you) + ':</b> ' + esc(CAT[pick[0]][L]) + '<br><b>' + esc(T[L].want) + ':</b> ' +
+  $('enquiryContacts').hidden=!!session;
+  if(session){$('enquiryOptional').append($('enquiryNote'));}else{$('enquiryContacts').after($('enquiryNote'));}
+  $('finalEnquiry').textContent=session?T[L].send:T[L].next;
+  $('n').required=$('e').required=!session;
+  $('enquiryRef').textContent=enquiryReference ? T[L].mref+': '+enquiryReference : '';
+  $('enquiryAck').textContent=enquiryAcknowledged ? authText('We sent an email acknowledgement.','Kami telah menghantar pengesahan melalui e-mel.') : '';
+  $('deadlineErr').textContent=session?$('err').textContent:$('deadlineErr').textContent;
+  if (step === 4) $('sum').innerHTML = (CID ? '<b>' + esc(T[L].cidl) + ':</b> ' + esc(CID) + '<br>' : '') + '<b>' + esc(T[L].you) + ':</b> ' + esc(CAT[pick[0]][L]) + '<br><b>' + esc(T[L].want) + ':</b> ' +
     esc(tx(CAT[pick[0]].q[pick[1]])) + '<br><b>' + esc(T[L].stage) + ':</b> ' + esc(tx(STAGE[pick[2]]));
 }
 ['o0', 'o1', 'o2'].forEach((id, s) => $(id).addEventListener('click', ev => {
@@ -480,7 +571,7 @@ function draw() {
   draw(); setTimeout(() => { step = s + 1; draw(); }, 220);
 }));
 $('next').addEventListener('click', () => { if (pick[step] != null) { step++; draw(); } });
-document.querySelectorAll('[data-back]').forEach(b => b.addEventListener('click', () => { if (step === 0) view = 'gate'; else step--; draw(); }));
+document.querySelectorAll('[data-back]').forEach(b => b.addEventListener('click', () => { if (step === 0) { if(session)go('dashboard');else showScreen('access'); return; } else step--; draw(); }));
 let activeScreen = 'top';
 function showScreen(id, focus = true) {
   if (!['top','access','ask','inviteScreen'].includes(id)) return;
@@ -504,9 +595,10 @@ document.querySelector('#top .go').addEventListener('click', e => { e.preventDef
 document.querySelector('#access .access-back').addEventListener('click', e => { e.preventDefault(); showScreen('top'); });
 $('accessLogin').addEventListener('click', e => { e.preventDefault(); go(session ? 'dashboard' : 'gate'); });
 $('loginBack').addEventListener('click', e => { e.preventDefault(); if (!authBusy && !session) { clearAuth(); $('gf').reset(); $('gerr').textContent=''; authUI(); showScreen('access'); } });
+$('accessEnquiry').addEventListener('click',()=>{if(!session)openEnquiry();});
 const EMAIL_RE = /^\S+@\S+\.\S+$/;
 const gv = () => ({ id: $('cid').value.trim().toUpperCase().replace(/\s+/g, ''), email: $('gem').value.trim().toLowerCase() });
-let challenge = '', session = '', sessionUntil = 0, idleUntil = 0, authBusy = false, resendAfter = 0;
+let sessionScope = '', challenge = '', session = '', sessionUntil = 0, idleUntil = 0, authBusy = false, resendAfter = 0;
 const IDLE_MS=10*60000, PULSE_MS=2*60000;
 let lastActivity=0,lastSync=0,serverIdle=0,pulseBusy=false;
 const authText = (en, bm) => L === 'en' ? en : bm;
@@ -524,7 +616,7 @@ function authUI() {
   gok();
 }
 $('otp').addEventListener('input', gok);
-function clearAuth() { challenge = ''; session = ''; sessionUntil = idleUntil = resendAfter = lastActivity = lastSync = serverIdle = 0; $('sessionWarning').hidden=true; $('otp').value = ''; authUI(); }
+function clearAuth() { sessionScope = ''; challenge = ''; session = ''; sessionUntil = idleUntil = resendAfter = lastActivity = lastSync = serverIdle = 0; $('sessionWarning').hidden=true; $('otp').value = ''; authUI(); }
 $('otpCancel').addEventListener('click', () => { clearAuth(); $('gerr').textContent = ''; });
 $('cid').addEventListener('input', gok); $('gem').addEventListener('input', gok);
 const desk = body => {
@@ -559,7 +651,7 @@ async function pulse(force=false) {
   const token=session;
   pulseBusy=true;
   try {
-    const r=await protectedDesk({a:'keepalive'});
+    const r=await protectedDesk({a:sessionScope==='VISITOR'?'inv_keepalive':'keepalive'});
     if(session!==token) return;
     if(r.ok && Number.isFinite(r.idleExpiresAt)) {
       lastSync=now; serverIdle=Math.min(sessionUntil,r.idleExpiresAt);
@@ -622,7 +714,7 @@ async function authenticate(resend = false) {
         return;
       }
       if (!Number.isFinite(r.idleExpiresAt)) { desk({a:'logout',token:r.token}).catch(()=>{}); $('gerr').textContent=authText('Test backend requires an update.','Pelayan ujian perlu dikemas kini.'); return; }
-      session = r.token; sessionUntil = Math.min(r.expiresAt,Date.now()+60*60000); lastActivity=lastSync=Date.now(); serverIdle=Math.min(sessionUntil,r.idleExpiresAt); idleUntil=Math.min(sessionUntil,lastActivity+IDLE_MS);
+      sessionScope = 'CLIENT'; session = r.token; sessionUntil = Math.min(r.expiresAt,Date.now()+60*60000); lastActivity=lastSync=Date.now(); serverIdle=Math.min(sessionUntil,r.idleExpiresAt); idleUntil=Math.min(sessionUntil,lastActivity+IDLE_MS);
       challenge = ''; $('otp').value = ''; openMeet(g.id);
     }
   } catch (_) { $('gerr').textContent = T[L].gbusy; }
@@ -633,7 +725,7 @@ $('otpResend').addEventListener('click', () => authenticate(true));
 // Public enquiry disabled until invitation verification is implemented.
 const tab = p => { $('serviceHeading').dataset.t=p==='pu'?'tdocs':'tmeet'; $('serviceHeading').textContent=T[L][$('serviceHeading').dataset.t]; document.querySelectorAll('.tab').forEach(b => b.classList.toggle('on', b.dataset.p === p)); $('pm').hidden = p !== 'pm'; $('pu').hidden = p !== 'pu'; };
 document.querySelectorAll('.tab').forEach(b => b.addEventListener('click', () => tab(b.dataset.p)));
-const signOut = () => { const token = session; clearAuth(); if (token) desk({a:'logout',token}).catch(()=>{}); CID = ''; $('gf').reset(); $('mf').reset(); $('uf').reset(); FILES = []; flist(); $('gerr').textContent = ''; $('uerr').textContent = ''; gok(); go('gate'); };
+const signOut = () => { const token = session, scope = sessionScope; clearAuth(); if (token) desk({a:scope==='VISITOR'?'inv_logout':'logout',token}).catch(()=>{}); CID = ''; $('gf').reset(); $('mf').reset(); $('uf').reset(); FILES = []; flist(); $('gerr').textContent = ''; $('uerr').textContent = ''; gok(); go('gate'); };
 document.querySelectorAll('[data-out]').forEach(b => b.addEventListener('click', signOut));
 const doneMsg = (h, p, ref) => { $('dok').textContent = T[L][h]; $('dokh').textContent = T[L][p]; $('mref').textContent = ref; go('mdone'); };
 $('dback').addEventListener('click', () => go(session ? 'dashboard' : 'gate'));
@@ -641,8 +733,20 @@ $('serviceBack').addEventListener('click', () => go(session ? 'dashboard' : 'gat
 $('dash-meeting').addEventListener('click', () => { if(session){tab('pm');go('meet');} });
 $('dash-documents').addEventListener('click', () => { if(session){tab('pu');go('meet');} });
 const dashNotice = (title,message) => { if(!session || view!=='dashboard')return; $('dashDialogTitle').textContent=T[L][title]; $('dashDialogText').textContent=T[L][message]; if(!$('dashDialog').open) $('dashDialog').showModal(); };
-$('dash-clinic').addEventListener('click',()=>dashNotice('clinicTitle','clinicPending'));
-$('dash-new').addEventListener('click',()=>dashNotice('newTitle','newPending'));
+$('dash-clinic').addEventListener('click',()=>{if(session)go('clinic');});
+function openClinicMeeting(){if(session){tab('pm');go('meet');}}
+function drawConsultant(){
+ if(!session)return;
+ $('consultantCopy').replaceChildren($('consultant-'+L).content.cloneNode(true));
+ if(!$('consultantPortrait').hasAttribute('src'))$('consultantPortrait').src='./assets/consultant.webp';
+}
+$('clinicBack').addEventListener('click',()=>go('dashboard'));
+$('consultantBack').addEventListener('click',()=>go('clinic'));
+$('clinicProfile').addEventListener('click',()=>{if(session)go('consultant');});
+for(const id of ['clinicMeet','consultantMeet'])$(id).addEventListener('click',openClinicMeeting);
+for(const id of ['clinicChat','consultantChat'])$(id).addEventListener('click',()=>{if(session){go('dashboard');dashNotice('clinicTitle','clinicPending');}});
+$('consultantPortrait').addEventListener('contextmenu',event=>event.preventDefault());
+$('dash-new').addEventListener('click',()=>{if(session)openEnquiry();});
 $('dashClose').addEventListener('click',()=>$('dashDialog').close());
 $('dashRequest').addEventListener('click',()=>{ $('dashDialog').close(); if(session){tab('pm');go('meet');} });
 /* documents */
@@ -699,18 +803,41 @@ $('mf').addEventListener('submit', ev => {
   }).catch(() => deskErr(null, 'merr')).finally(() => { b.disabled = false; b.textContent = T[L].msend; });
 });
 document.querySelectorAll('.lang button').forEach(b => b.addEventListener('click', () => { L = b.dataset.l; text(); authUI(); }));
-$('again').addEventListener('click', () => { pick = [null, null, null]; step = 0; view = 'gate'; signOut(); CID = ''; $('gf').reset(); $('genter').disabled = true; $('f').reset(); draw(); });
-$('f').addEventListener('submit', ev => {
-  ev.preventDefault();
-  const v = id => $(id).value.trim();
-  if (!v('n') || !/^\S+@\S+\.\S+$/.test(v('e'))) { $('err').textContent = T[L].need; return; }
-  $('err').textContent = '';
-  const c = CAT[pick[0]];
-  const body = ["Let's Talk enquiry (ip.norizantarmeze.com)", '', 'Client ID: ' + (CID || 'New enquiry (skipped)'), 'Category: ' + c.en, 'Goal: ' + c.q[pick[1]][0], 'Stage: ' + STAGE[pick[2]][0],
-    'Suggested matter: ' + c.k, '', 'Name: ' + v('n'), 'Email: ' + v('e'), 'Phone: ' + (v('p') || '-'), 'Company: ' + (v('c') || '-'),
-    'Language: ' + (L === 'en' ? 'English' : 'Bahasa Melayu'), '', 'Note:', v('m') || '-'].join('\n');
-  location.href = 'mailto:ipteam@norizantarmeze.com?subject=' + encodeURIComponent("Let's Talk: " + c.en + (CID ? ' [' + CID + ']' : '')) + '&body=' + encodeURIComponent(body);
-  step = 4; draw();
+$('again').addEventListener('click', () => {if(session)go('dashboard');else openEnquiry();});
+$('deadline').addEventListener('change',()=>{$('deadlineDateWrap').hidden=$('deadline').value!=='Specific target date';$('deadlineErr').textContent='';});
+function validDeadline(){return !!$('deadline').value && ($('deadline').value!=='Specific target date'||!!$('deadlineDate').value);}
+$('finalEnquiry').addEventListener('click',()=>{
+ if(!validDeadline()){$('deadlineErr').textContent=T[L].deadlineError;return;}
+ if(session){$('f').requestSubmit();return;}
+ step=4;draw();
+});
+const enquiryTypes={P:'Patent',U:'Utility Innovation',D:'Industrial Design',T:'Trademark',C:'Copyright',O:'Other',N:'Not sure'};
+function openEnquiry(){
+ $('f').reset();
+ $('deadlineDateWrap').hidden=true;
+ $('deadlineErr').textContent=$('err').textContent='';
+ enquiryRequestId=''; enquiryReference=''; enquiryAcknowledged=false;
+ step=0; pick=[null,null,null]; go('qs');
+}
+$('f').addEventListener('submit', async event => {
+ event.preventDefault();
+ if(enquiryBusy) return;
+ const get=id=>$(id).value.trim();
+ if(!session&&(!get('n')||!EMAIL_RE.test(get('e')))){$('err').textContent=T[L].need;return;}
+ if(!validDeadline()){step=3;draw();$('deadlineErr').textContent=T[L].deadlineError;return;}
+ enquiryRequestId ||= crypto.randomUUID();
+ const category=CAT[pick[0]];
+ const req={a:session?'facility_enquiry':'public_enquiry', requestId:enquiryRequestId,
+   category:enquiryTypes[category.k], goal:category.q[pick[1]][0], stage:STAGE[pick[2]][0],
+   deadline:get('deadline'), date:get('deadlineDate'), name:get('n'), email:get('e'), phone:get('p'),
+   company:get('c'), note:get('m'), website:get('enquiryWebsite'),lang:L};
+ enquiryBusy=true; $('enquirySend').disabled=true; $('err').textContent='';
+ try {
+  const result=await (session?protectedDesk(req):desk(req));
+  if(result.ok && result.enquiryId){enquiryReference=result.enquiryId;enquiryAcknowledged=result.acknowledged===true;step=5;draw();}
+  else $('err').textContent=result.error==='invalid_input'?authText('Please check your answers.','Sila semak jawapan anda.'):T[L].gbusy;
+ } catch (_) { $('err').textContent=T[L].gbusy; }
+ finally { enquiryBusy=false; $('enquirySend').disabled=false;if(session&&step===3)$('deadlineErr').textContent=$('err').textContent; }
 });
 const entranceSeen = new Set();
 let entranceLanguage = '';
@@ -737,73 +864,67 @@ function renderEntrance() {
 $('dashYear').textContent = new Date().getFullYear();
 $('heroYear').textContent = new Date().getFullYear();
 $('accessYear').textContent = new Date().getFullYear();
-$('accessEnquiry').addEventListener('click', () => {
+$('loginInvited').addEventListener('click', () => {
   if(session) return; invClear(); showScreen('inviteScreen'); invUI();
 });
 
 $('yr').textContent = new Date().getFullYear();
-Object.assign(T.en,{invTitle:'Enquiry',invCode:'Invitation code',invOtp:'Verification code',invEmailLabel:'Email address to which the invitation was sent',invOtpHelp:'Please check your email for the six-digit verification code.',invResend:'Resend code',invReset:'Start again',invCategory:'IP category',invGoal:'How can we help you?',invPhone:'Phone number (optional)',invNote:'Additional information (optional)',invPrivacy:'Please do not disclose confidential technical details at this stage.',invThanks:'Thank you for your enquiry.',invStay:'Stay signed in',nrh:'Access by invitation only.'});
-Object.assign(T.bm,{invTitle:'Pertanyaan',invCode:'Kod jemputan',invOtp:'Kod pengesahan',invEmailLabel:'Alamat e-mel yang menerima jemputan',invOtpHelp:'Sila semak e-mel anda untuk mendapatkan kod pengesahan enam digit.',invResend:'Hantar semula kod',invReset:'Mula semula',invCategory:'Kategori IP',invGoal:'Bagaimana kami boleh membantu?',invPhone:'Nombor telefon (pilihan)',invNote:'Maklumat tambahan (pilihan)',invPrivacy:'Sila jangan dedahkan butiran teknikal sulit pada peringkat ini.',invThanks:'Terima kasih atas pertanyaan anda.',invStay:'Kekal log masuk',nrh:'Akses melalui jemputan sahaja.'});
-const invCats=[['Patent','Paten'],['Utility Innovation','Inovasi Utiliti'],['Trademark','Cap Dagangan'],['Industrial Design','Reka Bentuk Perindustrian'],['Copyright','Hak Cipta'],['Other','Lain-lain'],['Not sure','Tidak pasti']];
-let invChallenge='',invToken='',invExp=0,invIdle=0,invResendAt=0,invBusy=false,invStage='auth',invLastSync=0,invActivity=0,invPulseBusy=false,invReference='',invNotified=false;
+Object.assign(T.en,{invTitle:'Invited visitor login',invCode:'Invitation code',invOtp:'Verification code',invEmailLabel:'Email address',invOtpHelp:'Please check your email for the six-digit verification code.',invResend:'Resend code',invReset:'Start again',invCategory:'IP category',invGoal:'How can we help you?',invPhone:'Phone number (optional)',invNote:'Additional information (optional)',invPrivacy:'Please do not disclose confidential technical details at this stage.',invThanks:'Thank you for your enquiry.',invStay:'Stay signed in',nrh:'Access by invitation only.'});
+Object.assign(T.bm,{invTitle:'Log masuk pelawat jemputan',invCode:'Kod jemputan',invOtp:'Kod pengesahan',invEmailLabel:'Alamat e-mel',invOtpHelp:'Sila semak e-mel anda untuk mendapatkan kod pengesahan enam digit.',invResend:'Hantar semula kod',invReset:'Mula semula',invCategory:'Kategori IP',invGoal:'Bagaimana kami boleh membantu?',invPhone:'Nombor telefon (pilihan)',invNote:'Maklumat tambahan (pilihan)',invPrivacy:'Sila jangan dedahkan butiran teknikal sulit pada peringkat ini.',invThanks:'Terima kasih atas pertanyaan anda.',invStay:'Kekal log masuk',nrh:'Akses melalui jemputan sahaja.'});
+let invChallenge='', invBusy=false, invResendAt=0;
 const invTr=(a,b)=>L==='en'?a:b;
 function invUI(){
- const auth=invStage==='auth',form=invStage==='form';
- $('invAuth').hidden=!auth;$('invForm').hidden=!form;$('invDone').hidden=invStage!=='done';
- $('invHint').textContent=auth?invTr('Enter your invitation code and invited email address.','Masukkan kod jemputan dan alamat e-mel yang dijemput.'):form?invTr('Tell us how we can assist you.','Beritahu kami bagaimana kami boleh membantu.'): '';
- $('invOtpPanel').hidden=!invChallenge;$('invOtp').disabled=!invChallenge||invBusy;
+ $('invHint').textContent=invTr('Enter your invitation code and the email address NTA invited.','Masukkan kod jemputan dan alamat e-mel yang dijemput oleh NTA.');
+ $('invOtpPanel').hidden=!invChallenge;
+ $('invOtp').disabled=!invChallenge||invBusy;
  $('invCode').readOnly=$('invEmail').readOnly=!!invChallenge||invBusy;
- $('invVerify').disabled=invBusy;$('invResend').disabled=invBusy||Date.now()<invResendAt;$('invReset').disabled=invBusy;
+ $('invVerify').disabled=$('invReset').disabled=$('invBack').disabled=invBusy;
+ $('invResend').disabled=invBusy||Date.now()<invResendAt;
  $('invVerify').textContent=invBusy?T[L].checking:invChallenge?invTr('Verify code','Sahkan kod'):invTr('Send verification code','Hantar kod pengesahan');
- $('invBack').disabled=invBusy;$('invSend').disabled=invBusy;
- $('invIdentity').textContent=form?invTr('Verified email: ','E-mel disahkan: ')+$('invEmail').value:'';
- const sel=$('invCategory'),old=sel.value;sel.replaceChildren();const empty=new Option(invTr('Please select','Sila pilih'),'');empty.disabled=true;sel.add(empty);invCats.forEach(x=>sel.add(new Option(L==='en'?x[0]:x[1],x[0])));sel.value=old||'';
- $('invRef').textContent=invReference?invTr('Reference: ','Rujukan: ')+invReference:'';
- $('invReceipt').textContent=invNotified?invTr('Your enquiry has been recorded.','Pertanyaan anda telah direkodkan.'):invTr('Your enquiry has been recorded. Please retain this reference.','Pertanyaan anda telah direkodkan. Sila simpan rujukan ini.');
 }
 function invClear(){
- const token=invToken;invToken=invChallenge=invReference='';invExp=invIdle=invResendAt=invLastSync=invActivity=0;invStage='auth';invNotified=false;
- $('invAuth').reset();$('invForm').reset();$('invError').textContent='';$('invClock').textContent='';$('invStay').hidden=true;invUI();
- if(token)desk({a:'inv_logout',token}).catch(()=>{});
+ invChallenge=''; invResendAt=0;
+ $('invAuth').reset(); $('invError').textContent=''; invUI();
 }
-function invError(r){const e=r&&r.error;$('invError').textContent=e==='cooldown'||e==='locked'&&r.retryAfter?invTr('Please wait before requesting another code.','Sila tunggu sebelum meminta kod baharu.')+' ('+Math.ceil(r.retryAfter||60)+'s)':e==='busy'?T[L].gbusy:e==='invalid_input'?invTr('Please check your enquiry details.','Sila semak butiran pertanyaan anda.'):invTr('Unable to verify or complete the request. Please check your details or contact NTA.','Permintaan tidak dapat disahkan atau diselesaikan. Sila semak butiran atau hubungi NTA.');}
 async function invAuthenticate(resend=false){
- if(invBusy||invStage!=='auth'||(resend&&Date.now()<invResendAt))return;const code=$('invCode').value.trim().toUpperCase(),email=$('invEmail').value.trim().toLowerCase();
- if(!/^[A-F0-9]{24}$/.test(code)||!EMAIL_RE.test(email)){invError(null);return;}
- const verify=!!invChallenge&&!resend;
- if(verify&&!/^\d{6}$/.test($('invOtp').value)){invError(null);return;}
- invBusy=true;$('invError').textContent='';invUI();
- try{
- const result=await desk(verify?{a:'inv_otp_verify',challenge:invChallenge,otp:$('invOtp').value}:{a:'inv_otp_start',code,email});
- if(!result.ok){if(!verify&&result.retryAfter)invResendAt=Date.now()+result.retryAfter*1000;invError(result);return;}
- if(verify){
- if(result.scope!=='ENQUIRY'||!(/^[a-f0-9]{64}$/.test(result.token||''))||!Number.isFinite(result.expiresAt)||!Number.isFinite(result.idleExpiresAt)||Math.min(result.expiresAt,result.idleExpiresAt)<=Date.now()){invError(null);return;}
- invToken=result.token;invExp=result.expiresAt;invIdle=Math.min(invExp,result.idleExpiresAt);invLastSync=invActivity=Date.now();invChallenge='';$('invOtp').value='';$('invCode').value='';invStage='form';
- }else{if(!/^[a-f0-9]{64}$/.test(result.challenge||'')){invError(null);return;}invChallenge=result.challenge;invResendAt=Date.now()+60000;$('invOtp').value='';}
- }catch(_){invError({error:'busy'});}finally{invBusy=false;invUI();if(invChallenge)$('invOtp').focus();}
-}
-function invExpire(){invClear();$('invError').textContent=invTr('Your session ended. Please contact NTA for a new invitation.','Sesi anda tamat. Sila hubungi NTA untuk jemputan baharu.');}
-async function invPulse(force=false){
- if(!invToken||invPulseBusy||invBusy)return;const now=Date.now();if(now>=Math.min(invExp,invIdle)){invExpire();return;}if(!force&&(invActivity<=invLastSync||now-invLastSync<120000))return;
- const token=invToken;invPulseBusy=true;try{const r=await desk({a:'inv_keepalive',token});if(token!==invToken)return;if(r.ok&&Number.isFinite(r.idleExpiresAt)&&Number.isFinite(r.expiresAt)){invExp=Math.min(invExp,r.expiresAt);invIdle=Math.min(invExp,r.idleExpiresAt);invLastSync=now;}else if(r.error==='unauthorized'||r.ok)invExpire();}catch(_){}finally{invPulseBusy=false;}
+ if(invBusy||(resend&&Date.now()<invResendAt))return;
+ const code=$('invCode').value.trim().toUpperCase(), email=$('invEmail').value.trim().toLowerCase();
+ const otp=$('invOtp').value.trim(), verify=!!invChallenge&&!resend;
+ if(!/^[A-F0-9]{24}$/.test(code)||!EMAIL_RE.test(email)||(verify&&!/^\d{6}$/.test(otp))){
+  $('invError').textContent=invTr('Check your code and email address.','Semak kod dan alamat e-mel anda.');return;
+ }
+ invBusy=true; $('invError').textContent=''; invUI();
+ try {
+  const result=await desk(verify?{a:'guest_otp_verify',challenge:invChallenge,otp}:{a:'guest_otp_start',code,email});
+  if(!result.ok){
+   if(result.retryAfter)invResendAt=Date.now()+result.retryAfter*1000;
+   $('invError').textContent=invTr('Unable to verify. Check your details or try again later.','Tidak dapat disahkan. Semak butiran atau cuba lagi kemudian.');return;
+  }
+  if(verify){
+   if(result.scope!=='VISITOR'||!(/^[a-f0-9]{64}$/.test(result.token||''))||
+       !Number.isFinite(result.expiresAt)||!Number.isFinite(result.idleExpiresAt))throw Error('Invalid login response');
+   sessionScope='VISITOR'; session=result.token; sessionUntil=result.expiresAt;
+   lastActivity=lastSync=Date.now(); idleUntil=serverIdle=Math.min(sessionUntil,result.idleExpiresAt);
+   invClear(); tab('pm'); go('dashboard');
+  } else {
+   if(!/^[a-f0-9]{64}$/.test(result.challenge||''))throw Error('Invalid challenge');
+   invChallenge=result.challenge; invResendAt=Date.now()+60000; $('invOtp').value='';
+  }
+ } catch (_) { $('invError').textContent=T[L].gbusy; }
+ finally {invBusy=false;invUI();if(invChallenge)$('invOtp').focus();}
 }
 $('invAuth').addEventListener('submit',e=>{e.preventDefault();invAuthenticate();});
 $('invResend').addEventListener('click',()=>invAuthenticate(true));
-$('invReset').addEventListener('click',()=>{if(!invBusy)invClear();});
-$('invBack').addEventListener('click',()=>{if(!invBusy&&(!invToken||confirm(invTr('Leaving will end this single-use invitation session. Continue?','Keluar akan menamatkan sesi jemputan sekali guna ini. Teruskan?')))){invClear();showScreen('access');}});
-$('invFinish').addEventListener('click',()=>{invClear();showScreen('access');});
-$('invStay').addEventListener('click',()=>invPulse(true));
-$('invForm').addEventListener('submit',async e=>{
- e.preventDefault();if(invBusy||!invToken)return;if(Date.now()>=Math.min(invExp,invIdle)){invExpire();return;}
- const token=invToken;invBusy=true;$('invError').textContent='';invUI();
- try{const r=await desk({a:'inv_submit',token,category:$('invCategory').value,goal:$('invGoal').value.trim(),phone:$('invPhone').value.trim(),note:$('invNote').value.trim()});
- if(r.ok&&typeof r.enquiryId==='string'){invToken='';invReference=r.enquiryId;invNotified=r.notificationSent===true;$('invForm').reset();$('invAuth').reset();invStage='done';}
- else if(r.error==='unauthorized')invExpire();else invError(r);
- }catch(_){$('invError').textContent=invTr('Submission could not be confirmed. Please contact NTA before retrying.','Penghantaran tidak dapat disahkan. Sila hubungi NTA sebelum mencuba semula.');}finally{invBusy=false;invUI();}
-});
-['input','pointerdown','keydown'].forEach(event=>$('inviteScreen').addEventListener(event,e=>{if(e.isTrusted&&invToken){invActivity=Date.now();invPulse();}},{passive:true}));
+$('invReset').addEventListener('click',invClear);
+$('invBack').addEventListener('click',()=>{invClear();go('gate');});
 document.querySelectorAll('.lang button').forEach(b=>b.addEventListener('click',invUI));
-setInterval(()=>{if(invChallenge)$('invResend').disabled=invBusy||Date.now()<invResendAt;if(!invToken||invBusy)return;const remain=Math.min(invIdle,invExp)-Date.now();if(remain<=0){invExpire();return;} $('invStay').hidden=remain>60000||invExp-Date.now()<=60000;$('invClock').textContent=remain<=60000?invTr('Session ends in ','Sesi tamat dalam ')+Math.ceil(remain/1000)+'s':'';if(remain>60000)invPulse();},1000);
+setInterval(()=>{if(invChallenge)$('invResend').disabled=invBusy||Date.now()<invResendAt;},1000);
+Object.assign(T.en,{haveInvite:'I have an invitation',clinicChat:"Let's Chat",clinicMeet:"Let's Meet",clinicProfile:'Know Your IP Consultant',clinicHint:'Real people. Real conversations.',meetingHint:"Let's find a time to sit down and talk.",documentsHint:'Submit documents relating to your IP matters.',newHint:"A new idea? A new invention? Let's explore it together."});
+Object.assign(T.bm,{haveInvite:'Saya mempunyai jemputan',clinicChat:'Jom Berbual',clinicMeet:'Jom Berjumpa',clinicProfile:'Kenali Perunding Harta Intelek Anda',clinicHint:'Berbual terus dengan perunding kami.',meetingHint:'Mari pilih masa yang sesuai untuk berbincang.',documentsHint:'Hantar dokumen berkaitan urusan harta intelek anda.',newHint:'Idea baharu? Ciptaan baharu? Mari kita terokainya bersama.'});
+Object.assign(T.en,{thanks:'Your enquiry was received.',thanksh:'Keep the reference below for follow-up.',qtitle:"Let's Talk",qsub:'Every great idea starts somewhere.',s1:'So, what brings you here today?',s1h:'Tell us a little about what you have in mind.',s2:'What would you like to achieve?',s2h:'Let’s see how we can help.',s3:'How far have you come?',s3h:'We can help at different stages of your journey.',s4:'How can we reach you?',s4h:'We would love to hear from you.'});
+Object.assign(T.bm,{thanks:'Pertanyaan anda diterima.',thanksh:'Simpan rujukan di bawah untuk tindakan susulan.',qtitle:'Jom Bicara',qsub:'Setiap idea hebat bermula di suatu tempat.',s1:'Apa yang membawa anda ke sini hari ini?',s1h:'Ceritakan sedikit tentang apa yang anda fikirkan.',s2:'Apakah yang ingin anda capai?',s2h:'Mari lihat bagaimana kami boleh membantu.',s3:'Sejauh manakah perkembangan anda?',s3h:'Kami boleh membantu pada pelbagai peringkat perjalanan anda.',s4:'Bagaimana kami boleh menghubungi anda?',s4h:'Kami ingin mendengar daripada anda.'});
+Object.assign(T.en,{qsub:'Five short steps.',haveInvite:'I have an invitation',invitePlaceholder:'Invitation code',inviteContinue:'Continue',inviteNotReady:'Invitation access is coming soon.',deadlineQ:'When do you need our assistance?',deadlineHint:'Tell us your preferred timing or any upcoming deadline.',deadlineLabel:'Preferred timing',deadlineChoose:'Select an option',deadlineUrgent:'Urgent — as soon as possible',deadlineMonths:'Within the next two months',deadlineSpecific:'I have a specific target date',deadlineNone:'No fixed deadline',deadlineUnsure:'Not sure yet',deadlineDateLabel:'Target date',deadlineError:'Please select your preferred timing and provide a date if applicable.'});
+Object.assign(T.bm,{qsub:'Lima langkah ringkas.',haveInvite:'Saya mempunyai jemputan',invitePlaceholder:'Kod jemputan',inviteContinue:'Teruskan',inviteNotReady:'Akses melalui jemputan akan tersedia tidak lama lagi.',deadlineQ:'Bilakah anda memerlukan bantuan kami?',deadlineHint:'Nyatakan tempoh pilihan anda atau sebarang tarikh akhir.',deadlineLabel:'Tempoh pilihan',deadlineChoose:'Pilih satu pilihan',deadlineUrgent:'Segera — secepat mungkin',deadlineMonths:'Dalam tempoh dua bulan akan datang',deadlineSpecific:'Saya mempunyai tarikh sasaran tertentu',deadlineNone:'Tiada tarikh akhir tetap',deadlineUnsure:'Belum pasti',deadlineDateLabel:'Tarikh sasaran',deadlineError:'Sila pilih tempoh pilihan dan nyatakan tarikh jika berkenaan.'});
 text(); authUI(); invUI();
 }</script>
 </body>
