@@ -931,7 +931,7 @@ $('mf').addEventListener('submit', async event => {
  error.textContent='';button.disabled=true;
  try{
   const result=await protectedDesk({a:'facility_meeting',requestId:meetingRequestId,date:get('mdate'),
-    slot:get('mslot'),mode:get('mmode'),location:get('mlocation'),purpose:get('mtopic'),note:get('meetingNote'),email:codeOnlySession?get('meetingEmail'):undefined});
+    slot:get('mslot'),mode:get('mmode'),location:get('mlocation'),purpose:get('mtopic'),note:get('meetingNote'),replyEmail:codeOnlySession?get('meetingEmail'):undefined});
   if(result.ok){meetingRequestId='';$('mf').reset();$('meetingLocation').hidden=true;doneMsg('mok','mokh',T[L].mref+': '+result.ref);}
   else error.textContent=result.error==='invalid_input'?authText('Check the requested meeting details.','Semak butiran permohonan pertemuan.'):T[L].gbusy;
  }catch(_){error.textContent=T[L].gbusy;}
@@ -965,7 +965,7 @@ $('f').addEventListener('submit', async event => {
  const req={a:session?'facility_enquiry':'public_enquiry', requestId:enquiryRequestId,
    category:enquiryTypes[category.k], goal:category.q[pick[1]][0], stage:STAGE[pick[2]][0],
    deadline:get('deadline'), date:get('deadlineDate'), name:get('n'), email:get('e'), phone:get('p'),
-   company:get('c'), note:get('m'), website:get('enquiryWebsite'),lang:L};
+   company:get('c'), note:get('m'), website:get('enquiryWebsite'),lang:L,replyEmail:codeOnlySession?get('e'):undefined};
  enquiryBusy=true; $('enquirySend').disabled=true; $('err').textContent='';
  try {
   const result=await (session?protectedDesk(req):desk(req));
