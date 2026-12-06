@@ -127,8 +127,8 @@ textarea{min-height:110px;resize:vertical}
 .hero .words{height:auto;overflow:visible;display:grid;gap:12px;width:100%}
 .hero .words h1{font-size:clamp(40px,8vw,104px);font-weight:400;line-height:1.12;overflow-wrap:anywhere}
 .hero .words p{font-size:clamp(24px,4.5vw,56px);font-weight:400;line-height:1.25;margin:0;min-height:2.5em;color:#fff}
-.hero .go{border:1px solid #fff;color:#fff;background:transparent;box-shadow:none;font-weight:400;border-radius:7px;min-height:52px;justify-content:center}
-.hero .go:hover{background:#ffffff22;color:#fff}
+.hero .go{border:1px solid #fff;color:#A64000;background:#fff;box-shadow:none;font-weight:600;border-radius:7px;min-height:52px;justify-content:center}
+.hero .go:hover{background:#FFF1E6;color:#A64000}
 .herofoot{display:flex;flex-wrap:wrap;gap:10px 20px;align-items:center;justify-content:space-between;color:#fff;font-size:12px}
 .herofoot a{color:#fff;text-decoration:underline;text-underline-offset:3px}
 .herofoot .site{display:inline-flex;align-items:center;gap:7px}
@@ -527,7 +527,7 @@ let entranceLanguage = '';
 function renderEntrance() {
   if (entranceLanguage === L) return;
   entranceLanguage = L;
-  const greeting = L === 'bm' ? 'Assalamualaikum' : 'Hello';
+  const greeting = L === 'bm' ? 'Salam' : 'Hello';
   const message = L === 'bm' ? 'Bertemu lagi' : 'Glad you are here';
   const question = L === 'bm' ? 'Apa khabar hari ini?' : 'How are you today?';
   $('v3Greeting').textContent = greeting;
