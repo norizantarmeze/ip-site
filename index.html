@@ -175,6 +175,14 @@ textarea{min-height:110px;resize:vertical}
 
 /* Desktop entrance footer sizing */
 @media(min-width:821px){.herofoot{font-size:16px}.herofoot .site svg{width:20px;height:20px}}
+#access .access-options{margin-top:24px}
+.invite-entry{width:min(100%,390px);display:grid;gap:8px;text-align:center;color:#fff}
+.invite-entry label{font-size:15px;font-weight:500}
+.invite-entry input{min-height:44px;text-align:center}
+.invite-entry button{background:#fff;color:#A64000;border:0;border-radius:7px;padding:10px 18px;font-weight:600;cursor:pointer}
+.invite-entry button:disabled{opacity:.65;cursor:not-allowed}
+.invite-entry p{margin:0;font-size:13px}
+@media(max-width:500px){#access .access-options{margin-top:12px}.invite-entry{width:min(100%,300px)}}
 </style>
 </head>
 <body>
@@ -217,6 +225,7 @@ textarea{min-height:110px;resize:vertical}
       </button>
     </div>
     <p class="access-services" data-t="iptypes"></p>
+    <div class="invite-entry"><label for="guestCode" data-t="haveInvite"></label><input id="guestCode" data-tp="invitePlaceholder" autocomplete="off" maxlength="80" disabled><button type="button" disabled data-t="inviteContinue"></button><p data-t="inviteNotReady"></p></div>
     
     <a class="access-back" href="#top" data-t="back"></a>
   </div>
@@ -293,10 +302,11 @@ textarea{min-height:110px;resize:vertical}
         <label style="margin-top:14px"><span data-t="note"></span><textarea id="m" data-tp="noteph"></textarea></label>
         <p class="small" data-t="conf"></p>
         <p class="err" id="err" role="alert"></p>
-        <div class="nav"><button type="button" class="btn ghost" data-back data-t="back"></button><button class="btn o" type="submit" data-t="send"></button></div>
+        <div class="nav"><button type="button" class="btn ghost" data-back data-t="back"></button><button class="btn o" type="submit" data-t="next"></button></div>
       </form>
     </div>
-    <div class="step" data-s="4"><div class="done">
+    <div class="step" data-s="4"><h3 data-t="deadlineQ"></h3><p class="hint" data-t="deadlineHint"></p><label><span data-t="deadlineLabel"></span><select id="deadline"><option value="" data-t="deadlineChoose"></option><option value="Urgent" data-t="deadlineUrgent"></option><option value="Within the next two months" data-t="deadlineMonths"></option><option value="Specific target date" data-t="deadlineSpecific"></option><option value="No fixed deadline" data-t="deadlineNone"></option><option value="Not sure" data-t="deadlineUnsure"></option></select></label><label id="deadlineDateWrap" style="margin-top:14px" hidden><span data-t="deadlineDateLabel"></span><input type="date" id="deadlineDate"></label><p class="err" id="deadlineErr" role="alert"></p><div class="nav"><button type="button" class="btn ghost" data-back data-t="back"></button><button type="button" class="btn o" id="finalEnquiry" data-t="send"></button></div></div>
+    <div class="step" data-s="5"><div class="done">
       <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="m7 12.5 3.2 3.2L17 9"/></svg>
       <h3 data-t="thanks"></h3><p class="hint" data-t="thanksh"></p>
       <button class="btn ghost" id="again" data-t="again"></button></div></div>
@@ -320,9 +330,9 @@ textarea{min-height:110px;resize:vertical}
 const ADDRESS = ['5A, Jalan Padi Emas 6/2', 'Bandar Baru Uda', '81200 Johor Bahru', 'Johor Darul Ta\'zim, Malaysia'];
 
 const T = {
- en:{sub:'Invented something, built a brand or designed a product? Tell us in four quick steps.',go:'Start here  →',
+ en:{sub:'Invented something, built a brand or designed a product? Tell us in five quick steps.',go:'Start here  →',
   chips:['Patents','Utility innovations','Trademarks','Industrial designs'],
-  hi:'Hello.',hi2:'Glad you’re here.',gt:'Already with us?',gh:'Enter your client ID and your registered email with us.',nr:'Not registered yet?',nrh:'We will walk you through in four quick steps.',wb:'Welcome back',tmeet:'Request a meeting',tdocs:'Send us documents',out:'Sign out',dback:'Back to your client area',uh:'Send signed forms, drawings, evidence or other papers. They go straight to your file with our IP team.',upick:'Choose files to send',ulim:'Up to 10 files, 10 MB each. PDF, Word, Excel, images or ZIP.',uref:'Your reference or application no. (optional)',urefph:'e.g. PI 2026001234 or your own reference',umsg:'Message (optional)',umsgph:'Tell us what these documents are for.',usend:'Send documents',ubad:'Some files were not added: only PDF, Word, Excel, PowerPoint, images, text or ZIP, up to 10 MB each, 10 files at most.',uing:'Sending {i} of {n}…',ufail:'We could not send {f}. Please try again, or email it to ipteam@norizantarmeze.com.',uok:'Thank you — your documents have arrived.',uokh:'Our IP team has been notified and will file them to your matter.',rm:'Remove',cid:'Client ID',cidph:'e.g. PT-1A2B3C4D',gem:'Your registered email with us',genter:'Enter client area',checking:'Checking…',gno:'We could not match that client ID and email. Please check both, or skip to continue.',glock:'Too many tries. Please wait an hour, or call us on 07-237 8878.',gbusy:'Our system is busy. Please try again shortly.',mt:'Welcome back. Request a meeting',mh:'Choose a day and time that suits you. Our team will confirm by email.',mdate:'Preferred date',mslot:'Time',am:'Morning (9am – 12pm)',pm:'Afternoon (2pm – 5pm)',mmode:'Meet by',moff:'At our office, Johor Bahru',mkl:'At our office, Kuala Lumpur',mgm:'Google Meet',mph:'Phone call',mtopic:'What would you like to discuss? (optional)',mtph:'For example: renewal of my trademark, status of my patent application.',msend:'Request meeting',mbad:'Please choose a weekday from tomorrow onwards.',mnew:'Something new to protect? Tell us here →',mok:'Thank you — your request is in.',mokh:'Our team will email you to confirm the meeting time.',mref:'Reference',mmail:'Your email app has opened with your request. Press send to complete it.',gskip:'Register with us  →',cidl:'Client ID',
+  hi:'Hello.',hi2:'Glad you’re here.',gt:'Already with us?',gh:'Enter your client ID and your registered email with us.',nr:'Not registered yet?',nrh:'We will walk you through in five quick steps.',wb:'Welcome back',tmeet:'Request a meeting',tdocs:'Send us documents',out:'Sign out',dback:'Back to your client area',uh:'Send signed forms, drawings, evidence or other papers. They go straight to your file with our IP team.',upick:'Choose files to send',ulim:'Up to 10 files, 10 MB each. PDF, Word, Excel, images or ZIP.',uref:'Your reference or application no. (optional)',urefph:'e.g. PI 2026001234 or your own reference',umsg:'Message (optional)',umsgph:'Tell us what these documents are for.',usend:'Send documents',ubad:'Some files were not added: only PDF, Word, Excel, PowerPoint, images, text or ZIP, up to 10 MB each, 10 files at most.',uing:'Sending {i} of {n}…',ufail:'We could not send {f}. Please try again, or email it to ipteam@norizantarmeze.com.',uok:'Thank you — your documents have arrived.',uokh:'Our IP team has been notified and will file them to your matter.',rm:'Remove',cid:'Client ID',cidph:'e.g. PT-1A2B3C4D',gem:'Your registered email with us',genter:'Enter client area',checking:'Checking…',gno:'We could not match that client ID and email. Please check both, or skip to continue.',glock:'Too many tries. Please wait an hour, or call us on 07-237 8878.',gbusy:'Our system is busy. Please try again shortly.',mt:'Welcome back. Request a meeting',mh:'Choose a day and time that suits you. Our team will confirm by email.',mdate:'Preferred date',mslot:'Time',am:'Morning (9am – 12pm)',pm:'Afternoon (2pm – 5pm)',mmode:'Meet by',moff:'At our office, Johor Bahru',mkl:'At our office, Kuala Lumpur',mgm:'Google Meet',mph:'Phone call',mtopic:'What would you like to discuss? (optional)',mtph:'For example: renewal of my trademark, status of my patent application.',msend:'Request meeting',mbad:'Please choose a weekday from tomorrow onwards.',mnew:'Something new to protect? Tell us here →',mok:'Thank you — your request is in.',mokh:'Our team will email you to confirm the meeting time.',mref:'Reference',mmail:'Your email app has opened with your request. Press send to complete it.',gskip:'Register with us  →',cidl:'Client ID',
   qtitle:'Tell us what you have',qsub:'Four short questions.',step:'Step',of:'of',
   s1:'What have you created?',s1h:'Choose the one closest to you.',s2:'What would you like to know?',s2h:'Pick your main question. We will cover the rest when we talk.',
   s3:'Where are you now?',s3h:'This helps us plan the timing.',s4:'How can we reach you?',s4h:'We reply within one working day.',
@@ -330,9 +340,9 @@ const T = {
   conf:'Please do not send confidential technical details until we have confirmed engagement.',back:'Back',next:'Next',send:'Send to NTA',
   need:'Please add your name and a valid email address.',thanks:'Thank you — we have your answers.',thanksh:'Your email app has opened with everything filled in. Press send and our IP team will reply within one working day.',again:'Start again',
   you:'You',want:'Question',stage:'Stage',practice:['Advocates & Solicitors','IP Agent','Shariah Counsel'],office:'Office',reach:'Get in touch',tel:'Tel',fax:'Fax'},
- bm:{sub:'Mencipta sesuatu, membina jenama atau mereka bentuk produk? Ceritakan kepada kami dalam empat langkah mudah.',go:'Mula di sini  →',
+ bm:{sub:'Mencipta sesuatu, membina jenama atau mereka bentuk produk? Ceritakan kepada kami dalam lima langkah mudah.',go:'Mula di sini  →',
   chips:['Paten','Inovasi utiliti','Cap dagangan','Reka bentuk perindustrian'],
-  hi:'Salam.',hi2:'Seronok anda di sini.',gt:'Sudah bersama kami?',gh:'Masukkan ID klien dan e-mel anda yang berdaftar dengan kami.',nr:'Belum berdaftar?',nrh:'Kami akan membimbing anda dalam empat langkah mudah.',wb:'Selamat kembali',tmeet:'Mohon sesi pertemuan',tdocs:'Hantar dokumen',out:'Log keluar',dback:'Kembali ke ruang klien',uh:'Hantar borang bertandatangan, lukisan, bukti atau dokumen lain. Ia terus ke fail anda bersama pasukan IP kami.',upick:'Pilih fail untuk dihantar',ulim:'Sehingga 10 fail, 10 MB setiap satu. PDF, Word, Excel, imej atau ZIP.',uref:'Rujukan anda atau no. permohonan (pilihan)',urefph:'cth. PI 2026001234 atau rujukan anda sendiri',umsg:'Mesej (pilihan)',umsgph:'Beritahu kami tujuan dokumen ini.',usend:'Hantar dokumen',ubad:'Sesetengah fail tidak ditambah: hanya PDF, Word, Excel, PowerPoint, imej, teks atau ZIP, sehingga 10 MB setiap satu, maksimum 10 fail.',uing:'Menghantar {i} daripada {n}…',ufail:'Kami tidak dapat menghantar {f}. Sila cuba lagi, atau e-melkan kepada ipteam@norizantarmeze.com.',uok:'Terima kasih — dokumen anda telah diterima.',uokh:'Pasukan IP kami telah dimaklumkan dan akan memfailkannya ke perkara anda.',rm:'Buang',cid:'ID klien',cidph:'cth. PT-1A2B3C4D',gem:'E-mel anda yang berdaftar dengan kami',genter:'Masuk ruang klien',checking:'Menyemak…',gno:'ID klien dan e-mel tidak sepadan dengan rekod kami. Sila semak, atau langkau untuk teruskan.',glock:'Terlalu banyak cubaan. Sila tunggu sejam, atau hubungi kami di 07-237 8878.',gbusy:'Sistem kami sibuk. Sila cuba sebentar lagi.',mt:'Selamat kembali. Mohon sesi pertemuan',mh:'Pilih hari dan masa yang sesuai. Pasukan kami akan mengesahkan melalui e-mel.',mdate:'Tarikh pilihan',mslot:'Masa',am:'Pagi (9 pg – 12 tgh)',pm:'Petang (2 ptg – 5 ptg)',mmode:'Kaedah pertemuan',moff:'Di pejabat kami, Johor Bahru',mkl:'Di pejabat kami, Kuala Lumpur',mgm:'Google Meet',mph:'Panggilan telefon',mtopic:'Apa yang ingin dibincangkan? (pilihan)',mtph:'Contohnya: pembaharuan cap dagangan saya, status permohonan paten saya.',msend:'Mohon pertemuan',mbad:'Sila pilih hari bekerja mulai esok.',mnew:'Ada ciptaan baharu untuk dilindungi? Beritahu kami di sini →',mok:'Terima kasih — permohonan anda telah diterima.',mokh:'Pasukan kami akan menghubungi anda melalui e-mel untuk mengesahkan masa pertemuan.',mref:'Rujukan',mmail:'Aplikasi e-mel anda telah dibuka dengan permohonan anda. Tekan hantar untuk melengkapkannya.',gskip:'Daftar dengan kami  →',cidl:'ID klien',
+  hi:'Salam.',hi2:'Seronok anda di sini.',gt:'Sudah bersama kami?',gh:'Masukkan ID klien dan e-mel anda yang berdaftar dengan kami.',nr:'Belum berdaftar?',nrh:'Kami akan membimbing anda dalam lima langkah mudah.',wb:'Selamat kembali',tmeet:'Mohon sesi pertemuan',tdocs:'Hantar dokumen',out:'Log keluar',dback:'Kembali ke ruang klien',uh:'Hantar borang bertandatangan, lukisan, bukti atau dokumen lain. Ia terus ke fail anda bersama pasukan IP kami.',upick:'Pilih fail untuk dihantar',ulim:'Sehingga 10 fail, 10 MB setiap satu. PDF, Word, Excel, imej atau ZIP.',uref:'Rujukan anda atau no. permohonan (pilihan)',urefph:'cth. PI 2026001234 atau rujukan anda sendiri',umsg:'Mesej (pilihan)',umsgph:'Beritahu kami tujuan dokumen ini.',usend:'Hantar dokumen',ubad:'Sesetengah fail tidak ditambah: hanya PDF, Word, Excel, PowerPoint, imej, teks atau ZIP, sehingga 10 MB setiap satu, maksimum 10 fail.',uing:'Menghantar {i} daripada {n}…',ufail:'Kami tidak dapat menghantar {f}. Sila cuba lagi, atau e-melkan kepada ipteam@norizantarmeze.com.',uok:'Terima kasih — dokumen anda telah diterima.',uokh:'Pasukan IP kami telah dimaklumkan dan akan memfailkannya ke perkara anda.',rm:'Buang',cid:'ID klien',cidph:'cth. PT-1A2B3C4D',gem:'E-mel anda yang berdaftar dengan kami',genter:'Masuk ruang klien',checking:'Menyemak…',gno:'ID klien dan e-mel tidak sepadan dengan rekod kami. Sila semak, atau langkau untuk teruskan.',glock:'Terlalu banyak cubaan. Sila tunggu sejam, atau hubungi kami di 07-237 8878.',gbusy:'Sistem kami sibuk. Sila cuba sebentar lagi.',mt:'Selamat kembali. Mohon sesi pertemuan',mh:'Pilih hari dan masa yang sesuai. Pasukan kami akan mengesahkan melalui e-mel.',mdate:'Tarikh pilihan',mslot:'Masa',am:'Pagi (9 pg – 12 tgh)',pm:'Petang (2 ptg – 5 ptg)',mmode:'Kaedah pertemuan',moff:'Di pejabat kami, Johor Bahru',mkl:'Di pejabat kami, Kuala Lumpur',mgm:'Google Meet',mph:'Panggilan telefon',mtopic:'Apa yang ingin dibincangkan? (pilihan)',mtph:'Contohnya: pembaharuan cap dagangan saya, status permohonan paten saya.',msend:'Mohon pertemuan',mbad:'Sila pilih hari bekerja mulai esok.',mnew:'Ada ciptaan baharu untuk dilindungi? Beritahu kami di sini →',mok:'Terima kasih — permohonan anda telah diterima.',mokh:'Pasukan kami akan menghubungi anda melalui e-mel untuk mengesahkan masa pertemuan.',mref:'Rujukan',mmail:'Aplikasi e-mel anda telah dibuka dengan permohonan anda. Tekan hantar untuk melengkapkannya.',gskip:'Daftar dengan kami  →',cidl:'ID klien',
   qtitle:'Ceritakan kepada kami',qsub:'Empat soalan ringkas.',step:'Langkah',of:'daripada',
   s1:'Apa yang anda hasilkan?',s1h:'Pilih yang paling hampir dengan anda.',s2:'Apa yang anda ingin tahu?',s2h:'Pilih soalan utama anda. Selebihnya kita bincang nanti.',
   s3:'Di peringkat mana anda sekarang?',s3h:'Ini membantu kami merancang masa.',s4:'Bagaimana kami boleh menghubungi anda?',s4h:'Kami akan membalas dalam satu hari bekerja.',
@@ -397,8 +407,8 @@ function draw() {
   opts('o2', STAGE, tx, pick[2]);
   ['gate', 'meet', 'mdone', 'qs'].forEach(v => { $(v).hidden = view !== v; });
   document.querySelectorAll('.step').forEach(s => s.classList.toggle('on', +s.dataset.s === step));
-  $('prog').style.width = (Math.min(step, 3) + 1) * 25 + '%';
-  $('cnt').textContent = step < 4 ? T[L].step + ' ' + (step + 1) + ' ' + T[L].of + ' 4' : '';
+  $('prog').style.width = (Math.min(step, 4) + 1) * 20 + '%';
+  $('cnt').textContent = step < 5 ? T[L].step + ' ' + (step + 1) + ' ' + T[L].of + ' 5' : '';
   $('nav').style.display = step < 3 ? 'flex' : 'none';
   
   $('next').disabled = pick[step] == null;
@@ -423,7 +433,7 @@ document.querySelector('#top .go').addEventListener('click',e=>{e.preventDefault
 document.querySelector('#access .access-back').addEventListener('click',e=>{e.preventDefault();showEntrance('top');});
 $('accessLogin').addEventListener('click',e=>{e.preventDefault();go('gate');});
 $('loginBack').addEventListener('click',e=>{e.preventDefault();showEntrance('access');});
-$('accessEnquiry').addEventListener('click',()=>{ CID=''; $('f').reset(); $('err').textContent=''; step=0; pick=[null,null,null]; go('qs'); });
+$('accessEnquiry').addEventListener('click',()=>{ CID=''; $('f').reset(); $('deadline').value=''; $('deadlineDate').value=''; $('deadlineDateWrap').hidden=true; $('deadlineErr').textContent=''; $('err').textContent=''; step=0; pick=[null,null,null]; go('qs'); });
 const EMAIL_RE = /^\S+@\S+\.\S+$/;
 const gv = () => ({ id: $('cid').value.trim().toUpperCase().replace(/\s+/g, ''), email: $('gem').value.trim().toLowerCase() });
 const gok = () => { const g = gv(); $('genter').disabled = !(g.id && EMAIL_RE.test(g.email)); };
@@ -520,12 +530,18 @@ $('f').addEventListener('submit', ev => {
   const v = id => $(id).value.trim();
   if (!v('n') || !/^\S+@\S+\.\S+$/.test(v('e'))) { $('err').textContent = T[L].need; return; }
   $('err').textContent = '';
+  step=4; draw();
+});
+$('deadline').addEventListener('change',()=>{$('deadlineDateWrap').hidden=$('deadline').value!=='Specific target date';$('deadlineErr').textContent='';});
+$('finalEnquiry').addEventListener('click',()=>{
+  const v=id=>$(id).value.trim();
+  if(!v('deadline')||(v('deadline')==='Specific target date'&&!v('deadlineDate'))){$('deadlineErr').textContent=T[L].deadlineError;return;}
   const c = CAT[pick[0]];
-  const body = ["Let's Talk enquiry (ip.norizantarmeze.com)", '', 'Client ID: ' + (CID || 'New enquiry (skipped)'), 'Category: ' + c.en, 'Goal: ' + c.q[pick[1]][0], 'Stage: ' + STAGE[pick[2]][0],
+  const body = ["Let's Talk enquiry (ip.norizantarmeze.com)", '', 'Client ID: ' + (CID || 'New enquiry (skipped)'), 'Category: ' + c.en, 'Goal: ' + c.q[pick[1]][0], 'Stage: ' + STAGE[pick[2]][0], 'Deadline: ' + v('deadline') + (v('deadline')==='Specific target date'?' ('+v('deadlineDate')+')':''),
     'Suggested matter: ' + c.k, '', 'Name: ' + v('n'), 'Email: ' + v('e'), 'Phone: ' + (v('p') || '-'), 'Company: ' + (v('c') || '-'),
     'Language: ' + (L === 'en' ? 'English' : 'Bahasa Melayu'), '', 'Note:', v('m') || '-'].join('\n');
   location.href = 'mailto:ipteam@norizantarmeze.com?subject=' + encodeURIComponent("Let's Talk: " + c.en + (CID ? ' [' + CID + ']' : '')) + '&body=' + encodeURIComponent(body);
-  step = 4; draw();
+  step = 5; draw();
 });
 Object.assign(T.en,{tagline:'Culturing Innovation',go:'Start here',exclusive:'Exclusively IP by',credentials:'Advocates & Solicitors · IP Agents · Shariah Counsel',iptypes:'Patents · Utility Innovations · Trademarks · Industrial Designs',loginChoice:'Login',loginHint:'Registered clients',nr:'Enquiry',inviteHint:'By invitation only',invitePending:'Our invitation-based enquiry service is coming soon. Please contact the IP team at ipteam@norizantarmeze.com in the meantime.'});
 Object.assign(T.bm,{tagline:'Membudayakan Inovasi',go:'Jemput masuk',exclusive:'Khusus IP oleh',credentials:'Peguam Bela & Peguam Cara · Ejen Harta Intelek · Peguam Syarie',iptypes:'Paten · Inovasi Utiliti · Cap Dagangan · Reka Bentuk Perindustrian',loginChoice:'Log masuk',loginHint:'Klien berdaftar',nr:'Pertanyaan',inviteHint:'Melalui jemputan sahaja',invitePending:'Perkhidmatan pertanyaan melalui jemputan akan datang. Sementara itu, sila hubungi pasukan IP di ipteam@norizantarmeze.com.'});
@@ -557,6 +573,8 @@ $('accessYear').textContent=new Date().getFullYear();
 $('yr').textContent=new Date().getFullYear();
 Object.assign(T.en,{thanksh:'Your email application should open with your enquiry. Please press Send there to complete your enquiry.',thanks:'Your enquiry is ready to send.',conf:'Please do not include confidential information in this enquiry.'});
 Object.assign(T.bm,{thanksh:'Aplikasi e-mel anda sepatutnya dibuka dengan pertanyaan anda. Sila tekan Hantar di sana untuk melengkapkan pertanyaan.',thanks:'Pertanyaan anda sedia untuk dihantar.',conf:'Sila jangan sertakan maklumat sulit dalam pertanyaan ini.'});
+Object.assign(T.en,{qsub:'Five short steps.',haveInvite:'I have an invitation',invitePlaceholder:'Invitation code',inviteContinue:'Continue',inviteNotReady:'Invitation access is coming soon.',deadlineQ:'When do you need our assistance?',deadlineHint:'Tell us your preferred timing or any upcoming deadline.',deadlineLabel:'Preferred timing',deadlineChoose:'Select an option',deadlineUrgent:'Urgent — as soon as possible',deadlineMonths:'Within the next two months',deadlineSpecific:'I have a specific target date',deadlineNone:'No fixed deadline',deadlineUnsure:'Not sure yet',deadlineDateLabel:'Target date',deadlineError:'Please select your preferred timing and provide a date if applicable.'});
+Object.assign(T.bm,{qsub:'Lima langkah ringkas.',haveInvite:'Saya mempunyai jemputan',invitePlaceholder:'Kod jemputan',inviteContinue:'Teruskan',inviteNotReady:'Akses melalui jemputan akan tersedia tidak lama lagi.',deadlineQ:'Bilakah anda memerlukan bantuan kami?',deadlineHint:'Nyatakan tempoh pilihan anda atau sebarang tarikh akhir.',deadlineLabel:'Tempoh pilihan',deadlineChoose:'Pilih satu pilihan',deadlineUrgent:'Segera — secepat mungkin',deadlineMonths:'Dalam tempoh dua bulan akan datang',deadlineSpecific:'Saya mempunyai tarikh sasaran tertentu',deadlineNone:'Tiada tarikh akhir tetap',deadlineUnsure:'Belum pasti',deadlineDateLabel:'Tarikh sasaran',deadlineError:'Sila pilih tempoh pilihan dan nyatakan tarikh jika berkenaan.'});
 text();
 }</script>
 </body>
