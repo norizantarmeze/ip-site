@@ -467,6 +467,7 @@ textarea{min-height:110px;resize:vertical}
     </div>
     <div class="gate" id="dashboard" hidden>
   <div class="client-head"><span class="tagline" data-t="tagline"></span><div class="lang" role="group" aria-label="Language"><button data-l="en">EN</button><button data-l="bm">BM</button></div><button type="button" class="btn ghost" data-out data-t="out"></button></div>
+  <p id="demoNotice" class="hint" hidden></p>
   <span class="cidtag" id="dashCid"></span>
   <h2 data-t="wb"></h2><p data-t="assist"></p>
   <div class="client-layout"><div class="client-grid"><button type="button" class="client-card" id="dash-clinic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11a8 8 0 0 1-8 8H4l2-4a8 8 0 1 1 14-4Z"/><path d="M9 10h6m-6 4h4"/></svg><strong data-t="clinicTitle"></strong><small data-t="clinicHint"></small></button><button type="button" class="client-card" id="dash-meeting"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 10h18m-14 5h4"/></svg><strong data-t="tmeet"></strong><small data-t="meetingHint"></small></button><button type="button" class="client-card" id="dash-documents"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H5v18h14V8l-5-5v5h5M12 17v-6m-3 3 3-3 3 3"/></svg><strong data-t="tdocs"></strong><small data-t="documentsHint"></small></button><button type="button" class="client-card" id="dash-new"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6m-5 3h4M12 3a6 6 0 0 0-4 10.5c1 1 1 2 1 2.5h6c0-.5 0-1.5 1-2.5A6 6 0 0 0 12 3Z"/></svg><strong data-t="newTitle"></strong><small data-t="newHint"></small></button></div>
@@ -679,6 +680,9 @@ function draw() {
   ['gate', 'dashboard', 'meet', 'mdone', 'qs','clinic','consultant','clinicConversation'].forEach(v => { $(v).hidden = view !== v; });
   $('dashCid').textContent = CID ? T[L].cidl + ': ' + CID : '';
   $('dash-documents').hidden = sessionScope === 'VISITOR';
+  for (const id of ['dash-meeting','dash-new','clinicMeet','clinicChat','consultantMeet','consultantChat']) $(id).hidden = demoSession;
+  $('demoNotice').hidden = !demoSession;
+  $('demoNotice').textContent = L === 'en' ? 'Read-only demonstration' : 'Demonstrasi baca sahaja';
   if(view === 'consultant') drawConsultant();
   if(view !== 'dashboard' && $('dashDialog').open) $('dashDialog').close();
   document.querySelectorAll('.step').forEach(s => s.classList.toggle('on', +s.dataset.s === step));
@@ -728,7 +732,7 @@ const go = v => {
  if(v!=='clinicConversation')clearTimeout(chatTimer);
  if(v!=='dashboard')clearDashboardPosters();
  view=v; draw(); showScreen('ask');
- if(v==='dashboard'&&session)loadDashboardPosters();
+ if(v==='dashboard'&&session&&!demoSession)loadDashboardPosters();
 };
 let chatTimer;
 document.querySelector('#top .go').addEventListener('click', e => { e.preventDefault(); showScreen('access'); });
@@ -738,7 +742,7 @@ $('loginBack').addEventListener('click', e => { e.preventDefault(); if (!authBus
 $('accessEnquiry').addEventListener('click',()=>{if(!session)openEnquiry();});
 const EMAIL_RE = /^\S+@\S+\.\S+$/;
 const gv = () => ({ id: $('cid').value.trim().toUpperCase().replace(/\s+/g, ''), email: $('gem').value.trim().toLowerCase() });
-let codeOnlySession = false;
+let codeOnlySession = false, demoSession = false;
 let sessionScope = '', challenge = '', session = '', sessionUntil = 0, idleUntil = 0, authBusy = false, resendAfter = 0;
 const IDLE_MS=10*60000, PULSE_MS=2*60000;
 let lastActivity=0,lastSync=0,serverIdle=0,pulseBusy=false;
@@ -757,7 +761,7 @@ function authUI() {
   gok();
 }
 $('otp').addEventListener('input', gok);
-function clearAuth() { codeOnlySession = false; $('meetingEmail').value = ''; sessionScope = ''; challenge = ''; session = ''; sessionUntil = idleUntil = resendAfter = lastActivity = lastSync = serverIdle = 0; $('sessionWarning').hidden=true; $('otp').value = ''; authUI(); }
+function clearAuth() { codeOnlySession = demoSession = false; $('meetingEmail').value = ''; sessionScope = ''; challenge = ''; session = ''; sessionUntil = idleUntil = resendAfter = lastActivity = lastSync = serverIdle = 0; $('sessionWarning').hidden=true; $('otp').value = ''; authUI(); }
 $('otpCancel').addEventListener('click', () => { clearAuth(); $('gerr').textContent = ''; });
 $('cid').addEventListener('input', gok); $('gem').addEventListener('input', gok);
 const desk = body => {
@@ -1177,7 +1181,7 @@ async function invAuthenticate(resend=false){
   if(verify||codeOnly){
    if(result.scope!=='VISITOR'||!(/^[a-f0-9]{64}$/.test(result.token||''))||
        !Number.isFinite(result.expiresAt)||!Number.isFinite(result.idleExpiresAt))throw Error('Invalid login response');
-   codeOnlySession=codeOnly; sessionScope='VISITOR'; session=result.token; sessionUntil=result.expiresAt;
+   demoSession=codeOnly&&result.demo===true; codeOnlySession=codeOnly; sessionScope='VISITOR'; session=result.token; sessionUntil=result.expiresAt;
    lastActivity=lastSync=Date.now(); idleUntil=serverIdle=Math.min(sessionUntil,result.idleExpiresAt);
    invClear(); tab('pm'); go('dashboard');
   } else {
