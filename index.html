@@ -213,6 +213,22 @@ textarea{min-height:110px;resize:vertical}
 #qs .bar i{display:none}
 #qs .bar span{background:#EADFD5;border-radius:10px}
 #qs .bar span.done{background:#EE6A12}
+#askTagline a{color:inherit;text-decoration:none}
+#askTagline a:hover{text-decoration:underline}
+#qs .qhead{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+#qs .prev-link{background:none;border:0;padding:6px 0;color:#A64000;font:600 15px "Open Sans",Arial,sans-serif;cursor:pointer}
+#qs .prev-link:hover{text-decoration:underline}
+#qs #cnt.finished{color:#A64000;font-weight:700}
+.ref-row{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:8px 12px;margin:14px 0 4px;word-break:break-all}
+.ref-copy{border:1px solid #EE6A12;background:#fff;color:#A64000;border-radius:10px;font:600 14px "Open Sans",Arial,sans-serif;padding:6px 12px;min-height:36px;cursor:pointer;word-break:normal}
+.ref-copy:hover{background:#FFF1E6}
+.done-actions{display:flex;flex-direction:column;align-items:center;gap:12px;margin-top:22px}
+.done-actions .btn{width:min(320px,100%)}
+#leaveDialog{box-sizing:border-box;width:min(460px,calc(100% - 32px));max-width:460px;border:1px solid #e5e7eb;border-radius:16px;padding:28px;background:#fff;color:#19283e;box-shadow:0 16px 60px #0003}
+#leaveDialog::backdrop{background:rgba(20,30,45,.42)}
+#leaveDialog h2{margin:0 0 14px}
+#leaveDialog p{line-height:1.6}
+#leaveDialog .nav{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:10px;margin-top:24px}
 #qs .step{border:0;background:transparent;padding:clamp(12px,2vw,20px) 0}
 #qs .step.on{animation:talkFade .35s ease both}
 #qs .step h3{font-size:clamp(28px,4vw,44px);font-weight:500;color:#A64000;line-height:1.22;margin-bottom:12px}
@@ -343,7 +359,7 @@ textarea{min-height:110px;resize:vertical}
 </section>
 <section class="q" id="ask" hidden><div id="sessionWarning" hidden role="alert" style="position:fixed;bottom:16px;left:16px;right:16px;max-width:520px;margin:auto;z-index:1000;background:white;border:2px solid #EE6A12;border-radius:12px;padding:16px;box-shadow:0 4px 24px #0003"><strong id="sessionWarningTitle"></strong><p id="sessionWarningText"></p><button type="button" class="btn ghost" id="sessionEnd"></button> <button type="button" class="btn o" id="sessionContinue"></button></div>
   <div class="qbox">
-<p class="tagline" id="askTagline" data-t="tagline"></p>
+<p class="tagline" id="askTagline"><a href="#top" id="askHome" data-t="tagline"></a></p>
 <section id="clinic" class="gate" hidden>
   <p><button type="button" class="btn ghost" id="clinicBack" data-t="dback"></button></p>
   <h2 data-t="clinicTitle"></h2><p class="clinic-human" data-t="clinicHuman"></p>
@@ -526,7 +542,7 @@ textarea{min-height:110px;resize:vertical}
       <h3 id="dok"></h3><p class="hint" id="dokh"></p><p class="small" id="mref"></p>
       <button class="btn ghost" id="dback" data-t="dback"></button> <button class="btn ghost" data-out data-t="out"></button></div></div>
     <div id="qs" hidden>
-    <div class="qhead"><div style="display:grid;gap:8px;justify-items:end"><div class="lang" role="group" aria-label="Language"><button data-l="en" class="on">EN</button><button data-l="bm">BM</button></div><span class="small" id="cnt"></span></div></div>
+    <div class="qhead"><button type="button" class="prev-link" id="prevQ" data-t="prevQ" hidden></button><div style="display:grid;gap:8px;justify-items:end;margin-left:auto"><div class="lang" role="group" aria-label="Language"><button data-l="en" class="on">EN</button><button data-l="bm">BM</button></div><span class="small" id="cnt"></span></div></div>
     <div class="bar" aria-hidden="true"><i id="prog"></i><span></span><span></span><span></span><span></span><span></span></div>
 
     <div class="step on" data-s="0"><h3 data-t="s1"></h3><p class="hint" data-t="s1h"></p><div class="opts" id="o0"></div></div>
@@ -549,8 +565,8 @@ textarea{min-height:110px;resize:vertical}
     </div>
     <div class="step" data-s="5"><div class="done">
       <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="m7 12.5 3.2 3.2L17 9"/></svg>
-      <h3 data-t="thanks"></h3><p class="hint" data-t="thanksh"></p><p id="enquiryRef"></p><p id="enquiryAck" class="hint"></p>
-      <button class="btn ghost" id="again" data-t="again"></button></div></div>
+      <h3 data-t="thanks"></h3><p class="hint" data-t="thanksh"></p><p class="ref-row" id="enquiryRefRow" hidden><span id="enquiryRef"></span><button type="button" class="ref-copy" id="copyRef" data-t="copyRef"></button></p><p id="enquiryAck" class="hint"></p>
+      <div class="done-actions"><button type="button" class="btn o" id="enquiryHome" data-t="home"></button><button type="button" class="btn ghost" id="again" data-t="again"></button></div></div></div>
 
     <div class="nav" id="nav"><button class="btn ghost" data-back data-t="back"></button><button class="btn" id="next" data-t="next" disabled></button></div>
     <p class="talk-footer">Norizan Tarmeze &amp; Associates · ip.norizantarmeze.com</p>
@@ -579,6 +595,14 @@ textarea{min-height:110px;resize:vertical}
     </select></label>
     <div class="nav"><button type="submit" class="btn ghost" value="cancel" data-t="signOutCancel"></button>
     <button type="submit" class="btn" value="continue" data-t="next"></button></div>
+  </form>
+</dialog>
+<dialog id="leaveDialog" aria-labelledby="leaveTitle" aria-describedby="leavePrompt">
+  <h2 id="leaveTitle" data-t="leaveTitle"></h2>
+  <p id="leavePrompt" data-t="leavePrompt"></p>
+  <form class="nav" method="dialog">
+    <button type="submit" class="btn ghost" data-t="leaveStay" autofocus></button>
+    <button type="button" class="btn" id="leaveConfirm" data-t="leaveGo"></button>
   </form>
 </dialog>
 <dialog id="signOutDialog" aria-labelledby="signOutTitle" aria-describedby="signOutPrompt">
@@ -614,12 +638,12 @@ const T = {
   name:'Nama anda',email:'E-mel',phone:'Telefon (pilihan)',company:'Syarikat (pilihan)',note:'Ada apa-apa lagi? (pilihan)',noteph:'Beberapa baris dengan perkataan anda sendiri. Rahsia teknikal boleh dikongsi semasa perbincangan pertama.',
   conf:'Sila jangan hantar butiran teknikal sulit sehingga kami mengesahkan pelantikan.',back:'Kembali',next:'Seterusnya',send:'Hantar kepada NTA',
   need:'Sila isi nama dan alamat e-mel yang sah.',thanks:'Terima kasih — jawapan anda telah kami terima.',thanksh:'Aplikasi e-mel anda telah dibuka dengan semua maklumat. Tekan hantar dan pasukan IP kami akan membalas dalam satu hari bekerja.',again:'Mula semula',
-  you:'Anda',want:'Soalan',stage:'Peringkat',practice:['Peguam Bela & Peguam Cara','Ejen Harta Intelek','Peguam Syarie'],office:'Pejabat',reach:'Hubungi kami',tel:'Tel',fax:'Faks'}
+  you:'Anda',want:'Soalan',stage:'Peringkat',practice:['Peguam Bela & Peguam Cara','Ejen Harta Intelek','Peguam Shariah'],office:'Pejabat',reach:'Hubungi kami',tel:'Tel',fax:'Faks'}
 };
-Object.assign(T.en,{tagline:'Culturing Innovation',signOutTitle:'Sign out?',signOutPrompt:'Do you want to sign out of the client area?',copyrights:'Copyrights',signOutCancel:'Cancel',go:'Start here',nr:'Enquiry',nrh:'Invitation access is not yet available in this preview.',gskip:'Coming soon'});
-Object.assign(T.bm,{tagline:'Culturing Innovation',signOutTitle:'Log keluar?',signOutPrompt:'Adakah anda mahu log keluar daripada ruang klien?',copyrights:'Hak Cipta',signOutCancel:'Batal',go:'Jemput masuk',nr:'Pertanyaan',nrh:'Akses jemputan belum tersedia dalam pratonton ini.',gskip:'Akan datang'});
+Object.assign(T.en,{tagline:'Culturing Innovation',signOutTitle:'Sign out?',signOutPrompt:'Do you want to sign out of the client area?',copyrights:'Copyrights',home:'Back to home',again:'Send another enquiry',copyRef:'Copy reference',copied:'Copied',prevQ:'← Back',done:'✓ Done',leaveTitle:'Leave this enquiry?',leavePrompt:'Your answers won’t be saved.',leaveStay:'Stay',leaveGo:'Leave',signOutCancel:'Cancel',go:'Start here',nr:'Enquiry',nrh:'Invitation access is not yet available in this preview.',gskip:'Coming soon'});
+Object.assign(T.bm,{tagline:'Culturing Innovation',signOutTitle:'Log keluar?',signOutPrompt:'Adakah anda mahu log keluar daripada ruang klien?',copyrights:'Hak Cipta',home:'Kembali ke laman utama',again:'Hantar pertanyaan lain',copyRef:'Salin rujukan',copied:'Disalin',prevQ:'← Kembali',done:'✓ Selesai',leaveTitle:'Tinggalkan pertanyaan ini?',leavePrompt:'Jawapan anda tidak akan disimpan.',leaveStay:'Kekal',leaveGo:'Tinggalkan',signOutCancel:'Batal',go:'Jemput masuk',nr:'Pertanyaan',nrh:'Akses jemputan belum tersedia dalam pratonton ini.',gskip:'Akan datang'});
 Object.assign(T.en,{exclusive:'Exclusively IP by',credentials:'Advocates & Solicitors · IP Agent · Shariah Counsel',iptypes:'Patents, Trademarks, Industrial Designs,\u00a0Copyright and other IP rights.',loginChoice:'Login',loginHint:'Registered clients',inviteHint:'By invitation only',gt:'Login',gh:'Enter your Client ID and registered email.',gno:'Unable to verify your details. Please check and try again.'});
-Object.assign(T.bm,{exclusive:'Khusus IP oleh',credentials:'Peguam Bela & Peguam Cara · Ejen Harta Intelek · Peguam Syarie',iptypes:'Paten, Cap Dagangan, Reka Bentuk Perindustrian,\u00a0Hak\u00a0Cipta dan hak harta intelek lain.',loginChoice:'Log masuk',loginHint:'Klien berdaftar',inviteHint:'Melalui jemputan sahaja',gt:'Log masuk',gh:'Masukkan ID klien dan e-mel berdaftar anda.',gno:'Butiran anda tidak dapat disahkan. Sila semak dan cuba lagi.'});
+Object.assign(T.bm,{exclusive:'Khusus IP oleh',credentials:'Peguam Bela & Peguam Cara · Ejen Harta Intelek · Peguam Shariah',iptypes:'Paten, Cap Dagangan, Reka Bentuk Perindustrian,\u00a0Hak\u00a0Cipta dan hak harta intelek lain.',loginChoice:'Log masuk',loginHint:'Klien berdaftar',inviteHint:'Melalui jemputan sahaja',gt:'Log masuk',gh:'Masukkan ID klien dan e-mel berdaftar anda.',gno:'Butiran anda tidak dapat disahkan. Sila semak dan cuba lagi.'});
 Object.assign(T.en,{assist:'How can we assist you today?',clinicTitle:'Online IP Clinic',clinicHint:'Have a quick question? Coming soon.',meetingHint:'Arrange a dedicated consultation with us.',documentsHint:'Submit documents relating to your IP matters.',newTitle:'Something New?',newHint:'Let’s explore your new ideas together.',clinicPending:'Online IP Clinic is not yet available in this test version. You can request a meeting instead.',newPending:'The new enquiry service is being developed. Please request a meeting to discuss your new ideas.',tmeet:'Request a Meeting',tdocs:'Send us Documents',dback:'Back to dashboard'});
 Object.assign(T.bm,{assist:'Bagaimana kami boleh membantu anda hari ini?',clinicTitle:'Klinik IP Dalam Talian',clinicHint:'Ada soalan ringkas? Akan datang.',meetingHint:'Aturkan sesi perundingan bersama kami.',documentsHint:'Hantar dokumen berkaitan urusan IP anda.',newTitle:'Ada yang baharu?',newHint:'Mari terokai idea baharu anda bersama.',clinicPending:'Klinik IP Dalam Talian belum tersedia dalam versi ujian ini. Anda boleh memohon sesi pertemuan.',newPending:'Perkhidmatan pertanyaan baharu sedang dibangunkan. Sila mohon sesi pertemuan untuk membincangkan idea anda.',dback:'Kembali ke papan pemuka'});
 Object.assign(T.en,{dialogClose:'Close',clinicPending:'Online IP Clinic is coming soon. In the meantime, you may request a meeting with us.',newPending:'We are preparing this service for you. In the meantime, you may request a meeting to discuss your new ideas with us.'});
@@ -709,7 +733,9 @@ function draw() {
   document.querySelectorAll('.step').forEach(s => s.classList.toggle('on', +s.dataset.s === step));
   $('prog').style.width = (Math.min(step, 4) + 1) * 20 + '%';
   const needsContact = !session || codeOnlySession;
-  $('cnt').textContent = step < (needsContact?5:4) ? T[L].step+' '+(step+1)+' '+T[L].of+' '+(needsContact?5:4) : '';
+  $('cnt').textContent = step < (needsContact?5:4) ? T[L].step+' '+(step+1)+' '+T[L].of+' '+(needsContact?5:4) : step === 5 ? T[L].done : '';
+  $('cnt').classList.toggle('finished', step === 5);
+  $('prevQ').hidden = !(step >= 1 && step <= 4);
   $('nav').style.display = step < 3 ? 'flex' : 'none';
   
   $('next').disabled = pick[step] == null;
@@ -719,6 +745,7 @@ function draw() {
   $('finalEnquiry').textContent=needsContact?T[L].next:T[L].send;
   $('n').required=!session; $('e').required=needsContact;
   $('enquiryRef').textContent=enquiryReference ? T[L].mref+': '+enquiryReference : '';
+  $('enquiryRefRow').hidden=!enquiryReference;
   $('enquiryAck').textContent=enquiryAcknowledged ? authText('We sent an email acknowledgement.','Kami telah menghantar pengesahan melalui e-mel.') : '';
   $('deadlineErr').textContent=session?$('err').textContent:$('deadlineErr').textContent;
   if (step === 4) $('sum').innerHTML = (CID ? '<b>' + esc(T[L].cidl) + ':</b> ' + esc(CID) + '<br>' : '') + '<b>' + esc(T[L].you) + ':</b> ' + esc(CAT[pick[0]][L]) + '<br><b>' + esc(T[L].want) + ':</b> ' +
@@ -1138,7 +1165,27 @@ $('mf').addEventListener('submit', async event => {
  finally{button.disabled=false;}
 });
 document.querySelectorAll('.lang button').forEach(b => b.addEventListener('click', () => { L = b.dataset.l; text(); authUI(); }));
-$('again').addEventListener('click', () => {if(session)go('dashboard');else openEnquiry();});
+$('again').addEventListener('click', () => openEnquiry());
+$('enquiryHome').addEventListener('click', () => {if(session)go('dashboard');else showScreen('top');});
+$('copyRef').addEventListener('click', async () => {
+ if(!enquiryReference)return;
+ const b=$('copyRef');
+ try{await navigator.clipboard.writeText(enquiryReference);}
+ catch(_){const r=document.createRange();r.selectNodeContents($('enquiryRef'));const s=getSelection();s.removeAllRanges();s.addRange(r);try{document.execCommand('copy');}catch(__){}}
+ b.textContent=T[L].copied;
+ clearTimeout(b._t); b._t=setTimeout(()=>{b.textContent=T[L].copyRef;},2000);
+});
+$('prevQ').addEventListener('click', () => { if (step > 0 && step < 5) { step--; draw(); } });
+const enquiryInProgress = () => activeScreen === 'ask' && view === 'qs' && step >= 1 && step <= 4;
+let afterLeave = null;
+function confirmLeave(then){
+ if(!enquiryInProgress()){then();return;}
+ afterLeave=then; $('leaveDialog').showModal();
+}
+$('leaveConfirm').addEventListener('click', () => { $('leaveDialog').close(); const f=afterLeave; afterLeave=null; if(f)f(); });
+$('leaveDialog').addEventListener('close', () => { if(afterLeave) afterLeave=null; });
+$('askHome').addEventListener('click', e => { e.preventDefault(); confirmLeave(() => showScreen('top')); });
+window.addEventListener('beforeunload', e => { if (enquiryInProgress()) { e.preventDefault(); e.returnValue = ''; } });
 $('deadline').addEventListener('change',()=>{$('deadlineDateWrap').hidden=$('deadline').value!=='Specific target date';$('deadlineErr').textContent='';});
 function validDeadline(){return !!$('deadline').value && ($('deadline').value!=='Specific target date'||!!$('deadlineDate').value);}
 $('finalEnquiry').addEventListener('click',()=>{
