@@ -206,6 +206,11 @@ textarea{min-height:110px;resize:vertical}
 #gate .invite-entry input{border:1px solid var(--line)}
 #gate .invite-entry button{background:var(--o);color:#fff}
 #gate .invite-entry p{color:var(--mut)}
+.login-mode{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:4px;background:#F3F4F6;border-radius:12px;margin:8px 0 16px}
+.login-mode button{border:0;background:transparent;border-radius:9px;min-height:40px;padding:0 10px;font:600 15px "Open Sans",Arial,sans-serif;color:var(--mut);cursor:pointer}
+.login-mode button[aria-selected="true"]{background:#fff;color:var(--od);box-shadow:0 1px 3px #0002}
+.login-mode button:disabled{cursor:default;opacity:.6}
+#invPanel .err{margin:8px 0 0}
 /* Let's Talk: public enquiry only */
 #ask.enquiry-mode{background:linear-gradient(145deg,#fff2e5 0%,#fffaf5 45%,#fff 100%)}
 #qs{max-width:860px;margin:auto}
@@ -264,7 +269,7 @@ textarea{min-height:110px;resize:vertical}
 .consultant-services span{color:var(--mut);font-size:14px}
 .consultant-sidebar .nav{margin:0}
 #clinic{background:#fff7ef;border:1px solid var(--line);border-radius:16px;padding:clamp(16px,4vw,32px)}
-.clinic-human{font-weight:700;color:var(--od);animation:clinic-fade .55s ease-out both}
+.clinic-human{font-weight:400;color:var(--od);animation:clinic-fade .55s ease-out both}
 @keyframes clinic-fade{from{opacity:0}to{opacity:1}}
 @media(prefers-reduced-motion:reduce){.clinic-human{animation:none}}
 .consultant-bio{margin-top:24px;line-height:1.55}
@@ -335,24 +340,6 @@ textarea{min-height:110px;resize:vertical}
     <span>© <span id="accessYear">2026</span> Norizan Tarmeze &amp; Associates</span>
     <a href="https://www.malaysianbar.org.my/" target="_blank" rel="noopener noreferrer">Malaysian Bar</a>
   </footer>
-</section>
-<section class="q" id="inviteScreen" hidden>
-<div class="qbox" style="max-width:620px">
-<div class="top" style="margin-bottom:24px"><span class="tagline" data-t="tagline"></span><div class="lang" role="group" aria-label="Language"><button data-l="en" aria-label="English">EN</button><button data-l="bm" aria-label="Bahasa Melayu">BM</button></div></div>
-<p><button class="btn ghost" id="invBack" type="button" data-t="back"></button></p>
-<div class="gcard">
-<h2 data-t="invTitle"></h2>
-<p class="hint" id="invHint"></p>
-<form id="invAuth">
-<label><span data-t="invCode"></span><input id="invCode" required maxlength="26" autocomplete="off" spellcheck="false" style="text-transform:uppercase"></label>
-<label id="invEmailField" style="margin-top:14px" hidden><span data-t="invEmailLabel"></span><input id="invEmail" disabled type="email" maxlength="200" autocomplete="email"></label>
-<div id="invOtpPanel" hidden><label style="margin-top:14px"><span data-t="invOtp"></span><span class="hint" style="font-weight:400;margin:0" id="invOtpHelp" data-t="invOtpHelp"></span><input id="invOtp" aria-describedby="invOtpHelp" inputmode="numeric" maxlength="6" autocomplete="one-time-code" pattern="[0-9]{6}" disabled></label>
-<p><button class="btn ghost" type="button" id="invResend" data-t="invResend"></button> <button class="btn ghost" type="button" id="invReset" data-t="invReset"></button></p></div>
-<button type="submit" class="btn wide" id="invVerify"></button>
-</form>
-<p id="invError" class="err" role="alert"></p>
-</div>
-</div>
 </section>
 <section class="q" id="ask" hidden><div id="sessionWarning" hidden role="alert" style="position:fixed;bottom:16px;left:16px;right:16px;max-width:520px;margin:auto;z-index:1000;background:white;border:2px solid #EE6A12;border-radius:12px;padding:16px;box-shadow:0 4px 24px #0003"><strong id="sessionWarningTitle"></strong><p id="sessionWarningText"></p><button type="button" class="btn ghost" id="sessionEnd"></button> <button type="button" class="btn o" id="sessionContinue"></button></div>
   <div class="qbox">
@@ -463,13 +450,25 @@ textarea{min-height:110px;resize:vertical}
       <p style="margin:0 0 20px"><button type="button" class="btn ghost" id="loginBack" data-t="back"></button></p>
       <div class="gcards">
         <div class="gcard">
-          <h3 data-t="gt"></h3><p class="hint" data-t="gh"></p>
+          <h3 data-t="gt"></h3>
+          <div class="login-mode" role="tablist" aria-label="Login type"><button type="button" role="tab" id="modeClient" aria-selected="true" aria-controls="gf" data-t="modeClient"></button><button type="button" role="tab" id="modeInvite" aria-selected="false" aria-controls="invPanel" data-t="modeInvite"></button></div>
+          <p class="hint" id="ghHint" data-t="gh"></p>
+          <div id="invPanel" hidden>
+            <p class="hint" id="invHint"></p>
+            <form id="invAuth">
+              <label><span data-t="invCode"></span><input id="invCode" required maxlength="26" autocomplete="off" spellcheck="false" style="text-transform:uppercase"></label>
+              <label id="invEmailField" style="margin-top:12px" hidden><span data-t="invEmailLabel"></span><input id="invEmail" disabled type="email" maxlength="200" autocomplete="email"></label>
+              <div id="invOtpPanel" hidden><label style="margin-top:12px"><span data-t="invOtp"></span><span class="hint" style="font-weight:400;margin:0" id="invOtpHelp" data-t="invOtpHelp"></span><input id="invOtp" aria-describedby="invOtpHelp" inputmode="numeric" maxlength="6" autocomplete="one-time-code" pattern="[0-9]{6}" disabled></label>
+              <p><button class="btn ghost" type="button" id="invResend" data-t="invResend"></button> <button class="btn ghost" type="button" id="invReset" data-t="invReset"></button></p></div>
+              <p id="invError" class="err" role="alert"></p>
+              <button type="submit" class="btn o wide" id="invVerify"></button>
+            </form>
+          </div>
           <form id="gf" novalidate>
             <label><span data-t="cid"></span><input id="cid" autocomplete="off" spellcheck="false" maxlength="40"></label>
             <label style="margin-top:12px"><span data-t="gem"></span><input id="gem" type="email" autocomplete="email" maxlength="200"></label>
             <div id="otpPanel" hidden><label><span id="otpLabel">Verification code</span><span id="otpHelp" class="hint" style="font-weight:400;margin:0"></span><input id="otp" aria-describedby="otpHelp" inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="[0-9]{6}" disabled></label><button style="margin:6px 8px 6px 0" type="button" class="btn" id="otpResend">Resend code</button><button type="button" class="btn" id="otpCancel">Start again</button></div><p class="err" id="gerr" role="alert"></p>
-            <button class="btn o wide" type="submit" id="genter" data-t="genter" disabled></button></form>
-          <button class="btn ghost wide" type="button" id="loginInvited" data-t="haveInvite"></button>
+            <button class="btn o wide" type="submit" id="genter" data-t="genter"></button></form>
         </div>
         <div class="gcard alt">
           <h3 data-t="nr"></h3><p class="hint" data-t="nrh"></p>
@@ -566,8 +565,8 @@ textarea{min-height:110px;resize:vertical}
       <div class="done-actions"><button type="button" class="btn o" id="enquiryHome" data-t="home"></button><button type="button" class="btn ghost" id="again" data-t="again"></button></div></div></div>
 
     <div class="nav" id="nav"><button class="btn ghost" data-back data-t="back"></button><button class="btn" id="next" data-t="next" disabled></button></div>
-    <p class="talk-footer">Norizan Tarmeze &amp; Associates · ip.norizantarmeze.com</p>
     </div>
+    <footer class="client-foot" id="askFoot"><div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18M5 7h14M5 17h14"/></svg>ip.norizantarmeze.com</div><div>© <span id="askYear">2026</span> Norizan Tarmeze &amp; Associates</div></footer>
   </div>
 </section>
 
@@ -720,6 +719,7 @@ function draw() {
   document.querySelectorAll('#qs .bar span').forEach((el,i)=>{el.hidden=!!session&&i===4;el.classList.toggle('done',i<=step);});
   ['gate', 'dashboard', 'meet', 'mdone', 'qs','clinic','consultant','clinicConversation'].forEach(v => { $(v).hidden = view !== v; });
   $('askTagline').hidden = view === 'dashboard';
+  $('askFoot').hidden = view === 'dashboard';
   $('dashCid').textContent = CID ? T[L].cidl + ': ' + CID : '';
   $('dash-documents').hidden = sessionScope === 'VISITOR';
   $('dash-new').hidden = demoSession;
@@ -756,10 +756,10 @@ $('next').addEventListener('click', () => { if (pick[step] != null) { step++; dr
 document.querySelectorAll('[data-back]').forEach(b => b.addEventListener('click', () => { if (step === 0) { if(session)go('dashboard');else showScreen('access'); return; } else step--; draw(); }));
 let activeScreen = 'top';
 function showScreen(id, focus = true) {
-  if (!['top','access','ask','inviteScreen'].includes(id)) return;
+  if (!['top','access','ask'].includes(id)) return;
   if (activeScreen === id && !$(id).hidden) return;
   activeScreen = id;
-  ['top','access','ask','inviteScreen'].forEach(key => {
+  ['top','access','ask'].forEach(key => {
     const node = $(key);
     node.hidden = key !== id;
     node.classList.remove('screen-enter');
@@ -783,7 +783,7 @@ let chatTimer;
 document.querySelector('#top .go').addEventListener('click', e => { e.preventDefault(); showScreen('access'); });
 document.querySelector('#access .access-back').addEventListener('click', e => { e.preventDefault(); showScreen('top'); });
 $('accessLogin').addEventListener('click', e => { e.preventDefault(); go(session ? 'dashboard' : 'gate'); });
-$('loginBack').addEventListener('click', e => { e.preventDefault(); if (!authBusy && !session) { clearAuth(); $('gf').reset(); $('gerr').textContent=''; authUI(); showScreen('access'); } });
+$('loginBack').addEventListener('click', e => { e.preventDefault(); if (!authBusy && !session) { clearAuth(); $('gf').reset(); $('gerr').textContent=''; authUI(); if (typeof setLoginMode === 'function') setLoginMode('client'); showScreen('access'); } });
 $('accessEnquiry').addEventListener('click',()=>{if(!session)openEnquiry();});
 const EMAIL_RE = /^\S+@\S+\.\S+$/;
 const gv = () => ({ id: $('cid').value.trim().toUpperCase().replace(/\s+/g, ''), email: $('gem').value.trim().toLowerCase() });
@@ -792,7 +792,7 @@ let sessionScope = '', challenge = '', session = '', sessionUntil = 0, idleUntil
 const IDLE_MS=10*60000, PULSE_MS=2*60000;
 let lastActivity=0,lastSync=0,serverIdle=0,pulseBusy=false;
 const authText = (en, bm) => L === 'en' ? en : bm;
-const gok = () => { const g = gv(); $('genter').disabled = authBusy || !!session || !(g.id && EMAIL_RE.test(g.email)) || (challenge && !/^\d{6}$/.test($('otp').value)); };
+const gok = () => { $('genter').disabled = authBusy || !!session; };
 function authUI() {
   $('otpPanel').hidden = !challenge; $('otp').disabled = !challenge || authBusy;
   $('cid').readOnly = $('gem').readOnly = authBusy || !!challenge || !!session;
@@ -804,6 +804,7 @@ function authUI() {
   $('otpCancel').disabled = authBusy;
   $('genter').textContent = authBusy ? T[L].checking : challenge ? authText('Verify code','Sahkan kod') : authText('Send verification code','Hantar kod pengesahan');
   gok();
+  try { invUI(); } catch (_) {}
 }
 $('otp').addEventListener('input', gok);
 function clearAuth() { codeOnlySession = demoSession = false; $('meetingEmail').value = ''; sessionScope = ''; challenge = ''; session = ''; sessionUntil = idleUntil = resendAfter = lastActivity = lastSync = serverIdle = 0; $('sessionWarning').hidden=true; $('otp').value = ''; authUI(); }
@@ -887,7 +888,8 @@ function openMeet(id) {
 }
 async function authenticate(resend = false) {
   if (authBusy || session || (resend && Date.now() < resendAfter)) return;
-  const g = gv(); if (!g.id || !EMAIL_RE.test(g.email)) return;
+  const g = gv(); if (!g.id || !EMAIL_RE.test(g.email)) { $('gerr').textContent = authText('Enter your Client ID and registered email.','Masukkan ID klien dan e-mel berdaftar anda.'); return; }
+  if (challenge && !resend && !/^\d{6}$/.test($('otp').value)) { $('gerr').textContent = authText('Enter the six-digit code from your email.','Masukkan kod enam digit daripada e-mel anda.'); return; }
   authBusy = true; $('gskip').disabled = true; $('gerr').textContent = ''; authUI();
   try {
     if (!challenge || resend) {
@@ -1239,15 +1241,25 @@ function renderEntrance() {
   third.classList.add('fade-third');
 }
 $('dashYear').textContent = new Date().getFullYear();
+$('askYear').textContent = new Date().getFullYear();
 $('heroYear').textContent = new Date().getFullYear();
 $('accessYear').textContent = new Date().getFullYear();
-$('loginInvited').addEventListener('click', () => {
-  if(session) return; invClear(); showScreen('inviteScreen'); invUI();
-});
+let loginMode = 'client';
+function setLoginMode(m){
+  if (authBusy || invBusy || challenge || invChallenge) return;
+  loginMode = m;
+  $('modeClient').setAttribute('aria-selected', m === 'client');
+  $('modeInvite').setAttribute('aria-selected', m === 'invite');
+  $('gf').hidden = $('ghHint').hidden = m !== 'client';
+  $('invPanel').hidden = m !== 'invite';
+  if (m === 'client') invClear(); else { $('gerr').textContent = ''; invUI(); }
+}
+$('modeClient').addEventListener('click', () => setLoginMode('client'));
+$('modeInvite').addEventListener('click', () => setLoginMode('invite'));
 
 $('yr').textContent = new Date().getFullYear();
-Object.assign(T.en,{invTitle:'Invited visitor login',invCode:'Invitation code',invOtp:'Verification code',invEmailLabel:'Email address',invOtpHelp:'Please check your email for the six-digit verification code.',invResend:'Resend code',invReset:'Start again',invCategory:'IP category',invGoal:'How can we help you?',invPhone:'Phone number (optional)',invNote:'Additional information (optional)',invPrivacy:'Please do not disclose confidential technical details at this stage.',invThanks:'Thank you for your enquiry.',invStay:'Stay signed in',nrh:'Enquiries open soon. Meanwhile, call 07-237 8878 or email ipteam@norizantarmeze.com.'});
-Object.assign(T.bm,{invTitle:'Log masuk pelawat jemputan',invCode:'Kod jemputan',invOtp:'Kod pengesahan',invEmailLabel:'Alamat e-mel',invOtpHelp:'Sila semak e-mel anda untuk mendapatkan kod pengesahan enam digit.',invResend:'Hantar semula kod',invReset:'Mula semula',invCategory:'Kategori IP',invGoal:'Bagaimana kami boleh membantu?',invPhone:'Nombor telefon (pilihan)',invNote:'Maklumat tambahan (pilihan)',invPrivacy:'Sila jangan dedahkan butiran teknikal sulit pada peringkat ini.',invThanks:'Terima kasih atas pertanyaan anda.',invStay:'Kekal log masuk',nrh:'Pertanyaan dibuka tidak lama lagi. Sementara itu, hubungi 07-237 8878 atau e-mel ipteam@norizantarmeze.com.'});
+Object.assign(T.en,{invTitle:'Invited visitor login',invCode:'Invitation code',invOtp:'Verification code',invEmailLabel:'Email address',invOtpHelp:'Please check your email for the six-digit verification code.',invResend:'Resend code',invReset:'Start again',invCategory:'IP category',invGoal:'How can we help you?',invPhone:'Phone number (optional)',invNote:'Additional information (optional)',invPrivacy:'Please do not disclose confidential technical details at this stage.',invThanks:'Thank you for your enquiry.',invStay:'Stay signed in',modeClient:'Registered client',modeInvite:'Invited visitor',nrh:'Enquiries open soon. Meanwhile, call 07-237 8878 or email ipteam@norizantarmeze.com.'});
+Object.assign(T.bm,{invTitle:'Log masuk pelawat jemputan',invCode:'Kod jemputan',invOtp:'Kod pengesahan',invEmailLabel:'Alamat e-mel',invOtpHelp:'Sila semak e-mel anda untuk mendapatkan kod pengesahan enam digit.',invResend:'Hantar semula kod',invReset:'Mula semula',invCategory:'Kategori IP',invGoal:'Bagaimana kami boleh membantu?',invPhone:'Nombor telefon (pilihan)',invNote:'Maklumat tambahan (pilihan)',invPrivacy:'Sila jangan dedahkan butiran teknikal sulit pada peringkat ini.',invThanks:'Terima kasih atas pertanyaan anda.',invStay:'Kekal log masuk',modeClient:'Klien berdaftar',modeInvite:'Pelawat jemputan',nrh:'Pertanyaan dibuka tidak lama lagi. Sementara itu, hubungi 07-237 8878 atau e-mel ipteam@norizantarmeze.com.'});
 let invChallenge='', invBusy=false, invResendAt=0;
 const invTr=(a,b)=>L==='en'?a:b;
 const isCodeOnlyInvite=code=>/^G-/i.test(code.trim());
@@ -1264,7 +1276,9 @@ function invUI(){
  $('invOtpPanel').hidden=!invChallenge;
  $('invOtp').disabled=!invChallenge||invBusy;
  $('invCode').readOnly=$('invEmail').readOnly=!!invChallenge||invBusy;
- $('invVerify').disabled=$('invReset').disabled=$('invBack').disabled=invBusy;
+ $('invVerify').disabled=$('invReset').disabled=invBusy;
+ const modeLocked=authBusy||invBusy||!!challenge||!!invChallenge;
+ $('modeClient').disabled=$('modeInvite').disabled=modeLocked;
  $('invResend').disabled=invBusy||Date.now()<invResendAt;
  $('invVerify').textContent=invBusy?T[L].checking
    :invChallenge?invTr('Verify code','Sahkan kod')
@@ -1309,7 +1323,6 @@ $('invCode').addEventListener('input',invUI);
 $('invAuth').addEventListener('submit',e=>{e.preventDefault();invAuthenticate();});
 $('invResend').addEventListener('click',()=>invAuthenticate(true));
 $('invReset').addEventListener('click',invClear);
-$('invBack').addEventListener('click',()=>{invClear();go('gate');});
 document.querySelectorAll('.lang button').forEach(b=>b.addEventListener('click',invUI));
 setInterval(()=>{if(invChallenge)$('invResend').disabled=invBusy||Date.now()<invResendAt;},1000);
 Object.assign(T.en,{consultantRole:'IP Consultant | Registered Patent Agent',chatMessage:'Message',stateAVAILABLE:'Available',stateBUSY:'Busy',stateOFFLINE:'Offline',posterPrev:'Previous',posterNext:'Next',posterEnlarge:'Enlarge poster:',posterLoading:'Loading poster…',posterUnavailable:'This poster could not be loaded.',documentNotice:'This facility is intended solely for document submission. Your documents will be forwarded to our IP team at ipteam@norizantarmeze.com and will not be retained in the portal for subsequent access or retrieval.',matterType:'Matter type',existingMatter:'Existing IP matter',newMatter:'New IP matter',otherMatter:'Other matter',online:'Online meeting',inPerson:'Face-to-face meeting',flexible:'Flexible',meetingLocation:'Preferred location',meetingPurpose:'Purpose of meeting',ulim:'PDF, PNG or JPEG. Up to 10 MB per file and 18 MB per submission.',ubad:'Choose PDF, PNG or JPEG files within the size limits.',uok:'Thank you.',uokh:'Your documents have been successfully submitted to our IP team. We will contact you should we require any further information.',mokh:'Your request is subject to confirmation by NTA.',haveInvite:'I have an invitation',clinicChat:"Let's Chat",clinicMeet:"Let's Meet",clinicHint:'Real people. Real conversations.',meetingHint:"Let's find a time to sit down and talk.",documentsHint:'Submit documents relating to your IP matters.',newHint:"A new idea? A new invention? Let's explore it together."});
