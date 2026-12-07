@@ -173,13 +173,23 @@ textarea{min-height:110px;resize:vertical}
 /* Authenticated client dashboard */
 .client-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:28px}
 .client-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.45fr);gap:24px;align-items:start;margin:24px 0}
-.client-layout:not(:has(#posterPanel:not([hidden]))){grid-template-columns:minmax(0,1fr)}
 .client-grid{display:grid;gap:10px;min-width:0}
-.client-card{display:grid;grid-template-columns:24px minmax(0,1fr);align-items:center;text-align:left;gap:4px 12px;padding:13px 15px;border:1px solid var(--line);border-radius:12px;background:#fff;color:var(--navy);cursor:pointer;min-height:64px}
-.client-card:hover{border-color:var(--o);background:#fff8f3}
-.client-card svg{width:24px;height:24px;color:var(--od);grid-row:span 2}
+.client-card{display:grid;grid-template-columns:24px minmax(0,1fr);align-items:center;text-align:left;gap:4px 12px;padding:13px 15px;border:1px solid var(--o);border-radius:12px;background:var(--o);color:#fff;cursor:pointer;min-height:64px}
+.client-card:hover{border-color:var(--od);background:var(--od)}
+#dash-clinic{background:#1E8E4E;border-color:#1E8E4E}
+#dash-clinic:hover{background:#17723E;border-color:#17723E}
+.client-card svg{width:24px;height:24px;color:#fff;grid-row:span 2}
 .client-card strong{font-size:16px;font-weight:600}
-.client-card small{grid-column:2;font-size:13px;color:var(--mut)}
+.client-card small{grid-column:2;font-size:13px;color:#fff;opacity:.92}
+.dash-services{min-width:0}
+.dash-services h3{margin:0 0 4px}
+#clinic .opts{grid-template-columns:minmax(0,1fr)}
+#clinic{max-width:480px;margin:0 auto}
+.filing-types{display:grid;gap:10px;border:0;padding:0;margin:0}
+.filing-types legend{font-weight:600;margin-bottom:6px;padding:0}
+.filing-types label{display:flex;align-items:center;gap:10px;font-weight:400;cursor:pointer}
+.filing-types input[type=checkbox]{width:18px;height:18px;margin:0;accent-color:var(--o)}
+#filingOther{display:block;width:100%;box-sizing:border-box;min-height:44px;margin-left:0;padding:0 12px;border:1px solid var(--line);border-radius:10px;font:inherit;color:var(--navy);background:#fff}
 .client-foot{border-top:1px solid var(--line);padding-top:18px;margin-top:30px;font-size:12px;color:var(--mut);text-align:center;line-height:1.8}
 .client-foot svg{width:15px;height:15px;vertical-align:middle;color:var(--od);margin-right:5px}
 #filingDialog, #dashDialog, #signOutDialog{box-sizing:border-box;width:min(460px,calc(100% - 32px));max-width:460px;border:1px solid #e5e7eb;border-radius:16px;padding:28px;background:#fff;color:#19283e;box-shadow:0 16px 60px #0003}
@@ -231,11 +241,11 @@ textarea{min-height:110px;resize:vertical}
 .ref-copy:hover{background:#FFF1E6}
 .done-actions{display:flex;flex-direction:column;align-items:center;gap:12px;margin-top:22px}
 .done-actions .btn{width:min(320px,100%)}
-#leaveDialog{box-sizing:border-box;width:min(460px,calc(100% - 32px));max-width:460px;border:1px solid #e5e7eb;border-radius:16px;padding:28px;background:#fff;color:#19283e;box-shadow:0 16px 60px #0003}
-#leaveDialog::backdrop{background:rgba(20,30,45,.42)}
-#leaveDialog h2{margin:0 0 14px}
-#leaveDialog p{line-height:1.6}
-#leaveDialog .nav{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:10px;margin-top:24px}
+#leaveDialog,#homeDialog{box-sizing:border-box;width:min(460px,calc(100% - 32px));max-width:460px;border:1px solid #e5e7eb;border-radius:16px;padding:28px;background:#fff;color:#19283e;box-shadow:0 16px 60px #0003}
+#leaveDialog::backdrop,#homeDialog::backdrop{background:rgba(20,30,45,.42)}
+#leaveDialog h2,#homeDialog h2{margin:0 0 14px}
+#leaveDialog p,#homeDialog p{line-height:1.6}
+#leaveDialog .nav,#homeDialog .nav{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:10px;margin-top:24px}
 #qs .step{border:0;background:transparent;padding:clamp(12px,2vw,20px) 0}
 #qs .step.on{animation:talkFade .35s ease both}
 #qs .step h3{font-size:clamp(28px,4vw,44px);font-weight:500;color:#A64000;line-height:1.22;margin-bottom:12px}
@@ -282,18 +292,6 @@ textarea{min-height:110px;resize:vertical}
 .consultant-mini{display:flex;align-items:center;gap:18px;margin-bottom:20px}.consultant-mini img{border-radius:12px;object-fit:cover}
 #clinicMessages{max-height:320px;overflow:auto;margin-bottom:15px}#clinicMessages p{padding:10px 12px;background:#fff5ec;border-radius:8px;overflow-wrap:anywhere}
 .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
-#posterPanel{min-width:0;width:100%;max-width:460px;justify-self:center}
-#posterZoom{width:100%;padding:0;display:block;background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden;cursor:zoom-in;color:var(--navy)}
-#posterZoom:focus-visible{outline:2px solid var(--od);outline-offset:3px}
-#posterImage{display:block;width:100%;height:auto}
-#posterNav{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:10px}
-#posterNav .btn{padding:8px 12px}
-#posterPage{font-variant-numeric:tabular-nums}
-#posterDialog{width:min(720px,calc(100% - 24px));max-height:92vh;overflow:auto;border:1px solid var(--line);border-radius:14px;padding:12px;background:#fff}
-#posterDialog::backdrop{background:#17243a99}
-#posterDialog img{display:block;width:100%;height:auto}
-#posterDialog form{position:sticky;top:0;display:flex;justify-content:flex-end;padding-bottom:8px;background:#fff}
-#posterImage,#posterFull{-webkit-touch-callout:none;user-select:none}
 .cidtag:empty{display:none}
 </style>
 </head>
@@ -402,12 +400,8 @@ textarea{min-height:110px;resize:vertical}
     <li>Sijil Penyediaan Spesifikasi Paten, FICPI dan EPO</li>
   </ul></section>
 </template>
-<template id="consultant-en">
-  <p class="consultant-kicker">NTA IP Team</p>
-  <h2>Mohd Faizul Mohd Yin</h2>
-  <p class="consultant-role">IP Consultant · Registered Patent Agent</p>
-  <p class="consultant-intro">Over 20 years of experience in intellectual property, helping inventors and organisations identify, protect and develop their innovations.</p>
-  <h3>How NTA can assist you</h3>
+<template id="services-en">
+  <h3>How can NTA assist you?</h3>
   <ul class="consultant-services">
     <li><strong>Patent Analytics</strong><span>Understand existing technologies and identify opportunities for protection.</span></li>
     <li><strong>Patent Drafting</strong><span>Translate technical ideas into clear patent specifications.</span></li>
@@ -415,6 +409,21 @@ textarea{min-height:110px;resize:vertical}
     <li><strong>IP Filing Strategy</strong><span>Plan intellectual property protection in Malaysia and internationally.</span></li>
     <li><strong>IP Cost Planning</strong><span>Budget for searches, drafting, filings and renewals.</span></li>
   </ul>
+</template>
+<template id="services-bm">
+  <h3>Bagaimana NTA boleh membantu anda?</h3>
+  <ul class="consultant-services">
+    <li><strong>Analitik Paten</strong><span>Memahami teknologi sedia ada dan mengenal pasti peluang untuk perlindungan.</span></li>
+    <li><strong>Penyediaan Spesifikasi Paten</strong><span>Menterjemahkan idea teknikal kepada spesifikasi paten yang jelas.</span></li>
+    <li><strong>Semakan Paten</strong><span>Menyemak dokumen paten, tuntutan dan dapatan teknikal untuk menentukan langkah seterusnya.</span></li>
+    <li><strong>Strategi Pemfailan Harta Intelek</strong><span>Merancang perlindungan harta intelek di Malaysia dan di peringkat antarabangsa.</span></li>
+    <li><strong>Perancangan Kos Harta Intelek</strong><span>Menyediakan bajet untuk carian, penyediaan spesifikasi, pemfailan dan pembaharuan.</span></li>
+  </ul>
+</template>
+<template id="consultant-en">
+  <h2>Mohd Faizul Mohd Yin</h2>
+  <p class="consultant-role">IP Consultant · Registered Patent Agent</p>
+  <p class="consultant-intro">Over 20 years of experience in intellectual property, helping inventors and organisations identify, protect and develop their innovations.</p>
   <section class="consultant-bio">
     <h3>Professional background</h3>
     <p>For more than 20 years, Faizul has been doing the work he enjoys most: finding out what makes an invention unique, and putting it into words that protect it. Close study of patent documents, careful writing and professional patent drawings are at the heart of his practice.</p>
@@ -427,18 +436,9 @@ textarea{min-height:110px;resize:vertical}
   </section>
 </template>
 <template id="consultant-bm">
-  <p class="consultant-kicker">Pasukan Harta Intelek NTA</p>
   <h2>Mohd Faizul Mohd Yin</h2>
   <p class="consultant-role">Perunding Harta Intelek · Ejen Paten Berdaftar</p>
   <p class="consultant-intro">Pengalaman lebih 20 tahun dalam bidang harta intelek, membantu pencipta dan organisasi mengenal pasti, melindungi dan mengembangkan inovasi mereka.</p>
-  <h3>Bagaimana NTA boleh membantu anda</h3>
-  <ul class="consultant-services">
-    <li><strong>Analitik Paten</strong><span>Memahami teknologi sedia ada dan mengenal pasti peluang untuk perlindungan.</span></li>
-    <li><strong>Penyediaan Spesifikasi Paten</strong><span>Menterjemahkan idea teknikal kepada spesifikasi paten yang jelas.</span></li>
-    <li><strong>Semakan Paten</strong><span>Menyemak dokumen paten, tuntutan dan dapatan teknikal untuk menentukan langkah seterusnya.</span></li>
-    <li><strong>Strategi Pemfailan Harta Intelek</strong><span>Merancang perlindungan harta intelek di Malaysia dan di peringkat antarabangsa.</span></li>
-    <li><strong>Perancangan Kos Harta Intelek</strong><span>Menyediakan bajet untuk carian, penyediaan spesifikasi, pemfailan dan pembaharuan.</span></li>
-  </ul>
   <section class="consultant-bio">
     <h3>Latar belakang profesional</h3>
     <p>Selama lebih 20 tahun, beliau melakukan kerjaya yang paling diminatinya, iaitu mengenal pasti apa yang menarik tentang sesuatu reka cipta dan menzahirkannya dalam bentuk penulisan yang melindunginya. Menelaah dokumen paten, seni penulisan yang teliti dan penghasilan lukisan paten secara profesional adalah teras amalannya.</p>
@@ -483,27 +483,11 @@ textarea{min-height:110px;resize:vertical}
     </div>
     <div class="gate" id="dashboard" hidden>
   <div class="client-head"><span class="tagline" data-t="tagline"></span><div class="lang" role="group" aria-label="Language"><button data-l="en">EN</button><button data-l="bm">BM</button></div><button type="button" class="btn ghost" data-out data-t="out"></button></div>
-  <p id="demoNotice" class="hint" hidden></p>
   <span class="cidtag" id="dashCid"></span>
-  <h2 data-t="wb"></h2><p data-t="assist"></p>
-  <div class="client-layout"><div class="client-grid"><button type="button" class="client-card" id="dash-clinic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11a8 8 0 0 1-8 8H4l2-4a8 8 0 1 1 14-4Z"/><path d="M9 10h6m-6 4h4"/></svg><strong data-t="clinicTitle"></strong><small data-t="clinicHint"></small></button><button type="button" class="client-card" id="dash-meeting"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 10h18m-14 5h4"/></svg><strong data-t="tmeet"></strong><small data-t="meetingHint"></small></button><button type="button" class="client-card" id="dash-documents"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H5v18h14V8l-5-5v5h5M12 17v-6m-3 3 3-3 3 3"/></svg><strong data-t="tdocs"></strong><small data-t="documentsHint"></small></button><button type="button" class="client-card" id="dash-new"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6m-5 3h4M12 3a6 6 0 0 0-4 10.5c1 1 1 2 1 2.5h6c0-.5 0-1.5 1-2.5A6 6 0 0 0 12 3Z"/></svg><strong data-t="newTitle"></strong><small data-t="newHint"></small></button><button type="button" class="client-card" id="dash-filing"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M13 3H5v18h14V9l-6-6m0 0v6h6M8 15h8m-4-4v8"/></svg><strong data-t="filingTitle"></strong><small data-t="filingHint"></small></button></div>
+  <h2 data-t="dashTitle"></h2><p data-t="assist"></p>
+  <div class="client-layout"><div class="client-grid"><button type="button" class="client-card" id="dash-clinic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6.5" cy="8" r="2.8"/><circle cx="17.5" cy="8" r="2.8"/><path d="M2 20v-1.5a4.5 4.5 0 0 1 9 0V20"/><path d="M13 20v-1.5a4.5 4.5 0 0 1 9 0V20"/><path d="M10.5 4.5h3"/></svg><strong data-t="clinicTitle"></strong><small data-t="clinicHint"></small></button><button type="button" class="client-card" id="dash-meeting"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 10h18m-14 5h4"/></svg><strong data-t="tmeet"></strong><small data-t="meetingHint"></small></button><button type="button" class="client-card" id="dash-documents"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H5v18h14V8l-5-5v5h5M12 17v-6m-3 3 3-3 3 3"/></svg><strong data-t="tdocs"></strong><small data-t="documentsHint"></small></button><button type="button" class="client-card" id="dash-new"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6m-5 3h4M12 3a6 6 0 0 0-4 10.5c1 1 1 2 1 2.5h6c0-.5 0-1.5 1-2.5A6 6 0 0 0 12 3Z"/></svg><strong data-t="newTitle"></strong><small data-t="newHint"></small></button><button type="button" class="client-card" id="dash-filing"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M13 3H5v18h14V9l-6-6m0 0v6h6M8 15h8m-4-4v8"/></svg><strong data-t="filingTitle"></strong><small data-t="filingHint"></small></button></div>
 
-  <section id="posterPanel" hidden aria-labelledby="posterTitle">
-    <h3 id="posterTitle" class="sr-only"></h3>
-    <button id="posterZoom" type="button" aria-haspopup="dialog" hidden>
-      <img id="posterImage" alt="" draggable="false" decoding="async">
-    </button>
-    <p id="posterStatus" class="hint" role="status" hidden></p>
-    <div id="posterNav" hidden>
-      <button id="posterPrev" class="btn ghost" type="button" data-t="posterPrev"></button>
-      <span id="posterPage" class="small" aria-live="polite"></span>
-      <button id="posterNext" class="btn ghost" type="button" data-t="posterNext"></button>
-    </div>
-  </section></div>
-  <dialog id="posterDialog" aria-label="Poster"><form method="dialog">
-    <button class="btn ghost" data-t="dialogClose"></button></form>
-    <img id="posterFull" alt="" draggable="false" decoding="async">
-  </dialog>
+  <section id="dashServices" class="dash-services"></section></div>
   <footer class="client-foot"><div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18M5 7h14M5 17h14"/></svg>ip.norizantarmeze.com</div><div>© <span id="dashYear"></span> Norizan Tarmeze &amp; Associates</div></footer>
 </div>
 <div class="gate" id="meet" hidden>
@@ -588,12 +572,15 @@ textarea{min-height:110px;resize:vertical}
 <dialog id="filingDialog" aria-labelledby="filingTitle">
   <h2 id="filingTitle" data-t="filingTitle"></h2>
   <form class="fields" id="filingForm" method="dialog">
-    <label><span data-t="filingHint"></span><select id="filingType" required>
-      <option value="0" data-t="filingPatent"></option>
-      <option value="1" data-t="filingUtility"></option>
-      <option value="2" data-t="filingDesign"></option>
-      <option value="3" data-t="filingTrademark"></option>
-    </select></label>
+    <fieldset class="filing-types" id="filingTypes"><legend data-t="filingHint"></legend>
+      <label><input type="checkbox" name="filingType" value="0"><span data-t="filingPatent"></span></label>
+      <label><input type="checkbox" name="filingType" value="1"><span data-t="filingUtility"></span></label>
+      <label><input type="checkbox" name="filingType" value="2"><span data-t="filingDesign"></span></label>
+      <label><input type="checkbox" name="filingType" value="3"><span data-t="filingTrademark"></span></label>
+      <label><input type="checkbox" name="filingType" value="other" id="filingOtherBox"><span data-t="filingOther"></span></label>
+      <input id="filingOther" maxlength="100" data-tp="filingOtherPh" aria-label="Other IP type" hidden>
+    </fieldset>
+    <p class="err" id="filingErr" role="alert"></p>
     <div class="nav"><button type="submit" class="btn ghost" value="cancel" data-t="signOutCancel"></button>
     <button type="submit" class="btn" value="continue" data-t="next"></button></div>
   </form>
@@ -604,6 +591,14 @@ textarea{min-height:110px;resize:vertical}
   <form class="nav" method="dialog">
     <button type="submit" class="btn ghost" data-t="leaveStay" autofocus></button>
     <button type="button" class="btn" id="leaveConfirm" data-t="leaveGo"></button>
+  </form>
+</dialog>
+<dialog id="homeDialog" aria-labelledby="homeTitle" aria-describedby="homePrompt">
+  <h2 id="homeTitle" data-t="homeTitle"></h2>
+  <p id="homePrompt" data-t="homePrompt"></p>
+  <form class="nav" method="dialog">
+    <button type="submit" class="btn ghost" data-t="leaveStay" autofocus></button>
+    <button type="button" class="btn" id="homeConfirm" data-t="homeGo"></button>
   </form>
 </dialog>
 <dialog id="signOutDialog" aria-labelledby="signOutTitle" aria-describedby="signOutPrompt">
@@ -641,8 +636,8 @@ const T = {
   need:'Sila isi nama dan alamat e-mel yang sah.',thanks:'Terima kasih — jawapan anda telah kami terima.',thanksh:'Aplikasi e-mel anda telah dibuka dengan semua maklumat. Tekan hantar dan pasukan IP kami akan membalas dalam satu hari bekerja.',again:'Mula semula',
   you:'Anda',want:'Soalan',stage:'Peringkat',practice:['Peguam Bela & Peguam Cara','Ejen Harta Intelek','Peguam Shariah'],office:'Pejabat',reach:'Hubungi kami',tel:'Tel',fax:'Faks'}
 };
-Object.assign(T.en,{tagline:'Culturing Innovation',signOutTitle:'Sign out?',signOutPrompt:'Do you want to sign out of the client area?',copyrights:'Copyrights',home:'Back to home',again:'Send another enquiry',copyRef:'Copy reference',copied:'Copied',done:'✓ Done',leaveTitle:'Confirm exit?',leavePrompt:'Your progress on this enquiry has not been saved.',homeIcon:'Home',leaveStay:'Stay',leaveGo:'Leave',signOutCancel:'Cancel',go:'Start here',nr:'Enquiry',nrh:'Invitation access is not yet available in this preview.',gskip:'Coming soon'});
-Object.assign(T.bm,{tagline:'Culturing Innovation',signOutTitle:'Log keluar?',signOutPrompt:'Adakah anda mahu log keluar daripada ruang klien?',copyrights:'Hak Cipta',home:'Kembali ke laman utama',again:'Hantar pertanyaan lain',copyRef:'Salin rujukan',copied:'Disalin',done:'✓ Selesai',leaveTitle:'Sahkan keluar?',leavePrompt:'Kemajuan pertanyaan anda belum disimpan.',homeIcon:'Laman utama',leaveStay:'Kekal',leaveGo:'Tinggalkan',signOutCancel:'Batal',go:'Jemput masuk',nr:'Pertanyaan',nrh:'Akses jemputan belum tersedia dalam pratonton ini.',gskip:'Akan datang'});
+Object.assign(T.en,{tagline:'Culturing Innovation',signOutTitle:'Sign out?',signOutPrompt:'Do you want to sign out of the client area?',copyrights:'Copyrights',home:'Back to home',again:'Send another enquiry',copyRef:'Copy reference',copied:'Copied',done:'✓ Done',leaveTitle:'Confirm exit?',leavePrompt:'Your progress on this enquiry has not been saved.',homeIcon:'Home',homeTitle:'Go Home?',homePrompt:'To leave, please sign out.',homeGo:'Go Home',dashTitle:'Client Dashboard',leaveStay:'Stay',leaveGo:'Leave',signOutCancel:'Cancel',go:'Start here',nr:'Enquiry',nrh:'Invitation access is not yet available in this preview.',gskip:'Coming soon'});
+Object.assign(T.bm,{tagline:'Culturing Innovation',signOutTitle:'Log keluar?',signOutPrompt:'Adakah anda mahu log keluar daripada ruang klien?',copyrights:'Hak Cipta',home:'Kembali ke laman utama',again:'Hantar pertanyaan lain',copyRef:'Salin rujukan',copied:'Disalin',done:'✓ Selesai',leaveTitle:'Sahkan keluar?',leavePrompt:'Kemajuan pertanyaan anda belum disimpan.',homeIcon:'Laman utama',homeTitle:'Ke Laman Utama?',homePrompt:'Untuk keluar, sila log keluar.',homeGo:'Ke Laman Utama',dashTitle:'Papan Pemuka Klien',leaveStay:'Kekal',leaveGo:'Tinggalkan',signOutCancel:'Batal',go:'Jemput masuk',nr:'Pertanyaan',nrh:'Akses jemputan belum tersedia dalam pratonton ini.',gskip:'Akan datang'});
 Object.assign(T.en,{exclusive:'Exclusively IP by',credentials:'Advocates & Solicitors · IP Agent · Shariah Counsel',iptypes:'Patents, Trademarks, Industrial Designs,\u00a0Copyright and other IP rights.',loginChoice:'Login',loginHint:'Registered clients',inviteHint:'By invitation only',gt:'Login',gh:'Enter your Client ID and registered email.',gno:'Unable to verify your details. Please check and try again.'});
 Object.assign(T.bm,{exclusive:'Khusus IP oleh',credentials:'Peguam Bela & Peguam Cara · Ejen Harta Intelek · Peguam Shariah',iptypes:'Paten, Cap Dagangan, Reka Bentuk Perindustrian,\u00a0Hak\u00a0Cipta dan hak harta intelek lain.',loginChoice:'Log masuk',loginHint:'Klien berdaftar',inviteHint:'Melalui jemputan sahaja',gt:'Log masuk',gh:'Masukkan ID klien dan e-mel berdaftar anda.',gno:'Butiran anda tidak dapat disahkan. Sila semak dan cuba lagi.'});
 Object.assign(T.en,{assist:'How can we assist you today?',clinicTitle:'Online IP Clinic',clinicHint:'Have a quick question? Coming soon.',meetingHint:'Arrange a dedicated consultation with us.',documentsHint:'Submit documents relating to your IP matters.',newTitle:'Something New?',newHint:'Let’s explore your new ideas together.',clinicPending:'Online IP Clinic is not yet available in this test version. You can request a meeting instead.',newPending:'The new enquiry service is being developed. Please request a meeting to discuss your new ideas.',tmeet:'Request a Meeting',tdocs:'Send us Documents',dback:'Back to dashboard'});
@@ -705,7 +700,6 @@ function text() {
   document.querySelectorAll('[data-tp]').forEach(el => el.placeholder = T[L][el.dataset.tp]);
   document.querySelectorAll('.lang button').forEach(b => { b.classList.toggle('on', b.dataset.l === L); b.setAttribute('aria-pressed', String(b.dataset.l === L)); });
   renderEntrance();
-  renderPosterLabels();
   $('cid').placeholder = T[L].cidph;
   $('address').innerHTML = ADDRESS.map(esc).join('<br>');
   $('address').parentNode.style.display = ADDRESS.length ? '' : 'none';
@@ -724,13 +718,11 @@ function draw() {
   document.querySelectorAll('#qs .bar span').forEach((el,i)=>{el.hidden=!!session&&i===4;el.classList.toggle('done',i<=step);});
   ['gate', 'dashboard', 'meet', 'mdone', 'qs','clinic','consultant','clinicConversation'].forEach(v => { $(v).hidden = view !== v; });
   $('askTagline').hidden = view === 'dashboard';
+  $('askHomeBtn').hidden = ['dashboard','clinic','consultant'].includes(view);
+  document.querySelector('#ask .ask-top').hidden = view === 'dashboard';
+  if (view === 'dashboard') drawDashServices();
   $('askFoot').hidden = view === 'dashboard';
   $('dashCid').textContent = CID ? T[L].cidl + ': ' + CID : '';
-  $('dash-documents').hidden = sessionScope === 'VISITOR';
-  $('dash-new').hidden = demoSession;
-  $('demoNotice').hidden = !demoSession;
-  $('demoNotice').textContent = L === 'en' ? 'Read-only demonstration' : 'Demonstrasi baca sahaja';
-  document.querySelectorAll('h2[data-t="wb"]').forEach(h => { h.textContent = demoSession ? (L === 'en' ? 'Welcome' : 'Selamat datang') : T[L].wb; });
   if(view === 'consultant') drawConsultant();
   document.querySelectorAll('.step').forEach(s => s.classList.toggle('on', +s.dataset.s === step));
   $('prog').style.width = (Math.min(step, 4) + 1) * 20 + '%';
@@ -780,10 +772,13 @@ function showScreen(id, focus = true) {
 const go = v => {
  if($('dashDialog').open)$('dashDialog').close();
  if(v!=='clinicConversation')clearTimeout(chatTimer);
- if(v!=='dashboard')clearDashboardPosters();
  view=v; draw(); showScreen('ask');
- if(v==='dashboard'&&session)loadDashboardPosters();
 };
+function drawDashServices(){
+ const src=$('services-'+L).content;
+ const h=document.createElement('h3'); h.textContent=src.querySelector('h3').textContent;
+ $('dashServices').replaceChildren(h, src.querySelector('.consultant-services').cloneNode(true));
+}
 let chatTimer;
 document.querySelector('#top .go').addEventListener('click', e => { e.preventDefault(); showScreen('access'); });
 document.querySelector('#access .access-back').addEventListener('click', e => { e.preventDefault(); showScreen('top'); });
@@ -872,7 +867,7 @@ setInterval(()=>{
   if(remaining<=60000){
     const absolute=sessionUntil-Date.now()<=60000;
     if($('dashDialog').open) $('dashDialog').close();
-    if($('posterDialog').open) $('posterDialog').close();
+    if($('homeDialog').open) $('homeDialog').close();
     $('sessionWarning').hidden=false;
     $('sessionWarningTitle').textContent=authText('Are you still there?','Adakah anda masih di sini?');
     $('sessionWarningText').textContent=absolute
@@ -927,7 +922,7 @@ function confirmSignOut() {
   const dialog = $('signOutDialog');
   if (session && !dialog.open) dialog.showModal();
 }
-const signOut = () => { if ($('filingDialog').open) $('filingDialog').close(); if ($('signOutDialog').open) $('signOutDialog').close(); clearTimeout(chatTimer); $('clinicMessages').replaceChildren(); $('clinicMessageForm').reset(); clearDashboardPosters(); dashboardPosters=null; posterImages.clear(); const token = session, scope = sessionScope; clearAuth(); if (token) desk({a:scope==='VISITOR'?'inv_logout':'logout',token}).catch(()=>{}); CID = ''; $('gf').reset(); $('mf').reset(); $('uf').reset(); FILES = []; flist(); $('gerr').textContent = ''; $('uerr').textContent = ''; gok(); go('gate'); };
+const signOut = () => { if ($('filingDialog').open) $('filingDialog').close(); if ($('homeDialog').open) $('homeDialog').close(); if ($('signOutDialog').open) $('signOutDialog').close(); clearTimeout(chatTimer); $('clinicMessages').replaceChildren(); $('clinicMessageForm').reset(); const token = session, scope = sessionScope; clearAuth(); if (token) desk({a:scope==='VISITOR'?'inv_logout':'logout',token}).catch(()=>{}); CID = ''; $('gf').reset(); $('mf').reset(); $('uf').reset(); FILES = []; flist(); $('gerr').textContent = ''; $('uerr').textContent = ''; gok(); go('gate'); };
 document.querySelectorAll('[data-out]').forEach(b => b.addEventListener('click', confirmSignOut));
 $('signOutConfirm').addEventListener('click', signOut);
 const doneMsg = (h, p, ref) => { $('dok').textContent = T[L][h]; $('dokh').textContent = T[L][p]; $('mref').textContent = ref; go('mdone'); };
@@ -939,7 +934,6 @@ const dashNotice = (title,message) => { if(!session)return; $('dashDialogTitle')
 $('dash-clinic').addEventListener('click',()=>{if(session)go('clinic');});
 function openClinicMeeting(){
  if(!session)return;
- if(demoSession){dashNotice('tmeet','meetingDemoNotice');return;}
  tab('pm');go('meet');
 }
 function drawConsultant(){
@@ -954,7 +948,6 @@ $('clinicProfile').addEventListener('click',()=>{if(session)go('consultant');});
 for(const id of ['clinicMeet','consultantMeet'])$(id).addEventListener('click',openClinicMeeting);
 for(const id of ['clinicChat','consultantChat'])$(id).addEventListener('click',()=>{
  if(!session)return;
- if(demoSession){dashNotice('clinicChat','chatDemoNotice');return;}
  $('chatPortrait').src='./assets/consultant.webp';
  $('clinicMessages').replaceChildren(); $('chatFeedback').textContent='';
  go('clinicConversation'); loadClinic();
@@ -996,109 +989,33 @@ $('clinicMessageForm').addEventListener('submit',async event=>{
  }catch(_){$('chatFeedback').textContent=T[L].gbusy;}
  finally{button.disabled=false;}
 });
-let dashboardPosters=null, posterIndex=0, posterRequest=0;
-const posterImages=new Map();
-function renderPosterLabels(){
- const item=dashboardPosters?.[posterIndex];
- if(!item)return;
- const title=(L==='bm'?item.titleBm:item.titleEn)||item.titleEn||item.titleBm;
- $('posterTitle').textContent=title;
- $('posterImage').alt=title;
- $('posterFull').alt=title;
- $('posterZoom').setAttribute('aria-label',T[L].posterEnlarge+' '+title);
- $('posterDialog').setAttribute('aria-label',title);
- $('posterPage').textContent=(posterIndex+1)+' '+T[L].of+' '+dashboardPosters.length;
-}
-function clearDashboardPosters(){
- posterRequest++;posterIndex=0;
- if($('posterDialog').open)$('posterDialog').close();
- $('posterPanel').hidden=true;
- $('posterImage').removeAttribute('src');
- $('posterFull').removeAttribute('src');
-}
-function posterImageSource(result){
- if(!result?.ok||!/^image\/(webp|png|jpeg)$/.test(result.mime)||!(/^[A-Za-z0-9+/]+={0,2}$/).test(result.data))throw Error('Poster unavailable');
- return 'data:'+result.mime+';base64,'+result.data;
-}
-function getPosterImage(id){
- if(!posterImages.has(id)){
-  const pending=protectedDesk({a:'insight_image',reference:id}).then(posterImageSource).catch(error=>{
-   if(posterImages.get(id)===pending)posterImages.delete(id);
-   throw error;
-  });
-  posterImages.set(id,pending);
- }
- return posterImages.get(id);
-}
-async function loadDashboardPosters(){
- clearDashboardPosters();
- if(Date.now()>=Math.min(sessionUntil,idleUntil,serverIdle)){expireSession();return;}
- if(dashboardPosters!==null){
-  if(dashboardPosters.length)showDashboardPoster(0);
-  return;
- }
- const request=posterRequest;
- try{
-  const result=await protectedDesk({a:'insight_list',includeFirstImage:true});
-  if(request!==posterRequest||view!=='dashboard'||!result.ok)return;
-  dashboardPosters=result.items.filter(item=>item.image);
-  const first=dashboardPosters[0];
-  if(!first)return;
-  if(result.firstImage?.id===first.id){
-   try{posterImages.set(first.id,Promise.resolve(posterImageSource(result.firstImage)));}catch(_){}
-  }
-  showDashboardPoster(0);
- }catch(_){}
-}
-async function showDashboardPoster(index){
- const item=dashboardPosters?.[index];
- if(!item||view!=='dashboard'||!session)return;
- const request=++posterRequest;
- posterIndex=index;
- $('posterPanel').hidden=false;
- $('posterZoom').hidden=true;
- $('posterImage').removeAttribute('src');
- $('posterStatus').hidden=false;
- $('posterStatus').textContent=T[L].posterLoading;
- $('posterNav').hidden=dashboardPosters.length<2;
- $('posterPrev').disabled=index===0;
- $('posterNext').disabled=index===dashboardPosters.length-1;
- renderPosterLabels();
- try{
-  const source=await getPosterImage(item.id);
-  if(request!==posterRequest||view!=='dashboard')return;
-  const image=$('posterImage');
-  image.src=source;
-  $('posterStatus').hidden=true;
-  $('posterZoom').hidden=false;
-  const next=dashboardPosters[index+1];
-  if(next)image.decode().then(()=>{
-   if(request===posterRequest&&view==='dashboard')return getPosterImage(next.id);
-  }).catch(()=>{});
- }catch(_){
-  if(request===posterRequest)$('posterStatus').textContent=T[L].posterUnavailable;
- }
-}
-$('posterPrev').addEventListener('click',()=>showDashboardPoster(posterIndex-1));
-$('posterNext').addEventListener('click',()=>showDashboardPoster(posterIndex+1));
-$('posterZoom').addEventListener('click',()=>{
- $('posterFull').src=$('posterImage').src;
- $('posterDialog').showModal();
-});
-$('posterDialog').addEventListener('close',()=>$('posterFull').removeAttribute('src'));
-for(const id of ['posterImage','posterFull'])$(id).addEventListener('contextmenu',event=>event.preventDefault());
 $('consultantPortrait').addEventListener('contextmenu',event=>event.preventDefault());
 $('dash-filing').addEventListener('click',()=>{
  if(!session)return;
- if(sessionScope!=='CLIENT'){dashNotice('filingTitle','filingClientNotice');return;}
  $('filingForm').reset();
+ $('filingErr').textContent='';
+ $('filingOther').hidden=true;
  $('filingDialog').showModal();
+});
+$('filingTypes').addEventListener('change',()=>{
+ $('filingErr').textContent='';
+ const other=$('filingOtherBox').checked;
+ $('filingOther').hidden=!other;
+ if(other&&document.activeElement===$('filingOtherBox'))$('filingOther').focus();
 });
 $('filingForm').addEventListener('submit',event=>{
  if(event.submitter?.value!=='continue')return;
  event.preventDefault();
+ const chosen=[...document.querySelectorAll('#filingTypes input:checked:not(#filingOtherBox)')].map(box=>Number(box.value));
+ const other=$('filingOtherBox').checked, otherText=$('filingOther').value.trim();
+ if(!chosen.length&&!other){$('filingErr').textContent=T[L].filingNone;return;}
+ if(other&&!otherText){$('filingErr').textContent=T[L].filingOtherNeed;$('filingOther').focus();return;}
  $('filingDialog').close();
- openEnquiry(Number($('filingType').value));
+ openEnquiry(chosen.length?chosen[0]:null);
+ const names=['filingPatent','filingUtility','filingDesign','filingTrademark'];
+ const list=chosen.map(i=>T[L][names[i]]);
+ if(other)list.push(T[L].filingOther+': '+otherText);
+ $('m').value=(list.length>1||other)?T[L].filingNote+': '+list.join(', '):'';
 });
 $('dash-new').addEventListener('click',()=>{if(session)openEnquiry();});
 $('dashClose').addEventListener('click',()=>$('dashDialog').close());
@@ -1126,7 +1043,7 @@ const b64 = f => new Promise((ok, no) => { const r = new FileReader(); r.onload 
 $('uf').addEventListener('input',()=>{if(!$('usend').disabled)documentRequestId='';});
 $('uf').addEventListener('submit', async event => {
  event.preventDefault();
- if(!FILES.length||sessionScope!=='CLIENT'||$('usend').disabled)return;
+ if(!FILES.length||!session||$('usend').disabled)return;
  const error=$('uerr'), button=$('usend'), files=[...FILES];
  if(files.reduce((sum,file)=>sum+file.size,0)>18*1024*1024){error.textContent=T[L].ulim;return;}
  documentRequestId ||= crypto.randomUUID();
@@ -1186,8 +1103,14 @@ function confirmLeave(then){
 }
 $('leaveConfirm').addEventListener('click', () => { $('leaveDialog').close(); const f=afterLeave; afterLeave=null; if(f)f(); });
 $('leaveDialog').addEventListener('close', () => { if(afterLeave) afterLeave=null; });
-$('askHome').addEventListener('click', e => { e.preventDefault(); confirmLeave(() => showScreen('top')); });
-$('askHomeBtn').addEventListener('click', () => confirmLeave(() => showScreen('top')));
+function goHome(){
+ if(!session){confirmLeave(() => showScreen('top'));return;}
+ if(enquiryInProgress()){confirmLeave(() => go('dashboard'));return;}
+ $('homeDialog').showModal();
+}
+$('homeConfirm').addEventListener('click', () => { $('homeDialog').close(); go('dashboard'); });
+$('askHome').addEventListener('click', e => { e.preventDefault(); goHome(); });
+$('askHomeBtn').addEventListener('click', goHome);
 const homeLabel = () => { $('askHomeBtn').title = T[L].homeIcon; $('askHomeBtn').setAttribute('aria-label', T[L].homeIcon); };
 document.querySelectorAll('.lang button').forEach(b => b.addEventListener('click', homeLabel)); homeLabel();
 window.addEventListener('beforeunload', e => { if (enquiryInProgress()) { e.preventDefault(); e.returnValue = ''; } });
@@ -1339,8 +1262,8 @@ Object.assign(T.en,{thanks:'Your enquiry was received.',thanksh:'Keep the refere
 Object.assign(T.bm,{thanks:'Pertanyaan anda diterima.',thanksh:'Simpan rujukan di bawah untuk tindakan susulan.',s1h:'Ceritakan sedikit tentang apa yang anda fikirkan.',s2:'Apakah yang ingin anda capai?',s2h:'Mari lihat bagaimana kami boleh membantu.',s3:'Sejauh manakah perkembangan anda?',s3h:'Kami boleh membantu pada pelbagai peringkat perjalanan anda.',s4:'Bagaimana kami boleh menghubungi anda?',s4h:'Kami ingin mendengar daripada anda.'});
 Object.assign(T.en,{haveInvite:'I have an invitation',invitePlaceholder:'Invitation code',inviteContinue:'Continue',inviteNotReady:'Invitation access is coming soon.',deadlineQ:'When do you need our assistance?',deadlineHint:'Tell us your preferred timing or any upcoming deadline.',deadlineLabel:'Preferred timing',deadlineChoose:'Select an option',deadlineUrgent:'Urgent — as soon as possible',deadlineMonths:'Within the next two months',deadlineSpecific:'A specific target date',deadlineNone:'No fixed deadline',deadlineUnsure:'Not sure yet',deadlineDateLabel:'Target date',deadlineError:'Please select your preferred timing and provide a date if applicable.'});
 Object.assign(T.bm,{haveInvite:'Saya mempunyai jemputan',invitePlaceholder:'Kod jemputan',inviteContinue:'Teruskan',inviteNotReady:'Akses melalui jemputan akan tersedia tidak lama lagi.',deadlineQ:'Bilakah anda memerlukan bantuan kami?',deadlineHint:'Nyatakan tempoh pilihan anda atau sebarang tarikh akhir.',deadlineLabel:'Tempoh pilihan',deadlineChoose:'Pilih satu pilihan',deadlineUrgent:'Segera — secepat mungkin',deadlineMonths:'Dalam tempoh dua bulan akan datang',deadlineSpecific:'Saya mempunyai tarikh sasaran tertentu',deadlineNone:'Tiada tarikh akhir tetap',deadlineUnsure:'Belum pasti',deadlineDateLabel:'Tarikh sasaran',deadlineError:'Sila pilih tempoh pilihan dan nyatakan tarikh jika berkenaan.'});
-Object.assign(T.en,{clinicProfile:'NTA IP Team',teamChat:'Live chat',teamMeet:'Meet online',clinicChat:'Live chat with our IP team',clinicMeet:'Online meeting with our IP team',clinicHint:'A quick, relaxed chat with our IP consultant. Tell us your IP concern and get a direct answer.',clinicHuman:'Real people. Real conversation.',filingTitle:'New IP Filing',filingHint:'Choose an IP type',filingPatent:'Patent',filingUtility:'Utility innovation',filingDesign:'Industrial design',filingTrademark:'Trademark',filingClientNotice:'New IP filing requests are available to registered clients. Please sign in with your Client ID.',meetingDemoNotice:'Meeting requests are unavailable in the read-only demo. Sign in as a registered client or submit an enquiry.',chatDemoNotice:'This chat connects you with a member of the NTA IP team. Chat is unavailable in the read-only demo. Sign in as a registered client to use live chat.'});
-Object.assign(T.bm,{clinicProfile:'Pasukan Harta Intelek NTA',teamChat:'Sembang langsung',teamMeet:'Temu dalam talian',clinicChat:'Sembang langsung dengan pasukan IP kami',clinicMeet:'Pertemuan dalam talian dengan pasukan IP kami',clinicHint:'Sesi santai bersama perunding IP kami. Kongsi isu IP anda dan dapatkan jawapan terus.',clinicHuman:'Orang sebenar. Perbualan sebenar.',filingTitle:'Pemfailan IP Baharu',filingHint:'Pilih jenis harta intelek',filingPatent:'Paten',filingUtility:'Inovasi utiliti',filingDesign:'Reka bentuk perindustrian',filingTrademark:'Cap dagangan',filingClientNotice:'Permohonan pemfailan IP baharu tersedia untuk klien berdaftar. Sila log masuk dengan ID Klien anda.',meetingDemoNotice:'Permohonan pertemuan tidak tersedia dalam demonstrasi baca sahaja. Log masuk sebagai klien berdaftar atau hantar pertanyaan.',chatDemoNotice:'Sembang ini menghubungkan anda dengan ahli pasukan harta intelek NTA. Sembang tidak tersedia dalam demonstrasi baca sahaja. Log masuk sebagai klien berdaftar untuk menggunakan sembang langsung.'});
+Object.assign(T.en,{clinicProfile:'Our IP Team',teamChat:'Live chat',teamMeet:'Meet online',clinicChat:'Live chat with our IP team',clinicMeet:'Online meeting with our IP team',clinicHint:'A quick, relaxed chat with our IP consultant. Tell us your IP concern and get a direct answer.',clinicHuman:'Real people. Real conversation.',filingTitle:'New IP Filing',filingHint:'Choose one or more IP to file',filingNone:'Please choose at least one.',filingNote:'IP to file',filingOther:'Others',filingOtherPh:'Please specify',filingOtherNeed:'Please specify the other IP type.',filingPatent:'Patent',filingUtility:'Utility innovation',filingDesign:'Industrial design',filingTrademark:'Trademark',filingClientNotice:'New IP filing requests are available to registered clients. Please sign in with your Client ID.',meetingDemoNotice:'Meeting requests are unavailable in the read-only demo. Sign in as a registered client or submit an enquiry.',chatDemoNotice:'This chat connects you with a member of the NTA IP team. Chat is unavailable in the read-only demo. Sign in as a registered client to use live chat.'});
+Object.assign(T.bm,{clinicProfile:'Pasukan Harta Intelek Kami',teamChat:'Sembang langsung',teamMeet:'Temu dalam talian',clinicChat:'Sembang langsung dengan pasukan IP kami',clinicMeet:'Pertemuan dalam talian dengan pasukan IP kami',clinicHint:'Sesi santai bersama perunding IP kami. Kongsi isu IP anda dan dapatkan jawapan terus.',clinicHuman:'Orang sebenar. Perbualan sebenar.',filingTitle:'Pemfailan IP Baharu',filingHint:'Pilih satu atau lebih jenis harta intelek untuk difailkan',filingNone:'Sila pilih sekurang-kurangnya satu.',filingNote:'Harta intelek untuk difailkan',filingOther:'Lain-lain',filingOtherPh:'Sila nyatakan',filingOtherNeed:'Sila nyatakan jenis harta intelek lain.',filingPatent:'Paten',filingUtility:'Inovasi utiliti',filingDesign:'Reka bentuk perindustrian',filingTrademark:'Cap dagangan',filingClientNotice:'Permohonan pemfailan IP baharu tersedia untuk klien berdaftar. Sila log masuk dengan ID Klien anda.',meetingDemoNotice:'Permohonan pertemuan tidak tersedia dalam demonstrasi baca sahaja. Log masuk sebagai klien berdaftar atau hantar pertanyaan.',chatDemoNotice:'Sembang ini menghubungkan anda dengan ahli pasukan harta intelek NTA. Sembang tidak tersedia dalam demonstrasi baca sahaja. Log masuk sebagai klien berdaftar untuk menggunakan sembang langsung.'});
 text(); authUI(); invUI();
 }</script>
 </body>
