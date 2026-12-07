@@ -215,9 +215,6 @@ textarea{min-height:110px;resize:vertical}
 #qs .bar span.done{background:#EE6A12}
 #askTagline a{color:inherit;text-decoration:none}
 #askTagline a:hover{text-decoration:underline}
-#qs .qhead{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
-#qs .prev-link{background:none;border:0;padding:6px 0;color:#A64000;font:600 15px "Open Sans",Arial,sans-serif;cursor:pointer}
-#qs .prev-link:hover{text-decoration:underline}
 #qs #cnt.finished{color:#A64000;font-weight:700}
 .ref-row{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:8px 12px;margin:14px 0 4px;word-break:break-all}
 .ref-copy{border:1px solid #EE6A12;background:#fff;color:#A64000;border-radius:10px;font:600 14px "Open Sans",Arial,sans-serif;padding:6px 12px;min-height:36px;cursor:pointer;word-break:normal}
@@ -542,7 +539,7 @@ textarea{min-height:110px;resize:vertical}
       <h3 id="dok"></h3><p class="hint" id="dokh"></p><p class="small" id="mref"></p>
       <button class="btn ghost" id="dback" data-t="dback"></button> <button class="btn ghost" data-out data-t="out"></button></div></div>
     <div id="qs" hidden>
-    <div class="qhead"><button type="button" class="prev-link" id="prevQ" data-t="prevQ" hidden></button><div style="display:grid;gap:8px;justify-items:end;margin-left:auto"><div class="lang" role="group" aria-label="Language"><button data-l="en" class="on">EN</button><button data-l="bm">BM</button></div><span class="small" id="cnt"></span></div></div>
+    <div class="qhead"><div style="display:grid;gap:8px;justify-items:end"><div class="lang" role="group" aria-label="Language"><button data-l="en" class="on">EN</button><button data-l="bm">BM</button></div><span class="small" id="cnt"></span></div></div>
     <div class="bar" aria-hidden="true"><i id="prog"></i><span></span><span></span><span></span><span></span><span></span></div>
 
     <div class="step on" data-s="0"><h3 data-t="s1"></h3><p class="hint" data-t="s1h"></p><div class="opts" id="o0"></div></div>
@@ -640,8 +637,8 @@ const T = {
   need:'Sila isi nama dan alamat e-mel yang sah.',thanks:'Terima kasih — jawapan anda telah kami terima.',thanksh:'Aplikasi e-mel anda telah dibuka dengan semua maklumat. Tekan hantar dan pasukan IP kami akan membalas dalam satu hari bekerja.',again:'Mula semula',
   you:'Anda',want:'Soalan',stage:'Peringkat',practice:['Peguam Bela & Peguam Cara','Ejen Harta Intelek','Peguam Shariah'],office:'Pejabat',reach:'Hubungi kami',tel:'Tel',fax:'Faks'}
 };
-Object.assign(T.en,{tagline:'Culturing Innovation',signOutTitle:'Sign out?',signOutPrompt:'Do you want to sign out of the client area?',copyrights:'Copyrights',home:'Back to home',again:'Send another enquiry',copyRef:'Copy reference',copied:'Copied',prevQ:'← Back',done:'✓ Done',leaveTitle:'Leave this enquiry?',leavePrompt:'Your answers won’t be saved.',leaveStay:'Stay',leaveGo:'Leave',signOutCancel:'Cancel',go:'Start here',nr:'Enquiry',nrh:'Invitation access is not yet available in this preview.',gskip:'Coming soon'});
-Object.assign(T.bm,{tagline:'Culturing Innovation',signOutTitle:'Log keluar?',signOutPrompt:'Adakah anda mahu log keluar daripada ruang klien?',copyrights:'Hak Cipta',home:'Kembali ke laman utama',again:'Hantar pertanyaan lain',copyRef:'Salin rujukan',copied:'Disalin',prevQ:'← Kembali',done:'✓ Selesai',leaveTitle:'Tinggalkan pertanyaan ini?',leavePrompt:'Jawapan anda tidak akan disimpan.',leaveStay:'Kekal',leaveGo:'Tinggalkan',signOutCancel:'Batal',go:'Jemput masuk',nr:'Pertanyaan',nrh:'Akses jemputan belum tersedia dalam pratonton ini.',gskip:'Akan datang'});
+Object.assign(T.en,{tagline:'Culturing Innovation',signOutTitle:'Sign out?',signOutPrompt:'Do you want to sign out of the client area?',copyrights:'Copyrights',home:'Back to home',again:'Send another enquiry',copyRef:'Copy reference',copied:'Copied',done:'✓ Done',leaveTitle:'Leave this enquiry?',leavePrompt:'Your answers won’t be saved.',leaveStay:'Stay',leaveGo:'Leave',signOutCancel:'Cancel',go:'Start here',nr:'Enquiry',nrh:'Invitation access is not yet available in this preview.',gskip:'Coming soon'});
+Object.assign(T.bm,{tagline:'Culturing Innovation',signOutTitle:'Log keluar?',signOutPrompt:'Adakah anda mahu log keluar daripada ruang klien?',copyrights:'Hak Cipta',home:'Kembali ke laman utama',again:'Hantar pertanyaan lain',copyRef:'Salin rujukan',copied:'Disalin',done:'✓ Selesai',leaveTitle:'Tinggalkan pertanyaan ini?',leavePrompt:'Jawapan anda tidak akan disimpan.',leaveStay:'Kekal',leaveGo:'Tinggalkan',signOutCancel:'Batal',go:'Jemput masuk',nr:'Pertanyaan',nrh:'Akses jemputan belum tersedia dalam pratonton ini.',gskip:'Akan datang'});
 Object.assign(T.en,{exclusive:'Exclusively IP by',credentials:'Advocates & Solicitors · IP Agent · Shariah Counsel',iptypes:'Patents, Trademarks, Industrial Designs,\u00a0Copyright and other IP rights.',loginChoice:'Login',loginHint:'Registered clients',inviteHint:'By invitation only',gt:'Login',gh:'Enter your Client ID and registered email.',gno:'Unable to verify your details. Please check and try again.'});
 Object.assign(T.bm,{exclusive:'Khusus IP oleh',credentials:'Peguam Bela & Peguam Cara · Ejen Harta Intelek · Peguam Shariah',iptypes:'Paten, Cap Dagangan, Reka Bentuk Perindustrian,\u00a0Hak\u00a0Cipta dan hak harta intelek lain.',loginChoice:'Log masuk',loginHint:'Klien berdaftar',inviteHint:'Melalui jemputan sahaja',gt:'Log masuk',gh:'Masukkan ID klien dan e-mel berdaftar anda.',gno:'Butiran anda tidak dapat disahkan. Sila semak dan cuba lagi.'});
 Object.assign(T.en,{assist:'How can we assist you today?',clinicTitle:'Online IP Clinic',clinicHint:'Have a quick question? Coming soon.',meetingHint:'Arrange a dedicated consultation with us.',documentsHint:'Submit documents relating to your IP matters.',newTitle:'Something New?',newHint:'Let’s explore your new ideas together.',clinicPending:'Online IP Clinic is not yet available in this test version. You can request a meeting instead.',newPending:'The new enquiry service is being developed. Please request a meeting to discuss your new ideas.',tmeet:'Request a Meeting',tdocs:'Send us Documents',dback:'Back to dashboard'});
@@ -735,7 +732,6 @@ function draw() {
   const needsContact = !session || codeOnlySession;
   $('cnt').textContent = step < (needsContact?5:4) ? T[L].step+' '+(step+1)+' '+T[L].of+' '+(needsContact?5:4) : step === 5 ? T[L].done : '';
   $('cnt').classList.toggle('finished', step === 5);
-  $('prevQ').hidden = !(step >= 1 && step <= 4);
   $('nav').style.display = step < 3 ? 'flex' : 'none';
   
   $('next').disabled = pick[step] == null;
@@ -1175,7 +1171,6 @@ $('copyRef').addEventListener('click', async () => {
  b.textContent=T[L].copied;
  clearTimeout(b._t); b._t=setTimeout(()=>{b.textContent=T[L].copyRef;},2000);
 });
-$('prevQ').addEventListener('click', () => { if (step > 0 && step < 5) { step--; draw(); } });
 const enquiryInProgress = () => activeScreen === 'ask' && view === 'qs' && step >= 1 && step <= 4;
 let afterLeave = null;
 function confirmLeave(then){
