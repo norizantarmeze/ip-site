@@ -176,8 +176,9 @@ textarea{min-height:110px;resize:vertical}
 .client-grid{display:grid;gap:10px;min-width:0}
 .client-card{display:grid;grid-template-columns:24px minmax(0,1fr);align-items:center;text-align:left;gap:4px 12px;padding:13px 15px;border:1px solid var(--o);border-radius:12px;background:var(--o);color:#fff;cursor:pointer;min-height:64px}
 .client-card:hover{border-color:var(--od);background:var(--od)}
-#dash-clinic{background:#1E8E4E;border-color:#1E8E4E}
-#dash-clinic:hover{background:#17723E;border-color:#17723E}
+#dash-clinic{background:linear-gradient(135deg,#34B870,#1E8E4E,#0F6B37,#34B870);background-size:300% 300%;animation:greenFlow 3s ease-in-out infinite;border-color:transparent;box-shadow:0 6px 18px rgba(30,142,78,.28)}
+#dash-clinic:hover{background:linear-gradient(135deg,#34B870,#1E8E4E,#0F6B37,#34B870);background-size:300% 300%;border-color:transparent;filter:brightness(1.08)}
+@media(prefers-reduced-motion:reduce){#dash-clinic{animation:none;background-size:100% 100%}}
 .client-card svg{width:24px;height:24px;color:#fff;grid-row:span 2}
 .client-card strong{font-size:16px;font-weight:600}
 .client-card small{grid-column:2;font-size:13px;color:#fff;opacity:.92}
@@ -283,7 +284,20 @@ textarea{min-height:110px;resize:vertical}
 .consultant-services strong{display:block;margin-bottom:2px}
 .consultant-services span{color:var(--mut);font-size:14px}
 .consultant-sidebar .nav{margin:0}
-#clinic{background:#fff7ef;border:1px solid var(--line);border-radius:16px;padding:clamp(16px,4vw,32px)}
+#clinic{background:linear-gradient(135deg,#2A9D5C,#1E8E4E,#0F6B37,#2A9D5C);background-size:250% 250%;animation:greenFlow 5s ease-in-out infinite;border:0;border-radius:16px;padding:clamp(16px,4vw,32px);color:#fff}
+@keyframes greenFlow{0%,100%{background-position:0% 30%}50%{background-position:100% 70%}}
+@media(prefers-reduced-motion:reduce){#clinic{animation:none;background-size:100% 100%}}
+#clinic h2{color:#fff}
+#clinic .clinic-human{color:#E3F5EA}
+#clinic .btn.ghost{border-color:#fff;color:#fff;background:transparent}
+#clinic .btn.ghost:hover{background:rgba(255,255,255,.16)}
+#clinic .opt{border-color:transparent;color:#145C33;font-weight:600}
+#clinic .opt:hover{border-color:#BFE8CF;background:#F1FBF5}
+#clinic .btn:focus-visible,#clinic .opt:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.clinic-status{display:inline-flex;align-items:center;gap:8px;margin:2px 0 16px;padding:5px 12px;border-radius:999px;background:rgba(255,255,255,.16);font-size:14px;font-weight:600}
+.clinic-status .dot{width:10px;height:10px;border-radius:50%;background:#C9D1D9}
+.clinic-status[data-state="AVAILABLE"] .dot{background:#7CFFB2;box-shadow:0 0 0 3px rgba(124,255,178,.3)}
+.clinic-status[data-state="BUSY"] .dot{background:#FFC44D}
 .clinic-human{font-weight:400;color:var(--od);animation:clinic-fade .55s ease-out both}
 @keyframes clinic-fade{from{opacity:0}to{opacity:1}}
 @media(prefers-reduced-motion:reduce){.clinic-human{animation:none}}
@@ -350,6 +364,7 @@ textarea{min-height:110px;resize:vertical}
 <section id="clinic" class="gate" hidden>
   <p><button type="button" class="btn ghost" id="clinicBack" data-t="dback"></button></p>
   <h2 data-t="clinicTitle"></h2><p class="clinic-human" data-t="clinicHuman"></p>
+  <p class="clinic-status" id="clinicStatus" role="status" hidden><span class="dot" aria-hidden="true"></span><span id="clinicStatusText"></span></p>
   <div class="opts">
     <button class="opt" id="clinicChat" type="button" data-t="clinicChat"></button>
     <button class="opt" id="clinicMeet" type="button" data-t="clinicMeet"></button>
@@ -378,10 +393,6 @@ textarea{min-height:110px;resize:vertical}
         <img id="consultantPortrait" width="1199" height="1312" alt="Mohd Faizul Mohd Yin" loading="lazy" decoding="async" draggable="false">
       </div>
       <div class="consultant-credentials" id="consultantCredentials"></div>
-      <div class="nav">
-        <button class="btn" id="consultantChat" type="button" data-t="teamChat"></button>
-        <button class="btn ghost" id="consultantMeet" type="button" data-t="teamMeet"></button>
-      </div>
     </aside>
     <article id="consultantCopy"></article>
   </div>
@@ -403,21 +414,25 @@ textarea{min-height:110px;resize:vertical}
 <template id="services-en">
   <h3>How can NTA assist you?</h3>
   <ul class="consultant-services">
-    <li><strong>Patent Analytics</strong><span>Understand existing technologies and identify opportunities for protection.</span></li>
-    <li><strong>Patent Drafting</strong><span>Translate technical ideas into clear patent specifications.</span></li>
+    <li><strong>Patent Analytics</strong><span>Understand existing technologies and identify opportunities for protection, including patentability searches.</span></li>
+    <li><strong>Patent Drafting</strong><span>Translate technical ideas into clear patent specifications, and turn sketches, hand-drawn drawings, flow charts and diagrams into professional patent drawings.</span></li>
     <li><strong>Patent Review</strong><span>Review patent documents, claims and technical findings to decide what to do next.</span></li>
     <li><strong>IP Filing Strategy</strong><span>Plan intellectual property protection in Malaysia and internationally.</span></li>
     <li><strong>IP Cost Planning</strong><span>Budget for searches, drafting, filings and renewals.</span></li>
+    <li><strong>Trademark Registrability</strong><span>Identify the likelihood that your mark can eventually be registered, and propose the suitable classes for your trademark protection.</span></li>
+    <li><strong>IP Training</strong><span>Training on IP topics personalised to your field of work, industry and needs.</span></li>
   </ul>
 </template>
 <template id="services-bm">
   <h3>Bagaimana NTA boleh membantu anda?</h3>
   <ul class="consultant-services">
-    <li><strong>Analitik Paten</strong><span>Memahami teknologi sedia ada dan mengenal pasti peluang untuk perlindungan.</span></li>
-    <li><strong>Penyediaan Spesifikasi Paten</strong><span>Menterjemahkan idea teknikal kepada spesifikasi paten yang jelas.</span></li>
+    <li><strong>Analitik Paten</strong><span>Memahami teknologi sedia ada dan mengenal pasti peluang untuk perlindungan, termasuk carian kebolehpatenan.</span></li>
+    <li><strong>Penyediaan Spesifikasi Paten</strong><span>Menterjemahkan idea teknikal kepada spesifikasi paten yang jelas, serta menukar lakaran, lukisan tangan, carta alir dan rajah kepada lukisan paten profesional.</span></li>
     <li><strong>Semakan Paten</strong><span>Menyemak dokumen paten, tuntutan dan dapatan teknikal untuk menentukan langkah seterusnya.</span></li>
     <li><strong>Strategi Pemfailan Harta Intelek</strong><span>Merancang perlindungan harta intelek di Malaysia dan di peringkat antarabangsa.</span></li>
     <li><strong>Perancangan Kos Harta Intelek</strong><span>Menyediakan bajet untuk carian, penyediaan spesifikasi, pemfailan dan pembaharuan.</span></li>
+    <li><strong>Kebolehdaftaran Cap Dagangan</strong><span>Mengenal pasti kebarangkalian cap anda dapat didaftarkan, dan mencadangkan kelas yang sesuai untuk perlindungan cap dagangan anda.</span></li>
+    <li><strong>Latihan Harta Intelek</strong><span>Latihan topik harta intelek yang disesuaikan dengan bidang kerja, industri dan keperluan anda.</span></li>
   </ul>
 </template>
 <template id="consultant-en">
@@ -721,6 +736,7 @@ function draw() {
   $('askHomeBtn').hidden = ['dashboard','clinic','consultant'].includes(view);
   document.querySelector('#ask .ask-top').hidden = view === 'dashboard';
   if (view === 'dashboard') drawDashServices();
+  renderClinicStatus();
   $('askFoot').hidden = view === 'dashboard';
   $('dashCid').textContent = CID ? T[L].cidl + ': ' + CID : '';
   if(view === 'consultant') drawConsultant();
@@ -773,7 +789,26 @@ const go = v => {
  if($('dashDialog').open)$('dashDialog').close();
  if(v!=='clinicConversation')clearTimeout(chatTimer);
  view=v; draw(); showScreen('ask');
+ if(v==='clinic')loadClinicStatus();
 };
+var clinicState='';
+function renderClinicStatus(){
+ const box=$('clinicStatus');
+ box.hidden=!clinicState;
+ if(!clinicState)return;
+ box.dataset.state=clinicState;
+ $('clinicStatusText').textContent=T[L]['state'+clinicState]||T[L].stateOFFLINE;
+}
+async function loadClinicStatus(){
+ if(!session)return;
+ const token=session;
+ try{
+  const result=await protectedDesk({a:'clinic_read'});
+  if(!result.ok||session!==token||view!=='clinic')return;
+  clinicState=['AVAILABLE','BUSY','OFFLINE'].includes(result.availability)?result.availability:'OFFLINE';
+  renderClinicStatus();
+ }catch(_){}
+}
 function drawDashServices(){
  const src=$('services-'+L).content;
  const h=document.createElement('h3'); h.textContent=src.querySelector('h3').textContent;
@@ -922,7 +957,7 @@ function confirmSignOut() {
   const dialog = $('signOutDialog');
   if (session && !dialog.open) dialog.showModal();
 }
-const signOut = () => { if ($('filingDialog').open) $('filingDialog').close(); if ($('homeDialog').open) $('homeDialog').close(); if ($('signOutDialog').open) $('signOutDialog').close(); clearTimeout(chatTimer); $('clinicMessages').replaceChildren(); $('clinicMessageForm').reset(); const token = session, scope = sessionScope; clearAuth(); if (token) desk({a:scope==='VISITOR'?'inv_logout':'logout',token}).catch(()=>{}); CID = ''; $('gf').reset(); $('mf').reset(); $('uf').reset(); FILES = []; flist(); $('gerr').textContent = ''; $('uerr').textContent = ''; gok(); go('gate'); };
+const signOut = () => { clinicState = ''; if ($('filingDialog').open) $('filingDialog').close(); if ($('homeDialog').open) $('homeDialog').close(); if ($('signOutDialog').open) $('signOutDialog').close(); clearTimeout(chatTimer); $('clinicMessages').replaceChildren(); $('clinicMessageForm').reset(); const token = session, scope = sessionScope; clearAuth(); if (token) desk({a:scope==='VISITOR'?'inv_logout':'logout',token}).catch(()=>{}); CID = ''; $('gf').reset(); $('mf').reset(); $('uf').reset(); FILES = []; flist(); $('gerr').textContent = ''; $('uerr').textContent = ''; gok(); go('gate'); };
 document.querySelectorAll('[data-out]').forEach(b => b.addEventListener('click', confirmSignOut));
 $('signOutConfirm').addEventListener('click', signOut);
 const doneMsg = (h, p, ref) => { $('dok').textContent = T[L][h]; $('dokh').textContent = T[L][p]; $('mref').textContent = ref; go('mdone'); };
@@ -945,8 +980,8 @@ function drawConsultant(){
 $('clinicBack').addEventListener('click',()=>go('dashboard'));
 $('consultantBack').addEventListener('click',()=>go('clinic'));
 $('clinicProfile').addEventListener('click',()=>{if(session)go('consultant');});
-for(const id of ['clinicMeet','consultantMeet'])$(id).addEventListener('click',openClinicMeeting);
-for(const id of ['clinicChat','consultantChat'])$(id).addEventListener('click',()=>{
+for(const id of ['clinicMeet'])$(id).addEventListener('click',openClinicMeeting);
+for(const id of ['clinicChat'])$(id).addEventListener('click',()=>{
  if(!session)return;
  $('chatPortrait').src='./assets/consultant.webp';
  $('clinicMessages').replaceChildren(); $('chatFeedback').textContent='';
@@ -1256,14 +1291,14 @@ $('invResend').addEventListener('click',()=>invAuthenticate(true));
 $('invReset').addEventListener('click',invClear);
 document.querySelectorAll('.lang button').forEach(b=>b.addEventListener('click',invUI));
 setInterval(()=>{if(invChallenge)$('invResend').disabled=invBusy||Date.now()<invResendAt;},1000);
-Object.assign(T.en,{consultantRole:'IP Consultant | Registered Patent Agent',chatMessage:'Message',stateAVAILABLE:'Available',stateBUSY:'Busy',stateOFFLINE:'Offline',posterPrev:'Previous',posterNext:'Next',posterEnlarge:'Enlarge poster:',posterLoading:'Loading poster…',posterUnavailable:'This poster could not be loaded.',documentNotice:'This facility is intended solely for document submission. Your documents will be forwarded to our IP team at ipteam@norizantarmeze.com and will not be retained in the portal for subsequent access or retrieval.',matterType:'Matter type',existingMatter:'Existing IP matter',newMatter:'New IP matter',otherMatter:'Other matter',online:'Online meeting',inPerson:'Face-to-face meeting',flexible:'Flexible',meetingLocation:'Preferred location',meetingPurpose:'Purpose of meeting',ulim:'PDF, PNG or JPEG. Up to 10 MB per file and 18 MB per submission.',ubad:'Choose PDF, PNG or JPEG files within the size limits.',uok:'Thank you.',uokh:'Your documents have been successfully submitted to our IP team. We will contact you should we require any further information.',mokh:'Your request is subject to confirmation by NTA.',haveInvite:'I have an invitation',clinicChat:"Let's Chat",clinicMeet:"Let's Meet",clinicHint:'Real people. Real conversations.',meetingHint:"Let's find a time to sit down and talk.",documentsHint:'Submit documents relating to your IP matters.',newHint:"A new idea? A new invention? Let's explore it together."});
-Object.assign(T.bm,{consultantRole:'Perunding Harta Intelek | Ejen Paten Berdaftar',chatMessage:'Mesej',stateAVAILABLE:'Tersedia',stateBUSY:'Sibuk',stateOFFLINE:'Di luar talian',posterPrev:'Sebelumnya',posterNext:'Seterusnya',posterEnlarge:'Besarkan poster:',posterLoading:'Memuatkan poster…',posterUnavailable:'Poster ini tidak dapat dimuatkan.',documentNotice:'Kemudahan ini hanya untuk penghantaran dokumen. Dokumen anda akan dihantar kepada pasukan IP kami di ipteam@norizantarmeze.com dan tidak akan disimpan dalam portal untuk akses atau capaian kemudian.',matterType:'Jenis perkara',existingMatter:'Perkara harta intelek sedia ada',newMatter:'Perkara harta intelek baharu',otherMatter:'Perkara lain',online:'Pertemuan dalam talian',inPerson:'Pertemuan bersemuka',flexible:'Fleksibel',meetingLocation:'Lokasi pilihan',meetingPurpose:'Tujuan pertemuan',ulim:'PDF, PNG atau JPEG. Maksimum 10 MB setiap fail dan 18 MB setiap penghantaran.',ubad:'Pilih fail PDF, PNG atau JPEG dalam had saiz.',uok:'Terima kasih.',uokh:'Dokumen anda telah berjaya dihantar kepada pasukan IP kami. Kami akan menghubungi anda sekiranya maklumat lanjut diperlukan.',mokh:'Permohonan anda tertakluk kepada pengesahan NTA.',haveInvite:'Saya mempunyai jemputan',clinicChat:'Jom Berbual',clinicMeet:'Jom Berjumpa',clinicHint:'Berbual terus dengan perunding kami.',meetingHint:'Mari pilih masa yang sesuai untuk berbincang.',documentsHint:'Hantar dokumen berkaitan urusan harta intelek anda.',newHint:'Idea baharu? Ciptaan baharu? Mari kita terokainya bersama.'});
+Object.assign(T.en,{consultantRole:'IP Consultant | Registered Patent Agent',chatMessage:'Message',stateAVAILABLE:'Online',stateBUSY:'Busy',stateOFFLINE:'Offline',posterPrev:'Previous',posterNext:'Next',posterEnlarge:'Enlarge poster:',posterLoading:'Loading poster…',posterUnavailable:'This poster could not be loaded.',documentNotice:'This facility is intended solely for document submission. Your documents will be forwarded to our IP team at ipteam@norizantarmeze.com and will not be retained in the portal for subsequent access or retrieval.',matterType:'Matter type',existingMatter:'Existing IP matter',newMatter:'New IP matter',otherMatter:'Other matter',online:'Online meeting',inPerson:'Face-to-face meeting',flexible:'Flexible',meetingLocation:'Preferred location',meetingPurpose:'Purpose of meeting',ulim:'PDF, PNG or JPEG. Up to 10 MB per file and 18 MB per submission.',ubad:'Choose PDF, PNG or JPEG files within the size limits.',uok:'Thank you.',uokh:'Your documents have been successfully submitted to our IP team. We will contact you should we require any further information.',mokh:'Your request is subject to confirmation by NTA.',haveInvite:'I have an invitation',clinicChat:"Let's Chat",clinicMeet:"Let's Meet",clinicHint:'Real people. Real conversations.',meetingHint:"Let's find a time to sit down and talk.",documentsHint:'Submit documents relating to your IP matters.',newHint:"A new idea? A new invention? Let's explore it together."});
+Object.assign(T.bm,{consultantRole:'Perunding Harta Intelek | Ejen Paten Berdaftar',chatMessage:'Mesej',stateAVAILABLE:'Dalam talian',stateBUSY:'Sibuk',stateOFFLINE:'Di luar talian',posterPrev:'Sebelumnya',posterNext:'Seterusnya',posterEnlarge:'Besarkan poster:',posterLoading:'Memuatkan poster…',posterUnavailable:'Poster ini tidak dapat dimuatkan.',documentNotice:'Kemudahan ini hanya untuk penghantaran dokumen. Dokumen anda akan dihantar kepada pasukan IP kami di ipteam@norizantarmeze.com dan tidak akan disimpan dalam portal untuk akses atau capaian kemudian.',matterType:'Jenis perkara',existingMatter:'Perkara harta intelek sedia ada',newMatter:'Perkara harta intelek baharu',otherMatter:'Perkara lain',online:'Pertemuan dalam talian',inPerson:'Pertemuan bersemuka',flexible:'Fleksibel',meetingLocation:'Lokasi pilihan',meetingPurpose:'Tujuan pertemuan',ulim:'PDF, PNG atau JPEG. Maksimum 10 MB setiap fail dan 18 MB setiap penghantaran.',ubad:'Pilih fail PDF, PNG atau JPEG dalam had saiz.',uok:'Terima kasih.',uokh:'Dokumen anda telah berjaya dihantar kepada pasukan IP kami. Kami akan menghubungi anda sekiranya maklumat lanjut diperlukan.',mokh:'Permohonan anda tertakluk kepada pengesahan NTA.',haveInvite:'Saya mempunyai jemputan',clinicChat:'Jom Berbual',clinicMeet:'Jom Berjumpa',clinicHint:'Berbual terus dengan perunding kami.',meetingHint:'Mari pilih masa yang sesuai untuk berbincang.',documentsHint:'Hantar dokumen berkaitan urusan harta intelek anda.',newHint:'Idea baharu? Ciptaan baharu? Mari kita terokainya bersama.'});
 Object.assign(T.en,{thanks:'Your enquiry was received.',thanksh:'Keep the reference below for follow-up.',s1h:'Tell us a little about what you have in mind.',s2:'What would you like to achieve?',s2h:'Let’s see how we can help.',s3:'How far have you come?',s3h:'We can help at different stages of your journey.',s4:'How can we reach you?',s4h:'We would love to hear from you.'});
 Object.assign(T.bm,{thanks:'Pertanyaan anda diterima.',thanksh:'Simpan rujukan di bawah untuk tindakan susulan.',s1h:'Ceritakan sedikit tentang apa yang anda fikirkan.',s2:'Apakah yang ingin anda capai?',s2h:'Mari lihat bagaimana kami boleh membantu.',s3:'Sejauh manakah perkembangan anda?',s3h:'Kami boleh membantu pada pelbagai peringkat perjalanan anda.',s4:'Bagaimana kami boleh menghubungi anda?',s4h:'Kami ingin mendengar daripada anda.'});
 Object.assign(T.en,{haveInvite:'I have an invitation',invitePlaceholder:'Invitation code',inviteContinue:'Continue',inviteNotReady:'Invitation access is coming soon.',deadlineQ:'When do you need our assistance?',deadlineHint:'Tell us your preferred timing or any upcoming deadline.',deadlineLabel:'Preferred timing',deadlineChoose:'Select an option',deadlineUrgent:'Urgent — as soon as possible',deadlineMonths:'Within the next two months',deadlineSpecific:'A specific target date',deadlineNone:'No fixed deadline',deadlineUnsure:'Not sure yet',deadlineDateLabel:'Target date',deadlineError:'Please select your preferred timing and provide a date if applicable.'});
 Object.assign(T.bm,{haveInvite:'Saya mempunyai jemputan',invitePlaceholder:'Kod jemputan',inviteContinue:'Teruskan',inviteNotReady:'Akses melalui jemputan akan tersedia tidak lama lagi.',deadlineQ:'Bilakah anda memerlukan bantuan kami?',deadlineHint:'Nyatakan tempoh pilihan anda atau sebarang tarikh akhir.',deadlineLabel:'Tempoh pilihan',deadlineChoose:'Pilih satu pilihan',deadlineUrgent:'Segera — secepat mungkin',deadlineMonths:'Dalam tempoh dua bulan akan datang',deadlineSpecific:'Saya mempunyai tarikh sasaran tertentu',deadlineNone:'Tiada tarikh akhir tetap',deadlineUnsure:'Belum pasti',deadlineDateLabel:'Tarikh sasaran',deadlineError:'Sila pilih tempoh pilihan dan nyatakan tarikh jika berkenaan.'});
-Object.assign(T.en,{clinicProfile:'Our IP Team',teamChat:'Live chat',teamMeet:'Meet online',clinicChat:'Live chat with our IP team',clinicMeet:'Online meeting with our IP team',clinicHint:'A quick, relaxed chat with our IP consultant. Tell us your IP concern and get a direct answer.',clinicHuman:'Real people. Real conversation.',filingTitle:'New IP Filing',filingHint:'Choose one or more IP to file',filingNone:'Please choose at least one.',filingNote:'IP to file',filingOther:'Others',filingOtherPh:'Please specify',filingOtherNeed:'Please specify the other IP type.',filingPatent:'Patent',filingUtility:'Utility innovation',filingDesign:'Industrial design',filingTrademark:'Trademark',filingClientNotice:'New IP filing requests are available to registered clients. Please sign in with your Client ID.',meetingDemoNotice:'Meeting requests are unavailable in the read-only demo. Sign in as a registered client or submit an enquiry.',chatDemoNotice:'This chat connects you with a member of the NTA IP team. Chat is unavailable in the read-only demo. Sign in as a registered client to use live chat.'});
-Object.assign(T.bm,{clinicProfile:'Pasukan Harta Intelek Kami',teamChat:'Sembang langsung',teamMeet:'Temu dalam talian',clinicChat:'Sembang langsung dengan pasukan IP kami',clinicMeet:'Pertemuan dalam talian dengan pasukan IP kami',clinicHint:'Sesi santai bersama perunding IP kami. Kongsi isu IP anda dan dapatkan jawapan terus.',clinicHuman:'Orang sebenar. Perbualan sebenar.',filingTitle:'Pemfailan IP Baharu',filingHint:'Pilih satu atau lebih jenis harta intelek untuk difailkan',filingNone:'Sila pilih sekurang-kurangnya satu.',filingNote:'Harta intelek untuk difailkan',filingOther:'Lain-lain',filingOtherPh:'Sila nyatakan',filingOtherNeed:'Sila nyatakan jenis harta intelek lain.',filingPatent:'Paten',filingUtility:'Inovasi utiliti',filingDesign:'Reka bentuk perindustrian',filingTrademark:'Cap dagangan',filingClientNotice:'Permohonan pemfailan IP baharu tersedia untuk klien berdaftar. Sila log masuk dengan ID Klien anda.',meetingDemoNotice:'Permohonan pertemuan tidak tersedia dalam demonstrasi baca sahaja. Log masuk sebagai klien berdaftar atau hantar pertanyaan.',chatDemoNotice:'Sembang ini menghubungkan anda dengan ahli pasukan harta intelek NTA. Sembang tidak tersedia dalam demonstrasi baca sahaja. Log masuk sebagai klien berdaftar untuk menggunakan sembang langsung.'});
+Object.assign(T.en,{clinicProfile:'Our IP Team',teamChat:'Live chat',teamMeet:'Meet online',clinicChat:'Live chat',clinicMeet:'Online meeting',clinicHint:'A quick, relaxed chat with our IP consultant. Tell us your IP concern and get a direct answer.',clinicHuman:'Real people. Real conversation.',filingTitle:'New IP Filing',filingHint:'Choose one or more IP to file',filingNone:'Please choose at least one.',filingNote:'IP to file',filingOther:'Others',filingOtherPh:'Please specify',filingOtherNeed:'Please specify the other IP type.',filingPatent:'Patent',filingUtility:'Utility innovation',filingDesign:'Industrial design',filingTrademark:'Trademark',filingClientNotice:'New IP filing requests are available to registered clients. Please sign in with your Client ID.',meetingDemoNotice:'Meeting requests are unavailable in the read-only demo. Sign in as a registered client or submit an enquiry.',chatDemoNotice:'This chat connects you with a member of the NTA IP team. Chat is unavailable in the read-only demo. Sign in as a registered client to use live chat.'});
+Object.assign(T.bm,{clinicProfile:'Pasukan Harta Intelek Kami',teamChat:'Sembang langsung',teamMeet:'Temu dalam talian',clinicChat:'Sembang langsung',clinicMeet:'Pertemuan dalam talian',clinicHint:'Sesi santai bersama perunding IP kami. Kongsi isu IP anda dan dapatkan jawapan terus.',clinicHuman:'Orang sebenar. Perbualan sebenar.',filingTitle:'Pemfailan IP Baharu',filingHint:'Pilih satu atau lebih jenis harta intelek untuk difailkan',filingNone:'Sila pilih sekurang-kurangnya satu.',filingNote:'Harta intelek untuk difailkan',filingOther:'Lain-lain',filingOtherPh:'Sila nyatakan',filingOtherNeed:'Sila nyatakan jenis harta intelek lain.',filingPatent:'Paten',filingUtility:'Inovasi utiliti',filingDesign:'Reka bentuk perindustrian',filingTrademark:'Cap dagangan',filingClientNotice:'Permohonan pemfailan IP baharu tersedia untuk klien berdaftar. Sila log masuk dengan ID Klien anda.',meetingDemoNotice:'Permohonan pertemuan tidak tersedia dalam demonstrasi baca sahaja. Log masuk sebagai klien berdaftar atau hantar pertanyaan.',chatDemoNotice:'Sembang ini menghubungkan anda dengan ahli pasukan harta intelek NTA. Sembang tidak tersedia dalam demonstrasi baca sahaja. Log masuk sebagai klien berdaftar untuk menggunakan sembang langsung.'});
 text(); authUI(); invUI();
 }</script>
 </body>
