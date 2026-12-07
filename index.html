@@ -806,10 +806,10 @@ function renderClinicStatus(){
  $('clinicStatusText').textContent=T[L]['state'+clinicState]||T[L].stateOFFLINE;
 }
 async function loadClinicStatus(){
- if(!session)return;
+ if(!session||Date.now()>=Math.min(sessionUntil,idleUntil,serverIdle))return;
  const token=session;
  try{
-  const result=await protectedDesk({a:'clinic_read'});
+  const result=await desk({a:'clinic_read',token});
   if(!result.ok||session!==token||view!=='clinic')return;
   clinicState=['AVAILABLE','BUSY','OFFLINE'].includes(result.availability)?result.availability:'OFFLINE';
   renderClinicStatus();
