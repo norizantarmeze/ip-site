@@ -69,7 +69,7 @@ select{width:100%;font:inherit;padding:12px 14px;border:1px solid var(--line);bo
 .q{padding:clamp(40px,6vw,80px) max(5vw,18px);background:#fff}
 .qbox{max-width:860px;margin:0 auto}
 .qwm{margin-bottom:26px}.qwm i{background:var(--o)}.qwm small{color:var(--mut);opacity:1}
-.qhead{display:flex;justify-content:flex-end;margin-bottom:18px}
+.qhead{display:flex;justify-content:flex-end;margin-bottom:18px}.qhead #qsDash{margin-right:auto;align-self:flex-start}
 .bar{height:8px;background:#DCE4F3;border-radius:99px;overflow:hidden;margin:6px 0 24px}
 .bar i{display:block;height:100%;width:25%;background:var(--o);border-radius:99px;transition:width .4s}
 .step{display:none;background:#fff;border:1px solid var(--line);border-radius:16px;padding:clamp(20px,3.4vw,34px)}
@@ -383,7 +383,7 @@ textarea{min-height:110px;resize:vertical}
   <div id="clinicMessages" role="log" aria-live="polite"></div>
   <form id="clinicMessageForm">
     <label><span data-t="chatMessage"></span><textarea id="clinicMessage" required maxlength="2000"></textarea></label>
-    <button class="btn" type="submit" id="clinicSend" data-t="send"></button>
+    <button class="btn" type="submit" id="clinicSend" data-t="chatSendBtn"></button>
   </form>
   <p id="chatFeedback" role="status"></p>
 </section>
@@ -548,7 +548,7 @@ textarea{min-height:110px;resize:vertical}
       <h3 id="dok"></h3><p class="hint" id="dokh"></p><p class="small" id="mref"></p>
       <button class="btn ghost" id="dback" data-t="dback"></button> <button class="btn ghost" data-out data-t="out"></button></div></div>
     <div id="qs" hidden>
-    <div class="qhead"><div style="display:grid;gap:8px;justify-items:end"><div class="lang" role="group" aria-label="Language"><button data-l="en" class="on">EN</button><button data-l="bm">BM</button></div><span class="small" id="cnt"></span></div></div>
+    <div class="qhead"><button type="button" class="btn ghost" id="qsDash" data-t="dback" hidden></button><div style="display:grid;gap:8px;justify-items:end"><div class="lang" role="group" aria-label="Language"><button data-l="en" class="on">EN</button><button data-l="bm">BM</button></div><span class="small" id="cnt"></span></div></div>
     <div class="bar" aria-hidden="true"><i id="prog"></i><span></span><span></span><span></span><span></span><span></span></div>
 
     <div class="step on" data-s="0"><h3 data-t="s1"></h3><p class="hint" data-t="s1h"></p><div class="opts" id="o0"></div></div>
@@ -663,8 +663,8 @@ Object.assign(T.en,{exclusive:'Exclusively IP by',credentials:'Advocates & Solic
 Object.assign(T.bm,{exclusive:'Khusus IP oleh',credentials:'Peguam Bela & Peguam Cara · Ejen Harta Intelek · Peguam Shariah',iptypes:'Paten, Cap Dagangan, Reka Bentuk Perindustrian,\u00a0Hak\u00a0Cipta dan hak harta intelek lain.',loginChoice:'Log masuk',loginHint:'Klien berdaftar',inviteHint:'Melalui jemputan sahaja',gt:'Log masuk',gh:'Masukkan ID klien dan e-mel berdaftar anda.',gno:'Butiran anda tidak dapat disahkan. Sila semak dan cuba lagi.'});
 Object.assign(T.en,{assist:'How can we assist you today?',clinicTitle:'Online IP Clinic',clinicHint:'Have a quick question? Coming soon.',meetingHint:'Arrange a dedicated consultation with us.',documentsHint:'Submit documents relating to your IP matters.',newTitle:'Something New?',newHint:'Let’s explore your new ideas together.',clinicPending:'Online IP Clinic is not yet available in this test version. You can request a meeting instead.',newPending:'The new enquiry service is being developed. Please request a meeting to discuss your new ideas.',tmeet:'Request a Meeting',tdocs:'Send us Documents',dback:'Back to Dashboard'});
 Object.assign(T.bm,{assist:'Bagaimana kami boleh membantu anda hari ini?',clinicTitle:'Klinik IP Dalam Talian',clinicHint:'Ada soalan ringkas? Akan datang.',meetingHint:'Aturkan sesi perundingan bersama kami.',documentsHint:'Hantar dokumen berkaitan urusan IP anda.',newTitle:'Ada yang baharu?',newHint:'Mari terokai idea baharu anda bersama.',clinicPending:'Klinik IP Dalam Talian belum tersedia dalam versi ujian ini. Anda boleh memohon sesi pertemuan.',newPending:'Perkhidmatan pertanyaan baharu sedang dibangunkan. Sila mohon sesi pertemuan untuk membincangkan idea anda.',dback:'Kembali ke Papan Pemuka'});
-Object.assign(T.en,{dialogClose:'Close',clinicPending:'Online IP Clinic is coming soon. In the meantime, you may request a meeting with us.',newPending:'We are preparing this service for you. In the meantime, you may request a meeting to discuss your new ideas with us.'});
-Object.assign(T.bm,{dialogClose:'Tutup',tmeet:'Mohon Pertemuan',tdocs:'Hantar Dokumen',clinicPending:'Klinik IP Dalam Talian akan datang. Sementara itu, anda boleh memohon pertemuan dengan kami.',newPending:'Kami sedang menyediakan perkhidmatan ini untuk anda. Sementara itu, anda boleh memohon pertemuan untuk membincangkan idea baharu anda bersama kami.'});
+Object.assign(T.en,{chatSendBtn:'Send',dialogClose:'Close',clinicPending:'Online IP Clinic is coming soon. In the meantime, you may request a meeting with us.',newPending:'We are preparing this service for you. In the meantime, you may request a meeting to discuss your new ideas with us.'});
+Object.assign(T.bm,{chatSendBtn:'Hantar',dialogClose:'Tutup',tmeet:'Mohon Pertemuan',tdocs:'Hantar Dokumen',clinicPending:'Klinik IP Dalam Talian akan datang. Sementara itu, anda boleh memohon pertemuan dengan kami.',newPending:'Kami sedang menyediakan perkhidmatan ini untuk anda. Sementara itu, anda boleh memohon pertemuan untuk membincangkan idea baharu anda bersama kami.'});
 const ICON = {
  shield:'<path d="M12 3 3 7v5c0 5 4 8 9 10 5-2 9-5 9-10V7Z"/><path d="m8 12 3 3 5-6"/>',
  search:'<circle cx="10" cy="10" r="6"/><path d="m15 15 5 5"/>',
@@ -740,6 +740,7 @@ function draw() {
   ['gate', 'dashboard', 'meet', 'mdone', 'qs','clinic','consultant','clinicConversation'].forEach(v => { $(v).hidden = view !== v; });
   $('askTagline').hidden = view === 'dashboard';
   $('askHomeBtn').hidden = ['dashboard','clinic','consultant'].includes(view);
+  $('qsDash').hidden = !session;
   document.querySelector('#ask .ask-top').hidden = view === 'dashboard';
   if (view === 'dashboard') drawDashServices();
   renderClinicStatus();
@@ -999,6 +1000,7 @@ for(const id of ['clinicChat'])$(id).addEventListener('click',()=>{
 });
 $('chatBack').addEventListener('click',()=>go('clinic'));
 ['chatDash','consultantDash'].forEach(id=>$(id).addEventListener('click',()=>go('dashboard')));
+$('qsDash').addEventListener('click',()=>confirmLeave(()=>go('dashboard')));
 let chatFetching=false, chatSignature='', chatInterval=12000, chatRequestId='';
 async function loadClinic(){
  clearTimeout(chatTimer);
@@ -1154,7 +1156,7 @@ $('copyRef').addEventListener('click', async () => {
  b.textContent=T[L].copied;
  clearTimeout(b._t); b._t=setTimeout(()=>{b.textContent=T[L].copyRef;},2000);
 });
-const enquiryInProgress = () => activeScreen === 'ask' && view === 'qs' && step >= 1 && step <= 4;
+const enquiryInProgress = () => activeScreen === 'ask' && view === 'qs' && ((step >= 1 && step <= 4) || (step === 0 && pick[0] != null));
 let afterLeave = null;
 function confirmLeave(then){
  if(!enquiryInProgress()){then();return;}
