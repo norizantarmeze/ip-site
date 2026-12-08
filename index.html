@@ -69,7 +69,7 @@ select{width:100%;font:inherit;padding:12px 14px;border:1px solid var(--line);bo
 .q{padding:clamp(40px,6vw,80px) max(5vw,18px);background:#fff}
 .qbox{max-width:860px;margin:0 auto}
 .qwm{margin-bottom:26px}.qwm i{background:var(--o)}.qwm small{color:var(--mut);opacity:1}
-.qhead{display:flex;justify-content:flex-end;margin-bottom:18px}.qhead #qsDash{margin-right:auto;align-self:flex-start}#clinicSend{margin-top:14px}
+.qhead{display:flex;justify-content:flex-end;margin-bottom:18px}.qhead #qsDash{margin-right:auto;align-self:flex-start}#clinicSend{margin-top:14px}.join-now{display:block;width:max-content;margin-top:10px;padding:8px 20px;border-radius:999px;background:#16A34A;color:#fff;font-weight:700;font-size:15px}.join-now[hidden]{display:none}
 .bar{height:8px;background:#DCE4F3;border-radius:99px;overflow:hidden;margin:6px 0 24px}
 .bar i{display:block;height:100%;width:25%;background:var(--o);border-radius:99px;transition:width .4s}
 .step{display:none;background:#fff;border:1px solid var(--line);border-radius:16px;padding:clamp(20px,3.4vw,34px)}
@@ -371,8 +371,8 @@ textarea{min-height:110px;resize:vertical}
   <p><button type="button" class="btn ghost" id="clinicBack" data-t="dback"></button></p>
   <h2 data-t="clinicTitle"></h2><p class="clinic-human" data-t="clinicHuman"></p>
   <div class="opts">
-    <button class="opt" id="clinicChat" type="button"><span class="opt-line"><span data-t="clinicChat"></span><span class="clinic-status" id="clinicStatus" role="status" hidden><span class="dot" aria-hidden="true"></span><span id="clinicStatusText"></span></span></span><small class="opt-sub" id="clinicChatNote" data-t="chatOfflineNote" hidden></small></button>
-    <button class="opt" id="clinicMeet" type="button"><span data-t="clinicMeet"></span><small class="opt-sub" data-t="meetSessions"></small></button>
+    <button class="opt" id="clinicChat" type="button"><span class="opt-line"><span data-t="clinicChat"></span><span class="clinic-status" id="clinicStatus" role="status" hidden><span class="dot" aria-hidden="true"></span><span id="clinicStatusText"></span></span></span><small class="opt-sub" id="clinicChatNote" data-t="chatOfflineNote" hidden></small><span class="join-now" id="chatNowBtn" data-t="chatNow" hidden></span></button>
+    <button class="opt" id="clinicMeet" type="button"><span class="opt-line"><span data-t="liveMeet"></span><span class="clinic-status" id="liveStatus" data-state="AVAILABLE" hidden><span class="dot" aria-hidden="true"></span><span data-t="liveNow"></span></span></span><small class="opt-sub" id="liveSub" data-t="meetSessions"></small><span class="join-now" id="liveJoinBtn" data-t="joinNow" hidden></span></button>
     <button class="opt" id="clinicProfile" type="button" data-t="clinicProfile"></button>
   </div>
 </section>
@@ -663,8 +663,8 @@ Object.assign(T.en,{exclusive:'Exclusively IP by',credentials:'Advocates & Solic
 Object.assign(T.bm,{exclusive:'Khusus IP oleh',credentials:'Peguam Bela & Peguam Cara · Ejen Harta Intelek · Peguam Shariah',iptypes:'Paten, Cap Dagangan, Reka Bentuk Perindustrian,\u00a0Hak\u00a0Cipta dan hak harta intelek lain.',loginChoice:'Log masuk',loginHint:'Klien berdaftar',inviteHint:'Melalui jemputan sahaja',gt:'Log masuk',gh:'Masukkan ID klien dan e-mel berdaftar anda.',gno:'Butiran anda tidak dapat disahkan. Sila semak dan cuba lagi.'});
 Object.assign(T.en,{assist:'How can we assist you today?',clinicTitle:'Online IP Clinic',clinicHint:'Have a quick question? Coming soon.',meetingHint:'Arrange a dedicated consultation with us.',documentsHint:'Submit documents relating to your IP matters.',newTitle:'Something New?',newHint:'Let’s explore your new ideas together.',clinicPending:'Online IP Clinic is not yet available in this test version. You can request a meeting instead.',newPending:'The new enquiry service is being developed. Please request a meeting to discuss your new ideas.',tmeet:'Request a Meeting',tdocs:'Send us Documents',dback:'Back to Dashboard'});
 Object.assign(T.bm,{assist:'Bagaimana kami boleh membantu anda hari ini?',clinicTitle:'Klinik IP Dalam Talian',clinicHint:'Ada soalan ringkas? Akan datang.',meetingHint:'Aturkan sesi perundingan bersama kami.',documentsHint:'Hantar dokumen berkaitan urusan IP anda.',newTitle:'Ada yang baharu?',newHint:'Mari terokai idea baharu anda bersama.',clinicPending:'Klinik IP Dalam Talian belum tersedia dalam versi ujian ini. Anda boleh memohon sesi pertemuan.',newPending:'Perkhidmatan pertanyaan baharu sedang dibangunkan. Sila mohon sesi pertemuan untuk membincangkan idea anda.',dback:'Kembali ke Papan Pemuka'});
-Object.assign(T.en,{chatSendBtn:'Send',dialogClose:'Close',clinicPending:'Online IP Clinic is coming soon. In the meantime, you may request a meeting with us.',newPending:'We are preparing this service for you. In the meantime, you may request a meeting to discuss your new ideas with us.'});
-Object.assign(T.bm,{chatSendBtn:'Hantar',dialogClose:'Tutup',tmeet:'Mohon Pertemuan',tdocs:'Hantar Dokumen',clinicPending:'Klinik IP Dalam Talian akan datang. Sementara itu, anda boleh memohon pertemuan dengan kami.',newPending:'Kami sedang menyediakan perkhidmatan ini untuk anda. Sementara itu, anda boleh memohon pertemuan untuk membincangkan idea baharu anda bersama kami.'});
+Object.assign(T.en,{chatSendBtn:'Send',liveMeet:'Live meeting',liveNow:'Live now',liveJoin:'The session is live. Join us on Google Meet.',joinNow:'Join now',chatNow:'Chat now',liveNotYet:'There is no live session right now. Please join us during our sessions: Tue & Thu, 11am–12pm. You can also request a meeting from your dashboard.',dialogClose:'Close',clinicPending:'Online IP Clinic is coming soon. In the meantime, you may request a meeting with us.',newPending:'We are preparing this service for you. In the meantime, you may request a meeting to discuss your new ideas with us.'});
+Object.assign(T.bm,{chatSendBtn:'Hantar',liveMeet:'Sesi langsung',liveNow:'Sedang berlangsung',liveJoin:'Sesi sedang berlangsung. Sertai kami di Google Meet.',joinNow:'Sertai sekarang',chatNow:'Sembang sekarang',liveNotYet:'Tiada sesi langsung buat masa ini. Sila sertai kami semasa sesi: Selasa & Khamis, 11 pagi–12 tengah hari. Anda juga boleh memohon pertemuan dari papan pemuka anda.',dialogClose:'Tutup',tmeet:'Mohon Pertemuan',tdocs:'Hantar Dokumen',clinicPending:'Klinik IP Dalam Talian akan datang. Sementara itu, anda boleh memohon pertemuan dengan kami.',newPending:'Kami sedang menyediakan perkhidmatan ini untuk anda. Sementara itu, anda boleh memohon pertemuan untuk membincangkan idea baharu anda bersama kami.'});
 const ICON = {
  shield:'<path d="M12 3 3 7v5c0 5 4 8 9 10 5-2 9-5 9-10V7Z"/><path d="m8 12 3 3 5-6"/>',
  search:'<circle cx="10" cy="10" r="6"/><path d="m15 15 5 5"/>',
@@ -799,8 +799,11 @@ const go = v => {
  view=v; draw(); showScreen('ask');
  if(v==='clinic')loadClinicStatus();
 };
-var clinicState='';
+var clinicState='', liveLink='', liveTimer;
 function renderClinicStatus(){
+ $('liveStatus').hidden=!liveLink; $('liveJoinBtn').hidden=!liveLink; $('chatNowBtn').hidden=clinicState!=='AVAILABLE';
+ $('liveSub').dataset.t=liveLink?'liveJoin':'meetSessions';
+ $('liveSub').textContent=T[L][$('liveSub').dataset.t];
  const box=$('clinicStatus');
  box.hidden=!clinicState;
  $('clinicChatNote').hidden=clinicState!=='OFFLINE';
@@ -809,14 +812,18 @@ function renderClinicStatus(){
  $('clinicStatusText').textContent=T[L]['state'+clinicState]||T[L].stateOFFLINE;
 }
 async function loadClinicStatus(){
- if(!session||Date.now()>=Math.min(sessionUntil,idleUntil,serverIdle))return;
+ clearTimeout(liveTimer);
+ if(!session||view!=='clinic'||Date.now()>=Math.min(sessionUntil,idleUntil,serverIdle))return;
  const token=session;
  try{
   const result=await desk({a:'clinic_read',token});
   if(!result.ok||session!==token||view!=='clinic')return;
   clinicState=['AVAILABLE','BUSY','OFFLINE'].includes(result.availability)?result.availability:'OFFLINE';
+  const live=result.live;
+  liveLink=live&&live.state==='LIVE'&&/^https:\/\/meet\.google\.com\/[a-z-]+$/.test(live.link)?live.link:'';
   renderClinicStatus();
  }catch(_){}
+ finally{if(session===token&&view==='clinic')liveTimer=setTimeout(loadClinicStatus,30000);}
 }
 function drawDashServices(){
  const src=$('services-'+L).content;
@@ -991,7 +998,11 @@ function drawConsultant(){
 $('clinicBack').addEventListener('click',()=>go('dashboard'));
 $('consultantBack').addEventListener('click',()=>go('clinic'));
 $('clinicProfile').addEventListener('click',()=>{if(session)go('consultant');});
-for(const id of ['clinicMeet'])$(id).addEventListener('click',openClinicMeeting);
+$('clinicMeet').addEventListener('click',()=>{
+ if(!session)return;
+ if(liveLink)window.open(liveLink,'_blank','noopener');
+ else dashNotice('liveMeet','liveNotYet');
+});
 for(const id of ['clinicChat'])$(id).addEventListener('click',()=>{
  if(!session)return;
  $('chatPortrait').src='./assets/consultant.webp';
