@@ -185,7 +185,7 @@ textarea{min-height:110px;resize:vertical}
 .client-card strong{font-size:16px;font-weight:600}
 .client-card small{grid-column:2;font-size:13px;color:#fff;opacity:.92}
 .dash-services{min-width:0}
-.dash-services h3{margin:0 0 4px}
+.dash-services h3{margin:14px 0 4px}.dash-services .wm b{font-size:clamp(16px,2.2vw,23px);line-height:1.15}.dash-services .wm small{display:block;font-size:14px}.dash-services .dept{margin:10px 0 0;font-weight:700;font-size:16px;color:var(--o)}
 #clinic .opts{grid-template-columns:minmax(0,1fr)}
 #clinic{max-width:480px;margin:0 auto}
 .filing-types{display:grid;gap:10px;border:0;padding:0;margin:0}
@@ -417,7 +417,7 @@ textarea{min-height:110px;resize:vertical}
   </ul></section>
 </template>
 <template id="services-en">
-  <h3>How can NTA assist you?</h3>
+  <h3>Our Services</h3>
   <ul class="consultant-services">
     <li><strong>Patent Analytics</strong><span>Understand existing technologies and identify opportunities for protection, including patentability searches.</span></li>
     <li><strong>Patent Drafting</strong><span>Translate technical ideas into clear patent specifications, and turn sketches, hand-drawn drawings, flow charts and diagrams into professional patent drawings.</span></li>
@@ -429,7 +429,7 @@ textarea{min-height:110px;resize:vertical}
   </ul>
 </template>
 <template id="services-bm">
-  <h3>Bagaimana NTA boleh membantu anda?</h3>
+  <h3>Perkhidmatan Kami</h3>
   <ul class="consultant-services">
     <li><strong>Analitik Paten</strong><span>Memahami teknologi sedia ada dan mengenal pasti peluang untuk perlindungan, termasuk carian kebolehpatenan.</span></li>
     <li><strong>Penyediaan Spesifikasi Paten</strong><span>Menterjemahkan idea teknikal kepada spesifikasi paten yang jelas, serta menukar lakaran, lukisan tangan, carta alir dan rajah kepada lukisan paten profesional.</span></li>
@@ -819,8 +819,10 @@ async function loadClinicStatus(){
 }
 function drawDashServices(){
  const src=$('services-'+L).content;
+ const wm=document.createElement('span'); wm.className='wm'; const s=document.createElement('span'), b=document.createElement('b'), sm=document.createElement('small'); b.textContent='Norizan Tarmeze & Associates'; sm.textContent=T[L].credentials; s.append(b,sm); wm.append(s);
+ const d=document.createElement('p'); d.className='dept'; d.textContent=L==='bm'?'Jabatan Harta Intelek':'Intellectual Property Department';
  const h=document.createElement('h3'); h.textContent=src.querySelector('h3').textContent;
- $('dashServices').replaceChildren(h, src.querySelector('.consultant-services').cloneNode(true));
+ $('dashServices').replaceChildren(wm, d, h,src.querySelector('.consultant-services').cloneNode(true));
 }
 let chatTimer;
 document.querySelector('#top .go').addEventListener('click', e => { e.preventDefault(); showScreen('access'); });
