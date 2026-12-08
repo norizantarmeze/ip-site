@@ -176,9 +176,11 @@ textarea{min-height:110px;resize:vertical}
 .client-grid{display:grid;gap:10px;min-width:0}
 .client-card{display:grid;grid-template-columns:24px minmax(0,1fr);align-items:center;text-align:left;gap:4px 12px;padding:13px 15px;border:1px solid var(--o);border-radius:12px;background:var(--o);color:#fff;cursor:pointer;min-height:64px}
 .client-card:hover{border-color:var(--od);background:var(--od)}
-#dash-clinic{background:linear-gradient(135deg,#34B870,#1E8E4E,#0F6B37,#34B870);background-size:300% 300%;animation:greenFlow 3s ease-in-out infinite;border-color:transparent;box-shadow:0 6px 18px rgba(30,142,78,.28)}
-#dash-clinic:hover{background:linear-gradient(135deg,#34B870,#1E8E4E,#0F6B37,#34B870);background-size:300% 300%;border-color:transparent;filter:brightness(1.08)}
-@media(prefers-reduced-motion:reduce){#dash-clinic{animation:none;background-size:100% 100%}}
+#dash-clinic{background:linear-gradient(135deg,#7CC63A,#55A524,#3C8516,#7CC63A);background-size:300% 300%;animation:greenFlow 3s ease-in-out infinite;border-color:transparent;box-shadow:0 6px 18px rgba(85,165,36,.3)}
+#dash-clinic:hover{background:linear-gradient(135deg,#7CC63A,#55A524,#3C8516,#7CC63A);background-size:300% 300%;border-color:transparent;filter:brightness(1.08)}
+#dash-filing{background:linear-gradient(135deg,#2BB8B2,#0F929A,#0A6F7C,#2BB8B2);background-size:300% 300%;animation:greenFlow 5s ease-in-out infinite;border-color:transparent;box-shadow:0 6px 18px rgba(15,146,154,.28)}
+#dash-filing:hover{background:linear-gradient(135deg,#2BB8B2,#0F929A,#0A6F7C,#2BB8B2);background-size:300% 300%;border-color:transparent;filter:brightness(1.08)}
+@media(prefers-reduced-motion:reduce){#dash-clinic,#dash-filing{animation:none;background-size:100% 100%}}
 .client-card svg{width:24px;height:24px;color:#fff;grid-row:span 2}
 .client-card strong{font-size:16px;font-weight:600}
 .client-card small{grid-column:2;font-size:13px;color:#fff;opacity:.92}
@@ -284,7 +286,7 @@ textarea{min-height:110px;resize:vertical}
 .consultant-services strong{display:block;margin-bottom:2px}
 .consultant-services span{color:var(--mut);font-size:14px}
 .consultant-sidebar .nav{margin:0}
-#clinic{background:linear-gradient(135deg,#2A9D5C,#1E8E4E,#0F6B37,#2A9D5C);background-size:250% 250%;animation:greenFlow 5s ease-in-out infinite;border:0;border-radius:16px;padding:clamp(16px,4vw,32px);color:#fff}
+#clinic{background:linear-gradient(135deg,#6BBA2E,#55A524,#3C8516,#6BBA2E);background-size:250% 250%;animation:greenFlow 5s ease-in-out infinite;border:0;border-radius:16px;padding:clamp(16px,4vw,32px);color:#fff}
 @keyframes greenFlow{0%,100%{background-position:0% 30%}50%{background-position:100% 70%}}
 @media(prefers-reduced-motion:reduce){#clinic{animation:none;background-size:100% 100%}}
 #clinic h2{color:#fff}
@@ -375,7 +377,7 @@ textarea{min-height:110px;resize:vertical}
   </div>
 </section>
 <section id="clinicConversation" class="gate" hidden>
-  <p><button type="button" class="btn ghost" id="chatBack" data-t="back"></button></p>
+  <p><button type="button" class="btn ghost" id="chatBack" data-t="back"></button> <button type="button" class="btn ghost" id="chatDash" data-t="dback"></button></p>
   <div class="consultant-mini"><img id="chatPortrait" alt="" width="64" height="64" decoding="async" draggable="false">
     <div><h2>Mohd Faizul Mohd Yin</h2><p data-t="consultantRole"></p><p id="clinicAvailability" role="status"></p></div></div>
   <div id="clinicMessages" role="log" aria-live="polite"></div>
@@ -388,7 +390,7 @@ textarea{min-height:110px;resize:vertical}
 <section id="consultant" class="gate" hidden>
   <header class="consultant-header">
     <span class="wm"><span><b>Norizan Tarmeze &amp; Associates</b><small data-t="credentials"></small></span></span>
-    <button type="button" class="btn ghost" id="consultantBack" data-t="back"></button>
+    <span><button type="button" class="btn ghost" id="consultantBack" data-t="back"></button> <button type="button" class="btn ghost" id="consultantDash" data-t="dback"></button></span>
   </header>
   <div class="consultant-grid">
     <aside class="consultant-sidebar">
@@ -503,7 +505,7 @@ textarea{min-height:110px;resize:vertical}
   <div class="client-head"><span class="tagline" data-t="tagline"></span><div class="lang" role="group" aria-label="Language"><button data-l="en">EN</button><button data-l="bm">BM</button></div><button type="button" class="btn ghost" data-out data-t="out"></button></div>
   <span class="cidtag" id="dashCid"></span>
   <h2 data-t="dashTitle"></h2><p data-t="assist"></p>
-  <div class="client-layout"><div class="client-grid"><button type="button" class="client-card" id="dash-clinic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6.5" cy="8" r="2.8"/><circle cx="17.5" cy="8" r="2.8"/><path d="M2 20v-1.5a4.5 4.5 0 0 1 9 0V20"/><path d="M13 20v-1.5a4.5 4.5 0 0 1 9 0V20"/><path d="M10.5 4.5h3"/></svg><strong data-t="clinicTitle"></strong><small data-t="clinicHint"></small></button><button type="button" class="client-card" id="dash-meeting"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 10h18m-14 5h4"/></svg><strong data-t="tmeet"></strong><small data-t="meetingHint"></small></button><button type="button" class="client-card" id="dash-documents"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H5v18h14V8l-5-5v5h5M12 17v-6m-3 3 3-3 3 3"/></svg><strong data-t="tdocs"></strong><small data-t="documentsHint"></small></button><button type="button" class="client-card" id="dash-new"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6m-5 3h4M12 3a6 6 0 0 0-4 10.5c1 1 1 2 1 2.5h6c0-.5 0-1.5 1-2.5A6 6 0 0 0 12 3Z"/></svg><strong data-t="newTitle"></strong><small data-t="newHint"></small></button><button type="button" class="client-card" id="dash-filing"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M13 3H5v18h14V9l-6-6m0 0v6h6M8 15h8m-4-4v8"/></svg><strong data-t="filingTitle"></strong><small data-t="filingHint"></small></button></div>
+  <div class="client-layout"><div class="client-grid"><button type="button" class="client-card" id="dash-clinic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6.5" cy="8" r="2.8"/><circle cx="17.5" cy="8" r="2.8"/><path d="M2 20v-1.5a4.5 4.5 0 0 1 9 0V20"/><path d="M13 20v-1.5a4.5 4.5 0 0 1 9 0V20"/><path d="M10.5 4.5h3"/></svg><strong data-t="clinicTitle"></strong><small data-t="clinicHint"></small></button><button type="button" class="client-card" id="dash-filing"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M13 3H5v18h14V9l-6-6m0 0v6h6M8 15h8m-4-4v8"/></svg><strong data-t="filingTitle"></strong><small data-t="filingHint"></small></button><button type="button" class="client-card" id="dash-meeting"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 10h18m-14 5h4"/></svg><strong data-t="tmeet"></strong><small data-t="meetingHint"></small></button><button type="button" class="client-card" id="dash-documents"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H5v18h14V8l-5-5v5h5M12 17v-6m-3 3 3-3 3 3"/></svg><strong data-t="tdocs"></strong><small data-t="documentsHint"></small></button><button type="button" class="client-card" id="dash-new"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6m-5 3h4M12 3a6 6 0 0 0-4 10.5c1 1 1 2 1 2.5h6c0-.5 0-1.5 1-2.5A6 6 0 0 0 12 3Z"/></svg><strong data-t="newTitle"></strong><small data-t="newHint"></small></button></div>
 
   <section id="dashServices" class="dash-services"></section></div>
   <footer class="client-foot"><div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18M5 7h14M5 17h14"/></svg>ip.norizantarmeze.com</div><div>© <span id="dashYear"></span> Norizan Tarmeze &amp; Associates</div></footer>
@@ -659,8 +661,8 @@ Object.assign(T.en,{tagline:'Culturing Innovation',signOutTitle:'Sign out?',sign
 Object.assign(T.bm,{tagline:'Culturing Innovation',signOutTitle:'Log keluar?',signOutPrompt:'Adakah anda mahu log keluar daripada ruang klien?',copyrights:'Hak Cipta',home:'Kembali ke laman utama',again:'Hantar pertanyaan lain',copyRef:'Salin rujukan',copied:'Disalin',done:'✓ Selesai',leaveTitle:'Sahkan keluar?',leavePrompt:'Kemajuan pertanyaan anda belum disimpan.',homeIcon:'Laman utama',homeTitle:'Ke Laman Utama?',homePrompt:'Untuk keluar, sila log keluar.',homeGo:'Ke Laman Utama',dashTitle:'Papan Pemuka Klien',leaveStay:'Kekal',leaveGo:'Tinggalkan',signOutCancel:'Batal',go:'Jemput masuk',nr:'Pertanyaan',nrh:'Akses jemputan belum tersedia dalam pratonton ini.',gskip:'Akan datang'});
 Object.assign(T.en,{exclusive:'Exclusively IP by',credentials:'Advocates & Solicitors · IP Agent · Shariah Counsel',iptypes:'Patents, Trademarks, Industrial Designs,\u00a0Copyright and other IP rights.',loginChoice:'Login',loginHint:'Registered clients',inviteHint:'By invitation only',gt:'Login',gh:'Enter your Client ID and registered email.',gno:'Unable to verify your details. Please check and try again.'});
 Object.assign(T.bm,{exclusive:'Khusus IP oleh',credentials:'Peguam Bela & Peguam Cara · Ejen Harta Intelek · Peguam Shariah',iptypes:'Paten, Cap Dagangan, Reka Bentuk Perindustrian,\u00a0Hak\u00a0Cipta dan hak harta intelek lain.',loginChoice:'Log masuk',loginHint:'Klien berdaftar',inviteHint:'Melalui jemputan sahaja',gt:'Log masuk',gh:'Masukkan ID klien dan e-mel berdaftar anda.',gno:'Butiran anda tidak dapat disahkan. Sila semak dan cuba lagi.'});
-Object.assign(T.en,{assist:'How can we assist you today?',clinicTitle:'Online IP Clinic',clinicHint:'Have a quick question? Coming soon.',meetingHint:'Arrange a dedicated consultation with us.',documentsHint:'Submit documents relating to your IP matters.',newTitle:'Something New?',newHint:'Let’s explore your new ideas together.',clinicPending:'Online IP Clinic is not yet available in this test version. You can request a meeting instead.',newPending:'The new enquiry service is being developed. Please request a meeting to discuss your new ideas.',tmeet:'Request a Meeting',tdocs:'Send us Documents',dback:'Back to dashboard'});
-Object.assign(T.bm,{assist:'Bagaimana kami boleh membantu anda hari ini?',clinicTitle:'Klinik IP Dalam Talian',clinicHint:'Ada soalan ringkas? Akan datang.',meetingHint:'Aturkan sesi perundingan bersama kami.',documentsHint:'Hantar dokumen berkaitan urusan IP anda.',newTitle:'Ada yang baharu?',newHint:'Mari terokai idea baharu anda bersama.',clinicPending:'Klinik IP Dalam Talian belum tersedia dalam versi ujian ini. Anda boleh memohon sesi pertemuan.',newPending:'Perkhidmatan pertanyaan baharu sedang dibangunkan. Sila mohon sesi pertemuan untuk membincangkan idea anda.',dback:'Kembali ke papan pemuka'});
+Object.assign(T.en,{assist:'How can we assist you today?',clinicTitle:'Online IP Clinic',clinicHint:'Have a quick question? Coming soon.',meetingHint:'Arrange a dedicated consultation with us.',documentsHint:'Submit documents relating to your IP matters.',newTitle:'Something New?',newHint:'Let’s explore your new ideas together.',clinicPending:'Online IP Clinic is not yet available in this test version. You can request a meeting instead.',newPending:'The new enquiry service is being developed. Please request a meeting to discuss your new ideas.',tmeet:'Request a Meeting',tdocs:'Send us Documents',dback:'Back to Dashboard'});
+Object.assign(T.bm,{assist:'Bagaimana kami boleh membantu anda hari ini?',clinicTitle:'Klinik IP Dalam Talian',clinicHint:'Ada soalan ringkas? Akan datang.',meetingHint:'Aturkan sesi perundingan bersama kami.',documentsHint:'Hantar dokumen berkaitan urusan IP anda.',newTitle:'Ada yang baharu?',newHint:'Mari terokai idea baharu anda bersama.',clinicPending:'Klinik IP Dalam Talian belum tersedia dalam versi ujian ini. Anda boleh memohon sesi pertemuan.',newPending:'Perkhidmatan pertanyaan baharu sedang dibangunkan. Sila mohon sesi pertemuan untuk membincangkan idea anda.',dback:'Kembali ke Papan Pemuka'});
 Object.assign(T.en,{dialogClose:'Close',clinicPending:'Online IP Clinic is coming soon. In the meantime, you may request a meeting with us.',newPending:'We are preparing this service for you. In the meantime, you may request a meeting to discuss your new ideas with us.'});
 Object.assign(T.bm,{dialogClose:'Tutup',tmeet:'Mohon Pertemuan',tdocs:'Hantar Dokumen',clinicPending:'Klinik IP Dalam Talian akan datang. Sementara itu, anda boleh memohon pertemuan dengan kami.',newPending:'Kami sedang menyediakan perkhidmatan ini untuk anda. Sementara itu, anda boleh memohon pertemuan untuk membincangkan idea baharu anda bersama kami.'});
 const ICON = {
@@ -994,6 +996,7 @@ for(const id of ['clinicChat'])$(id).addEventListener('click',()=>{
  go('clinicConversation'); loadClinic();
 });
 $('chatBack').addEventListener('click',()=>go('clinic'));
+['chatDash','consultantDash'].forEach(id=>$(id).addEventListener('click',()=>go('dashboard')));
 let chatFetching=false, chatSignature='', chatInterval=12000, chatRequestId='';
 async function loadClinic(){
  clearTimeout(chatTimer);
@@ -1243,8 +1246,8 @@ $('modeClient').addEventListener('click', () => setLoginMode('client'));
 $('modeInvite').addEventListener('click', () => setLoginMode('invite'));
 
 $('yr').textContent = new Date().getFullYear();
-Object.assign(T.en,{invTitle:'Invited visitor login',invCode:'Invitation code',invOtp:'Verification code',invEmailLabel:'Email address',invOtpHelp:'Please check your email for the six-digit verification code.',invResend:'Resend code',invReset:'Start again',invCategory:'IP category',invGoal:'How can we help you?',invPhone:'Phone number (optional)',invNote:'Additional information (optional)',invPrivacy:'Please do not disclose confidential technical details at this stage.',invThanks:'Thank you for your enquiry.',invStay:'Stay signed in',modeClient:'Registered client',modeInvite:'Invited visitor',nrh:'Enquiries open soon. Meanwhile, call 07-237 8878 or email ipteam@norizantarmeze.com.'});
-Object.assign(T.bm,{invTitle:'Log masuk pelawat jemputan',invCode:'Kod jemputan',invOtp:'Kod pengesahan',invEmailLabel:'Alamat e-mel',invOtpHelp:'Sila semak e-mel anda untuk mendapatkan kod pengesahan enam digit.',invResend:'Hantar semula kod',invReset:'Mula semula',invCategory:'Kategori IP',invGoal:'Bagaimana kami boleh membantu?',invPhone:'Nombor telefon (pilihan)',invNote:'Maklumat tambahan (pilihan)',invPrivacy:'Sila jangan dedahkan butiran teknikal sulit pada peringkat ini.',invThanks:'Terima kasih atas pertanyaan anda.',invStay:'Kekal log masuk',modeClient:'Klien berdaftar',modeInvite:'Pelawat jemputan',nrh:'Pertanyaan dibuka tidak lama lagi. Sementara itu, hubungi 07-237 8878 atau e-mel ipteam@norizantarmeze.com.'});
+Object.assign(T.en,{invTitle:'Invited user login',invCode:'Invitation code',invOtp:'Verification code',invEmailLabel:'Email address',invOtpHelp:'Please check your email for the six-digit verification code.',invResend:'Resend code',invReset:'Start again',invCategory:'IP category',invGoal:'How can we help you?',invPhone:'Phone number (optional)',invNote:'Additional information (optional)',invPrivacy:'Please do not disclose confidential technical details at this stage.',invThanks:'Thank you for your enquiry.',invStay:'Stay signed in',modeClient:'Registered client',modeInvite:'Invited user',nrh:'Enquiries open soon. Meanwhile, call 07-237 8878 or email ipteam@norizantarmeze.com.'});
+Object.assign(T.bm,{invTitle:'Log masuk pengguna jemputan',invCode:'Kod jemputan',invOtp:'Kod pengesahan',invEmailLabel:'Alamat e-mel',invOtpHelp:'Sila semak e-mel anda untuk mendapatkan kod pengesahan enam digit.',invResend:'Hantar semula kod',invReset:'Mula semula',invCategory:'Kategori IP',invGoal:'Bagaimana kami boleh membantu?',invPhone:'Nombor telefon (pilihan)',invNote:'Maklumat tambahan (pilihan)',invPrivacy:'Sila jangan dedahkan butiran teknikal sulit pada peringkat ini.',invThanks:'Terima kasih atas pertanyaan anda.',invStay:'Kekal log masuk',modeClient:'Klien berdaftar',modeInvite:'Pengguna jemputan',nrh:'Pertanyaan dibuka tidak lama lagi. Sementara itu, hubungi 07-237 8878 atau e-mel ipteam@norizantarmeze.com.'});
 let invChallenge='', invBusy=false, invResendAt=0;
 const invTr=(a,b)=>L==='en'?a:b;
 const isCodeOnlyInvite=code=>/^G-/i.test(code.trim());
@@ -1268,7 +1271,7 @@ function invUI(){
  $('invVerify').textContent=invBusy?T[L].checking
    :invChallenge?invTr('Verify code','Sahkan kod')
    :emailRequired?invTr('Send verification code','Hantar kod pengesahan')
-   :invTr('Enter guest area','Masuk ke ruang pelawat');
+   :invTr('Enter','Masuk');
 }
 function invClear(){
  invChallenge=''; invResendAt=0;
