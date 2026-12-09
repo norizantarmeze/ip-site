@@ -7,22 +7,25 @@
 <meta name="robots" content="noindex, nofollow">
 <meta name="description" content="Tell Norizan Tarmeze & Associates about your invention, brand or design. Patents, trademarks, industrial designs and utility innovations in Malaysia.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@500;600;700&family=Inter:wght@400;500;600;700;800&family=Open+Sans:wght@400&display=swap" rel="stylesheet">
 <style>
 /* VOICE: warm and direct — a door that is already open; bilingual, Malaysian.
    IDEA: a conversation starter, then a short guided chat about what you made.
    PICTURE: page one is the words themselves, huge on NTA orange, swapping English and Malay.
-   COLOUR and TYPE: NTA orange first screen, white questionnaire, warm grey footer; Open Sans throughout (as on the business card).
+   COLOUR and TYPE: NTA orange first screen, white questionnaire, warm grey footer; Inter throughout, EB Garamond for the firm name, Open Sans kept for the "Culturing Innovation" tagline.
    LAYOUT: screen 1 orange tagline; screen 2 four-step questionnaire; address and contact underneath. */
 :root{color-scheme:light;--o:#EE6A12;--od:#C9560A;--b:#1E5BD8;--bd:#1747A8;--navy:#1F2A44;--soft:#F3F6FC;--line:#E2E7EF;--mut:#5F6B7A}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth}
-body{margin:0;background:#fff;color:var(--navy);font:16px/1.6 "Open Sans",Arial,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:"Open Sans",Arial,sans-serif;margin:0;line-height:1.08;text-wrap:balance}
+body{margin:0;background:#fff;color:var(--navy);font:16px/1.6 "Inter",Arial,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Inter",Arial,sans-serif;margin:0;line-height:1.08;text-wrap:balance}
 button{font:inherit}
+.tagline,[data-t="tagline"]{font-family:"Open Sans",Arial,sans-serif}
+.firm{font-family:"EB Garamond",Garamond,Georgia,serif;letter-spacing:.01em}
 .wm{display:flex;align-items:center;gap:11px;color:inherit;text-decoration:none}
 .wm i{width:5px;height:40px;border-radius:1px;background:currentColor;flex:none}
-.wm b{display:block;font:800 19px/1.1 "Open Sans",Arial,sans-serif}
+.wm b{display:block;font:800 19px/1.1 "Inter",Arial,sans-serif}
 .wm small{display:block;font-size:12px;opacity:.85;margin-top:2px}
 :focus-visible{outline:3px solid #9CC0FF;outline-offset:3px}
 /* screen 1 */
@@ -34,7 +37,7 @@ button{font:inherit}
 .top{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
 .say{align-self:center;display:grid;gap:26px;max-width:1100px}
 .words{position:relative;height:clamp(96px,17vw,210px)}
-.words span{position:absolute;left:0;top:0;font:700 clamp(50px,12vw,156px)/1.05 "Open Sans",Arial,sans-serif;letter-spacing:-.025em;white-space:nowrap;transition:opacity .7s,transform .7s}
+.words span{position:absolute;left:0;top:0;font:700 clamp(50px,12vw,156px)/1.05 "Inter",Arial,sans-serif;letter-spacing:-.025em;white-space:nowrap;transition:opacity .7s,transform .7s}
 .words span.long{font-size:clamp(38px,8.6vw,124px);top:.12em}
 .gate h2{font-size:clamp(26px,3.2vw,36px);font-weight:700;letter-spacing:-.01em;margin-bottom:6px}
 #cid{text-transform:uppercase;letter-spacing:.04em}.gbtn{display:flex;gap:10px;flex-wrap:wrap;margin-top:6px}
@@ -92,7 +95,7 @@ select{width:100%;font:inherit;padding:12px 14px;border:1px solid var(--line);bo
 .btn.o{background:var(--o);border-color:var(--o)}.btn.o:hover{background:var(--od);border-color:var(--od)}
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 label{display:grid;gap:6px;font-weight:600;font-size:14px}
-input,textarea{font:16px "Open Sans",Arial,sans-serif;padding:12px 13px;border:1px solid #CBD5E6;border-radius:10px;width:100%;color:var(--navy);background:#fff}
+input,textarea{font:16px "Inter",Arial,sans-serif;padding:12px 13px;border:1px solid #CBD5E6;border-radius:10px;width:100%;color:var(--navy);background:#fff}
 input:focus,textarea:focus{outline:none;border-color:var(--b);box-shadow:0 0 0 3px #DCE7FD}
 textarea{min-height:110px;resize:vertical}
 .sum{background:var(--soft);border-radius:12px;padding:12px 14px;font-size:15px;margin-bottom:16px}
@@ -264,7 +267,7 @@ textarea{min-height:110px;resize:vertical}
   </div>
   <footer class="herofoot">
     <span class="site"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4" ry="10"/><path d="M2 12h20"/></svg>ip.norizantarmeze.com</span>
-    <span>© <span id="heroYear">2026</span> Norizan Tarmeze &amp; Associates</span>
+    <span>© <span id="heroYear">2026</span> <span class="firm">Norizan Tarmeze &amp; Associates</span></span>
     <a href="https://www.malaysianbar.org.my/" target="_blank" rel="noopener noreferrer">Malaysian Bar</a>
   </footer>
 </section>
@@ -277,7 +280,7 @@ textarea{min-height:110px;resize:vertical}
   
   <div class="say">
     <div class="access-brand">
-      <h2>Norizan Tarmeze &amp; Associates</h2>
+      <h2><span class="firm">Norizan Tarmeze &amp; Associates</span></h2>
       <p data-t="credentials"></p>
     </div>
     <div class="access-options">
@@ -296,7 +299,7 @@ textarea{min-height:110px;resize:vertical}
   </div>
   <footer class="herofoot">
     <span class="site"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4" ry="10"/><path d="M2 12h20"/></svg>ip.norizantarmeze.com</span>
-    <span>© <span id="accessYear">2026</span> Norizan Tarmeze &amp; Associates</span>
+    <span>© <span id="accessYear">2026</span> <span class="firm">Norizan Tarmeze &amp; Associates</span></span>
     <a href="https://www.malaysianbar.org.my/" target="_blank" rel="noopener noreferrer">Malaysian Bar</a>
   </footer>
 </section>
@@ -383,7 +386,7 @@ textarea{min-height:110px;resize:vertical}
   <dialog id="insightDialog"><h2 id="insightTitle"></h2><p id="insightDescription"></p>
     <img id="insightPoster" alt="" draggable="false" decoding="async">
     <p><button id="insightClose" class="btn" type="button" data-t="dialogClose"></button></p></dialog>
-  <footer class="client-foot"><div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18M5 7h14M5 17h14"/></svg>ip.norizantarmeze.com</div><div>© <span id="dashYear"></span> Norizan Tarmeze &amp; Associates</div></footer>
+  <footer class="client-foot"><div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18M5 7h14M5 17h14"/></svg>ip.norizantarmeze.com</div><div>© <span id="dashYear"></span> <span class="firm">Norizan Tarmeze &amp; Associates</span></div></footer>
 </div>
 <div class="gate" id="meet" hidden>
       <p><button type="button" class="btn ghost" id="serviceBack" data-t="dback"></button></p><span class="cidtag" id="mtag"></span>
@@ -448,18 +451,18 @@ textarea{min-height:110px;resize:vertical}
       <button class="btn ghost" id="again" data-t="again"></button></div></div>
 
     <div class="nav" id="nav"><button class="btn ghost" data-back data-t="back"></button><button class="btn" id="next" data-t="next" disabled></button></div>
-    <p class="talk-footer">Norizan Tarmeze &amp; Associates · ip.norizantarmeze.com</p>
+    <p class="talk-footer"><span class="firm">Norizan Tarmeze &amp; Associates</span> · ip.norizantarmeze.com</p>
     </div>
   </div>
 </section>
 
 <section class="addr" id="contact" hidden>
   <div class="agrid">
-    <div><a class="wm" href="#top"><i></i><span><b>Norizan Tarmeze &amp; Associates</b><small data-t="practice"></small></span></a></div>
+    <div><a class="wm" href="#top"><i></i><span><b><span class="firm">Norizan Tarmeze &amp; Associates</span></b><small data-t="practice"></small></span></a></div>
     <div><h3 data-t="office"></h3><p id="address"></p></div>
     <div><h3 data-t="reach"></h3><p><span data-t="tel"></span> <a href="tel:+6072378878">07-237 8878</a><span class="dot">|</span><a href="tel:+6072440598">07-244 0598</a><br><span data-t="fax"></span> 07-234 8878<br><a href="mailto:ipteam@norizantarmeze.com">ipteam@norizantarmeze.com</a><br>ip.norizantarmeze.com</p></div>
   </div>
-  <p class="foot">© <span id="yr">2026</span> Norizan Tarmeze &amp; Associates</p>
+  <p class="foot">© <span id="yr">2026</span> <span class="firm">Norizan Tarmeze &amp; Associates</span></p>
 </section>
 
 <script src="./portal-config.js"></script>
