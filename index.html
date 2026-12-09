@@ -122,9 +122,10 @@ textarea{min-height:110px;resize:vertical}
 @media(prefers-reduced-motion:reduce){#top.hero,#access.hero{animation:none;background-size:100% 100%}}
 .hero .top{justify-content:space-between;gap:12px}
 .tagline{font-size:clamp(14px,2vw,19px);font-weight:400;letter-spacing:.07em;color:#fff}
-.hero .lang{background:transparent;border-radius:0;padding:0;gap:6px;align-items:center}
-.hero .lang button{color:#fff;background:transparent;border-radius:0;padding:4px 8px;font-weight:400}
-.hero .lang button.on{background:transparent;color:#fff;text-decoration:underline;text-underline-offset:5px}
+.hero .lang{background:#FFF1E5;border-radius:999px;padding:3px;gap:4px}
+.hero .lang button{color:#A64000;background:none;border-radius:999px;padding:5px 10px;font-weight:600}
+.hero .lang button.on{background:#EE6A12;color:#fff}
+.hero .lang button:focus-visible{outline:2px solid #5E270B;outline-offset:1px}
 .hero .say{justify-self:center;text-align:center;width:100%;max-width:950px;justify-items:center;gap:30px}
 .hero .words{height:auto;overflow:visible;display:grid;gap:12px;width:100%}
 .hero .words h1{font-size:clamp(40px,8vw,104px);font-weight:400;line-height:1.12;overflow-wrap:anywhere}
@@ -257,7 +258,7 @@ textarea{min-height:110px;resize:vertical}
 <section class="hero" id="top">
   <div class="top">
     <div class="tagline" data-t="tagline"></div>
-    <div class="lang" role="group" aria-label="Language"><button data-l="en" class="on" aria-label="English">EN</button><span aria-hidden="true">|</span><button data-l="bm" aria-label="Bahasa Melayu">BM</button></div>
+    <div class="lang" role="group" aria-label="Language"><button data-l="en" class="on" aria-label="English">EN</button><button data-l="bm" aria-label="Bahasa Melayu">BM</button></div>
   </div>
   <div class="say">
     <div class="words"><h1 id="v3Greeting">Hello</h1><p id="v3Typed" aria-hidden="true"></p><p id="v3Third" aria-hidden="true"></p><span id="v3Accessible" style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap"></span></div>
@@ -273,7 +274,7 @@ textarea{min-height:110px;resize:vertical}
 <section class="hero access-page" id="access" aria-label="Portal access" hidden>
   <div class="top">
     <div class="tagline" data-t="tagline"></div>
-    <div class="lang" role="group" aria-label="Language"><button data-l="en" class="on" aria-label="English">EN</button><span aria-hidden="true">|</span><button data-l="bm" aria-label="Bahasa Melayu">BM</button></div>
+    <div class="lang" role="group" aria-label="Language"><button data-l="en" class="on" aria-label="English">EN</button><button data-l="bm" aria-label="Bahasa Melayu">BM</button></div>
   </div>
   
   <div class="say">
