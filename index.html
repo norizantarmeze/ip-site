@@ -177,9 +177,9 @@ textarea{min-height:110px;resize:vertical}
 /* Authenticated client dashboard */
 .client-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:28px}
 .client-head .tagline{color:var(--od)}
-.client-head .lang{background:transparent;margin-left:auto;padding:0}
-.client-head .lang button{color:var(--od);background:transparent;padding:4px 8px}
-.client-head .lang button.on{color:var(--od);text-decoration:underline}
+.client-head .lang{background:#FFF1E5;margin-left:auto;padding:3px;border-radius:999px;gap:4px}
+.client-head .lang button{color:#A64000;background:none;padding:5px 10px;border-radius:999px}
+.client-head .lang button.on{background:#EE6A12;color:#fff}
 .client-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:24px 0}
 .client-card{display:flex;flex-direction:column;align-items:flex-start;text-align:left;gap:10px;padding:24px;border:1px solid var(--line);border-radius:14px;background:#fff;color:var(--navy);cursor:pointer;min-height:175px}
 .client-card:hover{border-color:var(--o);background:#fff8f3}
@@ -975,8 +975,8 @@ function renderEntrance() {
   if (entranceLanguage === L) return;
   entranceLanguage = L;
   const greeting = L === 'bm' ? 'Salam' : 'Hello';
-  const message = L === 'bm' ? 'Bertemu lagi' : 'Glad you are here';
-  const question = L === 'bm' ? 'Apa khabar hari ini?' : 'How are you today?';
+  const message = L === 'bm' ? 'Seronok anda singgah' : 'Glad you’re here';
+  const question = L === 'bm' ? 'Apa yang boleh kami bantu?' : 'How can we help today?';
   $('v3Greeting').textContent = greeting;
   $('v3Accessible').textContent = message + ' ' + question;
   const second = $('v3Typed'), third = $('v3Third');
