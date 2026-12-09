@@ -139,12 +139,12 @@ textarea{min-height:110px;resize:vertical}
 .access-brand h2{font-size:clamp(25px,4.5vw,52px);font-weight:700;line-height:1.2;color:#fff}
 .access-brand p{margin:0;color:#fff;font-weight:400;font-size:clamp(13px,1.8vw,18px)}
 .access-services{margin:0;color:#fff;text-align:center;font-size:clamp(13px,1.8vw,18px);font-weight:400;line-height:1.6}
-.access-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;width:min(100%,390px)}
-.access-option{display:grid;justify-items:center;align-content:center;gap:7px;border:1px solid #fff;border-radius:8px;padding:16px 12px;color:#A64000;background:#fff;text-decoration:none;font-weight:500;cursor:pointer;min-height:104px}
+.access-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;width:min(100%,320px)}
+.access-option{display:grid;justify-items:center;align-content:center;gap:7px;border:1px solid #fff;border-radius:8px;padding:12px 10px;color:#A64000;background:#fff;text-decoration:none;font-weight:500;cursor:pointer;min-height:84px}
 .access-option:hover{background:#FFF1E6;color:#A64000}
-.access-option strong{font-weight:600;font-size:18px}
+.access-option strong{font-weight:600;font-size:16px}
 .access-option small{font-size:13px;color:#fff}
-.access-option svg{width:28px;height:28px}
+.access-option svg{width:24px;height:24px}
 /* Entrance knockout lettering: black blends through to the moving orange gradient; white remains white. */
 @supports (mix-blend-mode:screen){
   #top .go,#access .access-option{mix-blend-mode:screen;color:#000;background:#fff;border-color:#fff}
@@ -155,7 +155,7 @@ textarea{min-height:110px;resize:vertical}
 #invitationNotice{max-width:580px;color:#fff;margin:0;font-size:15px}
 #gate .gcards{grid-template-columns:minmax(0,480px);justify-content:center}
 #gate .gcard.alt{display:none}
-@media(max-width:500px){.access-options{gap:10px;width:min(100%,300px)}.access-option{padding:12px 8px;min-height:96px}.access-option strong{font-size:16px}}
+@media(max-width:500px){.access-options{gap:10px;width:min(100%,260px)}.access-option{padding:10px 8px;min-height:78px}.access-option strong{font-size:15px}}
 /* Screen navigation: only the selected entrance or service is visible. */
 [hidden]{display:none!important}
 #ask{min-height:100svh}
