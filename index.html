@@ -157,6 +157,14 @@ textarea{min-height:110px;resize:vertical}
 }
 @media(forced-colors:active){#top .go,#access .access-option{mix-blend-mode:normal;color:ButtonText;background:ButtonFace;border-color:ButtonText}}
 .access-back{color:#fff;font-size:14px;text-decoration:underline;text-underline-offset:4px}
+.access-links{display:flex;justify-content:center;gap:28px;margin:0}
+.access-about{color:#fff;font-size:14px;text-decoration:underline;text-underline-offset:4px}
+#aboutDialog{box-sizing:border-box;width:min(520px,calc(100% - 32px));max-width:520px;max-height:calc(100% - 32px);overflow:auto;border:1px solid #e5e7eb;border-radius:16px;padding:26px;background:#fff;color:#19283e;box-shadow:0 16px 60px #0003}
+#aboutDialog::backdrop{background:rgba(20,30,45,.42)}
+#aboutDialog h2{margin:0 0 12px}
+#aboutDialog p{margin:0 0 10px;line-height:1.55;font-size:15px}
+#aboutDialog a{color:#C9560A}
+#aboutDialog .nav{display:flex;justify-content:flex-end;margin-top:18px}
 #invitationNotice{max-width:580px;color:#fff;margin:0;font-size:15px}
 #gate .gcards{grid-template-columns:minmax(0,480px);justify-content:center}
 #gate .gcard.alt{display:none}
@@ -372,7 +380,7 @@ textarea{min-height:110px;resize:vertical}
     </div>
     <p class="access-services"><span data-t="iptypes"></span></p>
     
-    <a class="access-back" href="#top" data-t="back"></a>
+    <p class="access-links"><a class="access-about" href="#about" id="aboutLink" data-t="aboutLink"></a><a class="access-back" href="#top" data-t="back"></a></p>
   </div>
   <footer class="herofoot">
     <span class="site"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4" ry="10"/><path d="M2 12h20"/></svg>ip.norizantarmeze.com</span>
@@ -638,6 +646,13 @@ textarea{min-height:110px;resize:vertical}
     <button type="button" class="btn" id="homeConfirm" data-t="homeGo"></button>
   </form>
 </dialog>
+<dialog id="aboutDialog" aria-labelledby="aboutTitle">
+  <h2 id="aboutTitle" data-t="aboutLink"></h2>
+  <p data-t="aboutLead"></p>
+  <p data-t="aboutIp"></p>
+  <p><span data-t="aboutCall"></span> <a href="tel:+6072378878">07-237 8878</a> <span data-t="aboutOr"></span> <a href="mailto:ipteam@norizantarmeze.com">ipteam@norizantarmeze.com</a>.</p>
+  <form class="nav" method="dialog"><button type="submit" class="btn" data-t="aboutClose" autofocus></button></form>
+</dialog>
 <dialog id="signOutDialog" aria-labelledby="signOutTitle" aria-describedby="signOutPrompt">
   <h2 id="signOutTitle" data-t="signOutTitle"></h2>
   <p id="signOutPrompt" data-t="signOutPrompt"></p>
@@ -673,8 +688,18 @@ const T = {
   need:'Sila isi nama dan alamat e-mel yang sah.',thanks:'Terima kasih — jawapan anda telah kami terima.',thanksh:'Aplikasi e-mel anda telah dibuka dengan semua maklumat. Tekan hantar dan pasukan IP kami akan membalas dalam satu hari bekerja.',again:'Mula semula',
   you:'Anda',want:'Soalan',stage:'Peringkat',practice:['Peguam Bela & Peguam Cara','Ejen Harta Intelek','Peguam Shariah'],office:'Pejabat',reach:'Hubungi kami',tel:'Tel',fax:'Faks'}
 };
-Object.assign(T.en,{tagline:'Culturing Innovation',firmEst:'Est. 2011',signOutTitle:'Sign out?',signOutPrompt:'Do you want to sign out of the client area?',copyrights:'Copyrights',home:'Back to home',again:'Send another enquiry',copyRef:'Copy reference',copied:'Copied',done:'✓ Done',leaveTitle:'Confirm exit?',leavePrompt:'Your progress on this enquiry has not been saved.',homeIcon:'Home',homeTitle:'Go Home?',homePrompt:'To leave, please sign out.',homeGo:'Go Home',dashTitle:'My Dashboard',leaveStay:'Stay',leaveGo:'Leave',leaveDash:'Go to Dashboard',thanksClient:'Your enquiry has been delivered.',thankshClient:'We will review it and reply by e-mail. Please check your e-mail for our response.',signOutCancel:'Cancel',go:'Start here',nr:'Enquiry',nrh:'Invitation access is not yet available in this preview.',gskip:'Coming soon'});
-Object.assign(T.bm,{tagline:'Culturing Innovation',firmEst:'Sejak 2011',signOutTitle:'Log keluar?',signOutPrompt:'Adakah anda mahu log keluar daripada ruang klien?',copyrights:'Hak Cipta',home:'Kembali ke laman utama',again:'Hantar pertanyaan lain',copyRef:'Salin rujukan',copied:'Disalin',done:'✓ Selesai',leaveTitle:'Sahkan keluar?',leavePrompt:'Kemajuan pertanyaan anda belum disimpan.',homeIcon:'Laman utama',homeTitle:'Ke Laman Utama?',homePrompt:'Untuk keluar, sila log keluar.',homeGo:'Ke Laman Utama',dashTitle:'Papan Pemuka Saya',leaveStay:'Kekal',leaveGo:'Tinggalkan',leaveDash:'Ke Papan Pemuka',thanksClient:'Pertanyaan anda telah dihantar.',thankshClient:'Kami akan menelitinya dan membalas melalui e-mel. Sila semak e-mel anda untuk maklum balas kami.',signOutCancel:'Batal',go:'Jemput masuk',nr:'Pertanyaan',nrh:'Akses jemputan belum tersedia dalam pratonton ini.',gskip:'Akan datang'});
+Object.assign(T.en,{tagline:'Culturing Innovation',firmEst:'Est. 2011',aboutLink:'About us',aboutClose:'Close',
+aboutLead:'Norizan Tarmeze & Associates was established in 2011. We are Advocates & Solicitors, IP Agents and Shariah Counsel, based in Johor Bahru and serving clients across Malaysia.',
+aboutIp:'Our Intellectual Property Department looks after patents, trademarks, industrial designs and copyright, from searches and drafting to filing and protection.',
+aboutPeople:'You will work with Mohd Faizul Mohd Yin, IP Consultant and Registered Patent Agent.',
+aboutWay:'We treat every enquiry in confidence and reply within one working day.',
+aboutCall:'Call',aboutOr:'or e-mail',signOutTitle:'Sign out?',signOutPrompt:'Do you want to sign out of the client area?',copyrights:'Copyrights',home:'Back to home',again:'Send another enquiry',copyRef:'Copy reference',copied:'Copied',done:'✓ Done',leaveTitle:'Confirm exit?',leavePrompt:'Your progress on this enquiry has not been saved.',homeIcon:'Home',homeTitle:'Go Home?',homePrompt:'To leave, please sign out.',homeGo:'Go Home',dashTitle:'My Dashboard',leaveStay:'Stay',leaveGo:'Leave',leaveDash:'Go to Dashboard',thanksClient:'Your enquiry has been delivered.',thankshClient:'We will review it and reply by e-mail. Please check your e-mail for our response.',signOutCancel:'Cancel',go:'Start here',nr:'Enquiry',nrh:'Invitation access is not yet available in this preview.',gskip:'Coming soon'});
+Object.assign(T.bm,{tagline:'Culturing Innovation',firmEst:'Sejak 2011',aboutLink:'Tentang kami',aboutClose:'Tutup',
+aboutLead:'Norizan Tarmeze & Associates ditubuhkan pada tahun 2011. Kami ialah Peguam Bela & Peguam Cara, Ejen Harta Intelek dan Peguam Shariah, berpangkalan di Johor Bahru dan berkhidmat kepada klien di seluruh Malaysia.',
+aboutIp:'Jabatan Harta Intelek kami mengendalikan paten, cap dagangan, reka bentuk perindustrian dan hak cipta, daripada carian dan penyediaan dokumen hingga pemfailan dan perlindungan.',
+aboutPeople:'Anda akan berurusan dengan Mohd Faizul Mohd Yin, Perunding Harta Intelek dan Ejen Paten Berdaftar.',
+aboutWay:'Setiap pertanyaan dikendalikan secara sulit dan kami membalas dalam satu hari bekerja.',
+aboutCall:'Hubungi',aboutOr:'atau e-mel',signOutTitle:'Log keluar?',signOutPrompt:'Adakah anda mahu log keluar daripada ruang klien?',copyrights:'Hak Cipta',home:'Kembali ke laman utama',again:'Hantar pertanyaan lain',copyRef:'Salin rujukan',copied:'Disalin',done:'✓ Selesai',leaveTitle:'Sahkan keluar?',leavePrompt:'Kemajuan pertanyaan anda belum disimpan.',homeIcon:'Laman utama',homeTitle:'Ke Laman Utama?',homePrompt:'Untuk keluar, sila log keluar.',homeGo:'Ke Laman Utama',dashTitle:'Papan Pemuka Saya',leaveStay:'Kekal',leaveGo:'Tinggalkan',leaveDash:'Ke Papan Pemuka',thanksClient:'Pertanyaan anda telah dihantar.',thankshClient:'Kami akan menelitinya dan membalas melalui e-mel. Sila semak e-mel anda untuk maklum balas kami.',signOutCancel:'Batal',go:'Jemput masuk',nr:'Pertanyaan',nrh:'Akses jemputan belum tersedia dalam pratonton ini.',gskip:'Akan datang'});
 Object.assign(T.en,{exclusive:'Exclusively IP by',credentials:'Advocates & Solicitors · IP Agents · Shariah Counsel',iptypes:'Patents, Trademarks, Industrial Designs,\u00a0Copyright and other IP rights.',loginChoice:'Login',loginHint:'Registered clients',inviteHint:'By invitation only',gt:'Login',gh:'Enter your Client ID and registered email.',gno:'Unable to verify your details. Please check and try again.'});
 Object.assign(T.bm,{exclusive:'Khusus IP oleh',credentials:'Peguam Bela & Peguam Cara · Ejen Harta Intelek · Peguam Shariah',iptypes:'Paten, Cap Dagangan, Reka Bentuk Perindustrian,\u00a0Hak\u00a0Cipta dan hak Harta Intelek yang lain.',loginChoice:'Log masuk',loginHint:'Klien berdaftar',inviteHint:'Melalui jemputan sahaja',gt:'Log masuk',gh:'Masukkan ID klien dan e-mel berdaftar anda.',gno:'Butiran anda tidak dapat disahkan. Sila semak dan cuba lagi.'});
 Object.assign(T.en,{assist:'How can we assist you today?',clinicTitle:'My Online IP Clinic',clinicHint:'Have a quick question? Coming soon.',meetingHint:'Arrange a dedicated consultation with us.',documentsHint:'Submit documents relating to your IP matters.',newTitle:'I’ve got something new',newHint:'Let’s explore your new ideas together.',clinicPending:'Online IP Clinic is not yet available in this test version. You can request a meeting instead.',newPending:'The new enquiry service is being developed. Please request a meeting to discuss your new ideas.',tmeet:'Request a Meeting',tdocs:'I want to share Documents',dback:'Back to Dashboard'});
@@ -859,6 +884,7 @@ function drawDashServices(){
 let chatTimer;
 document.querySelector('#top .go').addEventListener('click', e => { e.preventDefault(); showScreen('access'); });
 document.querySelector('#access .access-back').addEventListener('click', e => { e.preventDefault(); showScreen('top'); });
+$('aboutLink').addEventListener('click', e => { e.preventDefault(); $('aboutDialog').showModal(); });
 $('accessLogin').addEventListener('click', e => { e.preventDefault(); go(session ? 'dashboard' : 'gate'); });
 $('loginBack').addEventListener('click', e => { e.preventDefault(); if (!authBusy && !session) { clearAuth(); $('gf').reset(); $('gerr').textContent=''; authUI(); if (typeof setLoginMode === 'function') setLoginMode('client'); showScreen('access'); } });
 $('accessEnquiry').addEventListener('click',()=>{if(!session)openEnquiry();});
