@@ -311,9 +311,11 @@ textarea{min-height:110px;resize:vertical}
 .clinic-status[data-state="AVAILABLE"] .dot{background:#22C55E;box-shadow:0 0 0 3px rgba(34,197,94,.25)}
 .clinic-status[data-state="BUSY"] .dot{background:#F5A524}
 .clinic-status[data-state="OFFLINE"]{background:#F1F3F5;color:#4B5563}
-.clinic-human{font-weight:400;color:var(--od);animation:clinic-fade .55s ease-out both}
+.clinic-human{font-weight:400;color:var(--od)}
+.clinic-human span{display:inline-block;opacity:0;animation:clinic-fade 1s ease-out forwards}
+.clinic-human .fade-a{animation-delay:.2s}.clinic-human .fade-b{animation-delay:1.1s}
 @keyframes clinic-fade{from{opacity:0}to{opacity:1}}
-@media(prefers-reduced-motion:reduce){.clinic-human{animation:none}}
+@media(prefers-reduced-motion:reduce){.clinic-human span{animation:none;opacity:1}}
 .consultant-bio{margin-top:24px;line-height:1.55}
 @media(max-width:640px){.consultant-grid{grid-template-columns:1fr}.consultant-sidebar{max-width:340px}.consultant-portrait-frame{aspect-ratio:530/680}}
 .consultant-mini{display:flex;align-items:center;gap:18px;margin-bottom:20px}.consultant-mini img{border-radius:12px;object-fit:cover}
@@ -379,16 +381,16 @@ textarea{min-height:110px;resize:vertical}
 <div class="ask-top"><button type="button" class="home-btn" id="askHomeBtn" aria-label="Home" title="Home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20a1 1 0 0 0 1 1h4v-6h4v6h4a1 1 0 0 0 1-1V9.5"/></svg></button><p class="tagline" id="askTagline"><a href="#top" id="askHome" data-t="tagline"></a></p></div>
 <section id="clinic" class="gate" hidden>
   <p><button type="button" class="btn ghost" id="clinicBack" data-t="dback"></button></p>
-  <h2 data-t="clinicTitle"></h2><p class="clinic-human" data-t="clinicHuman"></p>
+  <h2 data-t="clinicTitle"></h2><p class="clinic-human"><span class="fade-a" data-t="humanA"></span> <span class="fade-b" data-t="humanB"></span></p>
   <div class="opts">
     <button class="opt" id="clinicChat" type="button"><span class="opt-line"><span data-t="clinicChat"></span><span class="clinic-status" id="clinicStatus" role="status" hidden><span class="dot" aria-hidden="true"></span><span id="clinicStatusText"></span></span></span><small class="opt-sub" id="clinicChatNote" data-t="chatOfflineNote" hidden></small><span class="join-now" id="chatNowBtn" data-t="chatNow" hidden></span></button>
-    <button class="opt" id="clinicMeet" type="button"><span class="opt-line"><span data-t="liveMeet"></span><span class="clinic-status" id="liveStatus" data-state="AVAILABLE" hidden><span class="dot" aria-hidden="true"></span><span data-t="liveNow"></span></span></span><small class="opt-sub" id="liveSub" data-t="meetSessions"></small><span class="join-now" id="liveJoinBtn" data-t="joinNow" hidden></span></button>
+    <button class="opt" id="clinicMeet" type="button"><span class="opt-line"><span data-t="liveMeet"></span><span class="clinic-status" id="liveStatus" data-state="OFFLINE" role="status"><span class="dot" aria-hidden="true"></span><span id="liveStatusText"></span></span></span><small class="opt-sub" id="liveSub" data-t="liveDesc"></small><span class="join-now" id="liveJoinBtn" data-t="joinNow" hidden></span></button>
     <button class="opt" id="clinicProfile" type="button" data-t="clinicProfile"></button>
   </div>
 </section>
 <section id="clinicConversation" class="gate" hidden>
   <p><button type="button" class="btn ghost" id="chatBack" data-t="back"></button> <button type="button" class="btn ghost" id="chatDash" data-t="dback"></button></p>
-  <div class="consultant-mini"><img id="chatPortrait" alt="" width="64" height="64" decoding="async" draggable="false">
+  <div class="consultant-mini">
     <div><h2>Mohd Faizul Mohd Yin</h2><p data-t="consultantRole"></p><p id="clinicAvailability" role="status"></p></div></div>
   <div id="clinicMessages" role="log" aria-live="polite"></div>
   <form id="clinicMessageForm">
@@ -528,10 +530,9 @@ textarea{min-height:110px;resize:vertical}
       <p class="hint" data-t="mh"></p>
       <form id="mf" novalidate>
         <div class="grid2" style="margin-top:20px"><label><span data-t="mdate"></span><input id="mdate" type="date"></label>
-          <label><span data-t="mslot"></span><select id="mslot"><option value="morning" data-t="am"></option><option value="afternoon" data-t="pm"></option><option value="flexible" data-t="flexible"></option></select></label></div>
+          <label><span data-t="mslot"></span><select id="mslot" required></select></label></div>
         <div class="grid2" style="margin-top:14px"><label><span data-t="mmode"></span><select id="mmode"><option value="online" data-t="online"></option><option value="in_person" data-t="inPerson"></option></select></label>
           <label id="meetingLocation" hidden><span data-t="meetingLocation"></span><input id="mlocation" maxlength="120"></label></div>
-        <p class="hint" id="meetSessionHint" data-t="meetSessions" style="margin:10px 0 0"></p>
         <label style="margin-top:14px"><span data-t="meetingPurpose"></span><input id="mtopic" maxlength="240" required></label><label><span data-t="note"></span><textarea id="meetingNote" maxlength="1500"></textarea></label>
         <label id="meetingReplyEmail" hidden><span data-t="email"></span><input id="meetingEmail" type="email" maxlength="200" autocomplete="email"></label>
         <p class="err" id="merr" role="alert"></p>
@@ -811,8 +812,8 @@ const go = v => {
 };
 var clinicState='', liveLink='', liveTimer;
 function renderClinicStatus(){
- $('liveStatus').hidden=!liveLink; $('liveJoinBtn').hidden=!liveLink; $('chatNowBtn').hidden=clinicState!=='AVAILABLE';
- $('liveSub').dataset.t=liveLink?'liveJoin':'meetSessions';
+ $('liveStatus').dataset.state=liveLink?'AVAILABLE':'OFFLINE'; $('liveStatusText').textContent=liveLink?T[L].liveNow:T[L].stateOFFLINE; $('liveJoinBtn').hidden=!liveLink; $('chatNowBtn').hidden=clinicState!=='AVAILABLE';
+ $('liveSub').dataset.t=liveLink?'liveJoin':'liveDesc';
  $('liveSub').textContent=T[L][$('liveSub').dataset.t];
  const box=$('clinicStatus');
  box.hidden=!clinicState;
@@ -1015,14 +1016,13 @@ $('clinicMeet').addEventListener('click',()=>{
 });
 for(const id of ['clinicChat'])$(id).addEventListener('click',()=>{
  if(!session)return;
- $('chatPortrait').src='./assets/consultant.webp';
  $('clinicMessages').replaceChildren(); $('chatFeedback').textContent='';
  go('clinicConversation'); loadClinic();
 });
 $('chatBack').addEventListener('click',()=>go('clinic'));
 ['chatDash','consultantDash'].forEach(id=>$(id).addEventListener('click',()=>go('dashboard')));
 $('qsDash').addEventListener('click',()=>confirmLeave(()=>go('dashboard')));
-let chatFetching=false, chatSignature='', chatInterval=12000, chatRequestId='';
+let chatFetching=false, chatSignature='', chatInterval=12000, chatRequestId='', chatAvailability='';
 async function loadClinic(){
  clearTimeout(chatTimer);
  if(!session||view!=='clinicConversation'||document.hidden||chatFetching)return;
@@ -1031,6 +1031,7 @@ async function loadClinic(){
  try {
   const result=await protectedDesk({a:'clinic_read'});
   if(!result.ok||session!==token||view!=='clinicConversation')return;
+  chatAvailability=result.availability;
   $('clinicAvailability').textContent=T[L]['state'+result.availability]||T[L].stateOFFLINE;
   const signature=result.messages.map(message=>message.id).join(':')+L;
   if(signature!==chatSignature||!$('clinicMessages').children.length){
@@ -1052,9 +1053,17 @@ $('clinicMessageForm').addEventListener('submit',async event=>{
  if(!session||view!=='clinicConversation'||button.disabled||!message)return;
  chatRequestId ||= crypto.randomUUID(); button.disabled=true;
  try{
-  const result=await protectedDesk({a:'clinic_send',requestId:chatRequestId,message});
-  if(result.ok){chatRequestId='';$('clinicMessage').value='';$('chatFeedback').textContent='';loadClinic();}
-  else $('chatFeedback').textContent=T[L].gbusy;
+  // Chat never sends the visitor back to the login page: a refused message stays in the box.
+  if(Date.now()>=Math.min(sessionUntil,idleUntil,serverIdle)){$('chatFeedback').textContent=T[L].chatNotSent;return;}
+  const token=session, result=await desk({a:'clinic_send',requestId:chatRequestId,message,token});
+  if(session!==token)return;
+  if(result.ok){
+   lastSync=Date.now(); serverIdle=Math.min(sessionUntil,lastSync+IDLE_MS-5000); recordActivity();
+   chatRequestId='';$('clinicMessage').value='';
+   $('chatFeedback').textContent=chatAvailability==='AVAILABLE'?'':T[L].chatPending;
+   loadClinic();
+  }
+  else $('chatFeedback').textContent=(result.error==='unauthorized'||result.error==='expired')?T[L].chatNotSent:T[L].gbusy;
  }catch(_){$('chatFeedback').textContent=T[L].gbusy;}
  finally{button.disabled=false;}
 });
@@ -1131,19 +1140,20 @@ $('uf').addEventListener('submit', async event => {
  finally{button.disabled=!FILES.length;}
 });
 $('mnew').addEventListener('click', ev => { ev.preventDefault(); step = 0; go('qs'); });
-function applyMeetMode(){
- const online=$('mmode').value==='online', slot=$('mslot');
- $('meetingLocation').hidden=online;
- $('meetSessionHint').hidden=!online;
- for(const option of slot.options){
-  if(option.value==='morning')option.textContent=online?T[L].amSession:T[L].am;
-  else option.hidden=option.disabled=online;
- }
- if(online)slot.value='morning';
+// Request a meeting: any half-hour from 9.30am to 5.00pm (separate from the clinic's live sessions).
+const MEET_TIMES=[];for(let t=9*60+30;t<=17*60;t+=30)MEET_TIMES.push(String(Math.floor(t/60)).padStart(2,'0')+':'+String(t%60).padStart(2,'0'));
+function meetTimeLabel(value,lang){
+ const [h,m]=value.split(':').map(Number), clock=(h>12?h-12:h)+'.'+String(m).padStart(2,'0');
+ if(lang==='bm')return clock+' '+(h<12?'pagi':h===12?'tengah hari':'petang');
+ return clock+(h<12?'am':'pm');
 }
-const isSessionDay=value=>{const day=new Date(value+'T00:00').getDay();return day===2||day===4;};
+function applyMeetMode(){
+ $('meetingLocation').hidden=$('mmode').value==='online';
+ const slot=$('mslot'), keep=slot.value;
+ slot.replaceChildren(new Option(T[L].timeChoose,''),...MEET_TIMES.map(v=>new Option(meetTimeLabel(v,L),v)));
+ slot.options[0].disabled=true; slot.value=MEET_TIMES.includes(keep)?keep:'';
+}
 $('mmode').addEventListener('change',applyMeetMode);
-$('mdate').addEventListener('change',()=>{if($('mmode').value==='online'&&$('mdate').value&&!isSessionDay($('mdate').value))$('merr').textContent=T[L].meetDayErr;else if($('merr').textContent===T[L].meetDayErr)$('merr').textContent='';});
 $('mf').addEventListener('input',()=>{if(!$('msend').disabled)meetingRequestId='';});
 $('mf').addEventListener('submit', async event => {
  event.preventDefault();
@@ -1152,15 +1162,15 @@ $('mf').addEventListener('submit', async event => {
  if(codeOnlySession&&!EMAIL_RE.test(get('meetingEmail'))){
   error.textContent=authText('Enter an email address for the meeting reply.','Masukkan alamat e-mel untuk maklum balas pertemuan.');return;
  }
- if(!get('mdate')||!get('mtopic')||(get('mmode')==='in_person'&&!get('mlocation'))){
-  error.textContent=authText('Add a date, purpose and location if meeting in person.','Masukkan tarikh, tujuan dan lokasi jika berjumpa secara bersemuka.');return;
+ if(!get('mdate')||!MEET_TIMES.includes(get('mslot'))||!get('mtopic')||(get('mmode')==='in_person'&&!get('mlocation'))){
+  error.textContent=T[L].meetNeed;return;
  }
- if(get('mmode')==='online'&&!isSessionDay(get('mdate'))){error.textContent=T[L].meetDayErr;return;}
  meetingRequestId ||= crypto.randomUUID();
  error.textContent='';button.disabled=true;
  try{
   const result=await protectedDesk({a:'facility_meeting',requestId:meetingRequestId,date:get('mdate'),
-    slot:get('mslot'),mode:get('mmode'),location:get('mlocation'),purpose:get('mtopic'),note:get('meetingNote'),replyEmail:codeOnlySession?get('meetingEmail'):undefined});
+    slot:get('mslot')<'12:30'?'morning':'afternoon',mode:get('mmode'),location:get('mlocation'),purpose:get('mtopic'),
+    note:['Preferred time: '+meetTimeLabel(get('mslot'),'en'),get('meetingNote')].filter(Boolean).join('\n'),replyEmail:codeOnlySession?get('meetingEmail'):undefined});
   if(result.ok){meetingRequestId='';$('mf').reset();applyMeetMode();doneMsg('mok','mokh',T[L].mref+': '+result.ref);}
   else error.textContent=result.error==='invalid_input'?authText('Check the requested meeting details.','Semak butiran permohonan pertemuan.'):T[L].gbusy;
  }catch(_){error.textContent=T[L].gbusy;}
@@ -1345,6 +1355,8 @@ Object.assign(T.bm,{thanks:'Pertanyaan anda diterima.',thanksh:'Simpan rujukan d
 Object.assign(T.en,{haveInvite:'I have an invitation',invitePlaceholder:'Invitation code',inviteContinue:'Continue',inviteNotReady:'Invitation access is coming soon.',deadlineQ:'When do you need our assistance?',deadlineHint:'Tell us your preferred timing or any upcoming deadline.',deadlineLabel:'Preferred timing',deadlineChoose:'Select an option',deadlineUrgent:'Urgent — as soon as possible',deadlineMonths:'Within the next two months',deadlineSpecific:'A specific target date',deadlineNone:'No fixed deadline',deadlineUnsure:'Not sure yet',deadlineDateLabel:'Target date',deadlineError:'Please select your preferred timing and provide a date if applicable.'});
 Object.assign(T.bm,{haveInvite:'Saya mempunyai jemputan',invitePlaceholder:'Kod jemputan',inviteContinue:'Teruskan',inviteNotReady:'Akses melalui jemputan akan tersedia tidak lama lagi.',deadlineQ:'Bilakah anda memerlukan bantuan kami?',deadlineHint:'Nyatakan tempoh pilihan anda atau sebarang tarikh akhir.',deadlineLabel:'Tempoh pilihan',deadlineChoose:'Pilih satu pilihan',deadlineUrgent:'Segera — secepat mungkin',deadlineMonths:'Dalam tempoh dua bulan akan datang',deadlineSpecific:'Saya mempunyai tarikh sasaran tertentu',deadlineNone:'Tiada tarikh akhir tetap',deadlineUnsure:'Belum pasti',deadlineDateLabel:'Tarikh sasaran',deadlineError:'Sila pilih tempoh pilihan dan nyatakan tarikh jika berkenaan.'});
 Object.assign(T.en,{clinicProfile:'Our IP Team',teamChat:'Live chat',teamMeet:'Meet online',clinicChat:'Live chat',clinicMeet:'Online meeting',meetSessions:'Sessions: Tue & Thu, 11am–12pm',chatOfflineNote:"Leave a message — we'll reply when we're back.",amSession:'11am–12pm session',meetDayErr:'Online meetings are held on Tuesdays and Thursdays. Please choose one of those days.',clinicHint:'A quick, relaxed chat with our IP consultant. Tell us your IP concern and get a direct answer.',clinicHuman:'Real people. Real conversation.',filingTitle:'New IP Filing',filingHint:'Choose one or more IP to file',filingNone:'Please choose at least one.',filingNote:'IP to file',filingOther:'Others',filingOtherPh:'Please specify',filingOtherNeed:'Please specify the other IP type.',filingPatent:'Patent',filingUtility:'Utility innovation',filingDesign:'Industrial design',filingTrademark:'Trademark',filingClientNotice:'New IP filing requests are available to registered clients. Please sign in with your Client ID.',meetingDemoNotice:'Meeting requests are unavailable in the read-only demo. Sign in as a registered client or submit an enquiry.',chatDemoNotice:'This chat connects you with a member of the NTA IP team. Chat is unavailable in the read-only demo. Sign in as a registered client to use live chat.'});
+Object.assign(T.en,{humanA:'Real people.',humanB:'Real conversation.',liveDesc:'Interact with us when we’re online. Every Tue & Thu, 11am–12pm.',chatPending:'Your message is pending. We’ll reply when we’re back online.',chatNotSent:'We couldn’t send your message just now. It is still in the box. Please try again shortly, or sign in again if this keeps happening.',timeChoose:'Choose a time',meetNeed:'Add a date, time and purpose, and a location if meeting in person.'});
+Object.assign(T.bm,{humanA:'Orang sebenar.',humanB:'Perbualan sebenar.',liveDesc:'Berinteraksi dengan kami semasa kami dalam talian. Setiap Selasa & Khamis, 11 pagi–12 tengah hari.',chatPending:'Mesej anda sedang menunggu. Kami akan membalas apabila kami kembali dalam talian.',chatNotSent:'Mesej anda tidak dapat dihantar sekarang. Ia masih dalam kotak. Sila cuba lagi sebentar lagi, atau log masuk semula jika masalah berterusan.',timeChoose:'Pilih masa',meetNeed:'Masukkan tarikh, masa dan tujuan, serta lokasi jika berjumpa secara bersemuka.'});
 Object.assign(T.bm,{clinicProfile:'Pasukan Harta Intelek Kami',teamChat:'Sembang langsung',teamMeet:'Temu dalam talian',clinicChat:'Sembang langsung',clinicMeet:'Pertemuan dalam talian',meetSessions:'Sesi: Selasa & Khamis, 11 pagi–12 tengah hari',chatOfflineNote:'Tinggalkan mesej — kami akan membalas apabila kembali.',amSession:'Sesi 11 pagi–12 tengah hari',meetDayErr:'Pertemuan dalam talian diadakan pada hari Selasa dan Khamis. Sila pilih salah satu hari tersebut.',clinicHint:'Sesi santai bersama perunding IP kami. Kongsi isu IP anda dan dapatkan jawapan terus.',clinicHuman:'Orang sebenar. Perbualan sebenar.',filingTitle:'Pemfailan IP Baharu',filingHint:'Pilih satu atau lebih jenis harta intelek untuk difailkan',filingNone:'Sila pilih sekurang-kurangnya satu.',filingNote:'Harta intelek untuk difailkan',filingOther:'Lain-lain',filingOtherPh:'Sila nyatakan',filingOtherNeed:'Sila nyatakan jenis harta intelek lain.',filingPatent:'Paten',filingUtility:'Inovasi utiliti',filingDesign:'Reka bentuk perindustrian',filingTrademark:'Cap dagangan',filingClientNotice:'Permohonan pemfailan IP baharu tersedia untuk klien berdaftar. Sila log masuk dengan ID Klien anda.',meetingDemoNotice:'Permohonan pertemuan tidak tersedia dalam demonstrasi baca sahaja. Log masuk sebagai klien berdaftar atau hantar pertanyaan.',chatDemoNotice:'Sembang ini menghubungkan anda dengan ahli pasukan harta intelek NTA. Sembang tidak tersedia dalam demonstrasi baca sahaja. Log masuk sebagai klien berdaftar untuk menggunakan sembang langsung.'});
 text(); authUI(); invUI();
 }</script>
