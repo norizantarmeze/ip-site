@@ -230,7 +230,7 @@ textarea{min-height:110px;resize:vertical}
 .login-mode button:disabled{cursor:default;opacity:.6}
 #invPanel .err{margin:8px 0 0}
 /* Let's Talk: public enquiry only */
-#ask.enquiry-mode{background:linear-gradient(145deg,#fff2e5 0%,#fffaf5 45%,#fff 100%)}
+#ask{background:linear-gradient(145deg,#fff2e5 0%,#fffaf5 45%,#fff 100%)}
 #qs{max-width:860px;margin:auto}
 #qs .bar{display:flex;gap:4px;height:4px;background:none;border-radius:0;overflow:visible;margin:2px 0 18px}
 #qs .bar i{display:none}
@@ -321,7 +321,7 @@ textarea{min-height:110px;resize:vertical}
 @media(max-width:640px){.consultant-grid{grid-template-columns:1fr}.consultant-sidebar{max-width:340px}.consultant-portrait-frame{aspect-ratio:530/680}}
 .consultant-mini{display:flex;align-items:center;gap:18px;margin-bottom:20px}.consultant-mini img{border-radius:12px;object-fit:cover}
 #clinicMessages{max-height:320px;overflow:auto;margin-bottom:15px}
-.chat-demo{padding:14px 16px;background:#fff5ec;border:1px solid #EADFD5;border-radius:10px;margin-bottom:15px}.chat-demo p{margin:0 0 12px}#clinicMessages p{padding:10px 12px;background:#fff5ec;border-radius:8px;overflow-wrap:anywhere}
+.chat-demo{padding:14px 16px;background:#fff;border:1px solid #EADFD5;border-radius:10px;margin-bottom:15px}.chat-demo p{margin:0 0 12px}#clinicMessages p{padding:10px 12px;background:#fff5ec;border-radius:8px;overflow-wrap:anywhere}
 .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .cidtag:empty{display:none}
 .login-back-row{max-width:480px;margin:16px auto 0}
@@ -671,8 +671,8 @@ const T = {
   need:'Sila isi nama dan alamat e-mel yang sah.',thanks:'Terima kasih — jawapan anda telah kami terima.',thanksh:'Aplikasi e-mel anda telah dibuka dengan semua maklumat. Tekan hantar dan pasukan IP kami akan membalas dalam satu hari bekerja.',again:'Mula semula',
   you:'Anda',want:'Soalan',stage:'Peringkat',practice:['Peguam Bela & Peguam Cara','Ejen Harta Intelek','Peguam Shariah'],office:'Pejabat',reach:'Hubungi kami',tel:'Tel',fax:'Faks'}
 };
-Object.assign(T.en,{tagline:'Culturing Innovation',signOutTitle:'Sign out?',signOutPrompt:'Do you want to sign out of the client area?',copyrights:'Copyrights',home:'Back to home',again:'Send another enquiry',copyRef:'Copy reference',copied:'Copied',done:'✓ Done',leaveTitle:'Confirm exit?',leavePrompt:'Your progress on this enquiry has not been saved.',homeIcon:'Home',homeTitle:'Go Home?',homePrompt:'To leave, please sign out.',homeGo:'Go Home',dashTitle:'Client Dashboard',leaveStay:'Stay',leaveGo:'Leave',signOutCancel:'Cancel',go:'Start here',nr:'Enquiry',nrh:'Invitation access is not yet available in this preview.',gskip:'Coming soon'});
-Object.assign(T.bm,{tagline:'Culturing Innovation',signOutTitle:'Log keluar?',signOutPrompt:'Adakah anda mahu log keluar daripada ruang klien?',copyrights:'Hak Cipta',home:'Kembali ke laman utama',again:'Hantar pertanyaan lain',copyRef:'Salin rujukan',copied:'Disalin',done:'✓ Selesai',leaveTitle:'Sahkan keluar?',leavePrompt:'Kemajuan pertanyaan anda belum disimpan.',homeIcon:'Laman utama',homeTitle:'Ke Laman Utama?',homePrompt:'Untuk keluar, sila log keluar.',homeGo:'Ke Laman Utama',dashTitle:'Papan Pemuka Klien',leaveStay:'Kekal',leaveGo:'Tinggalkan',signOutCancel:'Batal',go:'Jemput masuk',nr:'Pertanyaan',nrh:'Akses jemputan belum tersedia dalam pratonton ini.',gskip:'Akan datang'});
+Object.assign(T.en,{tagline:'Culturing Innovation',signOutTitle:'Sign out?',signOutPrompt:'Do you want to sign out of the client area?',copyrights:'Copyrights',home:'Back to home',again:'Send another enquiry',copyRef:'Copy reference',copied:'Copied',done:'✓ Done',leaveTitle:'Confirm exit?',leavePrompt:'Your progress on this enquiry has not been saved.',homeIcon:'Home',homeTitle:'Go Home?',homePrompt:'To leave, please sign out.',homeGo:'Go Home',dashTitle:'Client Dashboard',leaveStay:'Stay',leaveGo:'Leave',leaveDash:'Go to Dashboard',signOutCancel:'Cancel',go:'Start here',nr:'Enquiry',nrh:'Invitation access is not yet available in this preview.',gskip:'Coming soon'});
+Object.assign(T.bm,{tagline:'Culturing Innovation',signOutTitle:'Log keluar?',signOutPrompt:'Adakah anda mahu log keluar daripada ruang klien?',copyrights:'Hak Cipta',home:'Kembali ke laman utama',again:'Hantar pertanyaan lain',copyRef:'Salin rujukan',copied:'Disalin',done:'✓ Selesai',leaveTitle:'Sahkan keluar?',leavePrompt:'Kemajuan pertanyaan anda belum disimpan.',homeIcon:'Laman utama',homeTitle:'Ke Laman Utama?',homePrompt:'Untuk keluar, sila log keluar.',homeGo:'Ke Laman Utama',dashTitle:'Papan Pemuka Klien',leaveStay:'Kekal',leaveGo:'Tinggalkan',leaveDash:'Ke Papan Pemuka',signOutCancel:'Batal',go:'Jemput masuk',nr:'Pertanyaan',nrh:'Akses jemputan belum tersedia dalam pratonton ini.',gskip:'Akan datang'});
 Object.assign(T.en,{exclusive:'Exclusively IP by',credentials:'Advocates & Solicitors · IP Agents · Shariah Counsel',iptypes:'Patents, Trademarks, Industrial Designs,\u00a0Copyright and other IP rights.',loginChoice:'Login',loginHint:'Registered clients',inviteHint:'By invitation only',gt:'Login',gh:'Enter your Client ID and registered email.',gno:'Unable to verify your details. Please check and try again.'});
 Object.assign(T.bm,{exclusive:'Khusus IP oleh',credentials:'Peguam Bela & Peguam Cara · Ejen Harta Intelek · Peguam Shariah',iptypes:'Paten, Cap Dagangan, Reka Bentuk Perindustrian,\u00a0Hak\u00a0Cipta dan hak Harta Intelek yang lain.',loginChoice:'Log masuk',loginHint:'Klien berdaftar',inviteHint:'Melalui jemputan sahaja',gt:'Log masuk',gh:'Masukkan ID klien dan e-mel berdaftar anda.',gno:'Butiran anda tidak dapat disahkan. Sila semak dan cuba lagi.'});
 Object.assign(T.en,{assist:'How can we assist you today?',clinicTitle:'Online IP Clinic',clinicHint:'Have a quick question? Coming soon.',meetingHint:'Arrange a dedicated consultation with us.',documentsHint:'Submit documents relating to your IP matters.',newTitle:'Something New?',newHint:'Let’s explore your new ideas together.',clinicPending:'Online IP Clinic is not yet available in this test version. You can request a meeting instead.',newPending:'The new enquiry service is being developed. Please request a meeting to discuss your new ideas.',tmeet:'Request a Meeting',tdocs:'Send us Documents',dback:'Back to Dashboard'});
@@ -750,7 +750,7 @@ function draw() {
   opts('o1', pick[0] == null ? [] : CAT[pick[0]].q, tx, pick[1],o=>['shield','search','chat','calendar','help'][CAT[pick[0]].q.indexOf(o)%5]);
   opts('o2', STAGE, tx, pick[2],o=>['bulb','tool','shape','up'][STAGE.indexOf(o)]);
   $('ask').classList.toggle('enquiry-mode',view==='qs');
-  document.querySelectorAll('#qs .bar span').forEach((el,i)=>{el.hidden=!!session&&i===4;el.classList.toggle('done',i<=step);});
+  document.querySelectorAll('#qs .bar span').forEach((el,i)=>{el.hidden=!!session&&!codeOnlySession&&i===4;el.classList.toggle('done',i<=step);});
   ['gate', 'dashboard', 'meet', 'mdone', 'qs','clinic','consultant','clinicConversation'].forEach(v => { $(v).hidden = view !== v; });
   $('askTagline').hidden = view === 'dashboard';
   $('askHomeBtn').hidden = ['dashboard','clinic','consultant'].includes(view);
@@ -774,7 +774,7 @@ function draw() {
   $('meetingReplyEmail').hidden=!codeOnlySession;
   if(!needsContact){$('enquiryOptional').append($('enquiryNote'));}else{$('enquiryContacts').after($('enquiryNote'));}
   $('finalEnquiry').textContent=needsContact?T[L].next:T[L].send;
-  $('n').required=!session; $('e').required=needsContact;
+  $('n').required=publicEnquiry(); $('e').required=needsContact;
   $('enquiryRef').textContent=enquiryReference ? T[L].mref+': '+enquiryReference : '';
   $('enquiryRefRow').hidden=!enquiryReference;
   $('enquiryAck').textContent=enquiryAcknowledged ? authText('We sent an email acknowledgement.','Kami telah menghantar pengesahan melalui e-mel.') : '';
@@ -811,7 +811,7 @@ const go = v => {
  if($('dashDialog').open)$('dashDialog').close();
  if(v!=='clinicConversation')clearTimeout(chatTimer);
  view=v; draw(); showScreen('ask');
- if(v==='clinic')loadClinicStatus();
+ if(v==='clinic'||v==='dashboard')loadClinicStatus();
 };
 var clinicState='', liveLink='', liveTimer;
 function renderClinicStatus(){
@@ -827,11 +827,12 @@ function renderClinicStatus(){
 }
 async function loadClinicStatus(){
  clearTimeout(liveTimer);
- if(!session||view!=='clinic'||Date.now()>=Math.min(sessionUntil,idleUntil,serverIdle))return;
+ // Also fetched on the dashboard, so the IP Clinic shows its status as soon as it opens.
+ if(!session||(view!=='clinic'&&view!=='dashboard')||Date.now()>=Math.min(sessionUntil,idleUntil,serverIdle))return;
  const token=session;
  try{
   const result=await desk({a:'clinic_read',token});
-  if(!result.ok||session!==token||view!=='clinic')return;
+  if(!result.ok||session!==token||(view!=='clinic'&&view!=='dashboard'))return;
   clinicState=['AVAILABLE','BUSY','OFFLINE'].includes(result.availability)?result.availability:'OFFLINE';
   const live=result.live;
   liveLink=live&&live.state==='LIVE'&&/^https:\/\/meet\.google\.com\/[a-z-]+$/.test(live.link)?live.link:'';
@@ -1022,12 +1023,13 @@ for(const id of ['clinicChat'])$(id).addEventListener('click',()=>{
  $('clinicMessages').replaceChildren(); $('chatFeedback').textContent='';
  // Demo sign-ins can see the status but cannot chat: point them to the public enquiry instead.
  $('clinicMessageForm').hidden=demoSession; $('chatDemo').hidden=!demoSession;
+ $('clinicAvailability').textContent=clinicState?(T[L]['state'+clinicState]||T[L].stateOFFLINE):'';
  go('clinicConversation'); loadClinic();
 });
 $('chatBack').addEventListener('click',()=>go('clinic'));
-$('chatDemoEnquiry').addEventListener('click',()=>{signOut();openEnquiry();});
+$('chatDemoEnquiry').addEventListener('click',()=>openEnquiry());
 ['chatDash','consultantDash'].forEach(id=>$(id).addEventListener('click',()=>go('dashboard')));
-$('qsDash').addEventListener('click',()=>confirmLeave(()=>go('dashboard')));
+$('qsDash').addEventListener('click',()=>confirmLeave(()=>go('dashboard'), T[L].leaveDash));
 let chatFetching=false, chatSignature='', chatInterval=12000, chatRequestId='', chatAvailability='';
 async function loadClinic(){
  clearTimeout(chatTimer);
@@ -1038,6 +1040,7 @@ async function loadClinic(){
   const result=await protectedDesk({a:'clinic_read'});
   if(!result.ok||session!==token||view!=='clinicConversation')return;
   chatAvailability=result.availability;
+  if(['AVAILABLE','BUSY','OFFLINE'].includes(result.availability))clinicState=result.availability;
   $('clinicAvailability').textContent=T[L]['state'+result.availability]||T[L].stateOFFLINE;
   const signature=result.messages.map(message=>message.id).join(':')+L;
   if(signature!==chatSignature||!$('clinicMessages').children.length){
@@ -1193,17 +1196,19 @@ $('copyRef').addEventListener('click', async () => {
  b.textContent=T[L].copied;
  clearTimeout(b._t); b._t=setTimeout(()=>{b.textContent=T[L].copyRef;},2000);
 });
+// Demo sign-ins stay signed in but send the enquiry as a public one (with their own name and e-mail).
+function publicEnquiry(){ return !session || demoSession; }
 const enquiryInProgress = () => activeScreen === 'ask' && view === 'qs' && ((step >= 1 && step <= 4) || (step === 0 && pick[0] != null));
 let afterLeave = null;
-function confirmLeave(then){
+function confirmLeave(then, goLabel){
  if(!enquiryInProgress()){then();return;}
- afterLeave=then; $('leaveDialog').showModal();
+ afterLeave=then; $('leaveConfirm').textContent=goLabel||T[L].leaveGo; $('leaveDialog').showModal();
 }
 $('leaveConfirm').addEventListener('click', () => { $('leaveDialog').close(); const f=afterLeave; afterLeave=null; if(f)f(); });
 $('leaveDialog').addEventListener('close', () => { if(afterLeave) afterLeave=null; });
 function goHome(){
  if(!session){confirmLeave(() => showScreen('top'));return;}
- if(enquiryInProgress()){confirmLeave(() => go('dashboard'));return;}
+ if(enquiryInProgress()){confirmLeave(() => go('dashboard'), T[L].leaveDash);return;}
  $('homeDialog').showModal();
 }
 $('homeConfirm').addEventListener('click', () => { $('homeDialog').close(); go('dashboard'); });
@@ -1231,17 +1236,17 @@ $('f').addEventListener('submit', async event => {
  event.preventDefault();
  if(enquiryBusy) return;
  const get=id=>$(id).value.trim();
- if((!session&&!get('n'))||((!session||codeOnlySession)&&!EMAIL_RE.test(get('e')))){$('err').textContent=T[L].need;return;}
+ if((publicEnquiry()&&!get('n'))||((!session||codeOnlySession)&&!EMAIL_RE.test(get('e')))){$('err').textContent=T[L].need;return;}
  if(!validDeadline()){step=3;draw();$('deadlineErr').textContent=T[L].deadlineError;return;}
  enquiryRequestId ||= crypto.randomUUID();
  const category=CAT[pick[0]];
- const req={a:session?'facility_enquiry':'public_enquiry', requestId:enquiryRequestId,
+ const req={a:publicEnquiry()?'public_enquiry':'facility_enquiry', requestId:enquiryRequestId,
    category:enquiryTypes[category.k], goal:category.q[pick[1]][0], stage:STAGE[pick[2]][0],
    deadline:get('deadline'), date:get('deadlineDate'), name:get('n'), email:get('e'), phone:get('p'),
    company:get('c'), note:get('m'), website:get('enquiryWebsite'),lang:L,replyEmail:codeOnlySession?get('e'):undefined};
  enquiryBusy=true; $('enquirySend').disabled=true; $('err').textContent='';
  try {
-  const result=await (session?protectedDesk(req):desk(req));
+  const result=await (publicEnquiry()?desk(req):protectedDesk(req));
   if(result.ok && result.enquiryId){enquiryReference=result.enquiryId;enquiryAcknowledged=result.acknowledged===true;step=5;draw();}
   else $('err').textContent=result.error==='invalid_input'?authText('Please check your answers.','Sila semak jawapan anda.'):T[L].gbusy;
  } catch (_) { $('err').textContent=T[L].gbusy; }
