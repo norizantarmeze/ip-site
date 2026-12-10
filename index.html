@@ -228,9 +228,10 @@ textarea{min-height:110px;resize:vertical}
 /* Let's Talk: public enquiry only */
 #ask.enquiry-mode{background:linear-gradient(145deg,#fff2e5 0%,#fffaf5 45%,#fff 100%)}
 #qs{max-width:860px;margin:auto}
-#qs .bar{display:block;height:4px;background:#EADFD5;border-radius:99px;overflow:hidden;margin:2px 0 18px}
-#qs .bar i{display:block;height:100%;background:#EE6A12;border-radius:99px;transition:width .4s}
-#qs .bar span{display:none}
+#qs .bar{display:flex;gap:4px;height:4px;background:none;border-radius:0;overflow:visible;margin:2px 0 18px}
+#qs .bar i{display:none}
+#qs .bar span{flex:1;background:#EADFD5;border-radius:99px;transition:background .3s}
+#qs .bar span.done{background:#EE6A12;padding:0}
 #qs #cnt{font-size:12px}
 .ask-top{display:flex;align-items:center;gap:12px;margin:0 0 20px}
 .ask-top #askTagline{margin:0}
