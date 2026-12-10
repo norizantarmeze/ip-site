@@ -228,10 +228,10 @@ textarea{min-height:110px;resize:vertical}
 /* Let's Talk: public enquiry only */
 #ask.enquiry-mode{background:linear-gradient(145deg,#fff2e5 0%,#fffaf5 45%,#fff 100%)}
 #qs{max-width:860px;margin:auto}
-#qs .bar{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;height:5px;background:none;overflow:visible}
-#qs .bar i{display:none}
-#qs .bar span{background:#EADFD5;border-radius:10px}
-#qs .bar span.done{background:#EE6A12}
+#qs .bar{display:block;height:4px;background:#EADFD5;border-radius:99px;overflow:hidden;margin:2px 0 18px}
+#qs .bar i{display:block;height:100%;background:#EE6A12;border-radius:99px;transition:width .4s}
+#qs .bar span{display:none}
+#qs #cnt{font-size:12px}
 .ask-top{display:flex;align-items:center;gap:12px;margin:0 0 20px}
 .ask-top #askTagline{margin:0}
 .home-btn{flex:none;width:40px;height:40px;border-radius:50%;border:1px solid #F3C9A8;background:#fff;color:var(--od);display:inline-flex;align-items:center;justify-content:center;cursor:pointer;padding:0}
@@ -254,18 +254,20 @@ textarea{min-height:110px;resize:vertical}
 #qs .step.on{animation:talkFade .35s ease both}
 #qs .step h3{font-size:clamp(28px,4vw,44px);font-weight:500;color:#A64000;line-height:1.22;margin-bottom:12px}
 #qs .step .hint{font-size:17px;margin-bottom:26px}
-#qs .opt,#qs .deadline-choice{display:flex;align-items:flex-start;flex-direction:column;gap:12px;min-height:120px;background:white;border:1px solid #E9DDD3;border-radius:14px;padding:18px;text-align:left;color:var(--navy);font-weight:500;cursor:pointer;transition:background .18s,border-color .18s,transform .18s}
+#qs .opt,#qs .deadline-choice{display:flex;align-items:flex-start;flex-direction:column;gap:8px;box-sizing:border-box;min-height:0;height:104px;overflow:hidden;font-size:15px;line-height:1.35;background:white;border:1px solid #E9DDD3;border-radius:14px;padding:14px 16px;text-align:left;color:var(--navy);font-weight:500;cursor:pointer;transition:background .18s,border-color .18s,transform .18s}
 #qs .opt:hover,#qs .deadline-choice:hover{border-color:#EE6A12;transform:translateY(-2px)}
 #qs .opt.on,#qs .deadline-choice.on{border:2px solid #EE6A12;background:#FFF3E8}
-#qs .opt em,#qs .deadline-choice em{background:transparent;color:#C9560A;width:34px;height:34px;display:grid;place-items:center;font-style:normal}
-#qs .opt em svg,#qs .deadline-choice em svg{width:30px;height:30px}
+#qs .opt em,#qs .deadline-choice em{background:transparent;color:#C9560A;width:26px;height:26px;flex:none;display:grid;place-items:center;font-style:normal}
+#qs .opt em svg,#qs .deadline-choice em svg{width:24px;height:24px}
 #qs .sum{background:#fff;border:1px solid #E9DDD3}
 #qs .sum b{color:#A64000}
 #qs .nav{margin-top:28px}
 #qs .btn{border-radius:9px}
+#qs .nav .btn{flex:0 0 200px;padding:0 10px;white-space:nowrap;min-height:46px}
+@media(max-width:600px){#qs .nav .btn{flex:1 1 0;min-width:0;max-width:170px;font-size:15px;min-height:0;height:48px;white-space:normal;line-height:1.2}}
 #qs .talk-footer{margin-top:42px;border-top:1px solid #E9DDD3;padding-top:14px;color:var(--mut);font-size:13px;text-align:center}
 @keyframes talkFade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
-@media(max-width:600px){#qs .opts{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}#qs .opt,#qs .deadline-choice{min-height:108px;padding:12px;font-size:14px}}
+@media(max-width:600px){#qs .opts{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}#qs .opt,#qs .deadline-choice{height:104px;padding:9px 11px;font-size:13px;line-height:1.3;gap:5px}#qs .opt em,#qs .deadline-choice em{width:24px;height:24px}#qs .opt em svg,#qs .deadline-choice em svg{width:22px;height:22px}}
 @media(prefers-reduced-motion:reduce){#qs .step.on{animation:none}#qs .opt,#qs .deadline-choice{transition:none}}
 .consultant-header{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:20px;padding-bottom:14px;border-bottom:1px solid var(--line)}
 .consultant-header .wm small{display:block;font-size:14px}
@@ -314,6 +316,9 @@ textarea{min-height:110px;resize:vertical}
 #clinicMessages{max-height:320px;overflow:auto;margin-bottom:15px}#clinicMessages p{padding:10px 12px;background:#fff5ec;border-radius:8px;overflow-wrap:anywhere}
 .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .cidtag:empty{display:none}
+.login-back-row{max-width:480px;margin:16px auto 0}
+#loginBack{min-height:40px;padding:0 18px;font-size:15px}
+@media(max-width:600px){#ask.q{padding-top:18px;padding-bottom:14px}#ask .ask-top{margin-bottom:12px}#gate .gcard{padding:16px}#gate .login-mode{margin:6px 0 10px}#gate .login-mode button{font-size:14px;padding:0 6px;white-space:nowrap;min-height:38px}#gate .gcard h3{margin-bottom:2px}#gate .gcard .hint{margin-bottom:10px;font-size:14px}#gate input{padding:10px 12px}.login-back-row{margin-top:10px}#askFoot{margin-top:12px;padding-top:8px;line-height:1.5;font-size:11.5px}#gate .gcard .hint{font-size:13.5px;line-height:1.45}#gate input{padding:8px 12px}#gate label[style*="margin-top:12px"]{margin-top:8px!important}#gate .btn.wide{min-height:44px}#ask.q{padding-top:12px}#ask .home-btn{width:36px;height:36px}}
 </style>
 </head>
 <body>
@@ -473,7 +478,6 @@ textarea{min-height:110px;resize:vertical}
 </template>
 
     <div class="gate" id="gate">
-      <p style="margin:0 0 20px"><button type="button" class="btn ghost" id="loginBack" data-t="back"></button></p>
       <div class="gcards">
         <div class="gcard">
           <h3 data-t="gt"></h3>
@@ -501,6 +505,7 @@ textarea{min-height:110px;resize:vertical}
           <button class="btn wide" type="button" id="gskip" data-t="gskip" disabled></button>
         </div>
       </div>
+      <p class="login-back-row"><button type="button" class="btn ghost" id="loginBack" data-t="back"></button></p>
     </div>
     <div class="gate" id="dashboard" hidden>
   <div class="client-head"><span class="tagline" data-t="tagline"></span><div class="lang" role="group" aria-label="Language"><button data-l="en">EN</button><button data-l="bm">BM</button></div><button type="button" class="btn ghost" data-out data-t="out"></button></div>
@@ -750,7 +755,7 @@ function draw() {
   $('dashCid').textContent = CID ? T[L].cidl + ': ' + CID : '';
   if(view === 'consultant') drawConsultant();
   document.querySelectorAll('.step').forEach(s => s.classList.toggle('on', +s.dataset.s === step));
-  $('prog').style.width = (Math.min(step, 4) + 1) * 20 + '%';
+  { const total = (!session || codeOnlySession) ? 5 : 4; $('prog').style.width = Math.min(step + 1, total) / total * 100 + '%'; }
   const needsContact = !session || codeOnlySession;
   $('cnt').textContent = step < (needsContact?5:4) ? T[L].step+' '+(step+1)+' '+T[L].of+' '+(needsContact?5:4) : step === 5 ? T[L].done : '';
   $('cnt').classList.toggle('finished', step === 5);
