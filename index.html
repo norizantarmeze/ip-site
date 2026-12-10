@@ -657,7 +657,7 @@ const T = {
   s1:'How may we assist you?',s1h:'Choose the one closest to you.',s2:'What would you like to know?',s2h:'Pick your main question. We will cover the rest when we talk.',
   s3:'Where are you now?',s3h:'This helps us plan the timing.',s4:'How can we reach you?',s4h:'We reply within one working day.',
   name:'Your name',email:'Email',phone:'Phone (optional)',company:'Company (optional)',note:'Anything else? (optional)',noteph:'A few lines in your own words. Please keep technical secrets for our first call.',
-  conf:'Please do not send confidential technical details until we have confirmed engagement.',back:'Back',next:'Next',send:'Send to NTA',
+  conf:'Please do not send confidential technical details until we have confirmed engagement.',back:'Back',next:'Next',send:'Send',
   need:'Please add your name and a valid email address.',thanks:'Thank you — we have your answers.',thanksh:'Your email app has opened with everything filled in. Press send and our IP team will reply within one working day.',again:'Start again',
   you:'You',want:'Question',stage:'Stage',practice:['Advocates & Solicitors','IP Agents','Shariah Counsel'],office:'Office',reach:'Get in touch',tel:'Tel',fax:'Fax'},
  bm:{sub:'Mencipta sesuatu, membina jenama atau mereka bentuk produk? Ceritakan kepada kami dalam lima langkah mudah.',go:'Mula di sini  →',
@@ -667,7 +667,7 @@ const T = {
   s1:'Bagaimana kami boleh bantu anda?',s1h:'Pilih yang paling hampir dengan anda.',s2:'Apa yang anda ingin tahu?',s2h:'Pilih soalan utama anda. Selebihnya kita bincang nanti.',
   s3:'Di peringkat mana anda sekarang?',s3h:'Ini membantu kami merancang masa.',s4:'Bagaimana kami boleh menghubungi anda?',s4h:'Kami akan membalas dalam satu hari bekerja.',
   name:'Nama anda',email:'E-mel',phone:'Telefon (pilihan)',company:'Syarikat (pilihan)',note:'Ada apa-apa lagi? (pilihan)',noteph:'Beberapa baris dengan perkataan anda sendiri. Rahsia teknikal boleh dikongsi semasa perbincangan pertama.',
-  conf:'Sila jangan hantar butiran teknikal sulit sehingga kami mengesahkan pelantikan.',back:'Kembali',next:'Seterusnya',send:'Hantar kepada NTA',
+  conf:'Sila jangan hantar butiran teknikal sulit sehingga kami mengesahkan pelantikan.',back:'Kembali',next:'Seterusnya',send:'Hantar',
   need:'Sila isi nama dan alamat e-mel yang sah.',thanks:'Terima kasih — jawapan anda telah kami terima.',thanksh:'Aplikasi e-mel anda telah dibuka dengan semua maklumat. Tekan hantar dan pasukan IP kami akan membalas dalam satu hari bekerja.',again:'Mula semula',
   you:'Anda',want:'Soalan',stage:'Peringkat',practice:['Peguam Bela & Peguam Cara','Ejen Harta Intelek','Peguam Shariah'],office:'Pejabat',reach:'Hubungi kami',tel:'Tel',fax:'Faks'}
 };
@@ -722,7 +722,7 @@ function renderDeadlineCards(){
  const select=$('deadline');select.parentElement.hidden=true;
  const keys=['zap','calendar','calendar','clock','help'];
  $('deadlineCards').replaceChildren(...Array.from(select.options).slice(1).map((opt,i)=>{
- const b=document.createElement('button');b.type='button';b.className='deadline-choice'+(select.value===opt.value?' on':'');b.setAttribute('aria-pressed',String(select.value===opt.value));b.innerHTML='<em>'+svg(keys[i])+'</em><span>'+esc(T[L][opt.dataset.t])+'</span>';b.addEventListener('click',()=>{select.value=opt.value;select.dispatchEvent(new Event('change'));renderDeadlineCards();if(opt.value==='Specific target date'){$('deadlineDate').focus();return;}setTimeout(()=>{if(view==='qs'&&step===3&&select.value===opt.value){if(!session||codeOnlySession){step=4;draw();}else $('finalEnquiry').scrollIntoView({behavior:'smooth',block:'center'});}},220);});return b;
+ const b=document.createElement('button');b.type='button';b.className='deadline-choice'+(select.value===opt.value?' on':'');b.setAttribute('aria-pressed',String(select.value===opt.value));b.innerHTML='<em>'+svg(keys[i])+'</em><span>'+esc(T[L][opt.dataset.t])+'</span>';b.addEventListener('click',()=>{select.value=opt.value;select.dispatchEvent(new Event('change'));renderDeadlineCards();if(opt.value==='Specific target date'){$('deadlineDate').focus();return;}setTimeout(()=>{if(view==='qs'&&step===3&&select.value===opt.value){if(!session||codeOnlySession){step=4;draw();}else $('f').requestSubmit();}},220);});return b;
  }));
 }
 function text() {
@@ -775,6 +775,10 @@ function draw() {
   if(!needsContact){$('enquiryOptional').append($('enquiryNote'));}else{$('enquiryContacts').after($('enquiryNote'));}
   $('finalEnquiry').textContent=needsContact?T[L].next:T[L].send;
   $('n').required=publicEnquiry(); $('e').required=needsContact;
+  // Only public visitors fill in full details. Code-only invites give an e-mail; demo users a name and e-mail.
+  $('n').closest('label').hidden=!publicEnquiry(); $('p').closest('.grid2').hidden=!!session;
+  // Registered clients send as soon as question 4 is answered: no note box, Send only for a specific date.
+  $('enquiryNote').hidden=!needsContact; $('finalEnquiry').hidden=!needsContact&&$('deadline').value!=='Specific target date';
   // Signed-in clients (registered or invited) get a "delivered, check your e-mail" finish page.
   $('thanksTitle').dataset.t=session?'thanksClient':'thanks'; $('thanksTitle').textContent=T[L][$('thanksTitle').dataset.t];
   $('thanksHint').dataset.t=session?'thankshClient':'thanksh'; $('thanksHint').textContent=T[L][$('thanksHint').dataset.t];
@@ -1220,7 +1224,7 @@ $('askHomeBtn').addEventListener('click', goHome);
 const homeLabel = () => { $('askHomeBtn').title = T[L].homeIcon; $('askHomeBtn').setAttribute('aria-label', T[L].homeIcon); };
 document.querySelectorAll('.lang button').forEach(b => b.addEventListener('click', homeLabel)); homeLabel();
 window.addEventListener('beforeunload', e => { if (enquiryInProgress()) { e.preventDefault(); e.returnValue = ''; } });
-$('deadline').addEventListener('change',()=>{$('deadlineDateWrap').hidden=$('deadline').value!=='Specific target date';$('deadlineErr').textContent='';});
+$('deadline').addEventListener('change',()=>{$('deadlineDateWrap').hidden=$('deadline').value!=='Specific target date';$('deadlineErr').textContent='';$('finalEnquiry').hidden=!!session&&!codeOnlySession&&$('deadline').value!=='Specific target date';});
 function validDeadline(){return !!$('deadline').value && ($('deadline').value!=='Specific target date'||!!$('deadlineDate').value);}
 $('finalEnquiry').addEventListener('click',()=>{
  if(!validDeadline()){$('deadlineErr').textContent=T[L].deadlineError;return;}
