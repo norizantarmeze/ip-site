@@ -134,9 +134,12 @@ textarea{min-height:110px;resize:vertical}
 .herofoot .site{display:inline-flex;align-items:center;gap:7px}
 @media(max-width:600px){.hero .go{width:auto}.herofoot{justify-content:center;text-align:center}.hero .top{flex-wrap:wrap}}
 /* V3 access selection screen */
-.access-page .say{gap:24px;max-width:800px}
+.access-page .say{gap:24px;max-width:1000px}
 .access-brand{display:grid;gap:12px;text-align:center}
-.access-brand h2{font-size:clamp(25px,4.5vw,52px);font-weight:700;line-height:1.2;color:#fff}
+.access-brand h2{font-size:clamp(32px,4.6vw,58px);font-weight:700;line-height:1.2;color:#fff}
+.access-brand .firm-br{display:none}
+@media(min-width:601px){.access-brand h2{white-space:nowrap}}
+@media(max-width:600px){.access-brand .firm-br{display:inline}.access-brand h2{font-size:clamp(26px,8.6vw,34px)}}
 .access-brand p{margin:0;color:#fff;font-weight:400;font-size:clamp(13px,1.8vw,18px)}
 .access-services{margin:0;color:#fff;text-align:center;font-size:clamp(13px,1.8vw,18px);font-weight:400;line-height:1.6}
 .access-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;width:min(100%,320px)}
@@ -348,7 +351,7 @@ textarea{min-height:110px;resize:vertical}
   
   <div class="say">
     <div class="access-brand">
-      <h2 class="firm">Norizan Tarmeze &amp; Associates</h2>
+      <h2 class="firm">Norizan Tarmeze <br class="firm-br">&amp; Associates</h2>
       <p data-t="credentials"></p>
     </div>
     <div class="access-options">
