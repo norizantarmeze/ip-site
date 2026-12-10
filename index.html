@@ -7,7 +7,7 @@
 <meta name="robots" content="noindex, nofollow">
 <meta name="description" content="Tell Norizan Tarmeze & Associates about your invention, brand or design. Patents, trademarks, industrial designs and utility innovations in Malaysia.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 /* VOICE: warm and direct — a door that is already open; bilingual, Malaysian.
    IDEA: a conversation starter, then a short guided chat about what you made.
@@ -138,6 +138,7 @@ textarea{min-height:110px;resize:vertical}
 .access-brand{display:grid;gap:12px;text-align:center}
 .access-brand h2{font-size:clamp(32px,4.6vw,58px);font-weight:700;line-height:1.2;color:#fff}
 .access-brand .firm-br{display:none}
+.access-brand h2 .firm-amp{font-weight:400}
 @media(min-width:601px){.access-brand h2{white-space:nowrap}}
 @media(max-width:600px){.access-brand .firm-br{display:inline}.access-brand h2{font-size:clamp(26px,8.6vw,34px)}}
 .access-brand p{margin:0;color:#fff;font-weight:400;font-size:clamp(13px,1.8vw,18px)}
@@ -354,7 +355,7 @@ textarea{min-height:110px;resize:vertical}
   
   <div class="say">
     <div class="access-brand">
-      <h2 class="firm">Norizan Tarmeze <br class="firm-br">&amp; Associates</h2>
+      <h2 class="firm">Norizan Tarmeze <br class="firm-br"><span class="firm-amp">&amp;</span> Associates</h2>
       <p data-t="credentials"></p>
     </div>
     <div class="access-options">
@@ -671,9 +672,9 @@ const T = {
   you:'Anda',want:'Soalan',stage:'Peringkat',practice:['Peguam Bela & Peguam Cara','Ejen Harta Intelek','Peguam Shariah'],office:'Pejabat',reach:'Hubungi kami',tel:'Tel',fax:'Faks'}
 };
 Object.assign(T.en,{tagline:'Culturing Innovation',signOutTitle:'Sign out?',signOutPrompt:'Do you want to sign out of the client area?',copyrights:'Copyrights',home:'Back to home',again:'Send another enquiry',copyRef:'Copy reference',copied:'Copied',done:'✓ Done',leaveTitle:'Confirm exit?',leavePrompt:'Your progress on this enquiry has not been saved.',homeIcon:'Home',homeTitle:'Go Home?',homePrompt:'To leave, please sign out.',homeGo:'Go Home',dashTitle:'Client Dashboard',leaveStay:'Stay',leaveGo:'Leave',signOutCancel:'Cancel',go:'Start here',nr:'Enquiry',nrh:'Invitation access is not yet available in this preview.',gskip:'Coming soon'});
-Object.assign(T.bm,{tagline:'Culturing Innovation',signOutTitle:'Log keluar?',signOutPrompt:'Adakah anda mahu log keluar daripada ruang klien?',copyrights:'Hak Cipta',home:'Kembali ke laman utama',again:'Hantar pertanyaan lain',copyRef:'Salin rujukan',copied:'Disalin',done:'✓ Selesai',leaveTitle:'Sahkan keluar?',leavePrompt:'Kemajuan pertanyaan anda belum disimpan.',homeIcon:'Laman utama',homeTitle:'Ke Laman Utama?',homePrompt:'Untuk keluar, sila log keluar.',homeGo:'Ke Laman Utama',dashTitle:'Papan Pemuka Klien',leaveStay:'Kekal',leaveGo:'Tinggalkan',signOutCancel:'Batal',go:'Jemput masuk',nr:'Pertanyaan',nrh:'Akses jemputan belum tersedia dalam pratonton ini.',gskip:'Akan datang'});
+Object.assign(T.bm,{tagline:'Culturing Innovation',signOutTitle:'Log keluar?',signOutPrompt:'Adakah anda mahu log keluar daripada ruang klien?',copyrights:'Hak Cipta',home:'Kembali ke laman utama',again:'Hantar pertanyaan lain',copyRef:'Salin rujukan',copied:'Disalin',done:'✓ Selesai',leaveTitle:'Sahkan keluar?',leavePrompt:'Kemajuan pertanyaan anda belum disimpan.',homeIcon:'Laman utama',homeTitle:'Ke Laman Utama?',homePrompt:'Untuk keluar, sila log keluar.',homeGo:'Ke Laman Utama',dashTitle:'Papan Pemuka Klien',leaveStay:'Kekal',leaveGo:'Tinggalkan',signOutCancel:'Batal',go:'Jemput masuk',nr:'Pertanyaan?',nrh:'Akses jemputan belum tersedia dalam pratonton ini.',gskip:'Akan datang'});
 Object.assign(T.en,{exclusive:'Exclusively IP by',credentials:'Advocates & Solicitors · IP Agents · Shariah Counsel',iptypes:'Patents, Trademarks, Industrial Designs,\u00a0Copyright and other IP rights.',loginChoice:'Login',loginHint:'Registered clients',inviteHint:'By invitation only',gt:'Login',gh:'Enter your Client ID and registered email.',gno:'Unable to verify your details. Please check and try again.'});
-Object.assign(T.bm,{exclusive:'Khusus IP oleh',credentials:'Peguam Bela & Peguam Cara · Ejen Harta Intelek · Peguam Shariah',iptypes:'Paten, Cap Dagangan, Reka Bentuk Perindustrian,\u00a0Hak\u00a0Cipta dan hak harta intelek lain.',loginChoice:'Log masuk',loginHint:'Klien berdaftar',inviteHint:'Melalui jemputan sahaja',gt:'Log masuk',gh:'Masukkan ID klien dan e-mel berdaftar anda.',gno:'Butiran anda tidak dapat disahkan. Sila semak dan cuba lagi.'});
+Object.assign(T.bm,{exclusive:'Khusus IP oleh',credentials:'Peguam Bela & Peguam Cara · Ejen Harta Intelek · Peguam Shariah',iptypes:'Paten, Cap Dagangan, Reka Bentuk Perindustrian,\u00a0Hak\u00a0Cipta dan hak Harta Intelek yang lain.',loginChoice:'Log masuk',loginHint:'Klien berdaftar',inviteHint:'Melalui jemputan sahaja',gt:'Log masuk',gh:'Masukkan ID klien dan e-mel berdaftar anda.',gno:'Butiran anda tidak dapat disahkan. Sila semak dan cuba lagi.'});
 Object.assign(T.en,{assist:'How can we assist you today?',clinicTitle:'Online IP Clinic',clinicHint:'Have a quick question? Coming soon.',meetingHint:'Arrange a dedicated consultation with us.',documentsHint:'Submit documents relating to your IP matters.',newTitle:'Something New?',newHint:'Let’s explore your new ideas together.',clinicPending:'Online IP Clinic is not yet available in this test version. You can request a meeting instead.',newPending:'The new enquiry service is being developed. Please request a meeting to discuss your new ideas.',tmeet:'Request a Meeting',tdocs:'Send us Documents',dback:'Back to Dashboard'});
 Object.assign(T.bm,{assist:'Bagaimana kami boleh membantu anda hari ini?',clinicTitle:'Klinik IP Dalam Talian',clinicHint:'Ada soalan ringkas? Akan datang.',meetingHint:'Aturkan sesi perundingan bersama kami.',documentsHint:'Hantar dokumen berkaitan urusan IP anda.',newTitle:'Ada yang baharu?',newHint:'Mari terokai idea baharu anda bersama.',clinicPending:'Klinik IP Dalam Talian belum tersedia dalam versi ujian ini. Anda boleh memohon sesi pertemuan.',newPending:'Perkhidmatan pertanyaan baharu sedang dibangunkan. Sila mohon sesi pertemuan untuk membincangkan idea anda.',dback:'Kembali ke Papan Pemuka'});
 Object.assign(T.en,{chatSendBtn:'Send',liveMeet:'Live meeting',liveNow:'Live now',liveJoin:'The session is live. Join us on Google Meet.',joinNow:'Join now',chatNow:'Chat now',liveNotYet:'There is no live session right now. Please join us during our sessions: Tue & Thu, 11am–12pm. You can also request a meeting from your dashboard.',dialogClose:'Close',clinicPending:'Online IP Clinic is coming soon. In the meantime, you may request a meeting with us.',newPending:'We are preparing this service for you. In the meantime, you may request a meeting to discuss your new ideas with us.'});
@@ -1252,7 +1253,7 @@ function renderEntrance() {
   if (entranceLanguage === L) return;
   entranceLanguage = L;
   const greeting = L === 'bm' ? 'Salam' : 'Hello';
-  const message = L === 'bm' ? 'Seronok anda singgah' : 'Glad you’re here';
+  const message = L === 'bm' ? 'Selamat bertemu lagi' : 'Glad you’re here';
   const question = L === 'bm' ? 'Apa yang boleh kami bantu?' : 'How can we help today?';
   $('v3Greeting').textContent = greeting;
   $('v3Accessible').textContent = message + ' ' + question;
