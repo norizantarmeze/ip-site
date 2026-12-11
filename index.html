@@ -254,8 +254,6 @@ textarea{min-height:110px;resize:vertical}
 .home-btn{flex:none;width:40px;height:40px;border-radius:50%;border:1px solid #F3C9A8;background:#fff;color:var(--od);display:inline-flex;align-items:center;justify-content:center;cursor:pointer;padding:0}
 .home-btn:hover{background:#FFF1E6}
 .home-btn svg{width:20px;height:20px}
-#askTagline a{color:inherit;text-decoration:none}
-#askTagline a:hover{text-decoration:underline}
 #qs #cnt.finished{color:#A64000;font-weight:700}
 .ref-row{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:8px 12px;margin:14px 0 4px;word-break:break-all}
 .ref-copy{border:1px solid #EE6A12;background:#fff;color:#A64000;border-radius:10px;font:600 14px "Open Sans",Arial,sans-serif;padding:6px 12px;min-height:36px;cursor:pointer;word-break:normal}
@@ -404,7 +402,7 @@ textarea{min-height:110px;resize:vertical}
 </section>
 <section class="q" id="ask" hidden><div id="sessionWarning" hidden role="alert" style="position:fixed;bottom:16px;left:16px;right:16px;max-width:520px;margin:auto;z-index:1000;background:white;border:2px solid #EE6A12;border-radius:12px;padding:16px;box-shadow:0 4px 24px #0003"><strong id="sessionWarningTitle"></strong><p id="sessionWarningText"></p><button type="button" class="btn ghost" id="sessionEnd"></button> <button type="button" class="btn o" id="sessionContinue"></button></div>
   <div class="qbox">
-<div class="ask-top"><button type="button" class="home-btn" id="askHomeBtn" aria-label="Home" title="Home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20a1 1 0 0 0 1 1h4v-6h4v6h4a1 1 0 0 0 1-1V9.5"/></svg></button><p class="tagline" id="askTagline"><a href="#top" id="askHome" data-t="tagline"></a></p></div>
+<div class="ask-top"><button type="button" class="home-btn" id="askHomeBtn" aria-label="Home" title="Home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20a1 1 0 0 0 1 1h4v-6h4v6h4a1 1 0 0 0 1-1V9.5"/></svg></button><p class="tagline" id="askTagline"><span data-t="tagline"></span></p></div>
 <section id="clinic" class="gate" hidden>
   <p><button type="button" class="btn ghost" id="clinicBack" data-t="dback"></button></p>
   <h2 data-t="clinicTitle"></h2><p class="clinic-human"><span class="fade-a" data-t="humanA"></span> <span class="fade-b" data-t="humanB"></span></p>
@@ -715,7 +713,7 @@ aboutIp:'Our Intellectual Property Department looks after patents, trademarks, i
 aboutPeople:'You will work with Mohd Faizul Mohd Yin, IP Consultant and Registered Patent Agent.',
 aboutWay:'We treat every enquiry in confidence and reply within one working day.',
 aboutCall:'Call',aboutOr:'or e-mail',signOutTitle:'Sign out?',signOutPrompt:'Do you want to sign out of the client area?',copyrights:'Copyrights',home:'Back to home',again:'Send another enquiry',copyRef:'Copy reference',copied:'Copied',done:'✓ Done',leaveTitle:'Leave this page?',leavePrompt:'You will leave this page and your progress will not be saved.',homeIcon:'Home',homeTitle:'Go to the main page?',homePrompt:'This will take you to the main page. Please sign out first.',homeUnsaved:'Your progress on this enquiry will not be saved.',homeGo:'Sign out',dashTitle:'My Dashboard',leaveStay:'Stay',leaveGo:'Leave',leaveDash:'Go to Dashboard',thanksClient:'Your enquiry has been delivered.',thankshClient:'We will review it and reply by e-mail. Please check your e-mail for our response.',signOutCancel:'Cancel',go:'Start here',nr:'Enquiry',nrh:'Invitation access is not yet available in this preview.',gskip:'Coming soon'});
-Object.assign(T.bm,{tagline:'Culturing Innovation',firmEst:'Sejak 2011',aboutLink:'Tentang kami',aboutClose:'Tutup',
+Object.assign(T.bm,{tagline:'Membudayakan Inovasi',firmEst:'Sejak 2011',aboutLink:'Tentang kami',aboutClose:'Tutup',
 aboutLead:'Norizan Tarmeze & Associates ditubuhkan pada tahun 2011. Kami ialah Peguam Bela & Peguam Cara, Ejen Harta Intelek dan Peguam Shariah, berpangkalan di Johor Bahru dan berkhidmat kepada klien di seluruh Malaysia.',
 aboutIp:'Jabatan Harta Intelek kami mengendalikan paten, cap dagangan, reka bentuk perindustrian, hak cipta dan hak Harta Intelek yang lain, daripada carian dan penyediaan dokumen hingga pemfailan dan perlindungan.',
 aboutPeople:'Anda akan berurusan dengan Mohd Faizul Mohd Yin, Perunding Harta Intelek dan Ejen Paten Berdaftar.',
@@ -1276,7 +1274,6 @@ function goHome(){
 }
 $('homeConfirm').addEventListener('click', () => { $('homeDialog').close(); signOut(); showScreen('top'); });
 $('dashHomeBtn').addEventListener('click', goHome);
-$('askHome').addEventListener('click', e => { e.preventDefault(); goHome(); });
 $('askHomeBtn').addEventListener('click', goHome);
 const homeLabel = () => { ['askHomeBtn','dashHomeBtn'].forEach(id => { $(id).title = T[L].homeIcon; $(id).setAttribute('aria-label', T[L].homeIcon); }); };
 document.querySelectorAll('.lang button').forEach(b => b.addEventListener('click', homeLabel)); homeLabel();
