@@ -1069,8 +1069,10 @@ function drawConsultant(){
 $('clinicBack').addEventListener('click',()=>go('dashboard'));
 $('consultantBack').addEventListener('click',()=>go('team'));
 let teamFrom='clinic';
-$('clinicProfile').addEventListener('click',()=>{if(session){teamFrom='clinic';go('team');}});
-$('dash-team').addEventListener('click',()=>{if(session){teamFrom='dashboard';go('team');}});
+/* Back only when it leads somewhere other than the dashboard (opened from the IP Clinic). */
+const openTeam = from => { if(!session)return; teamFrom=from; $('teamBack').hidden = from==='dashboard'; go('team'); };
+$('clinicProfile').addEventListener('click',()=>openTeam('clinic'));
+$('dash-team').addEventListener('click',()=>openTeam('dashboard'));
 $('teamBack').addEventListener('click',()=>go(teamFrom));
 $('teamFaizul').addEventListener('click',()=>{if(session)go('consultant');});
 $('clinicMeet').addEventListener('click',()=>{
