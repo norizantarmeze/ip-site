@@ -348,13 +348,101 @@ textarea{min-height:110px;resize:vertical}
 /* Short phones (e.g. 320x568): keep the login card, Back and footnote on one screen. */
 @media(max-width:600px) and (max-height:600px){#ask.q{padding-top:10px;padding-bottom:8px}#ask .ask-top{margin-bottom:8px}#gate .gcard{padding:12px 14px}.login-back-row{margin-top:6px}#askFoot{margin-top:6px;padding-top:6px}}
 @media(max-width:360px){#gate .login-mode button{white-space:normal;font-size:13px;line-height:1.2;padding:2px 4px}}
+
+/* IP Clinic: messaging-style chat, preserving NTA branding. */
+#clinicConversation{max-width:760px;margin:0 auto}
+#clinicConversation .chat-nav{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 12px}
+#clinicConversation .chat-nav .btn{min-height:40px;font-size:14px;padding:0 14px}
+.clinic-chat-shell{border:1px solid #e3e7e1;border-radius:20px;overflow:hidden;background:#fff;box-shadow:0 12px 32px #1f2a4412}
+#clinicConversation .consultant-mini{display:flex;gap:13px;align-items:center;background:#316b27;color:white;padding:16px 20px;margin:0}
+.clinic-chat-avatar{flex:none;width:48px;height:48px;border-radius:50%;background:#e5f3da;color:#316b27;display:grid;place-items:center;font-weight:700;font-size:18px;border:2px solid #ffffffb0}
+#clinicConversation .consultant-mini h2{font-size:clamp(17px,3vw,21px);margin:0;color:white}
+#clinicConversation .consultant-mini p{margin:2px 0;font-size:12px;line-height:1.4;color:#e5f3da}
+#clinicConversation #clinicAvailability{display:inline-flex;align-items:center;gap:7px;color:white;font-size:13px;font-weight:600;margin-top:5px}
+#clinicAvailability::before{content:'';display:inline-block;width:9px;height:9px;border-radius:50%;background:#b9c2c7;flex:none}
+#clinicAvailability[data-state="AVAILABLE"]::before{background:#65f37b;box-shadow:0 0 0 3px #65f37333}
+#clinicConversation #clinicMessages{height:clamp(250px,48vh,530px);max-height:none;overflow:auto;overscroll-behavior:contain;display:flex;flex-direction:column;gap:12px;padding:22px 18px;margin:0;background-color:#edf1e9;background-image:radial-gradient(#9eae9624 1px,transparent 1px);background-size:18px 18px;scrollbar-gutter:stable}
+#clinicMessages .chat-bubble{max-width:85%;width:fit-content;border-radius:15px;padding:10px 13px 7px;line-height:1.5;box-shadow:0 1px 2px #1f2a4415;overflow-wrap:anywhere;color:#243329;font-size:14px}
+#clinicMessages .chat-in{align-self:flex-start;background:white;border-top-left-radius:3px}
+#clinicMessages .chat-out{align-self:flex-end;background:#d9f5cb;border-top-right-radius:3px}
+#clinicMessages .chat-author{font-size:11px;font-weight:700;color:#316b27;margin-bottom:3px}
+#clinicMessages .chat-text{white-space:pre-wrap;word-break:break-word}
+#clinicMessages .chat-time{display:block;text-align:right;font-size:10.5px;color:#516657;margin-top:5px;white-space:normal}
+#clinicConversation #clinicMessageForm{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:10px;padding:12px;background:#fff;border-top:1px solid #e4e9e0}
+#clinicConversation #clinicMessageForm[hidden]{display:none!important}
+#clinicConversation #clinicMessageForm label{min-width:0}
+#clinicConversation #clinicMessage{min-height:48px;max-height:160px;border-radius:20px;padding:12px 16px;resize:vertical;font-size:16px;background:#f8faf7;border-color:#d7e0d4}
+#clinicConversation #clinicSend{border-radius:24px;background:#39772e;border-color:#39772e;min-height:48px;padding:0 20px;display:flex;gap:8px;align-items:center;justify-content:center}
+#clinicConversation #clinicSend:hover{background:#285b20;border-color:#285b20}
+#clinicConversation #chatFeedback{font-size:12px;color:#526254;margin:0;padding:8px 15px;background:#fff;min-height:0}
+#clinicConversation #chatFeedback:empty{display:none}
+#clinicConversation #chatDemo{margin:12px}
+@media(max-width:480px){#clinicConversation .consultant-mini{padding:12px}#clinicConversation #clinicMessages{height:clamp(240px,44vh,420px);padding:14px 10px}#clinicMessages .chat-bubble{max-width:91%}#clinicConversation #clinicSend{padding:0 13px}#clinicConversation #clinicSend svg{display:none}}
+#contactDialog{box-sizing:border-box;width:min(520px,calc(100% - 32px));max-height:calc(100% - 32px);overflow:auto;border:1px solid #e5e7eb;border-radius:16px;padding:26px;background:#fff;color:#19283e;box-shadow:0 16px 60px #0003}
+#contactDialog::backdrop{background:rgba(20,30,45,.42)}
+#contactDialog h2{margin:0 0 12px}#contactDialog p{margin:0 0 12px;overflow-wrap:anywhere}#contactDialog a{color:#C9560A}#contactDialog .nav{justify-content:flex-end;flex-wrap:wrap;gap:10px;margin-top:16px}#contactDialog .nav a{display:inline-flex;align-items:center;justify-content:center;text-decoration:none}#contactDialog .small{margin-top:12px}
+.dash-services .dept{margin-top:0}
+
+.hero .hero-tagline{display:flex;align-items:center;gap:8px;min-width:0}
+.hero-tagline svg{width:1.35em;height:1.35em;flex:none}
+#accessHomeBtn{display:inline-flex;align-items:center;justify-content:center;flex:none;width:44px;height:44px;padding:0;border:0;background:transparent;color:inherit;cursor:pointer;border-radius:6px;font:inherit}
+#accessHomeBtn:focus-visible{outline:2px solid white;outline-offset:2px}
+#filingDialog{max-height:85dvh;overflow-y:auto} #filingDialog [hidden]{display:none!important} #filingDialog select,#filingDialog textarea,#filingDialog input{width:100%;box-sizing:border-box}
+/* Entrance-only refinements; preserve the existing mobile typography and button sizes. */
+@media(min-width:821px){
+  #top.hero,#access.hero{background-image:linear-gradient(135deg,#F99B40,#F78225,#EA7020,#F99B40)}
+  #top .words #v3Third{font-size:clamp(17px,1.8vw,24px)}
+  #top .go{min-width:148px;border-radius:12px}
+  #access .access-options{gap:22px;width:min(100%,340px)}
+}
+
+/* Fit the two entrance screens into the visible viewport.
+   Allow natural scrolling only if content cannot fit (short screens or enlarged text). */
+body:has(> #top:not([hidden])),body:has(> #access:not([hidden])){
+  display:flex;flex-direction:column;min-height:100vh;min-height:100svh;min-height:100dvh;
+}
+body:has(> #top:not([hidden])) > #top.hero,
+body:has(> #access:not([hidden])) > #access.hero{
+  flex:1 0 auto;min-height:0;
+}
+@media(max-height:650px){
+  #top.hero,#access.hero{padding-block:clamp(10px,2dvh,18px);gap:clamp(8px,2dvh,18px)}
+  #top .say,#access .say{gap:clamp(12px,2.5dvh,22px)}
+  #access .access-options{margin-top:clamp(4px,1.5dvh,12px)}
+  #top .words{gap:8px}
+  #top .words h1{font-size:clamp(32px,min(8vw,12dvh),104px)}
+  #top .words #v3Typed{font-size:clamp(20px,min(4.5vw,7dvh),56px)}
+}
+
+/* Desktop interior refinement; keep existing mobile layout and natural overflow. */
+body:has(> #ask:not([hidden]) #gate:not([hidden])){display:flex;flex-direction:column;min-height:100vh;min-height:100dvh}
+body:has(> #ask:not([hidden]) #gate:not([hidden])) > #ask{flex:1 0 auto;min-height:0;display:flex;flex-direction:column}
+#ask:has(#gate:not([hidden])) .qbox{display:flex;flex-direction:column;flex:1;width:100%}
+#ask:has(#gate:not([hidden])) #gate{margin-block:auto}
+@media(min-width:821px){
+  #ask:has(#gate:not([hidden])){padding:22px max(5vw,18px)}
+  #ask:has(#gate:not([hidden])) .qbox{max-width:none}
+  #ask:has(#gate:not([hidden])) #gate{width:100%;max-width:480px;margin-inline:auto}
+  #ask:has(#gate:not([hidden])) #askFoot{margin-top:24px}
+  #ask:has(#dashboard:not([hidden])) .qbox{max-width:1050px}
+  #ask:has(#dashboard:not([hidden])){padding-block:clamp(24px,4vh,48px)}
+  #dashboard .client-layout{gap:32px}
+  #dashboard .client-grid{gap:12px}
+  #dashboard .client-card{padding:15px 18px}
+  #dashboard .client-card strong{font-size:17px}
+  #dashboard .client-card small{font-size:14px;line-height:1.5}
+  #dashboard .dash-services .dept{font-size:23px}
+  #dashboard .consultant-services span{font-size:15px;line-height:1.5}
+  #ask:has(#team:not([hidden])) .qbox{max-width:1050px}
+  #team .team-cards{grid-template-columns:repeat(2,minmax(0,306px));gap:32px}
+}
 </style>
 </head>
 <body>
 
 <section class="hero" id="top">
   <div class="top">
-    <div class="tagline" data-t="tagline"></div>
+    <div class="tagline hero-tagline"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21v-9M12 15C5 15 3 11 3 6c5 0 9 2 9 9ZM12 12c0-5 4-8 9-8 0 5-3 9-9 9M7 21h10"/></svg><span data-t="tagline"></span></div>
     <div class="lang" role="group" aria-label="Language"><button data-l="en" class="on" aria-label="English">EN</button><button data-l="bm" aria-label="Bahasa Melayu">BM</button></div>
   </div>
   <div class="say">
@@ -370,7 +458,7 @@ textarea{min-height:110px;resize:vertical}
 
 <section class="hero access-page" id="access" aria-label="Portal access" hidden>
   <div class="top">
-    <div class="tagline" data-t="tagline"></div>
+    <div class="tagline hero-tagline"><button type="button" id="accessHomeBtn" aria-label="Home" title="Home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5M5 9.5V20h5v-6h4v6h5V9.5"/></svg></button><span data-t="tagline"></span></div>
     <div class="lang" role="group" aria-label="Language"><button data-l="en" class="on" aria-label="English">EN</button><button data-l="bm" aria-label="Bahasa Melayu">BM</button></div>
   </div>
   
@@ -385,14 +473,14 @@ textarea{min-height:110px;resize:vertical}
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 3h6a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-6M3 12h12m-5-5 5 5-5 5"/></svg>
         <strong data-t="loginChoice"></strong>
       </a>
-      <button class="access-option" type="button" id="accessEnquiry" aria-controls="qs">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.2 8.4a4.8 4.8 0 1 1 7.6 3.9c-1.8 1.2-2.8 2.1-2.8 4.1"/><circle cx="12" cy="20.4" r="1.6" fill="currentColor" stroke="none"/></svg>
-        <strong data-t="nr"></strong>
+      <button class="access-option" type="button" id="accessEnquiry" aria-haspopup="dialog" aria-controls="contactDialog">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+        <strong data-t="contactTitle"></strong>
       </button>
     </div>
-    <p class="access-services"><span data-t="iptypes"></span></p>
+
     
-    <p class="access-links"><a class="access-about" href="#about" id="aboutLink" data-t="aboutLink"></a><a class="access-back" href="#top" data-t="back"></a></p>
+    <p class="access-links"><a class="access-about" href="#about" id="aboutLink" data-t="aboutLink"></a></p>
   </div>
   <footer class="herofoot">
     <span class="site"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4" ry="10"/><path d="M2 12h20"/></svg>ip.norizantarmeze.com</span>
@@ -400,7 +488,7 @@ textarea{min-height:110px;resize:vertical}
     <a href="https://www.malaysianbar.org.my/" target="_blank" rel="noopener noreferrer">Malaysian Bar</a>
   </footer>
 </section>
-<section class="q" id="ask" hidden><div id="sessionWarning" hidden role="alert" style="position:fixed;bottom:16px;left:16px;right:16px;max-width:520px;margin:auto;z-index:1000;background:white;border:2px solid #EE6A12;border-radius:12px;padding:16px;box-shadow:0 4px 24px #0003"><strong id="sessionWarningTitle"></strong><p id="sessionWarningText"></p><button type="button" class="btn ghost" id="sessionEnd"></button> <button type="button" class="btn o" id="sessionContinue"></button></div>
+<section class="q" id="ask" hidden><dialog id="sessionWarning" aria-labelledby="sessionWarningTitle" aria-describedby="sessionWarningText" style="box-sizing:border-box;position:fixed;inset:auto 16px 16px;width:min(520px,calc(100% - 32px));max-height:calc(100% - 32px);overflow:auto;margin:0 auto;z-index:1000;background:white;color:#19283e;border:2px solid #EE6A12;border-radius:12px;padding:16px;box-shadow:0 4px 24px #0003"><strong id="sessionWarningTitle"></strong><p id="sessionWarningText"></p><button type="button" class="btn ghost" id="sessionEnd"></button> <button type="button" class="btn o" id="sessionContinue"></button></dialog>
   <div class="qbox">
 <div class="ask-top"><button type="button" class="home-btn" id="askHomeBtn" aria-label="Home" title="Home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20a1 1 0 0 0 1 1h4v-6h4v6h4a1 1 0 0 0 1-1V9.5"/></svg></button><p class="tagline" id="askTagline"><span data-t="tagline"></span></p></div>
 <section id="clinic" class="gate" hidden>
@@ -421,16 +509,20 @@ textarea{min-height:110px;resize:vertical}
   </div>
 </section>
 <section id="clinicConversation" class="gate" hidden>
-  <p><button type="button" class="btn ghost" id="chatBack" data-t="back"></button> <button type="button" class="btn ghost" id="chatDash" data-t="dback"></button></p>
-  <div class="consultant-mini">
-    <div><h2>Mohd Faizul Mohd Yin</h2><p data-t="consultantRole"></p><p id="clinicAvailability" role="status"></p></div></div>
-  <div id="clinicMessages" role="log" aria-live="polite"></div>
-  <form id="clinicMessageForm">
-    <label><span data-t="chatMessage"></span><textarea id="clinicMessage" required maxlength="2000"></textarea></label>
-    <button class="btn" type="submit" id="clinicSend" data-t="chatSendBtn"></button>
-  </form>
-  <div id="chatDemo" class="chat-demo" hidden><p data-t="chatDemoNotice"></p><button type="button" class="btn" id="chatDemoEnquiry" data-t="chatDemoBtn"></button></div>
-  <p id="chatFeedback" role="status"></p>
+  <p class="chat-nav"><button type="button" class="btn ghost" id="chatBack" data-t="back"></button> <button type="button" class="btn ghost" id="chatDash" data-t="dback"></button></p>
+  <div class="clinic-chat-shell">
+    <div class="consultant-mini">
+      <div class="clinic-chat-avatar" aria-hidden="true">FY</div>
+      <div><h2>Mohd Faizul Mohd Yin</h2><p data-t="consultantRole"></p><p id="clinicAvailability" role="status" data-state="OFFLINE"></p></div>
+    </div>
+    <div id="clinicMessages" role="log" aria-live="polite" aria-relevant="additions text" tabindex="0" aria-label="Chat messages"></div>
+    <form id="clinicMessageForm">
+      <label><span class="sr-only" data-t="chatMessage"></span><textarea id="clinicMessage" required maxlength="2000" rows="1" placeholder="Type a message…"></textarea></label>
+      <button class="btn" type="submit" id="clinicSend"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M22 2 9 15M22 2 15 22 9 15 2 9 22 2Z" stroke-linejoin="round" stroke-linecap="round"/></svg><span data-t="chatSendBtn"></span></button>
+    </form>
+    <div id="chatDemo" class="chat-demo" hidden><p data-t="chatDemoNotice"></p><button type="button" class="btn" id="chatDemoEnquiry" data-t="chatDemoBtn"></button></div>
+    <p id="chatFeedback" role="status"></p>
+  </div>
 </section>
 <section id="consultant" class="gate" hidden>
   <header class="consultant-header">
@@ -550,7 +642,7 @@ textarea{min-height:110px;resize:vertical}
   <div class="client-head"><span class="home-wrap"><button type="button" class="home-btn" id="dashHomeBtn" aria-label="Home" title="Home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20a1 1 0 0 0 1 1h4v-6h4v6h4a1 1 0 0 0 1-1V9.5"/></svg></button><span class="tagline" data-t="tagline"></span></span><div class="lang" role="group" aria-label="Language"><button data-l="en">EN</button><button data-l="bm">BM</button></div><button type="button" class="btn ghost" data-out data-t="out"></button></div>
   <span class="cidtag" id="dashCid"></span>
   <h2 data-t="dashTitle"></h2><p data-t="assist"></p>
-  <div class="client-layout"><div class="client-grid"><button type="button" class="client-card" id="dash-clinic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6.5" cy="8" r="2.8"/><circle cx="17.5" cy="8" r="2.8"/><path d="M2 20v-1.5a4.5 4.5 0 0 1 9 0V20"/><path d="M13 20v-1.5a4.5 4.5 0 0 1 9 0V20"/><path d="M10.5 4.5h3"/></svg><strong data-t="clinicTitle"></strong><small data-t="clinicHint"></small></button><button type="button" class="client-card" id="dash-filing"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M13 3H5v18h14V9l-6-6m0 0v6h6M8 15h8m-4-4v8"/></svg><strong data-t="filingTitle"></strong><small data-t="filingHint"></small></button><button type="button" class="client-card" id="dash-meeting"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 10h18m-14 5h4"/></svg><strong data-t="tmeet"></strong><small data-t="meetingHint"></small></button><button type="button" class="client-card" id="dash-documents"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H5v18h14V8l-5-5v5h5M12 17v-6m-3 3 3-3 3 3"/></svg><strong data-t="tdocs"></strong><small data-t="documentsHint"></small></button><button type="button" class="client-card" id="dash-new"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6m-5 3h4M12 3a6 6 0 0 0-4 10.5c1 1 1 2 1 2.5h6c0-.5 0-1.5 1-2.5A6 6 0 0 0 12 3Z"/></svg><strong data-t="newTitle"></strong><small data-t="newHint"></small></button><button type="button" class="client-card" id="dash-team"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-9.3-9.4C1.5 7.9 3.4 4.5 6.8 4.5c2.1 0 3.6 1.2 5.2 3.2 1.6-2 3.1-3.2 5.2-3.2 3.4 0 5.3 3.4 4.1 6.6-1.8 4.8-9.3 9.4-9.3 9.4Z"/></svg><strong data-t="clinicProfile"></strong><small data-t="teamHint"></small></button></div>
+  <div class="client-layout"><div class="client-grid"><button type="button" class="client-card" id="dash-clinic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></svg><strong data-t="clinicTitle"></strong><small data-t="clinicHint"></small></button><button type="button" class="client-card" id="dash-filing"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h5l2 2h7a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M12 10v6m-3-3h6"/></svg><strong data-t="filingTitle"></strong><small data-t="filingHint"></small></button><button type="button" class="client-card" id="dash-meeting"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 10h18m-14 5h4"/></svg><strong data-t="tmeet"></strong><small data-t="meetingHint"></small></button><button type="button" class="client-card" id="dash-documents"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H5v18h14V8l-5-5v5h5M12 17v-6m-3 3 3-3 3 3"/></svg><strong data-t="tdocs"></strong><small data-t="documentsHint"></small></button><button type="button" class="client-card" id="dash-new"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6m-5 3h4M12 3a6 6 0 0 0-4 10.5c1 1 1 2 1 2.5h6c0-.5 0-1.5 1-2.5A6 6 0 0 0 12 3Z"/></svg><strong data-t="newTitle"></strong><small data-t="newHint"></small></button><button type="button" class="client-card" id="dash-team"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-9.3-9.4C1.5 7.9 3.4 4.5 6.8 4.5c2.1 0 3.6 1.2 5.2 3.2 1.6-2 3.1-3.2 5.2-3.2 3.4 0 5.3 3.4 4.1 6.6-1.8 4.8-9.3 9.4-9.3 9.4Z"/></svg><strong data-t="clinicProfile"></strong><small data-t="teamHint"></small></button></div>
 
   <section id="dashServices" class="dash-services"></section></div>
   <footer class="client-foot"><div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18M5 7h14M5 17h14"/></svg>ip.norizantarmeze.com</div><div>© <span id="dashYear"></span> Norizan Tarmeze &amp; Associates</div></footer>
@@ -576,7 +668,7 @@ textarea{min-height:110px;resize:vertical}
       <p class="hint" data-t="uh"></p>
       <p class="hint" data-t="documentNotice"></p>
       <form id="uf" novalidate>
-        <label><span data-t="matterType"></span><select id="documentMatter"><option value="existing" data-t="existingMatter"></option><option value="new" data-t="newMatter"></option><option value="other" data-t="otherMatter"></option></select></label>
+        <label><span data-t="matterType"></span><span id="documentMatterHelp" class="small" style="font-weight:400" data-t="matterTypeHelp"></span><select id="documentMatter" aria-describedby="documentMatterHelp"><option value="existing" data-t="existingMatter"></option><option value="new" data-t="newMatter"></option><option value="other" data-t="otherMatter"></option></select></label>
         <label class="drop" id="drop"><input id="ufile" type="file" multiple accept=".pdf,.jpg,.jpeg,.png"><span class="dico"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4M7 9l5-5 5 5"/><path d="M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg></span><b data-t="upick"></b><span class="small" data-t="ulim"></span></label>
         <ul class="flist" id="flist"></ul>
         <label style="margin-top:14px"><span data-t="uref"></span><input id="uref" maxlength="80" data-tp="urefph"></label>
@@ -637,17 +729,18 @@ textarea{min-height:110px;resize:vertical}
 <dialog id="filingDialog" aria-labelledby="filingTitle">
   <h2 id="filingTitle" data-t="filingTitle"></h2>
   <form class="fields" id="filingForm" method="dialog">
-    <fieldset class="filing-types" id="filingTypes"><legend data-t="filingHint"></legend>
-      <label><input type="checkbox" name="filingType" value="0"><span data-t="filingPatent"></span></label>
-      <label><input type="checkbox" name="filingType" value="1"><span data-t="filingUtility"></span></label>
-      <label><input type="checkbox" name="filingType" value="2"><span data-t="filingDesign"></span></label>
-      <label><input type="checkbox" name="filingType" value="3"><span data-t="filingTrademark"></span></label>
-      <label><input type="checkbox" name="filingType" value="other" id="filingOtherBox"><span data-t="filingOther"></span></label>
-      <input id="filingOther" maxlength="100" data-tp="filingOtherPh" aria-label="Other IP type" hidden>
-    </fieldset>
+    <p class="small" data-t="filingIntro"></p>
+    <label><span data-t="filingTypeLabel"></span><select id="filingTypes" required><option value="" data-t="filingChoose"></option><option value="Patent" data-t="filingPatent"></option><option value="Utility Innovation" data-t="filingUtility"></option><option value="Trademark" data-t="filingTrademark"></option><option value="Industrial Design" data-t="filingDesign"></option><option value="Copyright" data-t="filingCopyright"></option><option value="Other" data-t="filingOther"></option><option value="Not sure" data-t="filingNotSure"></option></select></label>
+    <label id="filingOtherWrap" hidden><span data-t="filingOtherPh"></span><input id="filingOther" maxlength="100"></label>
+    <label><span data-t="filingJurisdiction"></span><select id="filingJur" required><option value="" data-t="filingChoose"></option><option value="Malaysia" data-t="filingMalaysia"></option><option value="Overseas" data-t="filingOverseas"></option><option value="Malaysia and Overseas" data-t="filingBoth"></option><option value="Not sure" data-t="filingNotSure"></option></select></label>
+    <label><span data-t="filingNameLabel"></span><input id="filingName" maxlength="160"></label>
+    <label><span data-t="filingDateLabel"></span><input id="filingDate" type="date"></label>
+    <label><span data-t="filingInfoLabel"></span><textarea id="filingInfo" maxlength="2000" rows="3"></textarea></label>
+    <label id="filingEmailWrap" hidden><span data-t="filingEmailLabel"></span><input id="filingEmail" type="email" maxlength="254"></label>
+    <p class="small" data-t="filingConfirmNote"></p><p class="small" id="filingDocsNote" data-t="filingDocsText" hidden></p>
     <p class="err" id="filingErr" role="alert"></p>
-    <div class="nav"><button type="submit" class="btn ghost" value="cancel" data-t="signOutCancel"></button>
-    <button type="submit" class="btn" value="continue" data-t="next"></button></div>
+    <div class="nav"><button type="submit" class="btn ghost" value="cancel" formnovalidate data-t="signOutCancel"></button>
+    <button type="submit" class="btn" id="filingSend" value="continue" data-t="filingSubmit"></button></div>
   </form>
 </dialog>
 <dialog id="leaveDialog" aria-labelledby="leaveTitle" aria-describedby="leavePrompt">
@@ -670,7 +763,16 @@ textarea{min-height:110px;resize:vertical}
   <h2 id="aboutTitle" data-t="aboutLink"></h2>
   <p data-t="aboutLead"></p>
   <p data-t="aboutIp"></p>
+  <p data-t="aboutGateway"></p>
+  <p data-t="aboutContact"></p>
   <form class="nav" method="dialog"><button type="submit" class="btn" data-t="aboutClose" autofocus></button></form>
+</dialog>
+<dialog id="contactDialog" aria-labelledby="contactTitle">
+  <h2 id="contactTitle" data-t="contactTitle"></h2>
+  <p data-t="contactIntro"></p>
+  <p><span data-t="contactLead"></span> <a href="mailto:ipteam@norizantarmeze.com" target="_blank" rel="noopener noreferrer">ipteam@norizantarmeze.com</a> <span data-t="contactTail"></span></p>
+  <div class="nav"><a class="btn ghost" href="mailto:ipteam@norizantarmeze.com" target="_blank" rel="noopener noreferrer" data-t="contactEmail"></a><button type="button" class="btn" id="contactQuestionnaire" data-t="contactStart"></button></div>
+  <form class="nav" method="dialog"><button type="submit" class="btn ghost" data-t="aboutClose" autofocus></button></form>
 </dialog>
 <dialog id="signOutDialog" aria-labelledby="signOutTitle" aria-describedby="signOutPrompt">
   <h2 id="signOutTitle" data-t="signOutTitle"></h2>
@@ -680,6 +782,7 @@ textarea{min-height:110px;resize:vertical}
     <button type="button" class="btn" id="signOutConfirm" data-t="out"></button>
   </form>
 </dialog>
+
 <script src="./portal-config.js"></script>
 <script>{
 /* Office address: replace these lines when confirmed. */
@@ -707,12 +810,14 @@ const T = {
   need:'Sila isi nama dan alamat e-mel yang sah.',thanks:'Terima kasih — jawapan anda telah kami terima.',thanksh:'Aplikasi e-mel anda telah dibuka dengan semua maklumat. Tekan hantar dan pasukan IP kami akan membalas dalam satu hari bekerja.',again:'Mula semula',
   you:'Anda',want:'Soalan',stage:'Peringkat',practice:['Peguam Bela & Peguam Cara','Ejen Harta Intelek','Peguam Shariah'],office:'Pejabat',reach:'Hubungi kami',tel:'Tel',fax:'Faks'}
 };
+Object.assign(T.en,{"filingIntro": "Please provide some basic information about your intended filing.", "filingTypeLabel": "Type of IP", "filingChoose": "Please select", "filingCopyright": "Copyright", "filingNotSure": "Not sure", "filingJurisdiction": "Filing jurisdiction", "filingMalaysia": "Malaysia", "filingOverseas": "Overseas", "filingBoth": "Malaysia and Overseas", "filingNameLabel": "Title or name (optional)", "filingDateLabel": "Target filing date (optional)", "filingInfoLabel": "Additional information (optional)", "filingEmailLabel": "Email for reply", "filingConfirmNote": "Our IP team will contact you by email to confirm your instructions and advise you on the next steps. Submission does not initiate a filing.", "filingDocsText": "Once your instructions are confirmed, you may submit supporting documents through Send Us Documents on your dashboard.", "filingSubmit": "Submit Request", "filingSuccess": "Your filing request has been received. Reference:", "filingInvalid": "Please check the filing details."});
 Object.assign(T.en,{tagline:'Culturing Innovation',firmEst:'Est. 2011',aboutLink:'About us',aboutClose:'Close',
 aboutLead:'Norizan Tarmeze & Associates was established in 2011. We are Advocates & Solicitors, IP Agents and Shariah Counsel, based in Johor Bahru and serving clients across Malaysia.',
 aboutIp:'Our Intellectual Property Department looks after patents, trademarks, industrial designs, copyright and other IP rights, from searches and drafting to filing and protection.',
 aboutPeople:'You will work with Mohd Faizul Mohd Yin, IP Consultant and Registered Patent Agent.',
 aboutWay:'We treat every enquiry in confidence and reply within one working day.',
 aboutCall:'Call',aboutOr:'or e-mail',signOutTitle:'Sign out?',signOutPrompt:'Do you want to sign out of the client area?',copyrights:'Copyrights',home:'Back to home',again:'Send another enquiry',copyRef:'Copy reference',copied:'Copied',done:'✓ Done',leaveTitle:'Leave this page?',leavePrompt:'You will leave this page and your progress will not be saved.',homeIcon:'Home',homeTitle:'Go to the main page?',homePrompt:'This will take you to the main page. Please sign out first.',homeUnsaved:'Your progress on this enquiry will not be saved.',homeGo:'Sign out',dashTitle:'My Dashboard',leaveStay:'Stay',leaveGo:'Leave',leaveDash:'Go to Dashboard',thanksClient:'Your enquiry has been delivered.',thankshClient:'We will review it and reply by e-mail. Please check your e-mail for our response.',signOutCancel:'Cancel',go:'Start here',nr:'Enquiry',nrh:'Invitation access is not yet available in this preview.',gskip:'Coming soon'});
+Object.assign(T.bm,{"filingIntro": "Sila berikan maklumat asas mengenai pemfailan yang dirancang.", "filingTypeLabel": "Jenis harta intelek", "filingChoose": "Sila pilih", "filingCopyright": "Hak cipta", "filingNotSure": "Tidak pasti", "filingJurisdiction": "Bidang kuasa pemfailan", "filingMalaysia": "Malaysia", "filingOverseas": "Luar negara", "filingBoth": "Malaysia dan luar negara", "filingNameLabel": "Tajuk atau nama (pilihan)", "filingDateLabel": "Tarikh sasaran pemfailan (pilihan)", "filingInfoLabel": "Maklumat tambahan (pilihan)", "filingEmailLabel": "E-mel untuk maklum balas", "filingConfirmNote": "Pasukan harta intelek kami akan menghubungi anda melalui e-mel untuk mengesahkan arahan dan memaklumkan langkah seterusnya. Penghantaran permohonan ini tidak memulakan pemfailan.", "filingDocsText": "Setelah arahan disahkan, anda boleh menghantar dokumen sokongan melalui Hantar Dokumen pada papan pemuka anda.", "filingSubmit": "Hantar Permohonan", "filingSuccess": "Permohonan pemfailan anda telah diterima. Rujukan:", "filingInvalid": "Sila semak butiran pemfailan."});
 Object.assign(T.bm,{tagline:'Membudayakan Inovasi',firmEst:'Sejak 2011',aboutLink:'Tentang kami',aboutClose:'Tutup',
 aboutLead:'Norizan Tarmeze & Associates ditubuhkan pada tahun 2011. Kami ialah Peguam Bela & Peguam Cara, Ejen Harta Intelek dan Peguam Shariah, berpangkalan di Johor Bahru dan berkhidmat kepada klien di seluruh Malaysia.',
 aboutIp:'Jabatan Harta Intelek kami mengendalikan paten, cap dagangan, reka bentuk perindustrian, hak cipta dan hak Harta Intelek yang lain, daripada carian dan penyediaan dokumen hingga pemfailan dan perlindungan.',
@@ -742,17 +847,19 @@ const ICON = {
 /* Step 1 choices, each with its own questions (step 2). The English wording matches the Let's Talk enquiries already read by the IPMS. */
 const CAT = [
  {ic:'bulb',k:'P',en:"I've invented something",bm:'Saya mencipta sesuatu',
-  q:[['Can my invention be patented?','Bolehkah ciptaan saya dipatenkan?'],['Has someone already done this?','Adakah orang lain sudah melakukannya?'],['How much will it cost to protect?','Berapakah kos untuk melindunginya?'],['Can I file outside Malaysia?','Bolehkah saya memfailkan di luar Malaysia?']]},
+  q:[['Can my invention be patented?','Bolehkah ciptaan saya dipatenkan?'],['Is my invention new?','Adakah ciptaan saya baharu?'],['How much will it cost to protect?','Berapakah kos untuk melindunginya?'],['Can I file outside Malaysia?','Bolehkah saya memfailkan di luar Malaysia?']]},
  {ic:'tool',k:'U',en:"I've solved a problem in a simple way",bm:'Saya menyelesaikan masalah dengan cara mudah',
   q:[['Is a utility innovation right for me?','Adakah inovasi utiliti sesuai untuk saya?'],['How is it different from a patent?','Apakah bezanya dengan paten?'],['How much will it cost to protect?','Berapakah kos untuk melindunginya?']]},
- {ic:'shape',k:'D',en:"I've designed something I love",bm:'Saya mereka bentuk sesuatu yang saya suka',
+ {ic:'shape',k:'D',en:"I've created a new design",bm:'Saya telah menghasilkan reka bentuk baharu',
   q:[['Can I protect its appearance?','Bolehkah saya melindungi rupanya?'],['Has a similar design been registered?','Adakah reka bentuk serupa sudah didaftarkan?'],['How long does protection last?','Berapa lamakah perlindungan berkuat kuasa?']]},
  {ic:'tag',k:'T',en:"I've created a brand, name or logo",bm:'Saya mencipta jenama, nama atau logo',
-  q:[['Can I register my trademark?','Bolehkah saya mendaftarkan cap dagangan saya?'],['Is someone already using a similar mark?','Adakah orang lain menggunakan cap yang serupa?'],['Which classes do I need?','Kelas manakah yang saya perlukan?'],['My registration is due for renewal','Pendaftaran saya perlu diperbaharui']]},
+  q:[['Can I register my trademark?','Bolehkah saya mendaftarkan cap dagangan saya?'],['Is someone already using a similar mark?','Adakah orang lain menggunakan cap yang serupa?'],['Which classes do I need?','Kelas manakah yang saya perlukan?']]},
  {ic:'flask',k:'P',en:"I've discovered something in research",bm:'Saya menemui sesuatu dalam penyelidikan',
   q:[['Can my research be protected?','Bolehkah penyelidikan saya dilindungi?'],['Should I file before I publish?','Patutkah saya memfailkan sebelum menerbitkan?'],['Who owns it — me or my institution?','Siapakah pemiliknya — saya atau institusi saya?']]},
  {ic:'up',k:'P',en:"I've improved something that exists",bm:'Saya menambah baik sesuatu yang sedia ada',
-  q:[['Is my improvement protectable?','Bolehkah penambahbaikan saya dilindungi?'],['Am I free to make and sell it?','Bebaskah saya membuat dan menjualnya?'],['Patent or utility innovation?','Paten atau inovasi utiliti?']]}];
+  q:[['Is my improvement protectable?','Bolehkah penambahbaikan saya dilindungi?'],['Am I free to make and sell it?','Bebaskah saya membuat dan menjualnya?'],['Patent or utility innovation?','Paten atau inovasi utiliti?']]},
+ {"ic": "chat", "k": "C", "en": "I've created original content or software", "bm": "Saya telah menghasilkan kandungan asli atau perisian", "q": [["Can my work be protected by copyright?", "Bolehkah karya saya dilindungi oleh hak cipta?"], ["How can I establish proof of copyright ownership?", "Bagaimanakah saya boleh membuktikan pemilikan hak cipta?"], ["Who owns the copyright?", "Siapakah pemilik hak cipta?"], ["How can I protect my software?", "Bagaimanakah saya boleh melindungi perisian saya?"]]},
+ {"ic": "help", "k": "N", "en": "Something else / I'm not sure", "bm": "Lain-lain / Saya tidak pasti", "q": [["What type of IP protection do I need?", "Apakah jenis perlindungan harta intelek yang saya perlukan?"], ["How can I protect my idea?", "Bagaimanakah saya boleh melindungi idea saya?"], ["How much will IP protection cost?", "Berapakah kos perlindungan harta intelek?"], ["I'd like to discuss my options with an IP consultant.", "Saya ingin membincangkan pilihan saya dengan perunding harta intelek."]]}];
 const STAGE = [['It is still an idea','Masih di peringkat idea'],['I am developing it','Saya sedang membangunkannya'],['It is ready or already on sale','Sudah siap atau sudah dijual'],['I am ready to take the next step','Saya bersedia untuk langkah seterusnya']];
 
 let enquiryRequestId='', enquiryBusy=false, enquiryReference='', enquiryAcknowledged=false;
@@ -886,7 +993,7 @@ async function loadClinicStatus(){
  try{
   const result=await desk({a:'clinic_read',token});
   if(!result.ok||session!==token||(view!=='clinic'&&view!=='dashboard'))return;
-  clinicState=['AVAILABLE','BUSY','OFFLINE'].includes(result.availability)?result.availability:'OFFLINE';
+  clinicState=result.availability==='AVAILABLE'?'AVAILABLE':'OFFLINE';
   const live=result.live;
   liveLink=live&&live.state==='LIVE'&&/^https:\/\/meet\.google\.com\/[a-z-]+$/.test(live.link)?live.link:'';
   renderClinicStatus();
@@ -895,24 +1002,25 @@ async function loadClinicStatus(){
 }
 function drawDashServices(){
  const src=$('services-'+L).content;
- const wm=document.createElement('span'); wm.className='wm'; const s=document.createElement('span'), b=document.createElement('b'), sm=document.createElement('small'); b.textContent='Norizan Tarmeze & Associates'; T[L].credentials.split(' · ').forEach((c,i)=>{if(i)sm.append(' · ');if(i===1){const e=document.createElement('strong');e.className='agent';e.textContent=c;sm.append(e);}else sm.append(c);}); s.append(b,sm); wm.append(s);
+
  const d=document.createElement('p'); d.className='dept'; d.textContent=L==='bm'?'Jabatan Harta Intelek':'Intellectual Property Department';
  const h=document.createElement('h3'); h.textContent=src.querySelector('h3').textContent;
- $('dashServices').replaceChildren(wm, d, h,src.querySelector('.consultant-services').cloneNode(true));
+ $('dashServices').replaceChildren(d, h,src.querySelector('.consultant-services').cloneNode(true));
 }
 let chatTimer;
 document.querySelector('#top .go').addEventListener('click', e => { e.preventDefault(); showScreen('access'); });
-document.querySelector('#access .access-back').addEventListener('click', e => { e.preventDefault(); showScreen('top'); });
+$('accessHomeBtn').addEventListener('click', () => showScreen('top'));
 $('aboutLink').addEventListener('click', e => { e.preventDefault(); $('aboutDialog').showModal(); });
 $('accessLogin').addEventListener('click', e => { e.preventDefault(); go(session ? 'dashboard' : 'gate'); });
 $('loginBack').addEventListener('click', e => { e.preventDefault(); if (!authBusy && !session) { clearAuth(); $('gf').reset(); $('gerr').textContent=''; authUI(); if (typeof setLoginMode === 'function') setLoginMode('client'); showScreen('access'); } });
-$('accessEnquiry').addEventListener('click',()=>{if(!session)openEnquiry();});
+$('accessEnquiry').addEventListener('click',()=>{if(!session&&!$('contactDialog').open)$('contactDialog').showModal();});
+$('contactQuestionnaire').addEventListener('click',()=>{if(session)return;$('contactDialog').close();openEnquiry();});
 const EMAIL_RE = /^\S+@\S+\.\S+$/;
 const gv = () => ({ id: $('cid').value.trim().toUpperCase().replace(/\s+/g, ''), email: $('gem').value.trim().toLowerCase() });
 let codeOnlySession = false, demoSession = false;
 let sessionScope = '', challenge = '', session = '', sessionUntil = 0, idleUntil = 0, authBusy = false, resendAfter = 0;
-const IDLE_MS=10*60000, PULSE_MS=2*60000;
-let lastActivity=0,lastSync=0,serverIdle=0,pulseBusy=false;
+const IDLE_MS=30*60000, PULSE_MS=30*1000, SESSION_WARNING_MS=2*60000;
+let lastActivity=0,lastSync=0,serverIdle=0,pulseBusy=false,sessionRenewError=false;
 const authText = (en, bm) => L === 'en' ? en : bm;
 const gok = () => { $('genter').disabled = authBusy || !!session; };
 function authUI() {
@@ -929,7 +1037,7 @@ function authUI() {
   try { invUI(); } catch (_) {}
 }
 $('otp').addEventListener('input', gok);
-function clearAuth() { codeOnlySession = demoSession = false; $('meetingEmail').value = ''; sessionScope = ''; challenge = ''; session = ''; sessionUntil = idleUntil = resendAfter = lastActivity = lastSync = serverIdle = 0; $('sessionWarning').hidden=true; $('otp').value = ''; authUI(); }
+function clearAuth() { codeOnlySession = demoSession = false; $('meetingEmail').value = ''; sessionScope = ''; challenge = ''; session = ''; sessionUntil = idleUntil = resendAfter = lastActivity = lastSync = serverIdle = 0; pulseBusy=false;sessionRenewError=false; if($('sessionWarning').open)$('sessionWarning').close(); $('otp').value = ''; authUI(); }
 $('otpCancel').addEventListener('click', () => { clearAuth(); $('gerr').textContent = ''; });
 $('cid').addEventListener('input', gok); $('gem').addEventListener('input', gok);
 const desk = body => {
@@ -943,7 +1051,7 @@ async function protectedDesk(body) {
   const r = await desk({...payload, token});
   if (session !== token) return {ok:false,error:'unauthorized'};
   if (r.error === 'unauthorized' || r.error === 'expired') expireSession();
-  else if (r.ok && body.a !== 'keepalive') { lastSync = Date.now(); serverIdle = Math.min(sessionUntil, lastSync + IDLE_MS - 5000); recordActivity(); }
+  else if (r.ok && ['facility_enquiry','facility_documents','facility_meeting'].includes(body.a)) { recordActivity(); pulse(); }
   return r;
 }
 function expireSession() {
@@ -957,48 +1065,60 @@ function recordActivity() {
   lastActivity=now; idleUntil=Math.min(sessionUntil,now+IDLE_MS);
 }
 async function pulse(force=false) {
-  if(!session || pulseBusy) return;
+  if(!session || pulseBusy) return false;
   const now=Date.now();
-  if(now>=Math.min(sessionUntil,idleUntil,serverIdle)) {expireSession();return;}
-  if(!force && (lastActivity<=lastSync || now-lastSync<PULSE_MS)) return;
+  if(now>=Math.min(sessionUntil,idleUntil,serverIdle)) {expireSession();return false;}
+  if(!force && (lastActivity<=lastSync || now-lastSync<PULSE_MS)) return false;
+  if(force && sessionUntil-now<=SESSION_WARNING_MS) return false;
   const token=session;
   pulseBusy=true;
+  if(force){sessionRenewError=false;$('sessionContinue').disabled=true;}
   try {
-    const r=await protectedDesk({a:sessionScope==='VISITOR'?'inv_keepalive':'keepalive'});
-    if(session!==token) return;
-    if(r.ok && Number.isFinite(r.idleExpiresAt)) {
-      lastSync=now; serverIdle=Math.min(sessionUntil,r.idleExpiresAt);
-    } else if(r.ok) {expireSession();}
-  } catch(_) { /* never extend server deadline on failed requests */ }
-  finally {pulseBusy=false;}
+    // Activity requests are separate from passive polling. The server validates the token and returns its real deadline.
+    const r=await protectedDesk({a:'session_activity'});
+    if(session!==token) return false;
+    if(r.ok && Number.isFinite(r.idleExpiresAt) && Number.isFinite(r.expiresAt)) {
+      sessionUntil=Math.min(sessionUntil,r.expiresAt);
+      serverIdle=Math.min(sessionUntil,r.idleExpiresAt);
+      lastSync=now;
+      if(force){lastActivity=now;idleUntil=Math.min(sessionUntil,now+IDLE_MS);}
+      if(Date.now()>=Math.min(sessionUntil,idleUntil,serverIdle)){expireSession();return false;}
+      sessionRenewError=false;
+      if(Math.min(sessionUntil,idleUntil,serverIdle)-Date.now()>SESSION_WARNING_MS && $('sessionWarning').open) $('sessionWarning').close();
+      return true;
+    }
+    if(force)sessionRenewError=true;
+  } catch(_) { if(session===token && force) sessionRenewError=true; }
+  finally {if(session===token)pulseBusy=false;}
+  return false;
 }
-['input','keydown','pointerdown','scroll','change','drop'].forEach(event=>document.addEventListener(event,e=>{
-  if(!e.isTrusted || !session || !$('sessionWarning').hidden) return;
+// Use user input rather than scroll events, which can also be fired by programmatic chat scrolling.
+['input','keydown','pointerdown','wheel','touchmove','change','drop'].forEach(event=>document.addEventListener(event,e=>{
+  if(!e.isTrusted || !session || $('sessionWarning').open) return;
   recordActivity(); pulse();
 },{capture:true,passive:true}));
+$('sessionWarning').addEventListener('cancel',e=>e.preventDefault());
 $('sessionEnd').addEventListener('click', confirmSignOut);
 $('sessionContinue').addEventListener('click',async()=>{
-  if(Date.now()>=sessionUntil-60000) return;
-  recordActivity(); await pulse(true);
+  if(!session || pulseBusy || Date.now()>=sessionUntil-SESSION_WARNING_MS) return;
+  await pulse(true);
 });
 setInterval(()=>{
   if(challenge) $('otpResend').disabled=authBusy||Date.now()<resendAfter;
   if(!session)return;
   const remaining=Math.min(sessionUntil,idleUntil,serverIdle)-Date.now();
   if(remaining<=0){expireSession();return;}
-  if(remaining<=60000){
-    const absolute=sessionUntil-Date.now()<=60000;
-    if($('dashDialog').open) $('dashDialog').close();
-    if($('homeDialog').open) $('homeDialog').close();
-    $('sessionWarning').hidden=false;
+  if(remaining<=SESSION_WARNING_MS){
+    const absolute=sessionUntil-Date.now()<=SESSION_WARNING_MS;
     $('sessionWarningTitle').textContent=authText('Are you still there?','Adakah anda masih di sini?');
     $('sessionWarningText').textContent=absolute
       ? authText('Maximum session duration reached shortly. Submit your work if possible; sign in again after expiry.','Tempoh maksimum sesi hampir tamat. Hantar maklumat jika boleh; log masuk semula selepas tamat.')
-      : authText('For your security, you will be signed out in '+Math.ceil(remaining/1000)+' seconds.','Demi keselamatan, anda akan dilog keluar dalam '+Math.ceil(remaining/1000)+' saat.');
+      : (sessionRenewError?authText('Could not extend the session. Please try again. ','Sesi tidak dapat dilanjutkan. Sila cuba lagi. '):'')+authText('For your security, you will be signed out in '+Math.ceil(remaining/1000)+' seconds.','Demi keselamatan, anda akan dilog keluar dalam '+Math.ceil(remaining/1000)+' saat.');
     $('sessionEnd').textContent=authText('Sign out','Log keluar');
     $('sessionContinue').textContent=authText('Stay signed in','Kekal log masuk');
     $('sessionContinue').disabled=absolute||pulseBusy;
-  }else{$('sessionWarning').hidden=true; pulse();}
+    if(!$('sessionWarning').open)$('sessionWarning').showModal();
+  }else{if($('sessionWarning').open)$('sessionWarning').close();pulse();}
 },1000);
 const deskErr = (r, el) => { $(el).textContent = T[L][r && r.error === 'locked' ? 'glock' : r && r.error === 'busy' ? 'gbusy' : el === 'gerr' ? 'gno' : 'gbusy']; };
 function openMeet(id) {
@@ -1044,14 +1164,14 @@ function confirmSignOut() {
   const dialog = $('signOutDialog');
   if (session && !dialog.open) dialog.showModal();
 }
-const signOut = () => { clinicState = ''; if ($('filingDialog').open) $('filingDialog').close(); if ($('homeDialog').open) $('homeDialog').close(); if ($('signOutDialog').open) $('signOutDialog').close(); clearTimeout(chatTimer); $('clinicMessages').replaceChildren(); $('clinicMessageForm').reset(); const token = session, scope = sessionScope; clearAuth(); if (token) desk({a:scope==='VISITOR'?'inv_logout':'logout',token}).catch(()=>{}); CID = ''; $('gf').reset(); $('mf').reset(); $('uf').reset(); FILES = []; flist(); $('gerr').textContent = ''; $('uerr').textContent = ''; gok(); go('gate'); };
+const signOut = () => { if ($('dashDialog').open) $('dashDialog').close(); clinicState = ''; liveLink = ''; clearTimeout(liveTimer); if ($('filingDialog').open) $('filingDialog').close(); if ($('homeDialog').open) $('homeDialog').close(); if ($('signOutDialog').open) $('signOutDialog').close(); clearTimeout(chatTimer); $('clinicMessages').replaceChildren(); $('clinicMessageForm').reset(); const token = session, scope = sessionScope; clearAuth(); if (token) desk({a:scope==='VISITOR'?'inv_logout':'logout',token}).catch(()=>{}); CID = ''; $('gf').reset(); $('mf').reset(); $('uf').reset(); FILES = []; flist(); $('gerr').textContent = ''; $('uerr').textContent = ''; gok(); go('gate'); };
 document.querySelectorAll('[data-out]').forEach(b => b.addEventListener('click', confirmSignOut));
 $('signOutConfirm').addEventListener('click', signOut);
 const doneMsg = (h, p, ref) => { $('dok').textContent = T[L][h]; $('dokh').textContent = T[L][p]; $('mref').textContent = ref; go('mdone'); };
 $('dback').addEventListener('click', () => go(session ? 'dashboard' : 'gate'));
 $('serviceBack').addEventListener('click', () => go(session ? 'dashboard' : 'gate'));
 $('dash-meeting').addEventListener('click', openClinicMeeting);
-$('dash-documents').addEventListener('click', () => { if(session){tab('pu');go('meet');} });
+$('dash-documents').addEventListener('click', () => { if(!session)return; if(sessionScope!=='CLIENT'){dashNotice('registeredOnlyTitle','registeredOnlyMessage');return;} tab('pu');go('meet'); });
 const dashNotice = (title,message) => { if(!session)return; $('dashDialogTitle').textContent=T[L][title]; $('dashDialogText').textContent=T[L][message]; if(!$('dashDialog').open) $('dashDialog').showModal(); };
 $('dash-clinic').addEventListener('click',()=>{if(session)go('clinic');});
 function openClinicMeeting(){
@@ -1083,7 +1203,7 @@ for(const id of ['clinicChat'])$(id).addEventListener('click',()=>{
  $('clinicMessages').replaceChildren(); $('chatFeedback').textContent='';
  // Demo sign-ins can see the status but cannot chat: point them to the public enquiry instead.
  $('clinicMessageForm').hidden=demoSession; $('chatDemo').hidden=!demoSession;
- $('clinicAvailability').textContent=clinicState?(T[L]['state'+clinicState]||T[L].stateOFFLINE):'';
+ renderConversationAvailability(clinicState);
  go('clinicConversation'); loadClinic();
 });
 $('chatBack').addEventListener('click',()=>go('clinic'));
@@ -1091,6 +1211,16 @@ $('chatDemoEnquiry').addEventListener('click',()=>openEnquiry());
 ['chatDash','teamDash','consultantDash'].forEach(id=>$(id).addEventListener('click',()=>go('dashboard')));
 $('qsDash').addEventListener('click',()=>confirmLeave(()=>go('dashboard'), T[L].leaveDash));
 let chatFetching=false, chatSignature='', chatInterval=12000, chatRequestId='', chatAvailability='';
+function renderConversationAvailability(state){
+ const online=state==='AVAILABLE', node=$('clinicAvailability');
+ node.dataset.state=online?'AVAILABLE':'OFFLINE';
+ node.textContent=online?T[L].stateAVAILABLE:T[L].stateOFFLINE;
+ $('clinicMessage').placeholder=L==='bm'?'Taip mesej…':'Type a message…';
+}
+function clinicMessageTime(value){
+ const date=new Date(value); if(!value||!Number.isFinite(date.getTime()))return '';
+ return new Intl.DateTimeFormat(L==='bm'?'ms-MY':'en-MY',{timeZone:'Asia/Kuala_Lumpur',day:'numeric',month:'short',year:'numeric',hour:'numeric',minute:'2-digit',hour12:true}).format(date);
+}
 async function loadClinic(){
  clearTimeout(chatTimer);
  if(!session||view!=='clinicConversation'||document.hidden||chatFetching)return;
@@ -1099,17 +1229,25 @@ async function loadClinic(){
  try {
   const result=await protectedDesk({a:'clinic_read'});
   if(!result.ok||session!==token||view!=='clinicConversation')return;
-  chatAvailability=result.availability;
-  if(['AVAILABLE','BUSY','OFFLINE'].includes(result.availability))clinicState=result.availability;
-  $('clinicAvailability').textContent=T[L]['state'+result.availability]||T[L].stateOFFLINE;
+  chatAvailability=result.availability==='AVAILABLE'?'AVAILABLE':'OFFLINE';
+  clinicState=chatAvailability;
+  renderConversationAvailability(chatAvailability);
+  if(chatAvailability==='AVAILABLE'&&$('chatFeedback').textContent===T[L].chatPending)$('chatFeedback').textContent='';
   const signature=result.messages.map(message=>message.id).join(':')+L;
   if(signature!==chatSignature||!$('clinicMessages').children.length){
    chatSignature=signature;chatInterval=12000;
-   $('clinicMessages').replaceChildren(...result.messages.map(message=>{
-    const line=document.createElement('p'), author=document.createElement('strong');
-    author.textContent=message.from==='CONSULTANT'?'Mohd Faizul Mohd Yin':T[L].you;
-    line.append(author,document.createTextNode(' · '+message.text)); return line;
+   const log=$('clinicMessages');
+   const atBottom=log.scrollHeight-log.scrollTop-log.clientHeight<80, initial=!log.children.length, oldTop=log.scrollTop;
+   log.replaceChildren(...result.messages.map(message=>{
+    const incoming=message.from==='CONSULTANT', bubble=document.createElement('div'), author=document.createElement('div'), content=document.createElement('div'), time=document.createElement('time');
+    bubble.className='chat-bubble '+(incoming?'chat-in':'chat-out');
+    author.className='chat-author'; author.textContent=incoming?'Mohd Faizul Mohd Yin':T[L].you;
+    content.className='chat-text'; content.textContent=String(message.text??'');
+    time.className='chat-time'; time.textContent=clinicMessageTime(message.at); if(time.textContent)time.dateTime=String(message.at);
+    bubble.append(author,content); if(time.textContent)bubble.append(time); return bubble;
    }));
+   if(initial||atBottom||result.messages.at(-1)?.from!=='CONSULTANT')log.scrollTop=log.scrollHeight;else log.scrollTop=oldTop;
+   if(result.messages.at(-1)?.from==='CONSULTANT'&&$('chatFeedback').textContent===T[L].chatPending)$('chatFeedback').textContent='';
   }else chatInterval=Math.min(60000,chatInterval+8000);
  }catch(_){$('chatFeedback').textContent=T[L].gbusy;}
  finally{chatFetching=false;if(session===token&&view==='clinicConversation'&&!document.hidden)chatTimer=setTimeout(loadClinic,chatInterval);}
@@ -1127,9 +1265,9 @@ $('clinicMessageForm').addEventListener('submit',async event=>{
   const token=session, result=await desk({a:'clinic_send',requestId:chatRequestId,message,token});
   if(session!==token)return;
   if(result.ok){
-   lastSync=Date.now(); serverIdle=Math.min(sessionUntil,lastSync+IDLE_MS-5000); recordActivity();
+   recordActivity(); pulse();
    chatRequestId='';$('clinicMessage').value='';
-   $('chatFeedback').textContent=chatAvailability==='AVAILABLE'?'':T[L].chatPending;
+   $('chatFeedback').textContent=chatAvailability==='AVAILABLE'?(L==='bm'?'Mesej dihantar.':'Message sent.'):T[L].chatPending;
    loadClinic();
   }
   else $('chatFeedback').textContent=(result.error==='unauthorized'||result.error==='expired')?T[L].chatNotSent:T[L].gbusy;
@@ -1137,32 +1275,31 @@ $('clinicMessageForm').addEventListener('submit',async event=>{
  finally{button.disabled=false;}
 });
 $('consultantPortrait').addEventListener('contextmenu',event=>event.preventDefault());
+let filingRequestId='', filingBusy=false;
 $('dash-filing').addEventListener('click',()=>{
  if(!session)return;
- $('filingForm').reset();
- $('filingErr').textContent='';
- $('filingOther').hidden=true;
- $('filingDialog').showModal();
+ if(demoSession){alert(T[L].filingClientNotice);return;}
+ $('filingForm').reset(); filingRequestId=''; $('filingErr').textContent='';
+ $('filingOtherWrap').hidden=true; $('filingOther').required=false;
+ $('filingEmailWrap').hidden=!codeOnlySession; $('filingEmail').required=codeOnlySession;
+ $('filingDocsNote').hidden=sessionScope!=='CLIENT'; $('filingDialog').showModal();
 });
 $('filingTypes').addEventListener('change',()=>{
- $('filingErr').textContent='';
- const other=$('filingOtherBox').checked;
- $('filingOther').hidden=!other;
- if(other&&document.activeElement===$('filingOtherBox'))$('filingOther').focus();
+ const other=$('filingTypes').value==='Other'; $('filingOtherWrap').hidden=!other; $('filingOther').required=other;
 });
-$('filingForm').addEventListener('submit',event=>{
- if(event.submitter?.value!=='continue')return;
- event.preventDefault();
- const chosen=[...document.querySelectorAll('#filingTypes input:checked:not(#filingOtherBox)')].map(box=>Number(box.value));
- const other=$('filingOtherBox').checked, otherText=$('filingOther').value.trim();
- if(!chosen.length&&!other){$('filingErr').textContent=T[L].filingNone;return;}
- if(other&&!otherText){$('filingErr').textContent=T[L].filingOtherNeed;$('filingOther').focus();return;}
- $('filingDialog').close();
- openEnquiry(chosen.length?chosen[0]:null);
- const names=['filingPatent','filingUtility','filingDesign','filingTrademark'];
- const list=chosen.map(i=>T[L][names[i]]);
- if(other)list.push(T[L].filingOther+': '+otherText);
- $('m').value=(list.length>1||other)?T[L].filingNote+': '+list.join(', '):'';
+$('filingForm').addEventListener('input',()=>{if(!filingBusy)filingRequestId='';});
+$('filingForm').addEventListener('submit',async event=>{
+ event.preventDefault(); if(filingBusy)return;
+ if(event.submitter?.value==='cancel'){$('filingDialog').close();return;}
+ if(!session)return;
+ const get=id=>$(id).value.trim();
+ if(!$('filingForm').reportValidity()||(get('filingTypes')==='Other'&&!get('filingOther')))return;
+ filingRequestId ||= crypto.randomUUID(); filingBusy=true; $('filingSend').disabled=true; $('filingErr').textContent='';
+ try{
+ const result=await protectedDesk({a:'facility_enquiry',requestId:filingRequestId,category:get('filingTypes'),goal:'New IP filing request',stage:get('filingJur'),deadline:get('filingDate')?'Specific target date':'No fixed deadline',date:get('filingDate'),note:[get('filingTypes')==='Other'?'Other IP: '+get('filingOther'):'',get('filingName')?'Title or name: '+get('filingName'):'',get('filingInfo')].filter(Boolean).join('\n'),lang:L,replyEmail:codeOnlySession?get('filingEmail'):undefined});
+ if(result.ok&&result.enquiryId){$('filingDialog').close();$('filingForm').reset();filingRequestId='';alert(T[L].filingSuccess+' '+result.enquiryId);}
+ else $('filingErr').textContent=result.error==='invalid_input'?T[L].filingInvalid:T[L].gbusy;
+ }catch(_){$('filingErr').textContent=T[L].gbusy;}finally{filingBusy=false;$('filingSend').disabled=false;}
 });
 $('dash-new').addEventListener('click',()=>{if(session)openEnquiry();});
 $('dashClose').addEventListener('click',()=>$('dashDialog').close());
@@ -1203,9 +1340,16 @@ $('uf').addEventListener('submit', async event => {
     documentRequestId=''; $('uf').reset(); FILES=[]; flist();
     doneMsg('uok','uokh',T[L].mref+': '+result.ref);
   }else{
-    error.textContent=authText('Dispatch was not confirmed.','Penghantaran belum disahkan.')+(result.ref?' '+T[L].mref+': '+result.ref:'');
+    const messages={
+      invalid_input:authText('Please check the matter type, reference, message and attachments. You may attach up to 10 files.','Sila semak jenis perkara, rujukan, mesej dan lampiran. Anda boleh melampirkan sehingga 10 fail.'),
+      size:authText('The attachments exceed the size limit. Please reduce the total size to 18 MB or less.','Lampiran melebihi had saiz. Sila kurangkan jumlah saiz kepada 18 MB atau kurang.'),
+      type:authText('An attachment could not be accepted. Please check that each file is a valid PDF, PNG or JPEG, no larger than 10 MB, with a valid filename.','Lampiran tidak dapat diterima. Sila pastikan setiap fail ialah PDF, PNG atau JPEG yang sah, tidak melebihi 10 MB dan mempunyai nama fail yang sah.'),
+      unauthorized:authText('Your session has ended. Please sign in again.','Sesi anda telah tamat. Sila log masuk semula.'),
+      expired:authText('Your session has ended. Please sign in again.','Sesi anda telah tamat. Sila log masuk semula.')
+    };
+    error.textContent=(messages[result.error] || authText('Document delivery could not be confirmed. Please contact our IP team before submitting again.','Penghantaran dokumen tidak dapat disahkan. Sila hubungi pasukan IP kami sebelum menghantar semula.'))+(result.ref?' '+T[L].mref+': '+result.ref:'');
   }
- }catch(_){error.textContent=T[L].gbusy;}
+ }catch(_){error.textContent=authText('Document delivery could not be confirmed. Please contact our IP team before submitting again.','Penghantaran dokumen tidak dapat disahkan. Sila hubungi pasukan IP kami sebelum menghantar semula.');}
  finally{button.disabled=!FILES.length;}
 });
 $('mnew').addEventListener('click', ev => { ev.preventDefault(); step = 0; go('qs'); });
@@ -1275,7 +1419,7 @@ function goHome(){
 $('homeConfirm').addEventListener('click', () => { $('homeDialog').close(); signOut(); showScreen('top'); });
 $('dashHomeBtn').addEventListener('click', goHome);
 $('askHomeBtn').addEventListener('click', goHome);
-const homeLabel = () => { ['askHomeBtn','dashHomeBtn'].forEach(id => { $(id).title = T[L].homeIcon; $(id).setAttribute('aria-label', T[L].homeIcon); }); };
+const homeLabel = () => { ['askHomeBtn','dashHomeBtn','accessHomeBtn'].forEach(id => { $(id).title = T[L].homeIcon; $(id).setAttribute('aria-label', T[L].homeIcon); }); };
 document.querySelectorAll('.lang button').forEach(b => b.addEventListener('click', homeLabel)); homeLabel();
 window.addEventListener('beforeunload', e => { if (enquiryInProgress()) { e.preventDefault(); e.returnValue = ''; } });
 $('deadline').addEventListener('change',()=>{$('deadlineDateWrap').hidden=$('deadline').value!=='Specific target date';$('deadlineErr').textContent='';$('finalEnquiry').hidden=!!session&&!codeOnlySession&&$('deadline').value!=='Specific target date';});
@@ -1420,16 +1564,20 @@ $('invResend').addEventListener('click',()=>invAuthenticate(true));
 $('invReset').addEventListener('click',invClear);
 document.querySelectorAll('.lang button').forEach(b=>b.addEventListener('click',invUI));
 setInterval(()=>{if(invChallenge)$('invResend').disabled=invBusy||Date.now()<invResendAt;},1000);
-Object.assign(T.en,{consultantRole:'IP Consultant | Registered Patent Agent',chatMessage:'Message',stateAVAILABLE:'Online',stateBUSY:'Busy',stateOFFLINE:'Offline',posterPrev:'Previous',posterNext:'Next',posterEnlarge:'Enlarge poster:',posterLoading:'Loading poster…',posterUnavailable:'This poster could not be loaded.',documentNotice:'This facility is intended solely for document submission. Your documents will be forwarded to our IP team at ipteam@norizantarmeze.com and will not be retained in the portal for subsequent access or retrieval.',matterType:'Matter type',existingMatter:'Existing IP matter',newMatter:'New IP matter',otherMatter:'Other matter',online:'Online meeting',inPerson:'Face-to-face meeting',flexible:'Flexible',meetingLocation:'Preferred location',meetingPurpose:'Purpose of meeting',ulim:'PDF, PNG or JPEG. Up to 10 MB per file and 18 MB per submission.',ubad:'Choose PDF, PNG or JPEG files within the size limits.',uok:'Thank you.',uokh:'Your documents have been successfully submitted to our IP team. We will contact you should we require any further information.',mokh:'Your request is subject to confirmation by NTA.',haveInvite:'I have an invitation',clinicChat:"Let's Chat",clinicMeet:"Let's Meet",clinicHint:'Real people. Real conversations.',meetingHint:"Let's find a time to sit down and talk.",documentsHint:'Submit documents relating to your IP matters.',newHint:"A new idea? A new invention? Let's explore it together."});
-Object.assign(T.bm,{consultantRole:'Perunding Harta Intelek | Ejen Paten Berdaftar',chatMessage:'Mesej',stateAVAILABLE:'Dalam talian',stateBUSY:'Sibuk',stateOFFLINE:'Di luar talian',posterPrev:'Sebelumnya',posterNext:'Seterusnya',posterEnlarge:'Besarkan poster:',posterLoading:'Memuatkan poster…',posterUnavailable:'Poster ini tidak dapat dimuatkan.',documentNotice:'Kemudahan ini hanya untuk penghantaran dokumen. Dokumen anda akan dihantar kepada pasukan IP kami di ipteam@norizantarmeze.com dan tidak akan disimpan dalam portal untuk akses atau capaian kemudian.',matterType:'Jenis perkara',existingMatter:'Perkara harta intelek sedia ada',newMatter:'Perkara harta intelek baharu',otherMatter:'Perkara lain',online:'Pertemuan dalam talian',inPerson:'Pertemuan bersemuka',flexible:'Fleksibel',meetingLocation:'Lokasi pilihan',meetingPurpose:'Tujuan pertemuan',ulim:'PDF, PNG atau JPEG. Maksimum 10 MB setiap fail dan 18 MB setiap penghantaran.',ubad:'Pilih fail PDF, PNG atau JPEG dalam had saiz.',uok:'Terima kasih.',uokh:'Dokumen anda telah berjaya dihantar kepada pasukan IP kami. Kami akan menghubungi anda sekiranya maklumat lanjut diperlukan.',mokh:'Permohonan anda tertakluk kepada pengesahan NTA.',haveInvite:'Saya mempunyai jemputan',clinicChat:'Jom Berbual',clinicMeet:'Jom Berjumpa',clinicHint:'Berbual terus dengan perunding kami.',meetingHint:'Mari pilih masa yang sesuai untuk berbincang.',documentsHint:'Hantar dokumen berkaitan urusan harta intelek anda.',newHint:'Idea baharu? Ciptaan baharu? Mari kita terokainya bersama.'});
+Object.assign(T.en,{consultantRole:'IP Consultant | Registered Patent Agent',chatMessage:'Message',stateAVAILABLE:'Online',stateBUSY:'Busy',stateOFFLINE:'Offline',posterPrev:'Previous',posterNext:'Next',posterEnlarge:'Enlarge poster:',posterLoading:'Loading poster…',posterUnavailable:'This poster could not be loaded.',documentNotice:'This facility is intended solely for document submission. Your documents will be forwarded to our IP team at ipteam@norizantarmeze.com and will not be retained in the portal for subsequent access or retrieval.',matterType:'Matter type',matterTypeHelp:'Please select whether the documents relate to an existing IP matter, a new IP matter or any other matter.',existingMatter:'Existing IP matter',newMatter:'New IP matter',otherMatter:'Other matter',online:'Online meeting',inPerson:'Face-to-face meeting',flexible:'Flexible',meetingLocation:'Preferred location',meetingPurpose:'Purpose of meeting',ulim:'PDF, PNG or JPEG. Up to 10 MB per file and 18 MB per submission.',ubad:'Choose PDF, PNG or JPEG files within the size limits.',uok:'Thank you.',uokh:'Your documents have been successfully submitted to our IP team. We will contact you should we require any further information.',mokh:'Your request is subject to confirmation by NTA.',haveInvite:'I have an invitation',clinicChat:"Let's Chat",clinicMeet:"Let's Meet",clinicHint:'Real people. Real conversations.',meetingHint:"Let's find a time to sit down and talk.",documentsHint:'Submit documents relating to your IP matters.',newHint:"A new idea? A new invention? Let's explore it together."});
+Object.assign(T.bm,{consultantRole:'Perunding Harta Intelek | Ejen Paten Berdaftar',chatMessage:'Mesej',stateAVAILABLE:'Dalam talian',stateBUSY:'Sibuk',stateOFFLINE:'Di luar talian',posterPrev:'Sebelumnya',posterNext:'Seterusnya',posterEnlarge:'Besarkan poster:',posterLoading:'Memuatkan poster…',posterUnavailable:'Poster ini tidak dapat dimuatkan.',documentNotice:'Kemudahan ini hanya untuk penghantaran dokumen. Dokumen anda akan dihantar kepada pasukan IP kami di ipteam@norizantarmeze.com dan tidak akan disimpan dalam portal untuk akses atau capaian kemudian.',matterType:'Jenis perkara',matterTypeHelp:'Sila nyatakan sama ada dokumen tersebut berkaitan dengan urusan harta intelek sedia ada, urusan baharu atau urusan lain.',existingMatter:'Perkara harta intelek sedia ada',newMatter:'Perkara harta intelek baharu',otherMatter:'Perkara lain',online:'Pertemuan dalam talian',inPerson:'Pertemuan bersemuka',flexible:'Fleksibel',meetingLocation:'Lokasi pilihan',meetingPurpose:'Tujuan pertemuan',ulim:'PDF, PNG atau JPEG. Maksimum 10 MB setiap fail dan 18 MB setiap penghantaran.',ubad:'Pilih fail PDF, PNG atau JPEG dalam had saiz.',uok:'Terima kasih.',uokh:'Dokumen anda telah berjaya dihantar kepada pasukan IP kami. Kami akan menghubungi anda sekiranya maklumat lanjut diperlukan.',mokh:'Permohonan anda tertakluk kepada pengesahan NTA.',haveInvite:'Saya mempunyai jemputan',clinicChat:'Jom Berbual',clinicMeet:'Jom Berjumpa',clinicHint:'Berbual terus dengan perunding kami.',meetingHint:'Mari pilih masa yang sesuai untuk berbincang.',documentsHint:'Hantar dokumen berkaitan urusan harta intelek anda.',newHint:'Idea baharu? Ciptaan baharu? Mari kita terokainya bersama.'});
 Object.assign(T.en,{thanks:'Your enquiry was received.',thanksh:'Keep the reference below for follow-up.',s1h:'Tell us a little about what you have in mind.',s2:'What would you like to achieve?',s2h:'Let’s see how we can help.',s3:'How far have you come?',s3h:'We can help at different stages of your journey.',s4:'How can we reach you?',s4h:'We would love to hear from you.'});
 Object.assign(T.bm,{thanks:'Pertanyaan anda diterima.',thanksh:'Simpan rujukan di bawah untuk tindakan susulan.',s1h:'Ceritakan sedikit tentang apa yang anda fikirkan.',s2:'Apakah yang ingin anda capai?',s2h:'Mari lihat bagaimana kami boleh membantu.',s3:'Sejauh manakah perkembangan anda?',s3h:'Kami boleh membantu pada pelbagai peringkat perjalanan anda.',s4:'Bagaimana kami boleh menghubungi anda?',s4h:'Kami ingin mendengar daripada anda.'});
 Object.assign(T.en,{haveInvite:'I have an invitation',invitePlaceholder:'Invitation code',inviteContinue:'Continue',inviteNotReady:'Invitation access is coming soon.',deadlineQ:'When do you need our assistance?',deadlineHint:'Tell us your preferred timing or any upcoming deadline.',deadlineLabel:'Preferred timing',deadlineChoose:'Select an option',deadlineUrgent:'Urgent — as soon as possible',deadlineMonths:'Within the next two months',deadlineSpecific:'A specific target date',deadlineNone:'No fixed deadline',deadlineUnsure:'Not sure yet',deadlineDateLabel:'Target date',deadlineError:'Please select your preferred timing and provide a date if applicable.'});
 Object.assign(T.bm,{haveInvite:'Saya mempunyai jemputan',invitePlaceholder:'Kod jemputan',inviteContinue:'Teruskan',inviteNotReady:'Akses melalui jemputan akan tersedia tidak lama lagi.',deadlineQ:'Bilakah anda memerlukan bantuan kami?',deadlineHint:'Nyatakan tempoh pilihan anda atau sebarang tarikh akhir.',deadlineLabel:'Tempoh pilihan',deadlineChoose:'Pilih satu pilihan',deadlineUrgent:'Segera — secepat mungkin',deadlineMonths:'Dalam tempoh dua bulan akan datang',deadlineSpecific:'Saya mempunyai tarikh sasaran tertentu',deadlineNone:'Tiada tarikh akhir tetap',deadlineUnsure:'Belum pasti',deadlineDateLabel:'Tarikh sasaran',deadlineError:'Sila pilih tempoh pilihan dan nyatakan tarikh jika berkenaan.'});
 Object.assign(T.en,{clinicProfile:'Our IP Team',teamHint:'Meet the people who look after your IP.',teamViewProfile:'View profile →',teamChat:'Live chat',teamMeet:'Meet online',clinicChat:'Live chat',clinicMeet:'Online meeting',meetSessions:'Sessions: Tue & Thu, 11am–12pm',chatOfflineNote:"Leave a message — we'll reply when we're back.",amSession:'11am–12pm session',meetDayErr:'Online meetings are held on Tuesdays and Thursdays. Please choose one of those days.',clinicHint:'A quick, relaxed chat with our IP consultant. Tell us your IP concern and get a direct answer.',clinicHuman:'Real people. Real conversation.',filingTitle:'My New IP Filing',filingHint:'Choose one or more IP to file',filingNone:'Please choose at least one.',filingNote:'IP to file',filingOther:'Others',filingOtherPh:'Please specify',filingOtherNeed:'Please specify the other IP type.',filingPatent:'Patent',filingUtility:'Utility innovation',filingDesign:'Industrial design',filingTrademark:'Trademark',filingClientNotice:'New IP filing requests are available to registered clients. Please sign in with your Client ID.',meetingDemoNotice:'Meeting requests are unavailable in the read-only demo. Sign in as a registered client or submit an enquiry.',chatDemoNotice:'Live chat is available to registered clients. Send us an enquiry to get started.',chatDemoBtn:'Send an enquiry'});
-Object.assign(T.en,{humanA:'Real people.',humanB:'Real conversation.',liveDesc:'Interact with us when we’re online. Every Tue & Thu, 11am–12pm.',chatPending:'Your message is pending. We’ll reply when we’re back online.',chatNotSent:'We couldn’t send your message just now. It is still in the box. Please try again shortly, or sign in again if this keeps happening.',timeChoose:'Choose a time',meetNeed:'Add a date, time and purpose, and a location if meeting in person.'});
-Object.assign(T.bm,{humanA:'Orang sebenar.',humanB:'Perbualan sebenar.',liveDesc:'Berinteraksi dengan kami semasa kami dalam talian. Setiap Selasa & Khamis, 11 pagi–12 tengah hari.',chatPending:'Mesej anda sedang menunggu. Kami akan membalas apabila kami kembali dalam talian.',chatNotSent:'Mesej anda tidak dapat dihantar sekarang. Ia masih dalam kotak. Sila cuba lagi sebentar lagi, atau log masuk semula jika masalah berterusan.',timeChoose:'Pilih masa',meetNeed:'Masukkan tarikh, masa dan tujuan, serta lokasi jika berjumpa secara bersemuka.'});
+Object.assign(T.en,{humanA:'Real people.',humanB:'Real conversation.',liveDesc:'Interact with us when we’re online. Every Tue & Thu, 11am–12pm.',chatPending:'Message sent. We’ll reply when we’re back online.',chatNotSent:'We couldn’t send your message just now. It is still in the box. Please try again shortly, or sign in again if this keeps happening.',timeChoose:'Choose a time',meetNeed:'Add a date, time and purpose, and a location if meeting in person.'});
+Object.assign(T.bm,{humanA:'Orang sebenar.',humanB:'Perbualan sebenar.',liveDesc:'Berinteraksi dengan kami semasa kami dalam talian. Setiap Selasa & Khamis, 11 pagi–12 tengah hari.',chatPending:'Mesej dihantar. Kami akan membalas apabila kami kembali dalam talian.',chatNotSent:'Mesej anda tidak dapat dihantar sekarang. Ia masih dalam kotak. Sila cuba lagi sebentar lagi, atau log masuk semula jika masalah berterusan.',timeChoose:'Pilih masa',meetNeed:'Masukkan tarikh, masa dan tujuan, serta lokasi jika berjumpa secara bersemuka.'});
 Object.assign(T.bm,{clinicProfile:'Pasukan Harta Intelek Kami',teamHint:'Kenali pasukan yang menguruskan harta intelek anda.',teamViewProfile:'Lihat profil →',teamChat:'Sembang langsung',teamMeet:'Temu dalam talian',clinicChat:'Sembang langsung',clinicMeet:'Pertemuan dalam talian',meetSessions:'Sesi: Selasa & Khamis, 11 pagi–12 tengah hari',chatOfflineNote:'Tinggalkan mesej — kami akan membalas apabila kembali.',amSession:'Sesi 11 pagi–12 tengah hari',meetDayErr:'Pertemuan dalam talian diadakan pada hari Selasa dan Khamis. Sila pilih salah satu hari tersebut.',clinicHint:'Sesi santai bersama perunding IP kami. Kongsi isu IP anda dan dapatkan jawapan terus.',clinicHuman:'Orang sebenar. Perbualan sebenar.',filingTitle:'Pemfailan IP Baharu',filingHint:'Pilih satu atau lebih jenis harta intelek untuk difailkan',filingNone:'Sila pilih sekurang-kurangnya satu.',filingNote:'Harta intelek untuk difailkan',filingOther:'Lain-lain',filingOtherPh:'Sila nyatakan',filingOtherNeed:'Sila nyatakan jenis harta intelek lain.',filingPatent:'Paten',filingUtility:'Inovasi utiliti',filingDesign:'Reka bentuk perindustrian',filingTrademark:'Cap dagangan',filingClientNotice:'Permohonan pemfailan IP baharu tersedia untuk klien berdaftar. Sila log masuk dengan ID Klien anda.',meetingDemoNotice:'Permohonan pertemuan tidak tersedia dalam demonstrasi baca sahaja. Log masuk sebagai klien berdaftar atau hantar pertanyaan.',chatDemoNotice:'Sembang langsung tersedia untuk klien berdaftar. Hantar pertanyaan kepada kami untuk bermula.',chatDemoBtn:'Hantar pertanyaan'});
+Object.assign(T.en,{"contactTitle": "Contact Us", "contactIntro": "Have a question about intellectual property?", "contactLead": "You may contact us by email at", "contactTail": "or complete our quick 5-step questionnaire to help us better understand your needs.", "contactEmail": "Email Us", "contactStart": "Start Questionnaire", "aboutGateway": "This IP Portal serves as a dedicated gateway for our clients to access our facilities and communicate with our IP team.", "aboutContact": "For general enquiries, please select Contact Us on the portal’s main page.", "registeredOnlyTitle": "Registered clients only", "registeredOnlyMessage": "This facility is available exclusively to registered clients of Norizan Tarmeze & Associates."});
+Object.assign(T.bm,{"contactTitle": "Hubungi Kami", "contactIntro": "Ada pertanyaan mengenai harta intelek?", "contactLead": "Anda boleh menghubungi kami melalui e-mel di", "contactTail": "atau melengkapkan soal selidik ringkas 5 langkah untuk membantu kami memahami keperluan anda.", "contactEmail": "E-mel Kami", "contactStart": "Mula Soal Selidik", "aboutLead": "Norizan Tarmeze & Associates ditubuhkan pada tahun 2011. Kami merupakan Peguam Bela & Peguam Cara, Ejen Harta Intelek dan Peguam Syarie yang berpusat di Johor Bahru serta berkhidmat untuk klien di seluruh Malaysia.", "aboutIp": "Jabatan Harta Intelek kami mengendalikan perkara berkaitan paten, cap dagangan, reka bentuk perindustrian, hak cipta dan hak harta intelek lain, daripada carian dan penyediaan dokumen hingga pemfailan dan perlindungan.", "aboutGateway": "Portal Harta Intelek ini merupakan gerbang khas untuk klien kami mengakses kemudahan yang disediakan serta berhubung dengan pasukan harta intelek kami.", "aboutContact": "Untuk pertanyaan umum, sila pilih Hubungi Kami pada halaman utama portal.", "registeredOnlyTitle": "Khusus untuk klien berdaftar", "registeredOnlyMessage": "Kemudahan ini hanya tersedia untuk klien berdaftar Norizan Tarmeze & Associates."});
+Object.assign(T.en,{filingHint:'Let us know about your intended IP filing.',tdocs:'Send Us Documents',filingClientNotice:'Filing requests are available to registered clients and invited users. This demo is read-only.'});
+Object.assign(T.bm,{filingHint:'Maklumkan kepada kami tentang cadangan pemfailan harta intelek anda.',tdocs:'Hantar Dokumen',filingClientNotice:'Permohonan pemfailan tersedia untuk klien berdaftar dan pengguna yang dijemput. Demo ini hanya untuk paparan.'});
 text(); authUI(); invUI();
 }</script>
 </body>
