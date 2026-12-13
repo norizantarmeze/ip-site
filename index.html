@@ -911,7 +911,7 @@ const EMAIL_RE = /^\S+@\S+\.\S+$/;
 const gv = () => ({ id: $('cid').value.trim().toUpperCase().replace(/\s+/g, ''), email: $('gem').value.trim().toLowerCase() });
 let codeOnlySession = false, demoSession = false;
 let sessionScope = '', challenge = '', session = '', sessionUntil = 0, idleUntil = 0, authBusy = false, resendAfter = 0;
-const IDLE_MS=10*60000, PULSE_MS=2*60000;
+const IDLE_MS=15*60000, PULSE_MS=2*60000;
 let lastActivity=0,lastSync=0,serverIdle=0,pulseBusy=false;
 const authText = (en, bm) => L === 'en' ? en : bm;
 const gok = () => { $('genter').disabled = authBusy || !!session; };
@@ -943,7 +943,7 @@ async function protectedDesk(body) {
   const r = await desk({...payload, token});
   if (session !== token) return {ok:false,error:'unauthorized'};
   if (r.error === 'unauthorized' || r.error === 'expired') expireSession();
-  else if (r.ok && body.a !== 'keepalive') { lastSync = Date.now(); serverIdle = Math.min(sessionUntil, lastSync + IDLE_MS - 5000); recordActivity(); }
+  else if (r.ok && !['keepalive','inv_keepalive','clinic_read','insight_list','insight_image','insight_featured'].includes(body.a)) { lastSync = Date.now(); serverIdle = Math.min(sessionUntil, lastSync + IDLE_MS - 5000); recordActivity(); }
   return r;
 }
 function expireSession() {
