@@ -162,7 +162,7 @@ textarea{min-height:110px;resize:vertical}
 .dlg-x{position:absolute;top:14px;right:14px;width:40px;height:40px;border:0;border-radius:50%;background:none;color:#5b6473;cursor:pointer;display:grid;place-items:center;padding:0}.dlg-x:hover{background:#f3f4f6;color:#19283e}#contactDialog h2{padding-right:40px}
 #aboutDialog{box-sizing:border-box;width:min(520px,calc(100% - 32px));max-width:520px;max-height:calc(100% - 32px);overflow:auto;border:1px solid #e5e7eb;border-radius:16px;padding:26px;background:#fff;color:#19283e;box-shadow:0 16px 60px #0003}
 #aboutDialog::backdrop{background:rgba(20,30,45,.42)}
-#aboutDialog h2{margin:0 0 12px}
+#aboutDialog h2{margin:0 0 12px;padding-right:40px}
 #aboutDialog p{margin:0 0 10px;line-height:1.55;font-size:15px}
 #aboutDialog a{color:#C9560A}
 #aboutDialog .nav{display:flex;justify-content:flex-end;margin-top:18px}
@@ -761,12 +761,12 @@ body:has(> #ask:not([hidden]) #gate:not([hidden])) > #ask{flex:1 0 auto;min-heig
   </form>
 </dialog>
 <dialog id="aboutDialog" aria-labelledby="aboutTitle">
+  <form method="dialog"><button type="submit" class="dlg-x" data-ta="aboutClose"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></form>
   <h2 id="aboutTitle" data-t="aboutLink"></h2>
   <p data-t="aboutLead"></p>
   <p data-t="aboutIp"></p>
   <p data-t="aboutGateway"></p>
   <p data-t="aboutContact"></p>
-  <form class="nav" method="dialog"><button type="submit" class="btn" data-t="aboutClose" autofocus></button></form>
 </dialog>
 <dialog id="contactDialog" aria-labelledby="contactTitle">
   <form method="dialog"><button type="submit" class="dlg-x" data-ta="aboutClose"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></form>
