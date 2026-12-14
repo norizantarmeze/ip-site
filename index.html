@@ -159,7 +159,7 @@ textarea{min-height:110px;resize:vertical}
 .access-back{color:#fff;font-size:14px;text-decoration:underline;text-underline-offset:4px}
 .access-links{display:flex;justify-content:center;gap:28px;margin:0}
 .access-about{color:#fff;font-size:14px;text-decoration:underline;text-underline-offset:4px}
-.link-back{background:none;border:0;padding:6px 2px;min-height:0;color:#A64000;font:inherit;font-size:14px;font-weight:600;text-decoration:underline;text-underline-offset:4px;cursor:pointer}.link-back:hover{color:#7A2F00}
+.dlg-x{position:absolute;top:14px;right:14px;width:40px;height:40px;border:0;border-radius:50%;background:none;color:#5b6473;cursor:pointer;display:grid;place-items:center;padding:0}.dlg-x:hover{background:#f3f4f6;color:#19283e}#contactDialog h2{padding-right:40px}
 #aboutDialog{box-sizing:border-box;width:min(520px,calc(100% - 32px));max-width:520px;max-height:calc(100% - 32px);overflow:auto;border:1px solid #e5e7eb;border-radius:16px;padding:26px;background:#fff;color:#19283e;box-shadow:0 16px 60px #0003}
 #aboutDialog::backdrop{background:rgba(20,30,45,.42)}
 #aboutDialog h2{margin:0 0 12px}
@@ -344,7 +344,7 @@ textarea{min-height:110px;resize:vertical}
 .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .cidtag:empty{display:none}
 .login-back-row{max-width:480px;margin:16px auto 0}
-#loginBack{min-height:40px;padding:0 18px;font-size:15px}
+#loginBack{width:44px;height:44px;min-height:0;padding:0;border-radius:50%;display:inline-grid;place-items:center}
 @media(max-width:600px){#ask.q{padding-top:18px;padding-bottom:14px}#ask .ask-top{margin-bottom:12px}#gate .gcard{padding:16px}#gate .login-mode{margin:6px 0 10px}#gate .login-mode button{font-size:14px;padding:0 6px;white-space:nowrap;min-height:38px}#gate .gcard h3{margin-bottom:2px}#gate .gcard .hint{margin-bottom:10px;font-size:14px}#gate input{padding:10px 12px}.login-back-row{margin-top:10px}#askFoot{margin-top:12px;padding-top:8px;line-height:1.5;font-size:11.5px}#gate .gcard .hint{font-size:13.5px;line-height:1.45}#gate input{padding:8px 12px}#gate label[style*="margin-top:12px"]{margin-top:8px!important}#gate .btn.wide{min-height:44px}#ask.q{padding-top:12px}#ask .home-btn{width:36px;height:36px}}
 /* Short phones (e.g. 320x568): keep the login card, Back and footnote on one screen. */
 @media(max-width:600px) and (max-height:600px){#ask.q{padding-top:10px;padding-bottom:8px}#ask .ask-top{margin-bottom:8px}#gate .gcard{padding:12px 14px}.login-back-row{margin-top:6px}#askFoot{margin-top:6px;padding-top:6px}}
@@ -637,7 +637,7 @@ body:has(> #ask:not([hidden]) #gate:not([hidden])) > #ask{flex:1 0 auto;min-heig
           <button class="btn wide" type="button" id="gskip" data-t="gskip" disabled></button>
         </div>
       </div>
-      <p class="login-back-row"><button type="button" class="btn ghost" id="loginBack" data-t="back"></button></p>
+      <p class="login-back-row"><button type="button" class="btn ghost" id="loginBack" data-ta="back"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button></p>
     </div>
     <div class="gate" id="dashboard" hidden>
   <div class="client-head"><span class="home-wrap"><button type="button" class="home-btn" id="dashHomeBtn" aria-label="Home" title="Home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20a1 1 0 0 0 1 1h4v-6h4v6h4a1 1 0 0 0 1-1V9.5"/></svg></button><span class="tagline" data-t="tagline"></span></span><div class="lang" role="group" aria-label="Language"><button data-l="en">EN</button><button data-l="bm">BM</button></div><button type="button" class="btn ghost" data-out data-t="out"></button></div>
@@ -769,11 +769,11 @@ body:has(> #ask:not([hidden]) #gate:not([hidden])) > #ask{flex:1 0 auto;min-heig
   <form class="nav" method="dialog"><button type="submit" class="btn" data-t="aboutClose" autofocus></button></form>
 </dialog>
 <dialog id="contactDialog" aria-labelledby="contactTitle">
+  <form method="dialog"><button type="submit" class="dlg-x" data-ta="aboutClose"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></form>
   <h2 id="contactTitle" data-t="contactTitle"></h2>
   <p data-t="contactIntro"></p>
   <p><span data-t="contactLead"></span> <a href="mailto:ipteam@norizantarmeze.com" target="_blank" rel="noopener noreferrer">ipteam@norizantarmeze.com</a>, <span data-t="contactTail"></span></p>
   <div class="nav"><a class="btn ghost" href="mailto:ipteam@norizantarmeze.com" target="_blank" rel="noopener noreferrer" data-t="contactEmail"></a><button type="button" class="btn" id="contactQuestionnaire" data-t="contactStart"></button></div>
-  <form class="nav" method="dialog"><button type="submit" class="link-back" data-t="aboutClose" autofocus></button></form>
 </dialog>
 <dialog id="signOutDialog" aria-labelledby="signOutTitle" aria-describedby="signOutPrompt">
   <h2 id="signOutTitle" data-t="signOutTitle"></h2>
@@ -887,6 +887,7 @@ function text() {
     else el.textContent = v;
   });
   document.querySelectorAll('[data-tp]').forEach(el => el.placeholder = T[L][el.dataset.tp]);
+  document.querySelectorAll('[data-ta]').forEach(el => { el.setAttribute('aria-label', T[L][el.dataset.ta]); el.title = T[L][el.dataset.ta]; });
   document.querySelectorAll('.lang button').forEach(b => { b.classList.toggle('on', b.dataset.l === L); b.setAttribute('aria-pressed', String(b.dataset.l === L)); });
   renderEntrance();
   $('cid').placeholder = T[L].cidph;
