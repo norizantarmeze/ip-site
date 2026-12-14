@@ -522,6 +522,9 @@ body:has(> #ask:not([hidden]) #gate:not([hidden])) > #ask{flex:1 0 auto;min-heig
 .otp-links > span{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:0 6px}
 :is(#qs,body) .otp-links .btn.link-back{font-size:14px;min-height:36px}
 :is(#qs,body) .otp-links .btn.link-back:disabled{opacity:1;color:#8a8f98;text-decoration:none}
+:is(#qs,body) .otp-links .btn.link-back{font-weight:400}
+.otp-timer{margin:2px 0 8px;font-size:14px;color:#5b6472;text-align:center}
+.otp-timer.expired{color:#b42318}
 </style>
 </head>
 <body>
@@ -715,7 +718,7 @@ body:has(> #ask:not([hidden]) #gate:not([hidden])) > #ask{flex:1 0 auto;min-heig
               <label id="invEmailField" style="margin-top:12px" hidden><span data-t="invEmailLabel"></span><input id="invEmail" disabled type="email" maxlength="200" autocomplete="email"></label>
               <div id="invOtpPanel" hidden><label style="margin-top:12px"><span data-t="invOtp"></span><span class="hint" style="font-weight:400;margin:0" id="invOtpHelp" data-t="invOtpHelp"></span><input id="invOtp" aria-describedby="invOtpHelp" inputmode="numeric" maxlength="6" autocomplete="one-time-code" pattern="[0-9]{6}" disabled></label></div>
               <p id="invError" class="err" role="alert"></p>
-              <button type="submit" class="btn o wide" id="invVerify"></button>
+              <p class="otp-timer" id="invTimer" hidden></p><button type="submit" class="btn o wide" id="invVerify"></button>
               <p class="otp-links" id="invLinks" hidden><span><span id="invMiss"></span> <button class="btn ghost link-back" type="button" id="invResend"></button></span><button class="btn ghost link-back" type="button" id="invReset"></button></p>
             </form>
           </div>
@@ -723,7 +726,7 @@ body:has(> #ask:not([hidden]) #gate:not([hidden])) > #ask{flex:1 0 auto;min-heig
             <label><span data-t="cid"></span><input id="cid" autocomplete="off" spellcheck="false" maxlength="40"></label>
             <label style="margin-top:12px"><span data-t="gem"></span><input id="gem" type="email" autocomplete="email" maxlength="200"></label>
             <div id="otpPanel" hidden><label><span id="otpLabel">Verification code</span><span id="otpHelp" class="hint" style="font-weight:400;margin:0"></span><input id="otp" aria-describedby="otpHelp" inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="[0-9]{6}" disabled></label></div><p class="err" id="gerr" role="alert"></p>
-            <button class="btn o wide" type="submit" id="genter" data-t="genter"></button><p class="otp-links" id="otpLinks" hidden><span><span id="otpMiss"></span> <button type="button" class="btn ghost link-back" id="otpResend"></button></span><button type="button" class="btn ghost link-back" id="otpCancel"></button></p></form>
+            <p class="otp-timer" id="otpTimer" hidden></p><button class="btn o wide" type="submit" id="genter" data-t="genter"></button><p class="otp-links" id="otpLinks" hidden><span><span id="otpMiss"></span> <button type="button" class="btn ghost link-back" id="otpResend"></button></span><button type="button" class="btn ghost link-back" id="otpCancel"></button></p></form>
         </div>
         <div class="gcard alt">
           <h3 data-t="nr"></h3><p class="hint" data-t="nrh"></p>
@@ -1119,9 +1122,12 @@ let sessionScope = '', challenge = '', session = '', sessionUntil = 0, idleUntil
 const IDLE_MS=30*60000, PULSE_MS=30*1000, SESSION_WARNING_MS=2*60000;
 let lastActivity=0,lastSync=0,serverIdle=0,pulseBusy=false,sessionRenewError=false;
 const authText = (en, bm) => L === 'en' ? en : bm;
-// Resend link text, with a countdown while it is still locked.
-const resendText = until => { const ms = until - Date.now(); if (ms <= 0) return authText('Resend code','Hantar semula kod'); const s = Math.ceil(ms/1000); const t = Math.floor(s/60)+':'+String(s%60).padStart(2,'0'); return authText('Resend code in '+t,'Hantar semula kod dalam '+t); };
-setInterval(() => { if (!session && ((challenge && Date.now() < resendAfter + 1500) || (invChallenge && Date.now() < invResendAt + 1500))) authUI(); }, 1000);
+// Resend link (locked for a minute after each code, without a countdown).
+const resendText = () => authText('Resend code','Hantar semula kod');
+// Verification codes last 5 minutes (AUTH_OTP_MS / INV_OTP_MS in the Client Desk); show the time left above Verify code.
+let otpExp = 0, invOtpExp = 0;
+const otpCountdown = (el, active, exp) => { if (!el) return; el.hidden = !active; if (!active) return; const ms = exp - Date.now(); if (ms <= 0) { el.textContent = authText('This code has expired. Please resend a new code.','Kod ini telah tamat tempoh. Sila hantar semula kod baharu.'); el.classList.add('expired'); return; } el.classList.remove('expired'); const s = Math.ceil(ms/1000), t = Math.floor(s/60)+':'+String(s%60).padStart(2,'0'); el.textContent = authText('Code expires in '+t,'Kod tamat tempoh dalam '+t); };
+setInterval(() => { otpCountdown($('otpTimer'), !!challenge && !session, otpExp); otpCountdown($('invTimer'), !!invChallenge, invOtpExp); if (challenge) $('otpResend').disabled = authBusy || Date.now() < resendAfter; if (invChallenge) $('invResend').disabled = invBusy || Date.now() < invResendAt; }, 1000);
 const gok = () => { $('genter').disabled = authBusy || !!session; };
 function authUI() {
   $('otpPanel').hidden = !challenge; $('otp').disabled = !challenge || authBusy;
@@ -1130,7 +1136,8 @@ function authUI() {
   $('otpHelp').textContent = authText('Please check your email for the six-digit verification code. If it is not in your inbox, please check your spam or junk folder.','Sila semak e-mel anda untuk mendapatkan kod pengesahan enam digit. Jika tiada dalam peti masuk, sila semak folder spam atau junk.');
   $('otpLinks').hidden = !challenge;
   $('otpMiss').textContent = authText('Didn\'t get the code?','Tidak menerima kod?');
-  $('otpResend').textContent = resendText(resendAfter);
+  $('otpResend').textContent = resendText();
+  otpCountdown($('otpTimer'), !!challenge && !session, otpExp);
   $('otpCancel').textContent = authText('Use a different Client ID or email','Guna ID Klien atau e-mel lain');
   $('otpResend').disabled = authBusy || Date.now() < resendAfter;
   $('otpCancel').disabled = authBusy;
@@ -1239,7 +1246,7 @@ async function authenticate(resend = false) {
     if (!challenge || resend) {
       const r = await desk({a:'otp_start',id:g.id,email:g.email});
       if (!r.ok || typeof r.challenge !== 'string' || !r.challenge) { deskErr(r,'gerr'); return; }
-      challenge = r.challenge; resendAfter = Date.now()+60000; $('otp').value = '';
+      challenge = r.challenge; resendAfter = Date.now()+60000; otpExp = Date.now()+300000; $('otp').value = '';
       $('gerr').textContent = authText('If the details match, a code has been sent to your registered email.','Jika maklumat sepadan, kod telah dihantar ke e-mel berdaftar anda.');
       authUI(); 
     } else {
@@ -1699,7 +1706,8 @@ function invUI(){
  $('invResend').disabled=invBusy||Date.now()<invResendAt;
  $('invLinks').hidden=!invChallenge;
  $('invMiss').textContent=invTr('Didn\'t get the code?','Tidak menerima kod?');
- $('invResend').textContent=resendText(invResendAt);
+ $('invResend').textContent=resendText();
+ otpCountdown($('invTimer'), !!invChallenge, invOtpExp);
  $('invReset').textContent=invTr('Use a different invitation code','Guna kod jemputan lain');
  $('invVerify').textContent=invBusy?T[L].checking
    :invChallenge?invTr('Verify code','Sahkan kod')
@@ -1735,7 +1743,7 @@ async function invAuthenticate(resend=false){
    invClear(); tab('pm'); go('dashboard');
   } else {
    if(!/^[a-f0-9]{64}$/.test(result.challenge||''))throw Error('Invalid challenge');
-   invChallenge=result.challenge; invResendAt=Date.now()+60000; $('invOtp').value='';
+   invChallenge=result.challenge; invResendAt=Date.now()+60000; invOtpExp=Date.now()+300000; $('invOtp').value='';
   }
  } catch (_) { $('invError').textContent=T[L].gbusy; }
  finally {invBusy=false;invUI();if(invChallenge)$('invOtp').focus();}
