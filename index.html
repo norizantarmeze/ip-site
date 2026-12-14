@@ -517,6 +517,11 @@ body:has(> #ask:not([hidden]) #gate:not([hidden])) > #ask{flex:1 0 auto;min-heig
 /* Inner pages (not landing or Start here): a smaller Culturing Innovation logo. */
 #ask .tagline.logo-line{font-size:12.5px;gap:9px}
 #ask .tagline.logo-line .logo-leaf{width:2.5em;height:2.5em}
+/* Login: Verify code is the one button; Resend code and Use a different ... are quiet links below it. */
+.otp-links{margin:12px 0 0;display:flex;flex-direction:column;align-items:center;gap:0;text-align:center;font-size:14px;color:#5b6472}
+.otp-links > span{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:0 6px}
+:is(#qs,body) .otp-links .btn.link-back{font-size:14px;min-height:36px}
+:is(#qs,body) .otp-links .btn.link-back:disabled{opacity:1;color:#8a8f98;text-decoration:none}
 </style>
 </head>
 <body>
@@ -708,17 +713,17 @@ body:has(> #ask:not([hidden]) #gate:not([hidden])) > #ask{flex:1 0 auto;min-heig
             <form id="invAuth">
               <label><span data-t="invCode"></span><input id="invCode" required maxlength="26" autocomplete="off" spellcheck="false" style="text-transform:uppercase"></label>
               <label id="invEmailField" style="margin-top:12px" hidden><span data-t="invEmailLabel"></span><input id="invEmail" disabled type="email" maxlength="200" autocomplete="email"></label>
-              <div id="invOtpPanel" hidden><label style="margin-top:12px"><span data-t="invOtp"></span><span class="hint" style="font-weight:400;margin:0" id="invOtpHelp" data-t="invOtpHelp"></span><input id="invOtp" aria-describedby="invOtpHelp" inputmode="numeric" maxlength="6" autocomplete="one-time-code" pattern="[0-9]{6}" disabled></label>
-              <p><button class="btn ghost" type="button" id="invResend" data-t="invResend"></button> <button class="btn ghost" type="button" id="invReset" data-t="invReset"></button></p></div>
+              <div id="invOtpPanel" hidden><label style="margin-top:12px"><span data-t="invOtp"></span><span class="hint" style="font-weight:400;margin:0" id="invOtpHelp" data-t="invOtpHelp"></span><input id="invOtp" aria-describedby="invOtpHelp" inputmode="numeric" maxlength="6" autocomplete="one-time-code" pattern="[0-9]{6}" disabled></label></div>
               <p id="invError" class="err" role="alert"></p>
               <button type="submit" class="btn o wide" id="invVerify"></button>
+              <p class="otp-links" id="invLinks" hidden><span><span id="invMiss"></span> <button class="btn ghost link-back" type="button" id="invResend"></button></span><button class="btn ghost link-back" type="button" id="invReset"></button></p>
             </form>
           </div>
           <form id="gf" novalidate>
             <label><span data-t="cid"></span><input id="cid" autocomplete="off" spellcheck="false" maxlength="40"></label>
             <label style="margin-top:12px"><span data-t="gem"></span><input id="gem" type="email" autocomplete="email" maxlength="200"></label>
-            <div id="otpPanel" hidden><label><span id="otpLabel">Verification code</span><span id="otpHelp" class="hint" style="font-weight:400;margin:0"></span><input id="otp" aria-describedby="otpHelp" inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="[0-9]{6}" disabled></label><button style="margin:6px 8px 6px 0" type="button" class="btn" id="otpResend">Resend code</button><button type="button" class="btn" id="otpCancel">Start again</button></div><p class="err" id="gerr" role="alert"></p>
-            <button class="btn o wide" type="submit" id="genter" data-t="genter"></button></form>
+            <div id="otpPanel" hidden><label><span id="otpLabel">Verification code</span><span id="otpHelp" class="hint" style="font-weight:400;margin:0"></span><input id="otp" aria-describedby="otpHelp" inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="[0-9]{6}" disabled></label></div><p class="err" id="gerr" role="alert"></p>
+            <button class="btn o wide" type="submit" id="genter" data-t="genter"></button><p class="otp-links" id="otpLinks" hidden><span><span id="otpMiss"></span> <button type="button" class="btn ghost link-back" id="otpResend"></button></span><button type="button" class="btn ghost link-back" id="otpCancel"></button></p></form>
         </div>
         <div class="gcard alt">
           <h3 data-t="nr"></h3><p class="hint" data-t="nrh"></p>
@@ -1114,14 +1119,19 @@ let sessionScope = '', challenge = '', session = '', sessionUntil = 0, idleUntil
 const IDLE_MS=30*60000, PULSE_MS=30*1000, SESSION_WARNING_MS=2*60000;
 let lastActivity=0,lastSync=0,serverIdle=0,pulseBusy=false,sessionRenewError=false;
 const authText = (en, bm) => L === 'en' ? en : bm;
+// Resend link text, with a countdown while it is still locked.
+const resendText = until => { const ms = until - Date.now(); if (ms <= 0) return authText('Resend code','Hantar semula kod'); const s = Math.ceil(ms/1000); const t = Math.floor(s/60)+':'+String(s%60).padStart(2,'0'); return authText('Resend code in '+t,'Hantar semula kod dalam '+t); };
+setInterval(() => { if (!session && ((challenge && Date.now() < resendAfter + 1500) || (invChallenge && Date.now() < invResendAt + 1500))) authUI(); }, 1000);
 const gok = () => { $('genter').disabled = authBusy || !!session; };
 function authUI() {
   $('otpPanel').hidden = !challenge; $('otp').disabled = !challenge || authBusy;
   $('cid').readOnly = $('gem').readOnly = authBusy || !!challenge || !!session;
   $('otpLabel').textContent = authText('Verification code','Kod pengesahan');
-  $('otpHelp').textContent = authText('Please check your email for the six-digit verification code.','Sila semak e-mel anda untuk mendapatkan kod pengesahan enam digit.');
-  $('otpResend').textContent = authText('Resend code','Hantar semula kod');
-  $('otpCancel').textContent = authText('Start again','Mula semula');
+  $('otpHelp').textContent = authText('Please check your email for the six-digit verification code. If it is not in your inbox, please check your spam or junk folder.','Sila semak e-mel anda untuk mendapatkan kod pengesahan enam digit. Jika tiada dalam peti masuk, sila semak folder spam atau junk.');
+  $('otpLinks').hidden = !challenge;
+  $('otpMiss').textContent = authText('Didn\'t get the code?','Tidak menerima kod?');
+  $('otpResend').textContent = resendText(resendAfter);
+  $('otpCancel').textContent = authText('Use a different Client ID or email','Guna ID Klien atau e-mel lain');
   $('otpResend').disabled = authBusy || Date.now() < resendAfter;
   $('otpCancel').disabled = authBusy;
   $('genter').textContent = authBusy ? T[L].checking : challenge ? authText('Verify code','Sahkan kod') : authText('Send verification code','Hantar kod pengesahan');
@@ -1665,8 +1675,8 @@ $('modeClient').addEventListener('click', () => setLoginMode('client'));
 $('modeInvite').addEventListener('click', () => setLoginMode('invite'));
 
 $('yr').textContent = new Date().getFullYear();
-Object.assign(T.en,{invTitle:'Invited user login',invCode:'Invitation code',invOtp:'Verification code',invEmailLabel:'Email address',invOtpHelp:'Please check your email for the six-digit verification code.',invResend:'Resend code',invReset:'Start again',invCategory:'IP category',invGoal:'How can we help you?',invPhone:'Phone number (optional)',invNote:'Additional information (optional)',invPrivacy:'Please do not disclose confidential technical details at this stage.',invThanks:'Thank you for your enquiry.',invStay:'Stay signed in',modeClient:'Registered client',modeInvite:'Invited user',nrh:'Enquiries open soon. Meanwhile, call 07-237 8878 or email ipteam@norizantarmeze.com.'});
-Object.assign(T.bm,{invTitle:'Log masuk pengguna jemputan',invCode:'Kod jemputan',invOtp:'Kod pengesahan',invEmailLabel:'Alamat e-mel',invOtpHelp:'Sila semak e-mel anda untuk mendapatkan kod pengesahan enam digit.',invResend:'Hantar semula kod',invReset:'Mula semula',invCategory:'Kategori IP',invGoal:'Bagaimana kami boleh membantu?',invPhone:'Nombor telefon (pilihan)',invNote:'Maklumat tambahan (pilihan)',invPrivacy:'Sila jangan dedahkan butiran teknikal sulit pada peringkat ini.',invThanks:'Terima kasih atas pertanyaan anda.',invStay:'Kekal log masuk',modeClient:'Klien berdaftar',modeInvite:'Pengguna jemputan',nrh:'Pertanyaan dibuka tidak lama lagi. Sementara itu, hubungi 07-237 8878 atau e-mel ipteam@norizantarmeze.com.'});
+Object.assign(T.en,{invTitle:'Invited user login',invCode:'Invitation code',invOtp:'Verification code',invEmailLabel:'Email address',invOtpHelp:'Please check your email for the six-digit verification code. If it is not in your inbox, please check your spam or junk folder.',invResend:'Resend code',invReset:'Start again',invCategory:'IP category',invGoal:'How can we help you?',invPhone:'Phone number (optional)',invNote:'Additional information (optional)',invPrivacy:'Please do not disclose confidential technical details at this stage.',invThanks:'Thank you for your enquiry.',invStay:'Stay signed in',modeClient:'Registered client',modeInvite:'Invited user',nrh:'Enquiries open soon. Meanwhile, call 07-237 8878 or email ipteam@norizantarmeze.com.'});
+Object.assign(T.bm,{invTitle:'Log masuk pengguna jemputan',invCode:'Kod jemputan',invOtp:'Kod pengesahan',invEmailLabel:'Alamat e-mel',invOtpHelp:'Sila semak e-mel anda untuk mendapatkan kod pengesahan enam digit. Jika tiada dalam peti masuk, sila semak folder spam atau junk.',invResend:'Hantar semula kod',invReset:'Mula semula',invCategory:'Kategori IP',invGoal:'Bagaimana kami boleh membantu?',invPhone:'Nombor telefon (pilihan)',invNote:'Maklumat tambahan (pilihan)',invPrivacy:'Sila jangan dedahkan butiran teknikal sulit pada peringkat ini.',invThanks:'Terima kasih atas pertanyaan anda.',invStay:'Kekal log masuk',modeClient:'Klien berdaftar',modeInvite:'Pengguna jemputan',nrh:'Pertanyaan dibuka tidak lama lagi. Sementara itu, hubungi 07-237 8878 atau e-mel ipteam@norizantarmeze.com.'});
 let invChallenge='', invBusy=false, invResendAt=0;
 const invTr=(a,b)=>L==='en'?a:b;
 const isCodeOnlyInvite=code=>/^G-/i.test(code.trim());
@@ -1687,6 +1697,10 @@ function invUI(){
  const modeLocked=authBusy||invBusy||!!challenge||!!invChallenge;
  $('modeClient').disabled=$('modeInvite').disabled=modeLocked;
  $('invResend').disabled=invBusy||Date.now()<invResendAt;
+ $('invLinks').hidden=!invChallenge;
+ $('invMiss').textContent=invTr('Didn\'t get the code?','Tidak menerima kod?');
+ $('invResend').textContent=resendText(invResendAt);
+ $('invReset').textContent=invTr('Use a different invitation code','Guna kod jemputan lain');
  $('invVerify').textContent=invBusy?T[L].checking
    :invChallenge?invTr('Verify code','Sahkan kod')
    :emailRequired?invTr('Send verification code','Hantar kod pengesahan')
