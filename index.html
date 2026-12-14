@@ -91,8 +91,6 @@ select{width:100%;font:inherit;padding:12px 14px;border:1px solid var(--line);bo
 .gpkg small{color:#475467;font-size:13.5px}
 .gpkg .gpkg-save{margin:6px 0 4px;font-weight:600;color:#3C8516}
 .gpkg .gpkg-grant{margin:0;font-size:14px}
-#guideBody{position:relative}
-.gwm{position:absolute;inset:0;z-index:3;pointer-events:none;background-repeat:repeat;background-position:0 40px}
 #guide{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 .guide-noprint{display:none}
 @media print{body.in-guide *{visibility:hidden!important}body.in-guide .guide-noprint{display:block;visibility:visible!important;position:fixed;top:60px;left:40px;right:40px;font:16px/1.5 Arial,sans-serif;color:#000}}
@@ -1102,7 +1100,7 @@ function authUI() {
   try { invUI(); } catch (_) {}
 }
 $('otp').addEventListener('input', gok);
-function clearAuth() { guideData = null; guideMark = null; guideFailed = false; codeOnlySession = demoSession = false; $('meetingEmail').value = ''; sessionScope = ''; challenge = ''; session = ''; sessionUntil = idleUntil = resendAfter = lastActivity = lastSync = serverIdle = 0; pulseBusy=false;sessionRenewError=false; if($('sessionWarning').open)$('sessionWarning').close(); $('otp').value = ''; authUI(); }
+function clearAuth() { guideData = null; guideFailed = false; codeOnlySession = demoSession = false; $('meetingEmail').value = ''; sessionScope = ''; challenge = ''; session = ''; sessionUntil = idleUntil = resendAfter = lastActivity = lastSync = serverIdle = 0; pulseBusy=false;sessionRenewError=false; if($('sessionWarning').open)$('sessionWarning').close(); $('otp').value = ''; authUI(); }
 $('otpCancel').addEventListener('click', () => { clearAuth(); $('gerr').textContent = ''; });
 $('cid').addEventListener('input', gok); $('gem').addEventListener('input', gok);
 const desk = body => {
@@ -1368,22 +1366,14 @@ $('filingForm').addEventListener('submit',async event=>{
 });
 $('dash-new').addEventListener('click',()=>{if(session)openEnquiry();});
 // IP Process Guide: content and fees come from the Client Desk, for signed-in users only (not in the public page source).
-var guideData = null, guideMark = null, guideTrack = 'patent', guideBusy = false, guideFailed = false;
-// Faint personal watermark (viewer and time from the Client Desk), so a shared screenshot shows who it came from.
-function guideWatermark(){
- if(!guideMark)return '';
- const svg='<svg xmlns="http://www.w3.org/2000/svg" width="420" height="260"><g transform="rotate(-24 210 130)" fill="#1F2A44" fill-opacity="0.12" font-family="Open Sans,Segoe UI,Arial,sans-serif" text-anchor="middle">'+
-  '<text x="210" y="112" font-size="17" font-weight="700" letter-spacing="2">'+esc(T[L].guidePnc.toUpperCase())+'</text>'+
-  '<text x="210" y="138" font-size="17" font-weight="600">'+esc(guideMark.viewer)+'</text><text x="210" y="160" font-size="14">'+esc(guideMark.at)+'</text></g></svg>';
- return '<div class="gwm" aria-hidden="true" style="background-image:url(&quot;data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg)+'&quot;)"></div>';
-}
+var guideData = null, guideTrack = 'patent', guideBusy = false, guideFailed = false;
 async function openGuide(){
  if(!session)return;
  go('guide');
  if(guideData||guideBusy)return;
  guideBusy=true; guideFailed=false; drawGuide();
  const token=session;
- try{const r=await protectedDesk({a:'guide_read'}); if(session!==token)return; if(r.ok&&r.guide){guideData=r.guide; guideMark=r.viewer?{viewer:String(r.viewer),at:String(r.viewedAt||'')}:null;} else guideFailed=true;}
+ try{const r=await protectedDesk({a:'guide_read'}); if(session!==token)return; if(r.ok&&r.guide)guideData=r.guide; else guideFailed=true;}
  catch(e){guideFailed=true;}
  finally{guideBusy=false; if(view==='guide')drawGuide();}
 }
@@ -1422,7 +1412,7 @@ function drawGuide(){
   if(s.note)h+='<p class="gtip">'+esc(s.note[i])+'</p>';
   h+='</div></li>';
  });
- box.innerHTML=guideWatermark()+h+'</ol><div class="ggood"><h3>'+esc(T[L].guideGoodTitle)+'</h3><ul>'+T[L].guideGood.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul></div>';
+ box.innerHTML=h+'</ol><div class="ggood"><h3>'+esc(T[L].guideGoodTitle)+'</h3><ul>'+T[L].guideGood.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul></div>';
 }
 $('dash-guide').addEventListener('click',openGuide);
 $('guideBack').addEventListener('click',()=>go('dashboard'));
@@ -1431,24 +1421,24 @@ $('guideBack').addEventListener('click',()=>go('dashboard'));
 document.querySelectorAll('.gtab').forEach(b=>b.addEventListener('click',()=>{guideTrack=b.dataset.g; drawGuide();}));
 Object.assign(T.en,{guideTitle:'IP Process Guide',guideHint:'How patents and trade marks work, step by step, with our fees.',guidePnc:'Private & Confidential',guideNoPrint:'This IP Process Guide is Private & Confidential and cannot be printed. For a copy, please contact ipteam@norizantarmeze.com.',
  guideLead:'We give you the clearest pathway to protecting your IP: what happens at each step, how long it takes, what we need from you, and what it costs.',
- guidePkgTag:'Recommended package',guidePkgSave:'Save about {p}% compared with booking these separately ({s}).',guidePkgGrant:'Search to grant with the package:',
+ guidePkgTag:'Recommended package',guidePkgSave:'Save about {p}% compared with booking these separately ({s}).',guidePkgGrant:'Estimated search-to-grant cost with the package:',
  guideGoodTitle:'Good to know',guideGood:['No consultation fees. Our charges are based on the work scope agreed with you.','Fees shown exclude SST. SST applies to NTA professional fees only; there is no SST on official fees.','MyIPO official fees for 2027 are likely to increase. Any change issued by MyIPO will apply from its effective date, and we will keep you informed.'],
  guidePatent:'Patent',guideTm:'Trade mark',guidePhasesP:['Before filing','Filing','Examination','Grant','After grant'],guidePhasesT:['Before filing','Filing','Examination','Registration','After registration'],
  guideTime:'Time',guideYou:'Your part',guideItem:'Item',guideNta:'NTA fee',guideOff:'Official fee',guideOffVar:'Varies',guideNoFee:'No fee at this step.',
- guideTotalP:'Typical cost, from search to grant',guideTotalT:'Typical cost for one class, from search to registration',guideNtaFees:'NTA fees',guideOffFees:'MyIPO official fees',
+ guideTotalP:'Estimated typical cost, from search to grant',guideTotalT:'Estimated typical cost for one class, from search to registration',guideNtaFees:'NTA fees',guideOffFees:'MyIPO official fees',
  guideAssumeP:'Based on one examination report with a simple response. Annual renewals are extra.',guideAssumeT:'Based on MyIPO\'s pre-approved list and no objections. Renewals are extra.',
- guideGreyNote:'Items in grey are alternatives or apply only if needed. They are not included in the typical cost.',
+ guideGreyNote:'Items in grey are alternatives or apply only if needed. They are not included in the estimated typical cost.',
  guideLoading:'Loading the guide…',guideError:'The guide could not be loaded. Please go back and try again.',
  guideLegal:'© 2026 Norizan Tarmeze & Associates. All rights reserved. Private & Confidential: for NTA clients and invited guests only, not to be copied or shared without NTA\'s written consent. Fees are in Malaysian ringgit for Malaysian applicants, based on NTA\'s Schedule of Charges (December 2026). Fees exclude SST, which applies to NTA professional fees only (no SST on official fees); disbursements and foreign agents\' fees are extra. Official fees are set by MyIPO and may change. This guide is general information, not legal advice. A formal quotation is issued before any work starts.'});
 Object.assign(T.bm,{guideTitle:'Panduan Proses IP',guideHint:'Cara paten dan cap dagangan berfungsi, langkah demi langkah, berserta yuran kami.',guidePnc:'Persendirian & Sulit',guideNoPrint:'Panduan Proses IP ini adalah Persendirian & Sulit dan tidak boleh dicetak. Untuk salinan, sila hubungi ipteam@norizantarmeze.com.',
  guideLead:'Kami memberikan laluan paling jelas untuk melindungi harta intelek anda: apa yang berlaku pada setiap langkah, tempoh masa, apa yang kami perlukan daripada anda, dan kosnya.',
- guidePkgTag:'Pakej disyorkan',guidePkgSave:'Jimat kira-kira {p}% berbanding menempah secara berasingan ({s}).',guidePkgGrant:'Dari carian hingga pemberian paten dengan pakej:',
+ guidePkgTag:'Pakej disyorkan',guidePkgSave:'Jimat kira-kira {p}% berbanding menempah secara berasingan ({s}).',guidePkgGrant:'Anggaran kos dari carian hingga pemberian paten dengan pakej:',
  guideGoodTitle:'Perlu diketahui',guideGood:['Tiada yuran konsultasi. Caj kami berdasarkan skop kerja yang dipersetujui bersama anda.','Yuran yang ditunjukkan tidak termasuk SST. SST dikenakan ke atas yuran profesional NTA sahaja; tiada SST ke atas yuran rasmi.','Yuran rasmi MyIPO bagi tahun 2027 dijangka meningkat. Sebarang perubahan yang dikeluarkan oleh MyIPO akan terpakai mulai tarikh kuat kuasanya, dan kami akan sentiasa memaklumkan anda.'],
  guidePatent:'Paten',guideTm:'Cap dagangan',guidePhasesP:['Sebelum pemfailan','Pemfailan','Pemeriksaan','Pemberian paten','Selepas pemberian'],guidePhasesT:['Sebelum pemfailan','Pemfailan','Pemeriksaan','Pendaftaran','Selepas pendaftaran'],
  guideTime:'Tempoh',guideYou:'Peranan anda',guideItem:'Perkara',guideNta:'Yuran NTA',guideOff:'Yuran rasmi',guideOffVar:'Berbeza',guideNoFee:'Tiada yuran pada langkah ini.',
- guideTotalP:'Anggaran kos, dari carian hingga pemberian paten',guideTotalT:'Anggaran kos bagi satu kelas, dari carian hingga pendaftaran',guideNtaFees:'yuran NTA',guideOffFees:'yuran rasmi MyIPO',
+ guideTotalP:'Anggaran kos lazim, dari carian hingga pemberian paten',guideTotalT:'Anggaran kos lazim bagi satu kelas, dari carian hingga pendaftaran',guideNtaFees:'yuran NTA',guideOffFees:'yuran rasmi MyIPO',
  guideAssumeP:'Berdasarkan satu laporan pemeriksaan dengan jawapan mudah. Pembaharuan tahunan adalah berasingan.',guideAssumeT:'Berdasarkan senarai pra-lulus MyIPO dan tiada bantahan. Pembaharuan adalah berasingan.',
- guideGreyNote:'Item berwarna kelabu ialah pilihan lain atau hanya terpakai jika perlu. Ia tidak termasuk dalam anggaran kos.',
+ guideGreyNote:'Item berwarna kelabu ialah pilihan lain atau hanya terpakai jika perlu. Ia tidak termasuk dalam anggaran kos lazim.',
  guideLoading:'Memuatkan panduan…',guideError:'Panduan tidak dapat dimuatkan. Sila kembali dan cuba lagi.',
  guideLegal:'© 2026 Norizan Tarmeze & Associates. Hak cipta terpelihara. Persendirian & Sulit: untuk klien dan tetamu jemputan NTA sahaja, tidak boleh disalin atau dikongsi tanpa kebenaran bertulis NTA. Yuran dalam ringgit Malaysia bagi pemohon Malaysia, berdasarkan Jadual Caj NTA (Disember 2026). Yuran tidak termasuk SST, yang dikenakan ke atas yuran profesional NTA sahaja (tiada SST ke atas yuran rasmi); perbelanjaan luar dan yuran ejen luar negara adalah berasingan. Yuran rasmi ditetapkan oleh MyIPO dan boleh berubah. Panduan ini ialah maklumat umum, bukan nasihat undang-undang. Sebut harga rasmi dikeluarkan sebelum sebarang kerja dimulakan.'});
 $('dashClose').addEventListener('click',()=>$('dashDialog').close());
