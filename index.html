@@ -241,9 +241,11 @@ textarea{min-height:110px;resize:vertical}
 #dash-clinic:hover{background:linear-gradient(135deg,#7CC63A,#55A524,#3C8516,#7CC63A);background-size:300% 300%;border-color:transparent;filter:brightness(1.08)}
 #dash-filing{background:linear-gradient(135deg,#2BB8B2,#0F929A,#0A6F7C,#2BB8B2);background-size:300% 300%;animation:greenFlow 5s ease-in-out infinite;border-color:transparent;box-shadow:0 6px 18px rgba(15,146,154,.28)}
 #dash-filing:hover{background:linear-gradient(135deg,#2BB8B2,#0F929A,#0A6F7C,#2BB8B2);background-size:300% 300%;border-color:transparent;filter:brightness(1.08)}
+#dash-guide{background:linear-gradient(135deg,#6C7BF2,#4F52E0,#5B3CC4,#6C7BF2);background-size:300% 300%;animation:greenFlow 5s ease-in-out infinite;border-color:transparent;box-shadow:0 6px 18px rgba(79,82,224,.3)}
+#dash-guide:hover{background:linear-gradient(135deg,#6C7BF2,#4F52E0,#5B3CC4,#6C7BF2);background-size:300% 300%;border-color:transparent;filter:brightness(1.08)}
 #dash-team{background:linear-gradient(135deg,#F37A8E,#E5486A,#C9304F,#F37A8E);background-size:300% 300%;animation:greenFlow 4s ease-in-out infinite;border-color:transparent;box-shadow:0 6px 18px rgba(229,72,106,.3)}
 #dash-team:hover{background:linear-gradient(135deg,#F37A8E,#E5486A,#C9304F,#F37A8E);background-size:300% 300%;border-color:transparent;filter:brightness(1.08)}
-@media(prefers-reduced-motion:reduce){#dash-clinic,#dash-filing,#dash-team{animation:none;background-size:100% 100%}}
+@media(prefers-reduced-motion:reduce){#dash-clinic,#dash-filing,#dash-team,#dash-guide{animation:none;background-size:100% 100%}}
 .client-card svg{width:24px;height:24px;color:#fff;grid-row:span 2}
 .client-card strong{font-size:16px;font-weight:600}
 .client-card small{grid-column:2;font-size:13px;color:#fff;opacity:.92}
@@ -1376,7 +1378,7 @@ function drawGuide(){
  if(!guideData){box.innerHTML='<p class="hint">'+esc(T[L][guideFailed?'guideError':'guideLoading'])+'</p>';return;}
  const i=L==='bm'?1:0, steps=guideData[guideTrack]||[], tm=guideTrack==='tm';
  const COLORS=['#0F929A','#EE6A12','#1E5BD8','#55A524','#1F2A44'];
- const PHASE=tm?[0,1,2,2,3,4]:[0,0,1,1,1,2,2,3,4];
+ const PHASE=tm?[0,1,2,2,3,4]:[0,0,1,2,2,2,2,3,4];
  const names=T[L][tm?'guidePhasesT':'guidePhasesP'];
  const rm=n=>'RM'+Number(n).toLocaleString('en-MY');
  const range=(a,b)=>a===b?rm(a):rm(a)+' – '+rm(b);
@@ -1414,7 +1416,7 @@ Object.assign(T.en,{guideTitle:'IP Process Guide',guideHint:'How patents and tra
  guideLead:'We give you the clearest pathway to protecting your IP: what happens at each step, how long it takes, what we need from you, and what it costs.',
  guidePkgTag:'Recommended package',guidePkgSave:'Save about {p}% compared with booking these separately ({s}).',guidePkgGrant:'Search to grant with the package:',
  guideGoodTitle:'Good to know',guideGood:['No consultation fees. Our charges are based on the work scope agreed with you.','Fees shown exclude SST. SST applies to NTA professional fees only; there is no SST on official fees.','MyIPO official fees for 2027 are likely to increase. Any change issued by MyIPO will apply from its effective date, and we will keep you informed.'],
- guidePatent:'Patent',guideTm:'Trade mark',guidePhasesP:['Prepare','File','Examine','Grant','Renew'],guidePhasesT:['Prepare','File','Examine','Register','Renew'],
+ guidePatent:'Patent',guideTm:'Trade mark',guidePhasesP:['Before filing','Filing','Examination','Grant','After grant'],guidePhasesT:['Before filing','Filing','Examination','Registration','After registration'],
  guideTime:'Time',guideYou:'Your part',guideItem:'Item',guideNta:'NTA fee',guideOff:'Official fee',guideOffVar:'Varies',guideNoFee:'No fee at this step.',
  guideTotalP:'Typical cost, from search to grant',guideTotalT:'Typical cost for one class, from search to registration',guideNtaFees:'NTA fees',guideOffFees:'MyIPO official fees',
  guideAssumeP:'Based on one examination report with a simple response. Annual renewals are extra.',guideAssumeT:'Based on MyIPO\'s pre-approved list and no objections. Renewals are extra.',
@@ -1425,7 +1427,7 @@ Object.assign(T.bm,{guideTitle:'Panduan Proses IP',guideHint:'Cara paten dan cap
  guideLead:'Kami memberikan laluan paling jelas untuk melindungi harta intelek anda: apa yang berlaku pada setiap langkah, tempoh masa, apa yang kami perlukan daripada anda, dan kosnya.',
  guidePkgTag:'Pakej disyorkan',guidePkgSave:'Jimat kira-kira {p}% berbanding menempah secara berasingan ({s}).',guidePkgGrant:'Dari carian hingga pemberian paten dengan pakej:',
  guideGoodTitle:'Perlu diketahui',guideGood:['Tiada yuran konsultasi. Caj kami berdasarkan skop kerja yang dipersetujui bersama anda.','Yuran yang ditunjukkan tidak termasuk SST. SST dikenakan ke atas yuran profesional NTA sahaja; tiada SST ke atas yuran rasmi.','Yuran rasmi MyIPO bagi tahun 2027 dijangka meningkat. Sebarang perubahan yang dikeluarkan oleh MyIPO akan terpakai mulai tarikh kuat kuasanya, dan kami akan sentiasa memaklumkan anda.'],
- guidePatent:'Paten',guideTm:'Cap dagangan',guidePhasesP:['Persediaan','Pemfailan','Pemeriksaan','Pemberian','Pembaharuan'],guidePhasesT:['Persediaan','Pemfailan','Pemeriksaan','Pendaftaran','Pembaharuan'],
+ guidePatent:'Paten',guideTm:'Cap dagangan',guidePhasesP:['Sebelum pemfailan','Pemfailan','Pemeriksaan','Pemberian paten','Selepas pemberian'],guidePhasesT:['Sebelum pemfailan','Pemfailan','Pemeriksaan','Pendaftaran','Selepas pendaftaran'],
  guideTime:'Tempoh',guideYou:'Peranan anda',guideItem:'Perkara',guideNta:'Yuran NTA',guideOff:'Yuran rasmi',guideOffVar:'Berbeza',guideNoFee:'Tiada yuran pada langkah ini.',
  guideTotalP:'Anggaran kos, dari carian hingga pemberian paten',guideTotalT:'Anggaran kos bagi satu kelas, dari carian hingga pendaftaran',guideNtaFees:'yuran NTA',guideOffFees:'yuran rasmi MyIPO',
  guideAssumeP:'Berdasarkan satu laporan pemeriksaan dengan jawapan mudah. Pembaharuan tahunan adalah berasingan.',guideAssumeT:'Berdasarkan senarai pra-lulus MyIPO dan tiada bantahan. Pembaharuan adalah berasingan.',
