@@ -55,6 +55,7 @@ select{width:100%;font:inherit;padding:12px 14px;border:1px solid var(--line);bo
 .gtab.on{color:var(--navy);border-bottom-color:var(--o)}
 .guide-head{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
 .guide-head h2{margin-bottom:0}
+.guide-head #guideBack{margin-left:auto}
 .pnc{font-size:11.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#B42318;border:1.5px solid #B42318;border-radius:6px;padding:3px 8px}
 .gflow{display:flex;flex-wrap:wrap;gap:6px;list-style:none;margin:0 0 14px;padding:0}
 .gflow li{display:flex;align-items:center;gap:7px;font-size:13.5px;font-weight:600;color:var(--navy);background:var(--soft);border:1px solid var(--line);border-radius:999px;padding:5px 12px 5px 5px}
@@ -240,12 +241,14 @@ textarea{min-height:110px;resize:vertical}
 .client-grid{display:grid;gap:10px;min-width:0}
 .client-card{display:grid;grid-template-columns:24px minmax(0,1fr);align-items:center;text-align:left;gap:4px 12px;padding:13px 15px;border:1px solid var(--o);border-radius:12px;background:var(--o);color:#fff;cursor:pointer;min-height:64px}
 .client-card:hover{border-color:var(--od);background:var(--od)}
+.client-card{border-color:#F59A33;background:#F59A33}
+.client-card:hover{border-color:#EA8A22;background:#EA8A22}
 #dash-clinic{background:linear-gradient(135deg,#7CC63A,#55A524,#3C8516,#7CC63A);background-size:300% 300%;animation:greenFlow 3s ease-in-out infinite;border-color:transparent;box-shadow:0 6px 18px rgba(85,165,36,.3)}
 #dash-clinic:hover{background:linear-gradient(135deg,#7CC63A,#55A524,#3C8516,#7CC63A);background-size:300% 300%;border-color:transparent;filter:brightness(1.08)}
 #dash-filing{background:linear-gradient(135deg,#2BB8B2,#0F929A,#0A6F7C,#2BB8B2);background-size:300% 300%;animation:greenFlow 5s ease-in-out infinite;border-color:transparent;box-shadow:0 6px 18px rgba(15,146,154,.28)}
 #dash-filing:hover{background:linear-gradient(135deg,#2BB8B2,#0F929A,#0A6F7C,#2BB8B2);background-size:300% 300%;border-color:transparent;filter:brightness(1.08)}
-#dash-guide{background:linear-gradient(135deg,#6C7BF2,#4F52E0,#5B3CC4,#6C7BF2);background-size:300% 300%;animation:greenFlow 5s ease-in-out infinite;border-color:transparent;box-shadow:0 6px 18px rgba(79,82,224,.3)}
-#dash-guide:hover{background:linear-gradient(135deg,#6C7BF2,#4F52E0,#5B3CC4,#6C7BF2);background-size:300% 300%;border-color:transparent;filter:brightness(1.08)}
+#dash-guide{background:linear-gradient(135deg,#7DBDF7,#4F9BEA,#3A80D6,#7DBDF7);background-size:300% 300%;animation:greenFlow 5s ease-in-out infinite;border-color:transparent;box-shadow:0 6px 18px rgba(79,155,234,.3)}
+#dash-guide:hover{background:linear-gradient(135deg,#7DBDF7,#4F9BEA,#3A80D6,#7DBDF7);background-size:300% 300%;border-color:transparent;filter:brightness(1.08)}
 #dash-team{background:linear-gradient(135deg,#F37A8E,#E5486A,#C9304F,#F37A8E);background-size:300% 300%;animation:greenFlow 4s ease-in-out infinite;border-color:transparent;box-shadow:0 6px 18px rgba(229,72,106,.3)}
 #dash-team:hover{background:linear-gradient(135deg,#F37A8E,#E5486A,#C9304F,#F37A8E);background-size:300% 300%;border-color:transparent;filter:brightness(1.08)}
 @media(prefers-reduced-motion:reduce){#dash-clinic,#dash-filing,#dash-team,#dash-guide{animation:none;background-size:100% 100%}}
@@ -604,8 +607,7 @@ body:has(> #ask:not([hidden]) #gate:not([hidden])) > #ask{flex:1 0 auto;min-heig
   </div>
 </section>
 <section id="guide" class="gate" hidden>
-  <p><button type="button" class="btn ghost link-back" id="guideBack" data-t="dback"></button></p>
-  <div class="guide-head"><h2 data-t="guideTitle"></h2><span class="pnc" data-t="guidePnc"></span></div>
+  <div class="guide-head"><h2 data-t="guideTitle"></h2><span class="pnc" data-t="guidePnc"></span><button type="button" class="btn ghost link-back" id="guideBack" data-t="dback"></button></div>
   <p class="hint" data-t="guideLead"></p>
   <div class="tabs" role="tablist"><button type="button" role="tab" class="gtab on" data-g="patent" data-t="guidePatent"></button><button type="button" role="tab" class="gtab" data-g="tm" data-t="guideTm"></button></div>
   <div id="guideBody" aria-live="polite"></div>
