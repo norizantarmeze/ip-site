@@ -51,6 +51,51 @@ select{width:100%;font:inherit;padding:12px 14px;border:1px solid var(--line);bo
 .tabs{display:flex;gap:6px;border-bottom:1px solid var(--line);margin:18px 0 16px}
 .tab{border:0;background:none;padding:10px 4px;margin-right:18px;font-weight:600;color:var(--mut);cursor:pointer;border-bottom:3px solid transparent;margin-bottom:-1px;font-size:16px}
 .tab.on{color:var(--navy);border-bottom-color:var(--o)}
+.gtab{border:0;background:none;padding:10px 4px;margin-right:18px;font-weight:600;color:var(--mut);cursor:pointer;border-bottom:3px solid transparent;margin-bottom:-1px;font-size:16px}
+.gtab.on{color:var(--navy);border-bottom-color:var(--o)}
+.guide-head{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.guide-head h2{margin-bottom:0}
+.pnc{font-size:11.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#B42318;border:1.5px solid #B42318;border-radius:6px;padding:3px 8px}
+.gflow{display:flex;flex-wrap:wrap;gap:6px;list-style:none;margin:0 0 14px;padding:0}
+.gflow li{display:flex;align-items:center;gap:7px;font-size:13.5px;font-weight:600;color:var(--navy);background:var(--soft);border:1px solid var(--line);border-radius:999px;padding:5px 12px 5px 5px}
+.gflow li i{width:20px;height:20px;border-radius:50%;flex:none}
+.gflow li+li:before{content:'→';color:var(--mut);margin:0 4px 0 -2px;font-weight:400}
+.gtotal{border:1px solid var(--line);border-left:5px solid var(--o);border-radius:12px;padding:14px 16px;margin:0 0 18px;background:#FFF8F2}
+.gtotal span{font-size:13.5px;color:var(--mut)}
+.gtotal strong{display:block;font-size:24px;color:var(--navy);margin:2px 0 4px}
+.gtotal small{display:block;font-size:13.5px;color:#475467;line-height:1.5}
+.gsteps{list-style:none;margin:0;padding:0;position:relative}
+.gsteps:before{content:'';position:absolute;left:17px;top:10px;bottom:10px;width:2px;background:var(--line)}
+.gstep{position:relative;display:grid;grid-template-columns:36px minmax(0,1fr);gap:14px;margin:0 0 14px}
+.gnum{position:relative;z-index:1;width:36px;height:36px;border-radius:50%;color:#fff;display:grid;place-items:center;font-weight:700;box-shadow:0 0 0 4px #fff}
+.gbox{border:1px solid var(--line);border-radius:14px;padding:14px 16px;background:#fff;min-width:0}
+.gbox h3{margin:0 0 2px;font-size:17px;color:var(--navy)}
+.gphase{font-size:12px;font-weight:700;letter-spacing:.05em;text-transform:uppercase}
+.gbox p{margin:6px 0 10px;color:#344054;line-height:1.55}
+.gmeta{display:grid;gap:4px;font-size:14px;color:#475467;margin-bottom:10px}
+.gmeta b{color:var(--navy);font-weight:600}
+.gfees{width:100%;border-collapse:collapse;font-size:14px;table-layout:fixed}
+.gfees th:nth-child(2){width:10.5em}.gfees th:nth-child(3){width:7.5em}
+.gfees th{text-align:left;font-weight:600;color:var(--mut);font-size:12px;text-transform:uppercase;letter-spacing:.04em;padding:6px 8px 6px 0;border-bottom:1px solid var(--line)}
+.gfees td{padding:7px 8px 7px 0;border-top:1px solid var(--line);vertical-align:top}
+.gfees th+th,.gfees td+td{text-align:right;white-space:nowrap}
+.gfees tr.gopt td{color:#8A94A3}
+.gnone{font-size:14px;color:var(--mut);font-style:italic;margin:0}
+.gnote{font-size:13px;color:var(--mut);margin:0 0 14px}
+.gtip{font-size:13.5px;color:#475467;margin:8px 0 0;font-style:italic}
+.gpkg{border:1.5px solid #55A524;border-radius:14px;padding:14px 16px;margin:0 0 18px;background:#F4FAEE}
+.gpkg-tag{display:inline-block;font-size:11.5px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:#fff;background:#55A524;border-radius:999px;padding:3px 10px}
+.gpkg h3{margin:8px 0 4px;font-size:17px;color:var(--navy)}
+.gpkg p{margin:0 0 8px;color:#344054;line-height:1.5}
+.gpkg strong{font-size:22px;color:var(--navy)}
+.gpkg small{color:#475467;font-size:13.5px}
+.gpkg .gpkg-save{margin:6px 0 4px;font-weight:600;color:#3C8516}
+.gpkg .gpkg-grant{margin:0;font-size:14px}
+.ggood{border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin:18px 0 0;background:var(--soft)}
+.ggood h3{margin:0 0 6px;font-size:16px;color:var(--navy)}
+.ggood ul{margin:0;padding-left:20px;color:#344054;line-height:1.6;font-size:14.5px}
+.guide-legal{font-size:12.5px;color:var(--mut);border-top:1px solid var(--line);margin-top:18px;padding-top:12px;line-height:1.55}
+@media(max-width:560px){.gfees th+th,.gfees td+td{white-space:normal}.gfees th:nth-child(2){width:7em}.gfees th:nth-child(3){width:5.5em}.gbox{padding:12px}.gtotal strong{font-size:20px}}
 .drop{position:relative;display:grid;justify-items:center;gap:4px;text-align:center;border:2px dashed #CBD5E6;border-radius:14px;padding:26px 16px;cursor:pointer;font-weight:400}
 .drop:hover,.drop.over{border-color:var(--b);background:#F5F8FE}.drop input{position:absolute;width:1px;height:1px;opacity:0}.drop b{font-size:16px;color:var(--od)}.dico{color:var(--o)}
 .flist{list-style:none;padding:0;margin:10px 0 0;display:grid;gap:6px}.flist li{display:flex;justify-content:space-between;gap:10px;background:var(--soft);border-radius:10px;padding:8px 12px;font-size:14px}
@@ -509,6 +554,14 @@ body:has(> #ask:not([hidden]) #gate:not([hidden])) > #ask{flex:1 0 auto;min-heig
     <button type="button" class="team-card team-card-link" id="teamFaizul"><img src="./assets/namecard-faizul.png" width="612" height="1020" alt="Name card: Mohd Faizul Mohd Yin, IP Consultant, Registered Patent Agent" loading="lazy" decoding="async"><span class="team-hint" data-t="teamViewProfile"></span></button>
   </div>
 </section>
+<section id="guide" class="gate" hidden>
+  <p><button type="button" class="btn ghost" id="guideBack" data-t="dback"></button></p>
+  <div class="guide-head"><h2 data-t="guideTitle"></h2><span class="pnc" data-t="guidePnc"></span></div>
+  <p class="hint" data-t="guideLead"></p>
+  <div class="tabs" role="tablist"><button type="button" role="tab" class="gtab on" data-g="patent" data-t="guidePatent"></button><button type="button" role="tab" class="gtab" data-g="tm" data-t="guideTm"></button></div>
+  <div id="guideBody" aria-live="polite"></div>
+  <p class="guide-legal" data-t="guideLegal"></p>
+</section>
 <section id="clinicConversation" class="gate" hidden>
   <p class="chat-nav"><button type="button" class="btn ghost" id="chatBack" data-t="back"></button> <button type="button" class="btn ghost" id="chatDash" data-t="dback"></button></p>
   <div class="clinic-chat-shell">
@@ -643,7 +696,7 @@ body:has(> #ask:not([hidden]) #gate:not([hidden])) > #ask{flex:1 0 auto;min-heig
   <div class="client-head"><span class="home-wrap"><button type="button" class="home-btn" id="dashHomeBtn" aria-label="Home" title="Home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20a1 1 0 0 0 1 1h4v-6h4v6h4a1 1 0 0 0 1-1V9.5"/></svg></button><span class="tagline" data-t="tagline"></span></span><div class="lang" role="group" aria-label="Language"><button data-l="en">EN</button><button data-l="bm">BM</button></div><button type="button" class="btn ghost" data-out data-t="out"></button></div>
   <span class="cidtag" id="dashCid"></span>
   <h2 data-t="dashTitle"></h2><p data-t="assist"></p>
-  <div class="client-layout"><div class="client-grid"><button type="button" class="client-card" id="dash-clinic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></svg><strong data-t="clinicTitle"></strong><small data-t="clinicHint"></small></button><button type="button" class="client-card" id="dash-filing"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h5l2 2h7a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M12 10v6m-3-3h6"/></svg><strong data-t="filingTitle"></strong><small data-t="filingHint"></small></button><button type="button" class="client-card" id="dash-meeting"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 10h18m-14 5h4"/></svg><strong data-t="tmeet"></strong><small data-t="meetingHint"></small></button><button type="button" class="client-card" id="dash-documents"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H5v18h14V8l-5-5v5h5M12 17v-6m-3 3 3-3 3 3"/></svg><strong data-t="tdocs"></strong><small data-t="documentsHint"></small></button><button type="button" class="client-card" id="dash-new"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6m-5 3h4M12 3a6 6 0 0 0-4 10.5c1 1 1 2 1 2.5h6c0-.5 0-1.5 1-2.5A6 6 0 0 0 12 3Z"/></svg><strong data-t="newTitle"></strong><small data-t="newHint"></small></button><button type="button" class="client-card" id="dash-team"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-9.3-9.4C1.5 7.9 3.4 4.5 6.8 4.5c2.1 0 3.6 1.2 5.2 3.2 1.6-2 3.1-3.2 5.2-3.2 3.4 0 5.3 3.4 4.1 6.6-1.8 4.8-9.3 9.4-9.3 9.4Z"/></svg><strong data-t="clinicProfile"></strong><small data-t="teamHint"></small></button></div>
+  <div class="client-layout"><div class="client-grid"><button type="button" class="client-card" id="dash-clinic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></svg><strong data-t="clinicTitle"></strong><small data-t="clinicHint"></small></button><button type="button" class="client-card" id="dash-filing"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h5l2 2h7a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M12 10v6m-3-3h6"/></svg><strong data-t="filingTitle"></strong><small data-t="filingHint"></small></button><button type="button" class="client-card" id="dash-meeting"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 10h18m-14 5h4"/></svg><strong data-t="tmeet"></strong><small data-t="meetingHint"></small></button><button type="button" class="client-card" id="dash-documents"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H5v18h14V8l-5-5v5h5M12 17v-6m-3 3 3-3 3 3"/></svg><strong data-t="tdocs"></strong><small data-t="documentsHint"></small></button><button type="button" class="client-card" id="dash-new"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6m-5 3h4M12 3a6 6 0 0 0-4 10.5c1 1 1 2 1 2.5h6c0-.5 0-1.5 1-2.5A6 6 0 0 0 12 3Z"/></svg><strong data-t="newTitle"></strong><small data-t="newHint"></small></button><button type="button" class="client-card" id="dash-guide"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="5" r="2"/><circle cx="18" cy="19" r="2"/><path d="M8 5h7.5a3.5 3.5 0 0 1 0 7h-7a3.5 3.5 0 0 0 0 7H16"/></svg><strong data-t="guideTitle"></strong><small data-t="guideHint"></small></button><button type="button" class="client-card" id="dash-team"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-9.3-9.4C1.5 7.9 3.4 4.5 6.8 4.5c2.1 0 3.6 1.2 5.2 3.2 1.6-2 3.1-3.2 5.2-3.2 3.4 0 5.3 3.4 4.1 6.6-1.8 4.8-9.3 9.4-9.3 9.4Z"/></svg><strong data-t="clinicProfile"></strong><small data-t="teamHint"></small></button></div>
 
   <section id="dashServices" class="dash-services"></section></div>
   <footer class="client-foot"><div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18M5 7h14M5 17h14"/></svg>ip.norizantarmeze.com</div><div>© <span id="dashYear"></span> Norizan Tarmeze &amp; Associates</div></footer>
@@ -906,7 +959,8 @@ function draw() {
   opts('o2', STAGE, tx, pick[2],o=>['bulb','tool','shape','up'][STAGE.indexOf(o)]);
   $('ask').classList.toggle('enquiry-mode',view==='qs');
   document.querySelectorAll('#qs .bar span').forEach((el,i)=>{el.hidden=!!session&&!codeOnlySession&&i===4;el.classList.toggle('done',i<=step);});
-  ['gate', 'dashboard', 'meet', 'mdone', 'qs','clinic','team','consultant','clinicConversation'].forEach(v => { $(v).hidden = view !== v; });
+  ['gate', 'dashboard', 'meet', 'mdone', 'qs','clinic','team','consultant','clinicConversation','guide'].forEach(v => { $(v).hidden = view !== v; });
+  if (view === 'guide') drawGuide();
   $('askTagline').hidden = view === 'dashboard';
   $('askHomeBtn').hidden = false;
   $('qsDash').hidden = !session;
@@ -1039,7 +1093,7 @@ function authUI() {
   try { invUI(); } catch (_) {}
 }
 $('otp').addEventListener('input', gok);
-function clearAuth() { codeOnlySession = demoSession = false; $('meetingEmail').value = ''; sessionScope = ''; challenge = ''; session = ''; sessionUntil = idleUntil = resendAfter = lastActivity = lastSync = serverIdle = 0; pulseBusy=false;sessionRenewError=false; if($('sessionWarning').open)$('sessionWarning').close(); $('otp').value = ''; authUI(); }
+function clearAuth() { guideData = null; guideFailed = false; codeOnlySession = demoSession = false; $('meetingEmail').value = ''; sessionScope = ''; challenge = ''; session = ''; sessionUntil = idleUntil = resendAfter = lastActivity = lastSync = serverIdle = 0; pulseBusy=false;sessionRenewError=false; if($('sessionWarning').open)$('sessionWarning').close(); $('otp').value = ''; authUI(); }
 $('otpCancel').addEventListener('click', () => { clearAuth(); $('gerr').textContent = ''; });
 $('cid').addEventListener('input', gok); $('gem').addEventListener('input', gok);
 const desk = body => {
@@ -1304,6 +1358,80 @@ $('filingForm').addEventListener('submit',async event=>{
  }catch(_){$('filingErr').textContent=T[L].gbusy;}finally{filingBusy=false;$('filingSend').disabled=false;}
 });
 $('dash-new').addEventListener('click',()=>{if(session)openEnquiry();});
+// IP Process Guide: content and fees come from the Client Desk, for signed-in users only (not in the public page source).
+var guideData = null, guideTrack = 'patent', guideBusy = false, guideFailed = false;
+async function openGuide(){
+ if(!session)return;
+ go('guide');
+ if(guideData||guideBusy)return;
+ guideBusy=true; guideFailed=false; drawGuide();
+ const token=session;
+ try{const r=await protectedDesk({a:'guide_read'}); if(session!==token)return; if(r.ok&&r.guide)guideData=r.guide; else guideFailed=true;}
+ catch(e){guideFailed=true;}
+ finally{guideBusy=false; if(view==='guide')drawGuide();}
+}
+function drawGuide(){
+ document.querySelectorAll('.gtab').forEach(b=>{const on=b.dataset.g===guideTrack; b.classList.toggle('on',on); b.setAttribute('aria-selected',String(on));});
+ const box=$('guideBody');
+ if(!guideData){box.innerHTML='<p class="hint">'+esc(T[L][guideFailed?'guideError':'guideLoading'])+'</p>';return;}
+ const i=L==='bm'?1:0, steps=guideData[guideTrack]||[], tm=guideTrack==='tm';
+ const COLORS=['#0F929A','#EE6A12','#1E5BD8','#55A524','#1F2A44'];
+ const PHASE=tm?[0,1,2,2,3,4]:[0,0,1,1,1,2,2,3,4];
+ const names=T[L][tm?'guidePhasesT':'guidePhasesP'];
+ const rm=n=>'RM'+Number(n).toLocaleString('en-MY');
+ const range=(a,b)=>a===b?rm(a):rm(a)+' – '+rm(b);
+ let pMin=0,pMax=0,off=0;
+ steps.forEach(s=>s.fees.forEach(f=>{if(f.core){pMin+=f.p[0];pMax+=f.p[1];off+=f.o||0;}}));
+ let h='<ol class="gflow">'+names.map((n,k)=>'<li><i style="background:'+COLORS[k]+'"></i>'+esc(n)+'</li>').join('')+'</ol>';
+ h+='<div class="gtotal"><span>'+esc(T[L][tm?'guideTotalT':'guideTotalP'])+'</span><strong>'+range(pMin+off,pMax+off)+'</strong><small>'+
+  esc(range(pMin,pMax)+' '+T[L].guideNtaFees+' + '+rm(off)+' '+T[L].guideOffFees+'. '+T[L][tm?'guideAssumeT':'guideAssumeP'])+'</small></div>';
+ const pk=guideData.pkg;
+ if(!tm&&pk){
+  let sMin=0,sMax=0,sOff=0; steps.forEach(s=>s.fees.forEach(f=>{if(pk.replaces.includes(f.c)){sMin+=f.p[0];sMax+=f.p[1];sOff+=f.o||0;}}));
+  const s1=Math.round((1-pk.p[0]/sMin)*100), s2=Math.round((1-pk.p[1]/sMax)*100), lo=Math.min(s1,s2), hi=Math.max(s1,s2);
+  const gOff=off-sOff+pk.o;
+  h+='<div class="gpkg"><span class="gpkg-tag">'+esc(T[L].guidePkgTag)+'</span><h3>'+esc(pk.t[i])+'</h3><p>'+esc(pk.d[i])+'</p><strong>'+range(pk.p[0],pk.p[1])+'</strong> <small>+ '+rm(pk.o)+' '+esc(T[L].guideOffFees)+'</small>'+
+   '<p class="gpkg-save">'+esc(T[L].guidePkgSave.replace('{p}',lo===hi?lo:lo+'–'+hi).replace('{s}',range(sMin,sMax)))+'</p>'+
+   '<p class="gpkg-grant">'+esc(T[L].guidePkgGrant)+' <b>'+range(pMin-sMin+pk.p[0]+gOff,pMax-sMax+pk.p[1]+gOff)+'</b></p></div>';
+ }
+ h+='<p class="gnote">'+esc(T[L].guideGreyNote)+'</p><ol class="gsteps">';
+ steps.forEach((s,k)=>{
+  const c=COLORS[PHASE[k]??4];
+  h+='<li class="gstep"><span class="gnum" style="background:'+c+'">'+(k+1)+'</span><div class="gbox"><span class="gphase" style="color:'+c+'">'+esc(names[PHASE[k]??4])+'</span><h3>'+esc(s.t[i])+'</h3><p>'+esc(s.d[i])+'</p>'+
+   '<div class="gmeta"><span><b>'+esc(T[L].guideTime)+':</b> '+esc(s.time[i])+'</span><span><b>'+esc(T[L].guideYou)+':</b> '+esc(s.you[i])+'</span></div>';
+  if(!s.fees.length)h+='<p class="gnone">'+esc(T[L].guideNoFee)+'</p>';
+  else h+='<table class="gfees"><thead><tr><th>'+esc(T[L].guideItem)+'</th><th>'+esc(T[L].guideNta)+'</th><th>'+esc(T[L].guideOff)+'</th></tr></thead><tbody>'+
+   s.fees.map(f=>'<tr'+(f.core||f.per?'':' class="gopt"')+'><td>'+esc(f.l[i])+'</td><td>'+esc(range(f.p[0],f.p[1])+(f.per?' '+f.per[i]:''))+'</td><td>'+esc(f.o===null?T[L].guideOffVar:f.o?rm(f.o):'–')+'</td></tr>').join('')+'</tbody></table>';
+  if(s.note)h+='<p class="gtip">'+esc(s.note[i])+'</p>';
+  h+='</div></li>';
+ });
+ box.innerHTML=h+'</ol><div class="ggood"><h3>'+esc(T[L].guideGoodTitle)+'</h3><ul>'+T[L].guideGood.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul></div>';
+}
+$('dash-guide').addEventListener('click',openGuide);
+$('guideBack').addEventListener('click',()=>go('dashboard'));
+document.querySelectorAll('.gtab').forEach(b=>b.addEventListener('click',()=>{guideTrack=b.dataset.g; drawGuide();}));
+Object.assign(T.en,{guideTitle:'IP Process Guide',guideHint:'How patents and trade marks work, step by step, with our fees.',guidePnc:'Private & Confidential',
+ guideLead:'We give you the clearest pathway to protecting your IP: what happens at each step, how long it takes, what we need from you, and what it costs.',
+ guidePkgTag:'Recommended package',guidePkgSave:'Save about {p}% compared with booking these separately ({s}).',guidePkgGrant:'Search to grant with the package:',
+ guideGoodTitle:'Good to know',guideGood:['No consultation fees. Our charges are based on the work scope agreed with you.','Fees shown exclude SST. SST applies to NTA professional fees only; there is no SST on official fees.','MyIPO official fees for 2027 are likely to increase. Any change issued by MyIPO will apply from its effective date, and we will keep you informed.'],
+ guidePatent:'Patent',guideTm:'Trade mark',guidePhasesP:['Prepare','File','Examine','Grant','Renew'],guidePhasesT:['Prepare','File','Examine','Register','Renew'],
+ guideTime:'Time',guideYou:'Your part',guideItem:'Item',guideNta:'NTA fee',guideOff:'Official fee',guideOffVar:'Varies',guideNoFee:'No fee at this step.',
+ guideTotalP:'Typical cost, from search to grant',guideTotalT:'Typical cost for one class, from search to registration',guideNtaFees:'NTA fees',guideOffFees:'MyIPO official fees',
+ guideAssumeP:'Based on one examination report with a simple response. Annual renewals are extra.',guideAssumeT:'Based on MyIPO\'s pre-approved list and no objections. Renewals are extra.',
+ guideGreyNote:'Items in grey are alternatives or apply only if needed. They are not included in the typical cost.',
+ guideLoading:'Loading the guide…',guideError:'The guide could not be loaded. Please go back and try again.',
+ guideLegal:'© 2026 Norizan Tarmeze & Associates. All rights reserved. Private & Confidential: for NTA clients and invited guests only, not to be copied or shared without NTA\'s written consent. Fees are in Malaysian ringgit for Malaysian applicants, based on NTA\'s Schedule of Charges (December 2026). Fees exclude SST, which applies to NTA professional fees only (no SST on official fees); disbursements and foreign agents\' fees are extra. Official fees are set by MyIPO and may change. This guide is general information, not legal advice. A formal quotation is issued before any work starts.'});
+Object.assign(T.bm,{guideTitle:'Panduan Proses IP',guideHint:'Cara paten dan cap dagangan berfungsi, langkah demi langkah, berserta yuran kami.',guidePnc:'Persendirian & Sulit',
+ guideLead:'Kami memberikan laluan paling jelas untuk melindungi harta intelek anda: apa yang berlaku pada setiap langkah, tempoh masa, apa yang kami perlukan daripada anda, dan kosnya.',
+ guidePkgTag:'Pakej disyorkan',guidePkgSave:'Jimat kira-kira {p}% berbanding menempah secara berasingan ({s}).',guidePkgGrant:'Dari carian hingga pemberian paten dengan pakej:',
+ guideGoodTitle:'Perlu diketahui',guideGood:['Tiada yuran konsultasi. Caj kami berdasarkan skop kerja yang dipersetujui bersama anda.','Yuran yang ditunjukkan tidak termasuk SST. SST dikenakan ke atas yuran profesional NTA sahaja; tiada SST ke atas yuran rasmi.','Yuran rasmi MyIPO bagi tahun 2027 dijangka meningkat. Sebarang perubahan yang dikeluarkan oleh MyIPO akan terpakai mulai tarikh kuat kuasanya, dan kami akan sentiasa memaklumkan anda.'],
+ guidePatent:'Paten',guideTm:'Cap dagangan',guidePhasesP:['Persediaan','Pemfailan','Pemeriksaan','Pemberian','Pembaharuan'],guidePhasesT:['Persediaan','Pemfailan','Pemeriksaan','Pendaftaran','Pembaharuan'],
+ guideTime:'Tempoh',guideYou:'Peranan anda',guideItem:'Perkara',guideNta:'Yuran NTA',guideOff:'Yuran rasmi',guideOffVar:'Berbeza',guideNoFee:'Tiada yuran pada langkah ini.',
+ guideTotalP:'Anggaran kos, dari carian hingga pemberian paten',guideTotalT:'Anggaran kos bagi satu kelas, dari carian hingga pendaftaran',guideNtaFees:'yuran NTA',guideOffFees:'yuran rasmi MyIPO',
+ guideAssumeP:'Berdasarkan satu laporan pemeriksaan dengan jawapan mudah. Pembaharuan tahunan adalah berasingan.',guideAssumeT:'Berdasarkan senarai pra-lulus MyIPO dan tiada bantahan. Pembaharuan adalah berasingan.',
+ guideGreyNote:'Item berwarna kelabu ialah pilihan lain atau hanya terpakai jika perlu. Ia tidak termasuk dalam anggaran kos.',
+ guideLoading:'Memuatkan panduan…',guideError:'Panduan tidak dapat dimuatkan. Sila kembali dan cuba lagi.',
+ guideLegal:'© 2026 Norizan Tarmeze & Associates. Hak cipta terpelihara. Persendirian & Sulit: untuk klien dan tetamu jemputan NTA sahaja, tidak boleh disalin atau dikongsi tanpa kebenaran bertulis NTA. Yuran dalam ringgit Malaysia bagi pemohon Malaysia, berdasarkan Jadual Caj NTA (Disember 2026). Yuran tidak termasuk SST, yang dikenakan ke atas yuran profesional NTA sahaja (tiada SST ke atas yuran rasmi); perbelanjaan luar dan yuran ejen luar negara adalah berasingan. Yuran rasmi ditetapkan oleh MyIPO dan boleh berubah. Panduan ini ialah maklumat umum, bukan nasihat undang-undang. Sebut harga rasmi dikeluarkan sebelum sebarang kerja dimulakan.'});
 $('dashClose').addEventListener('click',()=>$('dashDialog').close());
 /* documents */
 let FILES = [];
