@@ -510,6 +510,10 @@ body:has(> #ask:not([hidden]) #gate:not([hidden])) > #ask{flex:1 0 auto;min-heig
 :is(#qs,body) .btn.link-back:hover{background:transparent;text-decoration-thickness:2.5px}
 :is(#qs,body) .btn.link-back:focus-visible{outline:2px solid var(--od);outline-offset:2px}
 #clinic .btn.link-back,#clinic .btn.arrow-back{color:#fff}#clinic .btn.link-back:focus-visible,#clinic .btn.arrow-back:focus-visible{outline-color:#fff}
+/* Our IP Team: heading on the left, Back / Back to Dashboard on the right of the same row. */
+#team .team-head{display:flex;align-items:center;justify-content:space-between;gap:8px 16px;flex-wrap:wrap;margin-bottom:18px}
+#team .team-head h2{margin:0}
+#team .team-nav{margin:0 0 0 auto;display:flex;align-items:center;gap:12px}
 </style>
 </head>
 <body>
@@ -575,8 +579,7 @@ body:has(> #ask:not([hidden]) #gate:not([hidden])) > #ask{flex:1 0 auto;min-heig
   </div>
 </section>
 <section id="team" class="gate" hidden>
-  <p><button type="button" class="btn ghost arrow-back" id="teamBack" data-t="back"></button> <button type="button" class="btn ghost link-back" id="teamDash" data-t="dback"></button></p>
-  <h2 data-t="clinicProfile"></h2>
+  <div class="team-head"><h2 data-t="clinicProfile"></h2><p class="team-nav"><button type="button" class="btn ghost arrow-back" id="teamBack" data-t="back"></button> <button type="button" class="btn ghost link-back" id="teamDash" data-t="dback"></button></p></div>
   <div class="team-cards">
     <figure class="team-card"><img src="./assets/namecard-norizan.png" width="612" height="1020" alt="Name card: Norizan Binti Tarmeze @ Ghazali, Partner, Registered Trademark &amp; Patent Agent" loading="lazy" decoding="async"></figure>
     <button type="button" class="team-card team-card-link" id="teamFaizul"><img src="./assets/namecard-faizul.png" width="612" height="1020" alt="Name card: Mohd Faizul Mohd Yin, IP Consultant, Registered Patent Agent" loading="lazy" decoding="async"><span class="team-hint" data-t="teamViewProfile"></span></button>
