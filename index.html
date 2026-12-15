@@ -65,6 +65,8 @@ select{width:100%;font:inherit;padding:12px 14px;border:1px solid var(--line);bo
 .gtotal span{font-size:13.5px;color:var(--mut)}
 .gtotal strong{display:block;font-size:24px;color:var(--navy);margin:2px 0 4px}
 .gtotal small{display:block;font-size:13.5px;color:#475467;line-height:1.5}
+.gclasses{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px 24px;margin:8px 0 10px}
+.gclasses em{font-style:normal;font-weight:600;font-size:14px;color:var(--navy)}
 .gsteps{list-style:none;margin:0;padding:0;position:relative}
 .gsteps:before{content:'';position:absolute;left:17px;top:10px;bottom:10px;width:2px;background:var(--line)}
 .gstep{position:relative;display:grid;grid-template-columns:36px minmax(0,1fr);gap:14px;margin:0 0 14px}
@@ -1446,9 +1448,15 @@ function drawGuide(){
  const range=(a,b)=>a===b?rm(a):rm(a)+' – '+rm(b);
  let pMin=0,pMax=0,off=0;
  steps.forEach(s=>s.fees.forEach(f=>{if(f.core){pMin+=f.p[0];pMax+=f.p[1];off+=f.o||0;}}));
+ // Trademark total for one and two classes: a second class adds another search (T01) and the additional-class filing (T12).
+ const tmCosts=()=>{
+  const all=steps.flatMap(s=>s.fees), add=['T01','T12'].map(c=>all.find(f=>f.c===c)), sum=k=>add.reduce((t,f)=>t+k(f),0);
+  const line=(label,a,b,o)=>'<div><em>'+esc(label)+'</em><strong>'+range(a+o,b+o)+'</strong><small>'+esc(range(a,b)+' '+T[L].guideNtaFees+' + '+rm(o)+' '+T[L].guideOffFees)+'</small></div>';
+  return '<div class="gclasses">'+line(T[L].guideClass1,pMin,pMax,off)+(add.every(Boolean)?line(T[L].guideClass2,pMin+sum(f=>f.p[0]),pMax+sum(f=>f.p[1]),off+sum(f=>f.o||0)):'')+'</div>';
+ };
  let h='<ol class="gflow">'+names.map((n,k)=>'<li><i style="background:'+COLORS[k]+'"></i>'+esc(n)+'</li>').join('')+'</ol>';
- h+='<div class="gtotal"><span>'+esc(T[L][tm?'guideTotalT':'guideTotalP'])+'</span><strong>'+range(pMin+off,pMax+off)+'</strong><small>'+
-  esc(range(pMin,pMax)+' '+T[L].guideNtaFees+' + '+rm(off)+' '+T[L].guideOffFees+'. '+T[L][tm?'guideAssumeT':'guideAssumeP'])+'</small></div>';
+ h+='<div class="gtotal"><span>'+esc(T[L][tm?'guideTotalT':'guideTotalP'])+'</span>'+(tm?tmCosts():'<strong>'+range(pMin+off,pMax+off)+'</strong>')+'<small>'+
+  esc((tm?'':range(pMin,pMax)+' '+T[L].guideNtaFees+' + '+rm(off)+' '+T[L].guideOffFees+'. ')+T[L][tm?'guideAssumeT':'guideAssumeP'])+'</small></div>';
  const pk=guideData.pkg;
  if(!tm&&pk){
   let sMin=0,sMax=0,sOff=0; steps.forEach(s=>s.fees.forEach(f=>{if(pk.replaces.includes(f.c)){sMin+=f.p[0];sMax+=f.p[1];sOff+=f.o||0;}}));
@@ -1482,8 +1490,8 @@ Object.assign(T.en,{guideTitle:'IP Process Guide',guideHint:'How patents and tra
  guideGoodTitle:'Good to know',guideGood:['No consultation fees. Our charges are based on the work scope agreed with you.','Fees shown exclude SST. SST applies to NTA professional fees only; there is no SST on official fees.','MyIPO official fees for 2027 are likely to increase. Any change issued by MyIPO will apply from its effective date, and we will keep you informed.'],
  guidePatent:'Patent',guideTm:'Trademark',guidePhasesP:['Before filing','Filing','Examination','Grant','After grant'],guidePhasesT:['Before filing','Filing','Examination','Registration','After registration'],
  guideTime:'Time',guideYou:'Your part',guideItem:'Item',guideNta:'NTA fee',guideOff:'Official fee',guideOffVar:'Varies',guideAtCost:'At cost',guideNoFee:'No fee at this step.',
- guideTotalP:'Estimated typical cost, from search to grant',guideTotalT:'Estimated typical cost for one class, from search to registration',guideNtaFees:'NTA fees',guideOffFees:'MyIPO official fees',
- guideAssumeP:'Based on one examination report with a simple response. Courier charges for the original patent documents are billed at cost, and annual renewals are extra.',guideAssumeT:'Based on MyIPO\'s pre-approved list and no objections. Renewals are extra.',
+ guideTotalP:'Estimated typical cost for a smooth, straightforward application, from search to grant',guideClass1:'1 class',guideClass2:'2 classes',guideTotalT:'Estimated typical cost for a smooth, straightforward application, from search to registration',guideNtaFees:'NTA fees',guideOffFees:'MyIPO official fees',
+ guideAssumeP:'Based on one examination report with a simple response. Courier charges for the original patent documents are billed at cost, and annual renewals are extra.',guideAssumeT:'Based on goods or services chosen from MyIPO\'s pre-approved list, not your own specification, with no objections or opposition. Renewals are extra.',
  guideGreyNote:'Items in grey are alternatives or apply only if needed. They are not included in the estimated typical cost.',
  guideLoading:'Loading the guide…',guideError:'The guide could not be loaded. Please go back and try again.',
  guideLegal:'© 2026 Norizan Tarmeze & Associates. All rights reserved. Private & Confidential: for NTA clients and invited guests only, not to be copied or shared without NTA\'s written consent. Fees are in Malaysian ringgit for Malaysian applicants, based on NTA\'s Schedule of Charges (December 2026). Fees exclude SST, which applies to NTA professional fees only (no SST on official fees); disbursements and foreign agents\' fees are extra. Official fees are set by MyIPO and may change. This guide is general information, not legal advice. A formal quotation is issued before any work starts.'});
@@ -1493,8 +1501,8 @@ Object.assign(T.bm,{guideTitle:'Panduan Proses IP',guideHint:'Cara paten dan cap
  guideGoodTitle:'Perlu diketahui',guideGood:['Tiada yuran konsultasi. Caj kami berdasarkan skop kerja yang dipersetujui bersama anda.','Yuran yang ditunjukkan tidak termasuk SST. SST dikenakan ke atas yuran profesional NTA sahaja; tiada SST ke atas yuran rasmi.','Yuran rasmi MyIPO bagi tahun 2027 dijangka meningkat. Sebarang perubahan yang dikeluarkan oleh MyIPO akan terpakai mulai tarikh kuat kuasanya, dan kami akan sentiasa memaklumkan anda.'],
  guidePatent:'Paten',guideTm:'Cap dagangan',guidePhasesP:['Sebelum pemfailan','Pemfailan','Pemeriksaan','Pemberian paten','Selepas pemberian'],guidePhasesT:['Sebelum pemfailan','Pemfailan','Pemeriksaan','Pendaftaran','Selepas pendaftaran'],
  guideTime:'Tempoh',guideYou:'Peranan anda',guideItem:'Perkara',guideNta:'Yuran NTA',guideOff:'Yuran rasmi',guideOffVar:'Berbeza',guideAtCost:'Mengikut kos sebenar',guideNoFee:'Tiada yuran pada langkah ini.',
- guideTotalP:'Anggaran kos lazim, dari carian hingga pemberian paten',guideTotalT:'Anggaran kos lazim bagi satu kelas, dari carian hingga pendaftaran',guideNtaFees:'yuran NTA',guideOffFees:'yuran rasmi MyIPO',
- guideAssumeP:'Berdasarkan satu laporan pemeriksaan dengan jawapan mudah. Caj kurier bagi dokumen asal paten dikenakan mengikut kos sebenar, dan pembaharuan tahunan adalah berasingan.',guideAssumeT:'Berdasarkan senarai pra-lulus MyIPO dan tiada bantahan. Pembaharuan adalah berasingan.',
+ guideTotalP:'Anggaran kos lazim bagi permohonan yang lancar dan mudah, dari carian hingga pemberian paten',guideClass1:'1 kelas',guideClass2:'2 kelas',guideTotalT:'Anggaran kos lazim bagi permohonan yang lancar dan mudah, dari carian hingga pendaftaran',guideNtaFees:'yuran NTA',guideOffFees:'yuran rasmi MyIPO',
+ guideAssumeP:'Berdasarkan satu laporan pemeriksaan dengan jawapan mudah. Caj kurier bagi dokumen asal paten dikenakan mengikut kos sebenar, dan pembaharuan tahunan adalah berasingan.',guideAssumeT:'Berdasarkan barangan atau perkhidmatan yang dipilih daripada senarai pra-lulus MyIPO, bukan spesifikasi sendiri, dan tiada bantahan. Pembaharuan adalah berasingan.',
  guideGreyNote:'Item berwarna kelabu ialah pilihan lain atau hanya terpakai jika perlu. Ia tidak termasuk dalam anggaran kos lazim.',
  guideLoading:'Memuatkan panduan…',guideError:'Panduan tidak dapat dimuatkan. Sila kembali dan cuba lagi.',
  guideLegal:'© 2026 Norizan Tarmeze & Associates. Hak cipta terpelihara. Persendirian & Sulit: untuk klien dan tetamu jemputan NTA sahaja, tidak boleh disalin atau dikongsi tanpa kebenaran bertulis NTA. Yuran dalam ringgit Malaysia bagi pemohon Malaysia, berdasarkan Jadual Caj NTA (Disember 2026). Yuran tidak termasuk SST, yang dikenakan ke atas yuran profesional NTA sahaja (tiada SST ke atas yuran rasmi); perbelanjaan luar dan yuran ejen luar negara adalah berasingan. Yuran rasmi ditetapkan oleh MyIPO dan boleh berubah. Panduan ini ialah maklumat umum, bukan nasihat undang-undang. Sebut harga rasmi dikeluarkan sebelum sebarang kerja dimulakan.'});
