@@ -100,7 +100,7 @@ select{width:100%;font:inherit;padding:12px 14px;border:1px solid var(--line);bo
 #guide{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 .guide-noprint{display:none}
 @media print{body.in-guide *{visibility:hidden!important}body.in-guide .guide-noprint{display:block;visibility:visible!important;position:fixed;top:60px;left:40px;right:40px;font:16px/1.5 Arial,sans-serif;color:#000}}
-.ggood{border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin:18px 0 0;background:var(--soft)}
+.ggood{border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin:0 0 16px;background:var(--soft)}
 .ggood h3{margin:0 0 6px;font-size:16px;color:var(--navy)}
 .ggood ul{margin:0;padding-left:20px;color:#344054;line-height:1.6;font-size:14.5px}
 .guide-legal{font-size:12.5px;color:var(--mut);border-top:1px solid var(--line);margin-top:18px;padding-top:12px;line-height:1.55}
@@ -1460,7 +1460,7 @@ function drawGuide(){
   const line=(label,a,b,o)=>'<div><em>'+esc(label)+'</em><strong>'+total(a,b,o)+'</strong></div>';
   return '<div class="gclasses">'+line(T[L].guideClass1,pMin,pMax,off)+(add.every(Boolean)?line(T[L].guideClass2,pMin+sum(f=>f.p[0]),pMax+sum(f=>f.p[1]),off+sum(f=>f.o||0)):'')+'</div>';
  };
- let h='<ol class="gflow">'+names.map((n,k)=>'<li><i style="background:'+COLORS[k]+'"></i>'+esc(n)+'</li>').join('')+'</ol>';
+ let h='<div class="ggood"><h3>'+esc(T[L].guideGoodTitle)+'</h3><ul>'+T[L].guideGood.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul></div><ol class="gflow">'+names.map((n,k)=>'<li><i style="background:'+COLORS[k]+'"></i>'+esc(n)+'</li>').join('')+'</ol>';
  h+='<div class="gtotal"><span>'+esc(T[L][tm?'guideTotalT':'guideTotalP'])+'</span>'+(tm?tmCosts():'<strong>'+total(pMin,pMax,off)+'</strong>')+'<small>'+
   esc(T[L].guideIncl+' '+T[L][tm?'guideAssumeT':'guideAssumeP']+' '+T[L].guideBreakdown)+'</small></div>';
  const pk=guideData.pkg;
@@ -1489,7 +1489,7 @@ function drawGuide(){
   if(s.note)h+='<p class="gtip">'+esc(s.note[i])+'</p>';
   h+='</div></li>';
  });
- box.innerHTML=h+'</ol><div class="ggood"><h3>'+esc(T[L].guideGoodTitle)+'</h3><ul>'+T[L].guideGood.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul></div>';
+ box.innerHTML=h+'</ol>';
 }
 $('dash-guide').addEventListener('click',openGuide);
 $('guideBack').addEventListener('click',()=>go('dashboard'));
