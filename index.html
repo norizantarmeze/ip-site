@@ -94,6 +94,9 @@ select{width:100%;font:inherit;padding:12px 14px;border:1px solid var(--line);bo
 .gpkg small{color:#475467;font-size:13.5px}
 .gpkg .gpkg-save{margin:6px 0 4px;font-weight:600;color:#3C8516}
 .gpkg .gpkg-grant{margin:0;font-size:14px}
+.gnext{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin-top:14px}
+.gnext>div{background:#fff;border:1px solid #CFE5BB;border-radius:12px;padding:12px 14px}
+.gnext h4{margin:0 0 4px;font-size:15px;color:var(--navy)}.gnext p{font-size:14px}.gnext strong{font-size:18px;white-space:nowrap}.gnext .gpkg-save{margin:6px 0 0;font-size:13.5px}
 #guide{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 .guide-noprint{display:none}
 @media print{body.in-guide *{visibility:hidden!important}body.in-guide .guide-noprint{display:block;visibility:visible!important;position:fixed;top:60px;left:40px;right:40px;font:16px/1.5 Arial,sans-serif;color:#000}}
@@ -1467,7 +1470,13 @@ function drawGuide(){
   const gOff=off-sOff+pk.o;
   h+='<div class="gpkg"><span class="gpkg-tag">'+esc(T[L].guidePkgTag)+'</span><h3>'+esc(pk.t[i])+'</h3><p>'+esc(pk.d[i])+'</p><strong>'+total(pk.p[0],pk.p[1],pk.o)+'</strong> <small>'+esc(T[L].guideInclShort)+'</small>'+
    '<p class="gpkg-save">'+esc(T[L].guidePkgSave.replace('{p}',lo===hi?lo:lo+'–'+hi).replace('{s}',total(sMin,sMax,sOff)))+'</p>'+
-   '<p class="gpkg-grant">'+esc(T[L].guidePkgGrant)+' <b>'+total(pMin-sMin+pk.p[0],pMax-sMax+pk.p[1],gOff)+'</b></p></div>';
+   '<p class="gpkg-grant">'+esc(T[L].guidePkgGrant)+' <b>'+total(pMin-sMin+pk.p[0],pMax-sMax+pk.p[1],gOff)+'</b></p>'+
+   // Later filings on the same subject matter: own price, with the saving against booking the same items separately.
+   (pk.next?'<div class="gnext">'+pk.next.map(n=>{
+    let a=0,b=0,o=0; steps.forEach(s=>s.fees.forEach(f=>{if(n.replaces.includes(f.c)){a+=f.p[0];b+=f.p[1];o+=f.o||0;}}));
+    const x=Math.round((1-inc(n.p[0],n.o)/inc(a,o))*100), y=Math.round((1-inc(n.p[1],n.o)/inc(b,o))*100), l=Math.min(x,y), u=Math.max(x,y);
+    return '<div><h4>'+esc(n.t[i])+'</h4><p>'+esc(n.d[i])+'</p><strong>'+total(n.p[0],n.p[1],n.o)+'</strong> <small>'+esc(T[L].guideInclShort)+'</small><p class="gpkg-save">'+esc(T[L].guidePkgSave.replace('{p}',l===u?l:l+'–'+u).replace('{s}',total(a,b,o)))+'</p></div>';
+   }).join('')+'</div>':'')+'</div>';
  }
  h+='<p class="gnote">'+esc(T[L].guideGreyNote)+'</p><ol class="gsteps">';
  steps.forEach((s,k)=>{
