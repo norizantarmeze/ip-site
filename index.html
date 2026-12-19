@@ -557,6 +557,15 @@ body:has(> #ask:not([hidden]) #gate:not([hidden])) > #ask{flex:1 0 auto;min-heig
 #aboutDialog .about-logo [data-t="tagline"]{display:inline-block;width:min-content;text-transform:uppercase;letter-spacing:.3em;font-weight:600}
 #aboutDialog .about-firm{font-family:"Playfair Display",Georgia,serif;font-weight:700}
 #aboutDialog .about-firm .firm-amp{font-weight:400}
+/* Login and Contact Us: slim pills, icon beside the label; Login solid, Contact Us outlined */
+#access .access-options{gap:14px;width:min(100%,380px)}
+#access .access-option{display:flex;align-items:center;justify-content:center;gap:10px;min-height:50px;padding:0 22px;border-radius:999px;box-shadow:none;transition:background-color .18s ease,box-shadow .18s ease}
+#access .access-option svg{flex:none;width:19px;height:19px}
+#access .access-option strong{font-size:16px;font-weight:600;letter-spacing:.01em;white-space:nowrap}
+#access #accessEnquiry{mix-blend-mode:normal;background:transparent;color:#fff;border:1.5px solid #fff}
+#access #accessEnquiry:hover{background:rgba(255,255,255,.14);color:#fff;box-shadow:none}
+@media(max-width:500px){#access .access-options{grid-template-columns:1fr;gap:12px;width:min(100%,240px)}}
+@media(forced-colors:active){#access #accessEnquiry{color:ButtonText;background:ButtonFace;border-color:ButtonText}}
 </style>
 </head>
 <body>
