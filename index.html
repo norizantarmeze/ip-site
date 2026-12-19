@@ -453,12 +453,12 @@ textarea{min-height:110px;resize:vertical}
 #contactDialog::backdrop{background:rgba(20,30,45,.42)}
 #contactDialog h2{margin:0 0 12px}#contactDialog p{margin:0 0 12px;overflow-wrap:anywhere}#contactDialog a{color:#C9560A}#contactDialog .nav{justify-content:flex-end;flex-wrap:wrap;gap:10px;margin-top:16px}#contactDialog .nav a{display:inline-flex;align-items:center;justify-content:center;text-decoration:none}#contactDialog .small{margin-top:12px}
 #contactDialog .nw{white-space:nowrap}
-#contactDialog .ocard{position:relative;overflow:hidden;display:flex;flex-direction:column;align-items:center;gap:12px;margin:20px 0 0;padding:44px 24px 46px;border:1px solid #F1E3D6;border-radius:14px;background:#fff;color:#1F1F1F;font-style:normal;font-size:14px;line-height:1.6;text-align:center}
-.ocard>*{position:relative}#contactDialog .ocard>svg{position:absolute;width:42%;height:44%}.ocard>.ocard-tr{top:0;right:0}.ocard>.ocard-bl{left:0;bottom:0}
-.ocard-firm{font-size:27px;line-height:1.2;font-weight:700}
-.ocard-hours b,.ocard-hours span{display:block}.ocard-rule{width:72px;height:3px;border-radius:2px;background:#F7922D}
+#contactDialog .ocard{display:flex;flex-direction:column;align-items:center;gap:10px;margin:26px 0 0;padding:24px 0 0;border-top:1px solid #F0E4DA;color:#3B4658;font-style:normal;font-size:14px;line-height:1.65;text-align:center}
+
+.ocard-firm{font-size:19px;line-height:1.3;font-weight:700;color:#19283e}
+.ocard-hours b,.ocard-hours span{display:block}
 #contactDialog .ocard a{color:inherit;text-decoration:none}#contactDialog .ocard a:hover,#contactDialog .ocard a:focus-visible{text-decoration:underline}
-@media(max-width:480px){#contactDialog .ocard{padding:38px 12px 40px;font-size:13px}.ocard-firm{font-size:23px}#contactDialog .ocard>svg{width:34%;height:36%}}
+
 .dash-services .dept{margin-top:0}
 
 .hero .hero-tagline{display:flex;align-items:center;gap:8px;min-width:0}
@@ -552,9 +552,6 @@ body:has(> #ask:not([hidden]) #gate:not([hidden])) > #ask{flex:1 0 auto;min-heig
 .otp-timer.expired{color:#b42318}
 #aboutDialog .about-sign{margin:18px 0 0;line-height:1.6}
 #aboutDialog .about-close{display:block;margin-bottom:16px}
-#aboutDialog .about-logo{margin:14px 0 0;display:flex;align-items:center;gap:8px;color:#a85a24;font-size:11.5px;line-height:1.5}
-#aboutDialog .about-logo svg{width:2.6em;height:2.6em;flex:none}
-#aboutDialog .about-logo [data-t="tagline"]{display:inline-block;width:min-content;text-transform:uppercase;letter-spacing:.3em;font-weight:600}
 #aboutDialog .about-firm{font-family:"Playfair Display",Georgia,serif;font-weight:700}
 #aboutDialog .about-firm .firm-amp{font-weight:400}
 /* Login and Contact Us: slim pills, icon beside the label; Login solid, Contact Us outlined */
@@ -577,7 +574,6 @@ body:has(> #ask:not([hidden]) #gate:not([hidden])) > #ask{flex:1 0 auto;min-heig
 #aboutDialog .about-foot p{margin:0}
 #aboutDialog .about-close{margin-bottom:6px;font-size:14px;color:#5B6473}
 #aboutDialog .about-foot .about-firm{font-size:16px}
-#aboutDialog .about-foot .about-logo{font-size:10px}
 @media(max-width:500px){#aboutDialog{padding:34px 22px 24px}#aboutDialog .about-head .about-firm{font-size:23px}#aboutDialog>p{line-height:1.65}}
 /* Buttons across the portal match Login and Contact Us: slim pills, medium-bold label */
 .btn,#qs .btn,#top .go,.invite-entry button{border-radius:999px;font-weight:600}
@@ -592,7 +588,7 @@ body:has(> #ask:not([hidden]) #gate:not([hidden])) > #ask{flex:1 0 auto;min-heig
 #contactDialog .contact-q{margin:0;font-size:21px;font-weight:600;line-height:1.35;color:#19283e;text-wrap:balance}
 #contactDialog .contact-text{margin:0;font-size:15px;line-height:1.75;color:#3B4658;text-align:center;text-wrap:balance}
 #contactDialog .nav{justify-content:center;margin-top:22px}
-#contactDialog .ocard{margin-top:28px}
+
 @media(max-width:500px){#contactDialog{padding:34px 22px 24px}#contactDialog .contact-q{font-size:18px}#contactDialog .contact-text{line-height:1.65}}
 /* START: a red kidney bean in a two-tone gradient; the bean slants, the word stays level (own drawing) */
 #top .go,#top .go:hover{mix-blend-mode:normal;color:#FFE7B0;background:none;border:0;border-radius:0;box-shadow:none}
@@ -940,7 +936,6 @@ body:has(> #ask:not([hidden]) #gate:not([hidden])) > #ask{flex:1 0 auto;min-heig
   <p data-t="aboutContact"></p>
   <div class="about-foot">
   <p class="about-sign"><span class="about-close" data-t="aboutSign"></span><span class="about-firm">Norizan Tarmeze <span class="firm-amp">&amp;</span> Associates</span></p>
-  <p class="about-logo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21v-9M12 15C5 15 3 11 3 6c5 0 9 2 9 9ZM12 12c0-5 4-8 9-8 0 5-3 9-9 9M7 21h10"/></svg><span data-t="tagline"></span></p>
   </div>
 </dialog>
 <dialog id="contactDialog" aria-labelledby="contactTitle">
@@ -949,11 +944,8 @@ body:has(> #ask:not([hidden]) #gate:not([hidden])) > #ask{flex:1 0 auto;min-heig
   <p class="contact-text"><span data-t="contactLead"></span> <a href="mailto:ipteam@norizantarmeze.com" target="_blank" rel="noopener noreferrer">ipteam@norizantarmeze.com</a>, <span data-t="contactWa"></span> <a class="nw" href="https://wa.me/60197308891" target="_blank" rel="noopener noreferrer">019-730 8891</a>, <span data-t="contactTail"></span></p>
   <div class="nav"><button type="button" class="btn" id="contactQuestionnaire" data-t="contactStart"></button></div>
   <address class="ocard">
-    <svg class="ocard-tr" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path fill="#FBDFC4" d="M0 0C55 6 96 48 100 100V0Z"/><path fill="#F7922D" d="M18 0C62 8 96 44 100 83V0Z"/><path fill="#E05E0E" d="M50 0C76 10 95 30 100 55V0Z"/></svg>
-    <svg class="ocard-bl" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path fill="#FBDFC4" d="M100 100C45 94 4 52 0 0V100Z"/><path fill="#F7922D" d="M82 100C38 92 4 56 0 17V100Z"/><path fill="#E05E0E" d="M50 100C24 90 5 70 0 45V100Z"/></svg>
-    <strong class="ocard-firm firm">Norizan Tarmeze<br><span class="firm-amp">&amp;</span> Associates</strong>
+    <strong class="ocard-firm firm">Norizan Tarmeze <span class="firm-amp">&amp;</span> Associates</strong>
     <span class="ocard-hours"><b data-t="contactHoursT"></b><span data-t="contactHours"></span></span>
-    <i class="ocard-rule" aria-hidden="true"></i>
     <span>5A, Jalan Padi Emas 6/2, Bandar Baru Uda,<br>81200 Johor Bahru, Johor Darul Ta'zim</span>
     <span class="ocard-tel"><span class="nw">T: <a href="tel:+6072378878">07-237 8878</a> | <a href="tel:+6072440598">07-244 0598</a></span><br><span class="nw">F: 07-234 8878</span> &nbsp;<span class="nw">M: <a href="tel:+60197308891">019-730 8891</a></span></span>
   </address>
