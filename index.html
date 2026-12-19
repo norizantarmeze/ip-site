@@ -243,12 +243,8 @@ textarea{min-height:110px;resize:vertical}
 /* Final entrance greeting: stable layout and sequential one-time fades. */
 .hero .words #v3Typed{min-height:1.25em}
 .hero .words .fade-second{animation:greetingFade 1.2s .4s both}
-.hero .words .fade-third{animation:greetingFade 1.2s 1.3s both}
 @keyframes greetingFade{from{opacity:0}to{opacity:1}}
-@media(prefers-reduced-motion:reduce){.hero .words .fade-second,.hero .words .fade-third{animation:none}}
-.hero .words #v3Third{font-size:clamp(17px,2.3vw,28px);min-height:1.5em;line-height:1.5;opacity:0;transition:opacity .85s ease}
-.hero .words #v3Third.visible{opacity:1}
-@media(prefers-reduced-motion:reduce){.hero .words #v3Third{transition:none}}
+@media(prefers-reduced-motion:reduce){.hero .words .fade-second{animation:none}}
 /* Authenticated client dashboard */
 .client-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:28px}
 .home-wrap{display:flex;align-items:center;gap:12px;margin-right:auto}
@@ -469,7 +465,6 @@ textarea{min-height:110px;resize:vertical}
 /* Entrance-only refinements; preserve the existing mobile typography and button sizes. */
 @media(min-width:821px){
   #top.hero,#access.hero{background-image:linear-gradient(135deg,#F99B40,#F78225,#EA7020,#F99B40)}
-  #top .words #v3Third{font-size:clamp(17px,1.8vw,24px)}
   #top .go{min-width:148px;border-radius:12px}
   #access .access-options{gap:22px;width:min(100%,340px)}
 }
@@ -604,7 +599,7 @@ body:has(> #ask:not([hidden]) #gate:not([hidden])) > #ask{flex:1 0 auto;min-heig
     <div class="lang" role="group" aria-label="Language"><button data-l="en" class="on" aria-label="English">EN</button><button data-l="bm" aria-label="Bahasa Melayu">BM</button></div>
   </div>
   <div class="say">
-    <div class="words"><h1 id="v3Greeting">Hello</h1><p id="v3Typed" aria-hidden="true"></p><p id="v3Third" aria-hidden="true"></p><span id="v3Accessible" style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap"></span></div>
+    <div class="words"><h1 id="v3Greeting">Hello</h1><p id="v3Typed" aria-hidden="true"></p><span id="v3Accessible" style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap"></span></div>
     <a class="go" href="#access" data-t="go"></a>
   </div>
   <footer class="herofoot">
@@ -1746,20 +1741,15 @@ function renderEntrance() {
   entranceLanguage = L;
   const greeting = L === 'bm' ? 'Salam' : 'Hello';
   const message = L === 'bm' ? 'Selamat bertemu lagi' : 'Glad you’re here';
-  const question = L === 'bm' ? 'Apa yang boleh kami bantu?' : 'How can we help today?';
   $('v3Greeting').textContent = greeting;
-  $('v3Accessible').textContent = message + ' ' + question;
-  const second = $('v3Typed'), third = $('v3Third');
+  $('v3Accessible').textContent = message;
+  const second = $('v3Typed');
   second.classList.remove('fade-second');
-  third.classList.remove('fade-third');
   second.textContent = message;
-  third.textContent = question;
-  third.classList.add('visible');
   if (entranceSeen.has(L) || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   entranceSeen.add(L);
   void second.offsetWidth;
   second.classList.add('fade-second');
-  third.classList.add('fade-third');
 }
 $('dashYear').textContent = new Date().getFullYear();
 $('askYear').textContent = new Date().getFullYear();
