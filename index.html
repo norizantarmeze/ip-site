@@ -703,6 +703,24 @@ button.hex:focus-visible{outline:0;filter:brightness(1.1)}button.hex:focus-visib
 @media(max-width:700px){#guide .nav{flex-wrap:wrap;gap:6px 18px}#guideAct{white-space:nowrap;flex:none}#guide #guideBack2{margin-left:0;white-space:nowrap}}
 #clinic .clinic-foot{margin:18px 0 0;text-align:left}#clinic #clinicBack{font-size:15px}
 .gfees tr:has(+.gdesc) td{padding-bottom:0}.gfees .gdesc td{border-top:0;text-align:left;white-space:normal;padding-top:3px;font-size:13.5px;line-height:1.55;color:#475467}
+.tips{background:#fff;border:1px solid #F3CDB0;border-radius:16px;padding:20px 22px;margin:18px 0}.tips h3{display:flex;align-items:center;gap:8px;margin:0 0 8px;font-size:17px;color:var(--navy)}.tips svg{width:24px;height:24px;color:var(--od)}
+.tips ul{margin:0;padding-left:20px}.tips li{font-size:15px;line-height:1.75;color:#3B4658}.tips p,.inv .tips p{margin:10px 0 0;font-size:15px;font-weight:600;color:var(--navy)}.inv .tips{margin-top:34px}
+/* Innovation page and Invention Disclosure Form */
+.inv p,.inv li{font-size:15px;line-height:1.7;color:#3B4658}.inv p{margin:0}
+.inv .cul-h{margin:34px 0 14px}
+.inv-two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:14px}
+.inv-two h3{margin:0 0 6px;font-size:17px;color:var(--navy)}
+.inv-tab{width:100%;border-collapse:collapse;font-size:14.5px;line-height:1.5;color:#3B4658}
+.inv-tab th,.inv-tab td{text-align:left;vertical-align:top;padding:10px 12px 10px 0;border-top:1px solid var(--line)}
+.inv-tab thead th{border-top:0;color:var(--navy);font-size:15px}.inv-tab tbody th{font-weight:600;width:30%}
+.inv ul{margin:0;padding-left:20px}.inv .inv-go{margin-top:24px}
+.idf-form{display:grid;gap:18px;margin-top:18px}
+.idf-form .gbox{padding:22px 22px 24px;display:grid;gap:18px}
+.idf-form h3{margin:0;font-size:18px;color:var(--navy)}.idf-form h3 i{font-style:normal;color:var(--od);margin-right:10px}
+.idf-form label small,.idf-form .small{font-weight:400;color:var(--mut);line-height:1.5;font-size:13.5px}
+.idf-form textarea{min-height:88px}.idf-form .flist:empty{display:none}#idfGuest a{color:var(--od);font-weight:600}
+.idf-send{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center}
+@media(max-width:600px){.idf-form .gbox{padding:16px 14px 18px}.inv-tab td,.inv-tab th{padding-right:8px;font-size:13.5px}}
 .svc-box .svc-note{margin:12px 0 2px;font-size:14px;font-style:italic;color:#3B4658}
 #guide .nav [hidden]{display:none}.qs-backs{margin-right:auto}#guideBack2{margin-left:18px;min-height:44px;font-size:15px;text-underline-offset:4px}
 </style>
@@ -792,6 +810,21 @@ button.hex:focus-visible{outline:0;filter:brightness(1.1)}button.hex:focus-visib
   <p class="nav"><button type="button" class="btn ghost arrow-back" id="guideArrow" data-t="back" hidden></button><button type="button" class="btn o" id="guideAct"></button> <button type="button" class="linkish" id="guideBack2"></button></p>
   <p class="guide-legal" id="guideLegalP" data-t="guideLegal"></p>
   <p class="guide-noprint" data-t="guideNoPrint"></p>
+</section>
+<section id="idf" class="gate" hidden>
+  <button type="button" class="linkish from-back" hidden></button>
+  <div class="guide-head"><span class="svc-ico" id="idfIcon"></span><h2 data-t="idfT"></h2></div>
+  <p class="hint" data-t="idfLead"></p>
+  <div class="tips" id="idfTips"></div>
+  <div class="gnotice" role="note"><strong data-t="idfSafeT"></strong><span data-t="idfSafe"></span></div>
+  <form id="idfForm" class="idf-form" novalidate>
+    <div id="idfFields" class="idf-form" style="margin:0"></div>
+    <div class="gbox" id="idfFileBox"><h3 data-t="idfFilesT"></h3><label><span data-t="idfFilesQ"></span><small data-t="idfFilesH"></small><input id="idfFiles" type="file" multiple accept=".pdf,.jpg,.jpeg,.png"></label><ul class="flist" id="idfList"></ul></div>
+    <p class="svc-quote" id="idfGuest" style="margin:0" hidden><span data-t="idfGuest"></span> <a href="mailto:ipteam@norizantarmeze.com">ipteam@norizantarmeze.com</a></p>
+    <p class="err" id="idfErr" role="alert"></p>
+    <div class="idf-send"><button type="button" class="btn ghost arrow-back" id="idfBack" data-t="back"></button><button type="submit" class="btn o" id="idfSend" data-t="idfSend"></button><button type="button" class="linkish" id="idfSave" data-t="idfSave"></button></div>
+    <p class="small" data-t="idfKeep"></p>
+  </form>
 </section>
 <section id="clinicConversation" class="gate" hidden>
   <p class="chat-nav"><button type="button" class="btn ghost arrow-back" id="chatBack" data-t="back"></button> <button type="button" class="btn ghost link-back" id="chatDash" data-t="dback"></button></p>
@@ -1192,7 +1225,7 @@ function draw() {
   opts('o2', STAGE, tx, pick[2],o=>['bulb','tool','shape','up'][STAGE.indexOf(o)]);
   $('ask').classList.toggle('enquiry-mode',view==='qs');
   document.querySelectorAll('#qs .bar span').forEach((el,i)=>{el.hidden=!!session&&!codeOnlySession&&i===4;el.classList.toggle('done',i<=step);});
-  ['gate', 'dashboard', 'meet', 'mdone', 'qs','clinic','team','consultant','clinicConversation','guide','culture'].forEach(v => { $(v).hidden = view !== v; });
+  ['gate', 'dashboard', 'meet', 'mdone', 'qs','clinic','team','consultant','clinicConversation','guide','culture','idf'].forEach(v => { $(v).hidden = view !== v; });
   if (view === 'guide') drawGuide();
   document.body.classList.toggle('in-guide', view === 'guide');
   const inDash = view === 'dashboard' || view === 'culture';
@@ -1204,6 +1237,7 @@ function draw() {
   if (inDash) $(view).prepend(document.querySelector('.client-head'), $('dashCid'));
   if (view === 'dashboard') drawHive();
   if (view === 'culture') drawCulture();
+  if (view === 'idf') drawIdf();
   renderClinicStatus();
   applyMeetMode();
   $('askFoot').hidden = view === 'dashboard';
@@ -1489,7 +1523,7 @@ function confirmSignOut() {
   const dialog = $('signOutDialog');
   if (session && !dialog.open) dialog.showModal();
 }
-const signOut = () => { if ($('dashDialog').open) $('dashDialog').close(); clinicState = ''; liveLink = ''; clearTimeout(liveTimer); if ($('filingDialog').open) $('filingDialog').close(); if ($('homeDialog').open) $('homeDialog').close(); if ($('signOutDialog').open) $('signOutDialog').close(); clearTimeout(chatTimer); $('clinicMessages').replaceChildren(); $('clinicMessageForm').reset(); const token = session, scope = sessionScope; clearAuth(); if (token) desk({a:scope==='VISITOR'?'inv_logout':'logout',token}).catch(()=>{}); CID = ''; $('gf').reset(); $('mf').reset(); $('uf').reset(); FILES = []; flist(); $('gerr').textContent = ''; $('uerr').textContent = ''; gok(); go('gate'); };
+const signOut = () => { if ($('dashDialog').open) $('dashDialog').close(); clinicState = ''; liveLink = ''; clearTimeout(liveTimer); if ($('filingDialog').open) $('filingDialog').close(); if ($('homeDialog').open) $('homeDialog').close(); if ($('signOutDialog').open) $('signOutDialog').close(); clearTimeout(chatTimer); $('clinicMessages').replaceChildren(); $('clinicMessageForm').reset(); const token = session, scope = sessionScope; clearAuth(); if (token) desk({a:scope==='VISITOR'?'inv_logout':'logout',token}).catch(()=>{}); CID = ''; $('gf').reset(); $('mf').reset(); $('uf').reset(); FILES = []; flist(); clearIdf(); $('gerr').textContent = ''; $('uerr').textContent = ''; gok(); go('gate'); };
 document.querySelectorAll('[data-out]').forEach(b => b.addEventListener('click', confirmSignOut));
 $('signOutConfirm').addEventListener('click', signOut);
 const doneMsg = (h, p, ref) => { $('dok').textContent = T[L][h]; $('dokh').textContent = T[L][p]; $('mref').textContent = ref; go('mdone'); };
@@ -1667,29 +1701,32 @@ const SVC={
  drafting:{i:'pencil',c:'o',x:5,y:.5,mx:0,my:4.15,p:[['patent',[1]]]},
  analytics:{i:'scope',c:'o',x:5,y:1.5,mx:2,my:4.15,p:[['patent',[0]]]},
  review:{i:'check',c:'o',m:1,x:4,y:2,mx:0,my:5.15},
- registrability:{i:'mark',c:'o',x:6,y:1,mx:2,my:5.15,p:[['tm',[0]]]}
+ registrability:{i:'mark',c:'o',x:6,y:1,mx:2,my:5.15,p:[['tm',[0]]]},
+ // Opened from the Culture page only, not in the honeycomb.
+ other:{i:'nodes',m:1,hide:1},
+ innovation:{i:'bulb',html:1,hide:1}
 };
 const STEP_SVC={patent:['analytics','drafting','filing','prosecution','prosecution','prosecution','prosecution','prosecution','maintenance'],tm:['registrability','filing','prosecution','prosecution','prosecution','maintenance']};
 function drawHive(){
  const li=(p,inner)=>'<li style="--x:'+p[0]+';--y:'+p[1]+';--mx:'+p[2]+';--my:'+p[3]+'">'+inner+'</li>';
  const cell=k=>{const s=SVC[k];return li([s.x,s.y,s.mx,s.my],'<button type="button" class="hex '+s.c+'" data-svc="'+k+'">'+pic(s.i)+'<span>'+esc(T[L].svc[k][0])+'</span></button>');};
  const spec=['drafting','analytics','review','registrability'];
- $('hive').innerHTML=li([2,1,1,1],'<div class="hex t"><span>'+esc(T[L].hiveEss)+'</span></div>')+Object.keys(SVC).filter(k=>!spec.includes(k)).map(cell).join('')+
+ $('hive').innerHTML=li([2,1,1,1],'<div class="hex t"><span>'+esc(T[L].hiveEss)+'</span></div>')+Object.keys(SVC).filter(k=>!spec.includes(k)&&!SVC[k].hide).map(cell).join('')+
   li([4,1,1,4.65],'<div class="hex t o2"><span>'+esc(T[L].hiveSpec)+'</span></div>')+spec.map(cell).join('');
 }
 function drawCulture(){
  const bars=[['search','#D6426B'],['pencil','#B81E4A'],['tray','#3C8516'],['up','#2F6FB5'],['filings','#566072']];
  $('culBars').innerHTML=T[L].culBars.map((b,n)=>'<li style="--n:'+n+';--c:'+bars[n][1]+'">'+pic(bars[n][0])+'<strong>'+esc(b[0])+'</strong><span>'+esc(b[1])+'</span></li>').join('');
- const cards=[['search','analytics'],['pencil','drafting'],['doc','drafting'],['bulb','new']];
+ const cards=[['search','analytics'],['pencil','drafting'],['doc','idf'],['bulb','innovation']];
  $('culCards').innerHTML=T[L].culCards.map((c,n)=>'<button type="button" class="cul-card" data-svc="'+cards[n][1]+'">'+pic(cards[n][0])+'<strong>'+esc(c[0])+'</strong><span>'+esc(c[1])+'</span><em>'+esc(c[2])+' →</em></button>').join('');
  $('culSteps').innerHTML=T[L].culSteps.map((s,n)=>'<li'+(n<2?' class="key"':'')+'><small>'+esc(T[L].step)+' '+(n+1)+'</small><strong>'+esc(s[0])+'</strong><span>'+esc(s[1])+'</span></li>').join('');
- const links=[['mail','contact'],['clinic','training'],['search','analytics'],['nodes','review'],['hub','all']];
+ const links=[['mail','contact'],['clinic','training'],['search','analytics'],['nodes','other'],['hub','all']];
  $('culLinks').innerHTML=T[L].culLinks.map((t,n)=>'<button type="button" data-svc="'+links[n][1]+'"><i>'+pic(links[n][0])+'</i>'+esc(t)+'</button>').join('');
 }
 async function openSvc(key){
  if(!session||!SVC[key])return;
  svcKey=key; go('guide');
- if(guideData||guideBusy)return;
+ if(guideData||guideBusy||SVC[key].html)return;
  guideBusy=true; guideFailed=false; drawGuide();
  const token=session;
  try{const r=await protectedDesk({a:'guide_read'}); if(session!==token)return; if(r.ok&&r.guide)guideData=r.guide; else guideFailed=true;}
@@ -1705,6 +1742,7 @@ function drawGuide(){
  document.querySelector('.gnotice').style.display=patentFees?'':'none';
  $('guideLegalP').hidden=!needs; $('guidePncTag').hidden=!needs;
  $('guideAct').textContent=T[L][svcKey==='filing'||svcKey==='foreign'?'svcFile':'svcMeet'];
+ if(S.html){box.innerHTML=innovationHtml();return;}
  if(!needs){box.innerHTML='<p class="svc-quote">'+esc(T[L].svcQuote)+'</p>';return;}
  if(!guideData){box.innerHTML='<p class="hint">'+esc(T[L][guideFailed?'guideError':'guideLoading'])+'</p>';return;}
  const i=L==='bm'?1:0, steps=guideData[guideTrack]||[];
@@ -1783,7 +1821,7 @@ $('guideAct').addEventListener('click',()=>{if(svcKey==='filing'||svcKey==='fore
 ['hive','guideBody','culCards','culLinks'].forEach(id=>$(id).addEventListener('click',e=>{
  const b=e.target.closest('[data-svc]'); if(!b||!session)return;
  const k=b.dataset.svc;
- if(k==='new')stepIn(openEnquiry); else if(k==='contact')$('contactDialog').showModal(); else if(k==='all')go('dashboard'); else stepIn(()=>openSvc(k));
+ if(k==='idf')stepIn(()=>go('idf')); else if(k==='contact')$('contactDialog').showModal(); else if(k==='all')go('dashboard'); else stepIn(()=>openSvc(k));
 }));
 $('culGo').addEventListener('click',()=>go('dashboard'));
 $('dashCul').addEventListener('click',()=>go('culture'));
@@ -1794,8 +1832,8 @@ Object.assign(T.en,{culTitle:'Culture of Innovation with NTA',culSub:'Let us wal
  culBars:[['Search','See what already exists. Are you reinventing the wheel?'],['Drafting','Put ideas and solutions in writing'],['Filing','Apply for protection. Will you expand it?'],['Improve','Can it be better?'],['Filing','Protect the new improvement']],
  culCards:[['Patentability Search','Knowing what already exists is important. It saves time and cost on drafting, and helps you avoid filing something that is not new.','See the search'],
   ['Patent Drafting','Drafting is a skilful writing process. It details the features of an invention and describes its technical advantages.','See drafting'],
-  ['Invention Disclosure','Novel and inventive features must be sufficiently described in the application, in exchange for a patent.','See what we need'],
-  ['Innovation','Simple solutions you create and apply at home, work, school or college may be suitable for a simple patent.','Talk to us']],
+  ['Invention Disclosure','Novel and inventive features must be sufficiently described in the application, in exchange for a patent.','Open the form'],
+  ['Innovation','Simple solutions you create and apply at home, work, school or college may be suitable for a simple patent.','Learn more']],
  culSteps:[['Search','Search for prior art and analyse it'],['Drafting','Draft the patent specification'],['Filing','File the application with the Patent Office'],['Examination','The examiner reviews the application'],['Prosecution','We respond to the examiner’s reports']],
  culNote:'The first two steps are crucial. They help to save time and cost in steps 3, 4 and 5. Help your patent searcher and drafter to fully understand your invention, so that they can identify and highlight its innovative features.',
  culLinks:['Contact Us','IP Talk / Clinic','Specialised Searches','Other Patent Services','Other IP Services'],
@@ -1812,8 +1850,8 @@ Object.assign(T.bm,{culTitle:'Budaya Inovasi bersama NTA',culSub:'Biar kami memb
  culBars:[['Carian','Lihat apa yang telah wujud. Adakah ia sudah dicipta?'],['Penyediaan','Tuliskan idea dan penyelesaian'],['Pemfailan','Mohon perlindungan. Mahu meluaskannya?'],['Tambah baik','Bolehkah ia menjadi lebih baik?'],['Pemfailan','Lindungi penambahbaikan baharu']],
  culCards:[['Carian Kebolehpatenan','Mengetahui apa yang telah wujud amat penting. Ia menjimatkan masa dan kos penyediaan, serta membantu anda mengelak daripada memfailkan sesuatu yang tidak baharu.','Lihat carian'],
   ['Penyediaan Spesifikasi Paten','Penyediaan spesifikasi memerlukan kemahiran penulisan. Ia memperincikan ciri ciptaan dan menerangkan kelebihan teknikalnya.','Lihat penyediaan'],
-  ['Pendedahan Ciptaan','Ciri yang baharu dan berinventif mesti diterangkan dengan secukupnya dalam permohonan, sebagai pertukaran untuk mendapatkan paten.','Lihat keperluan kami'],
-  ['Inovasi','Penyelesaian ringkas yang anda hasilkan dan gunakan di rumah, tempat kerja, sekolah atau kolej mungkin sesuai untuk paten ringkas.','Hubungi kami']],
+  ['Pendedahan Ciptaan','Ciri yang baharu dan berinventif mesti diterangkan dengan secukupnya dalam permohonan, sebagai pertukaran untuk mendapatkan paten.','Buka borang'],
+  ['Inovasi','Penyelesaian ringkas yang anda hasilkan dan gunakan di rumah, tempat kerja, sekolah atau kolej mungkin sesuai untuk paten ringkas.','Ketahui lanjut']],
  culSteps:[['Carian','Mencari dan menganalisis seni terdahulu'],['Penyediaan','Menyediakan spesifikasi paten'],['Pemfailan','Memfailkan permohonan di Pejabat Paten'],['Pemeriksaan','Pemeriksa menyemak permohonan'],['Pengurusan Permohonan','Kami menjawab laporan pemeriksa']],
  culNote:'Dua langkah pertama amat penting. Ia membantu menjimatkan masa dan kos bagi langkah 3, 4 dan 5. Bantu pencari dan penyedia paten anda memahami ciptaan anda sepenuhnya, supaya mereka dapat mengenal pasti dan menonjolkan ciri inovatifnya.',
  culLinks:['Hubungi Kami','Ceramah / Klinik IP','Carian Khusus','Perkhidmatan Paten Lain','Perkhidmatan IP Lain'],
@@ -1963,7 +2001,7 @@ $('leaveDialog').addEventListener('close', () => { if(afterLeave) afterLeave=nul
 /* Home icon: signed in -> ask to sign out first; not signed in -> warn that progress is lost. */
 function goHome(){
  if(!session){confirmLeave(() => showScreen('top'), null, true);return;}
- $('homePrompt').textContent = T[L].homePrompt + (enquiryInProgress() ? ' ' + T[L].homeUnsaved : '');
+ $('homePrompt').textContent = T[L].homePrompt + (enquiryInProgress() || idfDirty() ? ' ' + T[L].homeUnsaved : '');
  if(!$('homeDialog').open)$('homeDialog').showModal();
 }
 $('homeConfirm').addEventListener('click', () => { $('homeDialog').close(); signOut(); showScreen('top'); });
@@ -1971,7 +2009,7 @@ $('dashHomeBtn').addEventListener('click', goHome);
 $('askHomeBtn').addEventListener('click', goHome);
 const homeLabel = () => { ['askHomeBtn','dashHomeBtn','accessHomeBtn'].forEach(id => { $(id).title = T[L].homeIcon; $(id).setAttribute('aria-label', T[L].homeIcon); }); };
 document.querySelectorAll('.lang button').forEach(b => b.addEventListener('click', homeLabel)); homeLabel();
-window.addEventListener('beforeunload', e => { if (enquiryInProgress()) { e.preventDefault(); e.returnValue = ''; } });
+window.addEventListener('beforeunload', e => { if (enquiryInProgress() || idfDirty()) { e.preventDefault(); e.returnValue = ''; } });
 $('deadline').addEventListener('change',()=>{$('deadlineDateWrap').hidden=$('deadline').value!=='Specific target date';$('deadlineErr').textContent='';$('finalEnquiry').hidden=!!session&&!codeOnlySession&&$('deadline').value!=='Specific target date';});
 function validDeadline(){return !!$('deadline').value && ($('deadline').value!=='Specific target date'||!!$('deadlineDate').value);}
 $('finalEnquiry').addEventListener('click',()=>{
@@ -2121,6 +2159,135 @@ Object.assign(T.en,{thanks:'Your enquiry was received.',thanksh:'Keep the refere
 Object.assign(T.bm,{thanks:'Pertanyaan anda diterima.',thanksh:'Simpan rujukan di bawah untuk tindakan susulan.',s1h:'Ceritakan sedikit tentang apa yang anda fikirkan.',s2:'Apakah yang ingin anda capai?',s2h:'Mari lihat bagaimana kami boleh membantu.',s3:'Sejauh manakah perkembangan anda?',s3h:'Kami boleh membantu pada pelbagai peringkat perjalanan anda.',s4:'Bagaimana kami boleh menghubungi anda?',s4h:'Kami ingin mendengar daripada anda.'});
 Object.assign(T.en,{haveInvite:'I have an invitation',invitePlaceholder:'Invitation code',inviteContinue:'Continue',inviteNotReady:'Invitation access is coming soon.',deadlineQ:'When do you need our assistance?',deadlineHint:'Tell us your preferred timing or any upcoming deadline.',deadlineLabel:'Preferred timing',deadlineChoose:'Select an option',deadlineUrgent:'Urgent — as soon as possible',deadlineMonths:'Within the next two months',deadlineSpecific:'A specific target date',deadlineNone:'No fixed deadline',deadlineUnsure:'Not sure yet',deadlineDateLabel:'Target date',deadlineError:'Please select your preferred timing and provide a date if applicable.'});
 Object.assign(T.bm,{haveInvite:'Saya mempunyai jemputan',invitePlaceholder:'Kod jemputan',inviteContinue:'Teruskan',inviteNotReady:'Akses melalui jemputan akan tersedia tidak lama lagi.',deadlineQ:'Bilakah anda memerlukan bantuan kami?',deadlineHint:'Nyatakan tempoh pilihan anda atau sebarang tarikh akhir.',deadlineLabel:'Tempoh pilihan',deadlineChoose:'Pilih satu pilihan',deadlineUrgent:'Segera — secepat mungkin',deadlineMonths:'Dalam tempoh dua bulan akan datang',deadlineSpecific:'Saya mempunyai tarikh sasaran tertentu',deadlineNone:'Tiada tarikh akhir tetap',deadlineUnsure:'Belum pasti',deadlineDateLabel:'Tarikh sasaran',deadlineError:'Sila pilih tempoh pilihan dan nyatakan tarikh jika berkenaan.'});
+/* Innovation page and Invention Disclosure Form. The answers become a PDF in the browser and go by the same secure route as Send Us Documents. */
+const IDF=[
+ ['idfS1',[['title',1],['problem'],['solve']]],
+ ['idfS2',[['how',1],['steps'],['parts']]],
+ ['idfS3',[['new'],['essential'],['other'],['better']]],
+ ['idfS4',[['similar'],['public']]],
+ ['idfS5',[['applicant'],['inventors'],['contact']]]
+];
+let idfExtra=[], idfRequestId='', idfBusy=false;
+const idfKeys=IDF.flatMap(s=>s[1].map(q=>q[0])), idfAnswer=k=>$('idf_'+k).value.trim();
+const idfDirty=()=>idfKeys.some(k=>$('idf_'+k)&&idfAnswer(k))||idfExtra.length>0;
+const tipsHtml=()=>'<h3>'+pic('bulb')+esc(T[L].tipsT)+'</h3><ul>'+T[L].tips.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul><p>'+esc(T[L].tipsEnd)+'</p>';
+function drawIdf(){
+ $('idfTips').innerHTML=tipsHtml();
+ $('idfIcon').innerHTML=pic('doc');
+ if(!$('idf_title'))$('idfFields').innerHTML=IDF.map(([h,qs],n)=>'<div class="gbox"><h3><i>'+(n+1)+'</i><span data-i="'+h+'"></span></h3>'+qs.map(([k,must])=>'<label><span data-i="q_'+k+'"></span><small data-i="h_'+k+'"></small>'+
+  (['title','contact'].includes(k)?'<input id="idf_'+k+'" maxlength="240" autocomplete="off"'+(must?' required':'')+'>':'<textarea id="idf_'+k+'" maxlength="6000"'+(must?' required':'')+'></textarea>')+'</label>').join('')+'</div>').join('');
+ $('idfFields').querySelectorAll('[data-i]').forEach(e=>{const t=T[L].idf[e.dataset.i]||'';e.textContent=t;e.hidden=!t;});
+ const reg=sessionScope==='CLIENT'; $('idfFileBox').hidden=$('idfSend').hidden=!reg; $('idfGuest').hidden=reg; $('idfSave').className=reg?'linkish':'btn o';
+ drawIdfFiles();
+}
+function drawIdfFiles(){$('idfList').innerHTML=idfExtra.map((f,i)=>'<li><span>'+esc(f.name)+'</span><span class="small">'+kb(f.size)+' <button type="button" data-rm="'+i+'">'+esc(T[L].rm)+'</button></span></li>').join('');}
+function clearIdf(){$('idfForm').reset(); idfExtra=[]; idfRequestId=''; $('idfErr').textContent=''; drawIdfFiles();}
+// A plain text PDF (A4, Helvetica, Western characters). Characters outside that set are reported, never dropped silently.
+const PDF_SWAP={'≤':'<=','≥':'>=','≈':'~','−':'-','→':'->','←':'<-','Ω':'ohm','Ω':'ohm','μ':'µ','\u00a0':' ','\u202f':' ','\u2009':' ','\u2011':'-','\t':'  ','●':'•','▪':'•','✓':'v','₂':'2','₃':'3'};
+const PDF_1252='€\u0081‚ƒ„…†‡ˆ‰Š‹Œ\u008dŽ\u008f\u0090‘’“”•–—˜™š›œ\u009džŸ';
+const pdfClean=s=>[...s.normalize('NFC').replace(/\r\n?/g,'\n')].map(c=>PDF_SWAP[c]??c).join('');
+const pdfByte=c=>{const n=c.codePointAt(0); if((n>=32&&n<127)||(n>=160&&n<256))return n; const i=PDF_1252.indexOf(c); return i>=0&&n>255?128+i:-1;};
+const pdfBad=s=>[...new Set([...pdfClean(s)].filter(c=>c!=='\n'&&pdfByte(c)<0))];
+function idfPdf(){
+ const ctx=document.createElement('canvas').getContext('2d'), W=595,H=842,M=56, pages=[[]]; let y=H-M;
+ const hex=s=>'<'+[...s].map(c=>Math.max(pdfByte(c),32).toString(16).padStart(2,'0')).join('')+'>';
+ const put=(text,size,bold,gap)=>{
+  ctx.font=(bold?'bold ':'')+size+'px Helvetica, Arial, sans-serif'; const fits=t=>ctx.measureText(t).width<=W-2*M-4;
+  pdfClean(text).split('\n').forEach(par=>{
+   let line=''; const out=()=>{ if(y-size*(bold?3.2:1.45)<M){pages.push([]);y=H-M;} y-=size*1.45; pages[pages.length-1].push('BT /F'+(bold?2:1)+' '+size+' Tf '+M+' '+y.toFixed(1)+' Td '+hex(line)+' Tj ET'); line=''; };
+   par.split(' ').forEach(w=>{
+    if(line&&!fits(line+' '+w))out();
+    while(!fits(w)){let n=w.length;while(n>1&&!fits(w.slice(0,n)))n--;line=w.slice(0,n);w=w.slice(n);if(w)out();}
+    line=line?line+' '+w:w;
+   }); out();
+  }); y-=gap;
+ };
+ const t=T[L].idf;
+ put(T[L].idfT,18,true,4); put('Norizan Tarmeze & Associates  |  '+new Date().toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'}),9.5,false,2); put(T[L].idfPdfConf,9.5,false,10);
+ IDF.forEach(([h,qs],n)=>{put((n+1)+'. '+t[h],13,true,4); qs.forEach(([k])=>{put(t['q_'+k].replace(/ \((required|wajib)\)$/,''),10.5,true,0); put(idfAnswer(k)||'-',10.5,false,8);});});
+ if(idfExtra.length)put(T[L].idfFilesT+': '+idfExtra.map(f=>f.name).filter(x=>!pdfBad(x).length).join(', '),10.5,false,0);
+ const obj=['<</Type/Catalog/Pages 2 0 R>>','<</Type/Pages/Count '+pages.length+'/Kids['+pages.map((_,i)=>(5+i*2)+' 0 R').join(' ')+']>>','<</Type/Font/Subtype/Type1/BaseFont/Helvetica/Encoding/WinAnsiEncoding>>','<</Type/Font/Subtype/Type1/BaseFont/Helvetica-Bold/Encoding/WinAnsiEncoding>>'];
+ pages.forEach((p,i)=>{const s=p.concat('BT /F1 8.5 Tf '+(W-M-30)+' 32 Td '+hex((i+1)+' / '+pages.length)+' Tj ET').join('\n');
+  obj.push('<</Type/Page/Parent 2 0 R/MediaBox[0 0 '+W+' '+H+']/Resources<</Font<</F1 3 0 R/F2 4 0 R>>>>/Contents '+(6+i*2)+' 0 R>>','<</Length '+s.length+'>>stream\n'+s+'\nendstream');});
+ let pdf='%PDF-1.4\n'; const at=[]; obj.forEach((o,i)=>{at.push(pdf.length);pdf+=(i+1)+' 0 obj\n'+o+'\nendobj\n';});
+ const x=pdf.length; pdf+='xref\n0 '+(obj.length+1)+'\n0000000000 65535 f \n'+at.map(a=>String(a).padStart(10,'0')+' 00000 n \n').join('')+'trailer\n<</Size '+(obj.length+1)+'/Root 1 0 R>>\nstartxref\n'+x+'\n%%EOF\n';
+ return pdf;
+}
+function idfCheck(){
+ const miss=IDF.flatMap(s=>s[1]).find(([k,must])=>must&&!idfAnswer(k));
+ if(miss){$('idfErr').textContent=T[L].idfNeed.replace('{q}',T[L].idf['q_'+miss[0]]);$('idf_'+miss[0]).focus();return false;}
+ const odd=idfKeys.find(k=>pdfBad(idfAnswer(k)).length);
+ if(odd){$('idfErr').textContent=T[L].idfChars.replace('{c}',pdfBad(idfAnswer(odd)).slice(0,6).join(' ')).replace('{q}',T[L].idf['q_'+odd]);$('idf_'+odd).focus();return false;}
+ $('idfErr').textContent=''; return true;
+}
+$('idfFiles').addEventListener('change',e=>{
+ let bad=false; [...e.target.files].forEach(f=>{if(OKTYPE.test(f.name)&&f.size>0&&f.size<=MAXB&&idfExtra.length<9&&!idfExtra.some(x=>x.name===f.name&&x.size===f.size))idfExtra.push(f);else bad=true;});
+ e.target.value=''; idfRequestId=''; $('idfErr').textContent=bad?T[L].idfBad:''; drawIdfFiles();
+});
+$('idfList').addEventListener('click',e=>{const b=e.target.closest('[data-rm]');if(!b||idfBusy)return;idfExtra.splice(+b.dataset.rm,1);idfRequestId='';drawIdfFiles();});
+$('idfForm').addEventListener('input',()=>{if(!idfBusy)idfRequestId='';});
+$('idfBack').addEventListener('click',goFrom);
+$('idfSave').addEventListener('click',()=>{
+ if(!session||!idfCheck())return;
+ const a=document.createElement('a'); a.href=URL.createObjectURL(new Blob([idfPdf()],{type:'application/pdf'})); a.download='Invention_Disclosure_Form.pdf'; a.click(); setTimeout(()=>URL.revokeObjectURL(a.href),5000);
+});
+$('idfForm').addEventListener('submit',async e=>{
+ e.preventDefault(); if(!session||sessionScope!=='CLIENT'||idfBusy||!idfCheck())return;
+ const pdf=idfPdf();
+ if(idfExtra.reduce((n,f)=>n+f.size,pdf.length)>18*1024*1024){$('idfErr').textContent=T[L].idfBig;return;}
+ idfRequestId ||= crypto.randomUUID(); idfBusy=true; $('idfSend').disabled=true; const token=session;
+ try{
+  const files=[{name:'Invention_Disclosure_Form.pdf',data:btoa(pdf)}].concat(await Promise.all(idfExtra.map(async f=>({name:f.name,data:await b64(f)}))));
+  const r=await protectedDesk({a:'facility_documents',requestId:idfRequestId,files,matter:'new',reference:'Invention disclosure',note:'Invention Disclosure Form sent from the portal.'});
+  if(session!==token)return;
+  if(r.ok&&r.status==='DISPATCHED'){clearIdf();doneMsg('uok','idfDone',T[L].mref+': '+r.ref);}
+  else $('idfErr').textContent=r.error==='type'?T[L].idfBad:r.error==='size'?T[L].idfBig:T[L].idfFail+(r.ref?' '+T[L].mref+': '+r.ref:'');
+ }catch(_){if(session===token)$('idfErr').textContent=T[L].idfFail;}
+ finally{idfBusy=false;$('idfSend').disabled=false;}
+});
+function innovationHtml(){
+ const t=T[L].inv;
+ return '<div class="inv"><div class="inv-two">'+t.two.map(x=>'<div class="gbox"><h3>'+esc(x[0])+'</h3><p>'+esc(x[1])+'</p></div>').join('')+'</div>'+
+  '<h3 class="cul-h">'+esc(t.exT)+'</h3><div class="inv-two">'+t.ex.map(x=>'<div class="gbox"><h3>'+esc(x[0])+'</h3><p>'+esc(x[1])+'</p></div>').join('')+'</div>'+
+  '<h3 class="cul-h">'+esc(t.whichT)+'</h3><div class="gbox"><table class="inv-tab"><thead><tr>'+t.head.map(x=>'<th>'+esc(x)+'</th>').join('')+'</tr></thead><tbody>'+t.rows.map(r=>'<tr><th>'+esc(r[0])+'</th><td>'+esc(r[1])+'</td><td>'+esc(r[2])+'</td></tr>').join('')+'</tbody></table></div>'+
+  '<h3 class="cul-h">'+esc(t.notT)+'</h3><div class="gbox"><p>'+esc(t.not)+'</p></div>'+
+  '<h3 class="cul-h">'+esc(t.askT)+'</h3><div class="gbox"><ul>'+t.ask.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul></div>'+
+  '<div class="tips">'+tipsHtml()+'</div><p class="inv-go"><button type="button" class="btn o" data-svc="idf">'+esc(T[L].idfT)+'</button></p></div>';
+}
+Object.assign(T.en,{tipsT:'Tips',tips:['Tell us, as simply as you can, what you want to protect or achieve.','You don’t need to be too technical. A brief explanation will do.','If keeping it short is hard, go ahead and say whatever you want to say.','There is no rush. Just get the message across, so that we are on the same page.'],tipsEnd:'We want to understand you, and we will walk you through it.',
+ idfT:'Invention Disclosure Form',idfLead:'Tell us about your invention in your own words. Answer what you can; only the title and how it works are required.',idfSafeT:'Confidential',idfSafe:'What you write here goes only to our IP team. Please keep your invention confidential until it is filed.',
+ idfFilesT:'Drawings and pictures',idfFilesQ:'Attach sketches, diagrams, flow charts or photos',idfFilesH:'PDF, JPG or PNG. Up to 9 files, 10 MB each, 18 MB in total. Labelled sketches help us most.',idfSend:'Send to our IP team',idfSave:'Save a copy (PDF)',idfKeep:'Your answers are cleared when you sign out. Save a copy if you want to finish later.',
+ idfPdfConf:'Private & Confidential. Not to be disclosed to third parties.',idfNeed:'Please answer: {q}',idfChars:'We cannot send these characters: {c}. Please write them in words under “{q}”, or attach them as a file.',idfBad:'Some files were not added. Please use PDF, JPG or PNG, up to 10 MB each and 9 files at most.',idfGuest:'Please save your form as a PDF, then e-mail it to us with your sketches or photos:',idfBig:'The files are more than 18 MB in total. Please remove or reduce some.',
+ idfFail:'We could not confirm that your form was sent. Your answers are still here. Please save a copy and contact our IP team before you send it again.',idfDone:'Our IP team has received your invention disclosure. We will contact you if we need more information.',
+ idf:{idfS1:'Your invention',idfS2:'How it works',idfS3:'What makes it different',idfS4:'What already exists',idfS5:'People',
+  q_title:'Title of the invention (required)',h_title:'A short name that describes it best.',q_problem:'What problem does it solve?',h_problem:'What are the weaknesses of the products or methods used today?',q_solve:'How does your invention solve or improve it?',
+  q_how:'How does it work? (required)',h_how:'Explain it as you would to someone seeing it for the first time.',q_steps:'What are the steps, from start to finish?',h_steps:'For a method or process, list each step in order.',q_parts:'What parts, materials, hardware or software does it use?',
+  q_new:'Which parts or steps are new?',h_new:'Compare them with what is already in the market.',q_essential:'Which parts are essential, and which are optional?',h_essential:'If one part is left out, would it still work?',q_other:'Can it be done in another way, or used for something else?',h_other:'Parts or steps that can be changed, combined or removed.',q_better:'How could it be improved in the future?',
+  q_similar:'Do you know of similar products, inventions or publications?',h_similar:'Tell us how they are similar and how they differ. Include links and competitors, if any.',q_public:'Has it been published, shown, sold or used?',h_public:'If yes, where and when? Include social media, exhibitions and papers.',
+  q_applicant:'Who will own it (applicant)?',h_applicant:'Name of the person or company, with nationality for individuals.',q_inventors:'Who invented it?',h_inventors:'Full name and nationality of each inventor.',q_contact:'How can we reach you?',h_contact:'Your name, e-mail and phone number.'},
+ inv:{two:[['Innovation','A new or better way of doing something that people can use. It does not have to be complicated. A small improvement that solves a real problem counts.'],['Invention','A technical solution to a specific problem. It can be a product or a process. When it meets the legal requirements, it can be protected by a patent.']],
+  exT:'It can start anywhere',ex:[['At home','A simple holder that stops a tap hose from slipping.'],['At work','A jig that halves the time needed to line up two parts.'],['At school or college','A student project that turns farm waste into a useful material.']],
+  whichT:'Patent or simple patent?',head:['','Patent','Simple patent (utility innovation)'],rows:[['Must be new','Yes','Yes'],['Inventive step','Required. It must not be obvious to a person skilled in the field.','Not required'],['Can be made or used in industry','Yes','Yes'],['Number of claims','One or more','One only'],['Protection','Up to 20 years from the filing date','10 years from the filing date, and can be extended twice by 5 years each if it is in use']],
+  notT:'What cannot be patented',not:'Discoveries, scientific theories and mathematical methods; plant or animal varieties; business methods, rules of games and purely mental acts; and methods of treating the human or animal body. If you are unsure, ask us. Part of your idea may still be protected.',
+  askT:'Three questions to ask yourself',ask:['What problem does it solve?','What is new compared with what people use today?','Have I shown it to anyone? If not, keep it confidential and talk to us first.']}});
+Object.assign(T.en.svc,{other:['Other Patent Services','Drawings, reviews and specialised patent searches.'],innovation:['What is Innovation?','Good ideas do not have to be big. They have to be useful.']});
+Object.assign(T.bm,{tipsT:'Tip',tips:['Beritahu kami, semudah yang boleh, apa yang anda mahu lindungi atau capai.','Tidak perlu terlalu teknikal. Penerangan ringkas sudah memadai.','Jika sukar untuk meringkaskannya, tulis sahaja apa yang anda ingin sampaikan.','Tidak perlu tergesa-gesa. Sampaikan sahaja maksud anda supaya kita sama-sama faham.'],tipsEnd:'Kami ingin memahami anda, dan kami akan membimbing anda.',
+ idfT:'Borang Pendedahan Ciptaan',idfLead:'Ceritakan tentang ciptaan anda dengan kata-kata sendiri. Jawab yang mana boleh; hanya tajuk dan cara ia berfungsi yang wajib diisi.',idfSafeT:'Sulit',idfSafe:'Maklumat yang anda tulis di sini dihantar kepada pasukan IP kami sahaja. Sila rahsiakan ciptaan anda sehingga ia difailkan.',
+ idfFilesT:'Lukisan dan gambar',idfFilesQ:'Lampirkan lakaran, rajah, carta alir atau gambar',idfFilesH:'PDF, JPG atau PNG. Sehingga 9 fail, 10 MB setiap satu, 18 MB keseluruhan. Lakaran berlabel paling membantu kami.',idfSend:'Hantar kepada pasukan IP kami',idfSave:'Simpan salinan (PDF)',idfKeep:'Jawapan anda akan dipadam apabila anda log keluar. Simpan salinan jika anda mahu menyambungnya kemudian.',
+ idfPdfConf:'Persendirian & Sulit. Tidak boleh didedahkan kepada pihak ketiga.',idfNeed:'Sila jawab: {q}',idfChars:'Aksara ini tidak dapat dihantar: {c}. Sila tulis dengan perkataan di bawah “{q}”, atau lampirkan sebagai fail.',idfBad:'Sesetengah fail tidak ditambah. Sila gunakan PDF, JPG atau PNG, sehingga 10 MB setiap satu dan 9 fail sahaja.',idfGuest:'Sila simpan borang anda sebagai PDF, kemudian e-mel kepada kami bersama lakaran atau gambar anda:',idfBig:'Jumlah saiz fail melebihi 18 MB. Sila buang atau kecilkan sebahagiannya.',
+ idfFail:'Kami tidak dapat mengesahkan penghantaran borang anda. Jawapan anda masih ada di sini. Sila simpan salinan dan hubungi pasukan IP kami sebelum menghantar semula.',idfDone:'Pasukan IP kami telah menerima pendedahan ciptaan anda. Kami akan menghubungi anda jika maklumat lanjut diperlukan.',
+ idf:{idfS1:'Ciptaan anda',idfS2:'Cara ia berfungsi',idfS3:'Apa yang membezakannya',idfS4:'Apa yang telah wujud',idfS5:'Individu terlibat',
+  q_title:'Tajuk ciptaan (wajib)',h_title:'Nama ringkas yang paling tepat menerangkannya.',q_problem:'Apakah masalah yang diselesaikannya?',h_problem:'Apakah kelemahan produk atau kaedah yang digunakan sekarang?',q_solve:'Bagaimanakah ciptaan anda menyelesaikan atau memperbaikinya?',
+  q_how:'Bagaimanakah ia berfungsi? (wajib)',h_how:'Terangkan seolah-olah kepada orang yang pertama kali melihatnya.',q_steps:'Apakah langkah-langkahnya, dari mula hingga akhir?',h_steps:'Bagi kaedah atau proses, senaraikan setiap langkah mengikut urutan.',q_parts:'Apakah bahagian, bahan, perkakasan atau perisian yang digunakan?',
+  q_new:'Bahagian atau langkah manakah yang baharu?',h_new:'Bandingkan dengan apa yang telah ada di pasaran.',q_essential:'Bahagian manakah yang penting, dan yang manakah pilihan?',h_essential:'Jika satu bahagian ditinggalkan, adakah ia masih berfungsi?',q_other:'Bolehkah ia dibuat dengan cara lain, atau digunakan untuk tujuan lain?',h_other:'Bahagian atau langkah yang boleh diubah, digabungkan atau dibuang.',q_better:'Bagaimanakah ia boleh ditambah baik pada masa hadapan?',
+  q_similar:'Adakah anda mengetahui produk, ciptaan atau penerbitan yang serupa?',h_similar:'Beritahu kami persamaan dan perbezaannya. Sertakan pautan dan pesaing, jika ada.',q_public:'Adakah ia pernah diterbitkan, dipamerkan, dijual atau digunakan?',h_public:'Jika ya, di mana dan bila? Termasuk media sosial, pameran dan kertas kerja.',
+  q_applicant:'Siapakah yang akan memilikinya (pemohon)?',h_applicant:'Nama individu atau syarikat, berserta kewarganegaraan bagi individu.',q_inventors:'Siapakah yang menciptanya?',h_inventors:'Nama penuh dan kewarganegaraan setiap pereka cipta.',q_contact:'Bagaimanakah kami boleh menghubungi anda?',h_contact:'Nama, e-mel dan nombor telefon anda.'},
+ inv:{two:[['Inovasi','Cara baharu atau lebih baik untuk melakukan sesuatu yang boleh digunakan orang ramai. Ia tidak semestinya rumit. Penambahbaikan kecil yang menyelesaikan masalah sebenar juga dikira.'],['Ciptaan','Penyelesaian teknikal kepada masalah tertentu. Ia boleh berupa produk atau proses. Apabila memenuhi syarat undang-undang, ia boleh dilindungi oleh paten.']],
+  exT:'Ia boleh bermula di mana-mana',ex:[['Di rumah','Pemegang ringkas yang menghalang hos paip daripada tercabut.'],['Di tempat kerja','Jig yang mengurangkan separuh masa untuk menjajarkan dua bahagian.'],['Di sekolah atau kolej','Projek pelajar yang menukar sisa pertanian kepada bahan berguna.']],
+  whichT:'Paten atau paten ringkas?',head:['','Paten','Paten ringkas (inovasi utiliti)'],rows:[['Mesti baharu','Ya','Ya'],['Langkah merekacipta','Diperlukan. Ia tidak boleh ketara kepada orang yang mahir dalam bidang tersebut.','Tidak diperlukan'],['Boleh dibuat atau digunakan dalam industri','Ya','Ya'],['Bilangan tuntutan','Satu atau lebih','Satu sahaja'],['Perlindungan','Sehingga 20 tahun dari tarikh pemfailan','10 tahun dari tarikh pemfailan, dan boleh dilanjutkan dua kali selama 5 tahun setiap kali jika ia digunakan']],
+  notT:'Apa yang tidak boleh dipatenkan',not:'Penemuan, teori saintifik dan kaedah matematik; varieti tumbuhan atau haiwan; kaedah perniagaan, peraturan permainan dan perbuatan mental semata-mata; serta kaedah rawatan tubuh manusia atau haiwan. Jika anda tidak pasti, tanya kami. Sebahagian daripada idea anda mungkin masih boleh dilindungi.',
+  askT:'Tiga soalan untuk diri anda',ask:['Apakah masalah yang diselesaikannya?','Apakah yang baharu berbanding apa yang digunakan sekarang?','Pernahkah saya menunjukkannya kepada sesiapa? Jika belum, rahsiakannya dan berbincang dengan kami dahulu.']}});
+Object.assign(T.bm.svc,{other:['Perkhidmatan Paten Lain','Lukisan, semakan dan carian paten khusus.'],innovation:['Apakah itu Inovasi?','Idea yang baik tidak semestinya besar. Ia perlu berguna.']});
 Object.assign(T.en,{clinicProfile:'Our IP Team',teamHint:'Meet the people who look after your IP.',teamViewProfile:'View profile →',teamChat:'Live chat',teamMeet:'Meet online',clinicChat:'Live chat',clinicMeet:'Online meeting',meetSessions:'Sessions: Tue & Thu, 11am–12pm',chatOfflineNote:"Leave a message — we'll reply when we're back.",amSession:'11am–12pm session',meetDayErr:'Online meetings are held on Tuesdays and Thursdays. Please choose one of those days.',clinicHint:'A quick, relaxed chat with our IP consultant. Tell us your IP concern and get a direct answer.',clinicHuman:'Real people. Real conversation.',filingTitle:'My New IP Filing',filingHint:'Choose one or more IP to file',filingNone:'Please choose at least one.',filingNote:'IP to file',filingOther:'Others',filingOtherPh:'Please specify',filingOtherNeed:'Please specify the other IP type.',filingPatent:'Patent',filingUtility:'Utility innovation',filingDesign:'Industrial design',filingTrademark:'Trademark',filingClientNotice:'New IP filing requests are available to registered clients. Please sign in with your Client ID.',meetingDemoNotice:'Meeting requests are unavailable in the read-only demo. Sign in as a registered client or submit an enquiry.',chatDemoNotice:'Live chat is available to registered clients. Send us an enquiry to get started.',chatDemoBtn:'Send an enquiry'});
 Object.assign(T.en,{humanA:'Real people.',humanB:'Real conversation.',liveDesc:'Interact with us when we’re online. Every Tue & Thu, 11am–12pm.',chatPending:'Message sent. We’ll reply when we’re back online.',chatNotSent:'We couldn’t send your message just now. It is still in the box. Please try again shortly, or sign in again if this keeps happening.',timeChoose:'Choose a time',meetNeed:'Add a date, time and purpose, and a location if meeting in person.'});
 Object.assign(T.bm,{humanA:'Orang sebenar.',humanB:'Perbualan sebenar.',liveDesc:'Berinteraksi dengan kami semasa kami dalam talian. Setiap Selasa & Khamis, 11 pagi–12 tengah hari.',chatPending:'Mesej dihantar. Kami akan membalas apabila kami kembali dalam talian.',chatNotSent:'Mesej anda tidak dapat dihantar sekarang. Ia masih dalam kotak. Sila cuba lagi sebentar lagi, atau log masuk semula jika masalah berterusan.',timeChoose:'Pilih masa',meetNeed:'Masukkan tarikh, masa dan tujuan, serta lokasi jika berjumpa secara bersemuka.'});
