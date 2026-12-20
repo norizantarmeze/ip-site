@@ -600,7 +600,7 @@ body:has(> #ask:not([hidden]) #gate:not([hidden])) > #ask{flex:1 0 auto;min-heig
 .cul-h{margin:44px 0 16px;font-size:13px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:#a85a24}
 .cul-bars{list-style:none;margin:0;padding:0 26px 0 0;display:flex;align-items:flex-end;gap:10px;position:relative;border-bottom:2px solid #C9BDB3}
 .cul-bars:after{content:'';position:absolute;right:0;bottom:-6px;width:10px;height:10px;border:solid #C9BDB3;border-width:2px 2px 0 0;transform:rotate(45deg)}
-.cul-bars li{flex:1;height:calc(156px + var(--n)*36px);background:var(--c);color:#fff;border-radius:12px 12px 0 0;padding:16px 16px 14px;display:flex;flex-direction:column;gap:4px}
+.cul-bars li{flex:1;height:calc(156px + var(--n)*36px);background:linear-gradient(165deg,var(--c1),var(--c) 70%);color:#fff;border-radius:12px 12px 0 0;padding:16px 16px 14px;display:flex;flex-direction:column;gap:4px}
 .cul-bars svg{width:28px;height:28px;margin-bottom:auto}
 .cul-bars strong{font-size:17px;line-height:1.25}.cul-bars span{font-size:13.5px;line-height:1.4}
 .cul-cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
@@ -612,7 +612,7 @@ body:has(> #ask:not([hidden]) #gate:not([hidden])) > #ask{flex:1 0 auto;min-heig
 .cul-steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px}
 .cul-steps li{background:#FBE3CF;color:#3B4658;padding:14px 14px 14px 30px;min-height:108px;clip-path:polygon(0 0,calc(100% - 16px) 0,100% 50%,calc(100% - 16px) 100%,0 100%,16px 50%)}
 .cul-steps li:first-child{clip-path:polygon(0 0,calc(100% - 16px) 0,100% 50%,calc(100% - 16px) 100%,0 100%);padding-left:18px}
-.cul-steps li.key{background:#C9560A;color:#fff}
+.cul-steps li.key{background:linear-gradient(165deg,#FFA133,#E85A00 70%);color:#fff}
 .cul-steps small{display:block;font-size:12px;letter-spacing:.08em;text-transform:uppercase}.cul-steps strong{display:block;font-size:16px;margin:1px 0 3px}.cul-steps span{display:block;font-size:13px;line-height:1.4}
 .cul-note{margin:16px 0 0;font-size:15px;line-height:1.7;color:#3B4658}
 .cul-links{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
@@ -1814,8 +1814,8 @@ function drawHive(){
  $('hiveDefs').innerHTML=Object.keys(HEX_C).map(c=>'<linearGradient id="hex-'+c+'" x1=".2" y1="0" x2=".6" y2="1"><stop offset="0" stop-color="'+HEX_C[c][0]+'"/><stop offset=".8" stop-color="'+HEX_C[c][1]+'"/></linearGradient>').join('');
 }
 function drawCulture(){
- const bars=[['search','#D6426B'],['pencil','#B81E4A'],['tray','#3C8516'],['up','#2F6FB5'],['filings','#566072']];
- $('culBars').innerHTML=T[L].culBars.map((b,n)=>'<li style="--n:'+n+';--c:'+bars[n][1]+'">'+pic(bars[n][0])+'<strong>'+esc(b[0])+'</strong><span>'+esc(b[1])+'</span></li>').join('');
+ const bars=[['search',HEX_C.b],['pencil',HEX_C.s],['tray',HEX_C.g],['up',['#FF7FA6','#DE3A72']],['filings',HEX_C.o]];
+ $('culBars').innerHTML=T[L].culBars.map((b,n)=>'<li style="--n:'+n+';--c1:'+bars[n][1][0]+';--c:'+bars[n][1][1]+'">'+pic(bars[n][0])+'<strong>'+esc(b[0])+'</strong><span>'+esc(b[1])+'</span></li>').join('');
  const cards=[['search','analytics'],['pencil','drafting'],['doc','idf'],['bulb','innovation']];
  $('culCards').innerHTML=T[L].culCards.map((c,n)=>'<button type="button" class="cul-card" data-svc="'+cards[n][1]+'">'+pic(cards[n][0])+'<strong>'+esc(c[0])+'</strong><span>'+esc(c[1])+'</span><em>'+esc(c[2])+' →</em></button>').join('');
  $('culSteps').innerHTML=T[L].culSteps.map((s,n)=>'<li'+(n<2?' class="key"':'')+'><small>'+esc(T[L].step)+' '+(n+1)+'</small><strong>'+esc(s[0])+'</strong><span>'+esc(s[1])+'</span></li>').join('');
@@ -1926,7 +1926,7 @@ $('dashCul').addEventListener('click',()=>go('culture'));
 ['copy','cut','contextmenu','dragstart','selectstart'].forEach(ev=>$('guide').addEventListener(ev,e=>e.preventDefault()));
 document.querySelectorAll('.gtab').forEach(b=>b.addEventListener('click',()=>{guideTrack=b.dataset.g; drawGuide();}));
 Object.assign(T.en,{culTitle:'Culture of Innovation with NTA',culSub:'Let us walk you through the patent process.',culChart:'Plan for patent protection',culObtain:'Obtaining a patent',culKnow:'Know the essentials',culMore:'How we can help',
- culBars:[['Search','See what already exists. Are you reinventing the wheel?'],['Drafting','Put ideas and solutions in writing'],['Filing','Apply for protection. Will you expand it?'],['Improve','Can it be better?'],['Filing','Protect the new improvement']],
+ culBars:[['Search','See what already exists. Are you reinventing the wheel?'],['Drafting','Put ideas and solutions in writing'],['Filing','Apply for protection. Will you expand it?'],['Improve','Can it be better?'],['New Filing','Protect the new improvement']],
  culCards:[['Patentability Search','Knowing what already exists is important. It saves time and cost on drafting, and helps you avoid filing something that is not new.','See the search'],
   ['Patent Drafting','Drafting is a skilful writing process. It details the features of an invention and describes its technical advantages.','See drafting'],
   ['Invention Disclosure','Novel and inventive features must be sufficiently described in the application, in exchange for a patent.','Open the form'],
@@ -1944,7 +1944,7 @@ Object.assign(T.en,{culTitle:'Culture of Innovation with NTA',culSub:'Let us wal
   drafting:['Patent Drafting','We translate technical ideas into clear patent specifications, and turn sketches into professional patent drawings.'],analytics:['Patent Analytics','Understand existing technologies and identify opportunities for protection, including patentability searches.'],
   review:['Patent Review','We review the patent specification you have written and prepare it properly for filing.'],registrability:['Trademark Registrability','Find out how likely your mark is to be registered, and which classes suit your protection.']}});
 Object.assign(T.bm,{culTitle:'Budaya Inovasi bersama NTA',culSub:'Biar kami membimbing anda melalui proses paten.',culChart:'Pelan perlindungan paten',culObtain:'Mendapatkan paten',culKnow:'Perkara penting untuk diketahui',culMore:'Bagaimana kami boleh membantu',
- culBars:[['Carian','Lihat apa yang telah wujud. Adakah ia sudah dicipta?'],['Penyediaan','Tuliskan idea dan penyelesaian'],['Pemfailan','Mohon perlindungan. Mahu meluaskannya?'],['Tambah baik','Bolehkah ia menjadi lebih baik?'],['Pemfailan','Lindungi penambahbaikan baharu']],
+ culBars:[['Carian','Lihat apa yang telah wujud. Adakah ia sudah dicipta?'],['Penyediaan','Tuliskan idea dan penyelesaian'],['Pemfailan','Mohon perlindungan. Mahu meluaskannya?'],['Tambah baik','Bolehkah ia menjadi lebih baik?'],['Pemfailan Baharu','Lindungi penambahbaikan baharu']],
  culCards:[['Carian Kebolehpatenan','Mengetahui apa yang telah wujud amat penting. Ia menjimatkan masa dan kos penyediaan, serta membantu anda mengelak daripada memfailkan sesuatu yang tidak baharu.','Lihat carian'],
   ['Penyediaan Spesifikasi Paten','Penyediaan spesifikasi memerlukan kemahiran penulisan. Ia memperincikan ciri ciptaan dan menerangkan kelebihan teknikalnya.','Lihat penyediaan'],
   ['Pendedahan Ciptaan','Ciri yang baharu dan berinventif mesti diterangkan dengan secukupnya dalam permohonan, sebagai pertukaran untuk mendapatkan paten.','Buka borang'],
