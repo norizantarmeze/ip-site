@@ -1814,7 +1814,7 @@ function drawHive(){
  $('hiveDefs').innerHTML=Object.keys(HEX_C).map(c=>'<linearGradient id="hex-'+c+'" x1=".2" y1="0" x2=".6" y2="1"><stop offset="0" stop-color="'+HEX_C[c][0]+'"/><stop offset=".8" stop-color="'+HEX_C[c][1]+'"/></linearGradient>').join('');
 }
 function drawCulture(){
- const bars=[['search',HEX_C.b],['pencil',HEX_C.s],['tray',HEX_C.g],['up',['#FF7FA6','#DE3A72']],['filings',HEX_C.o]];
+ const bars=[['search',HEX_C.b],['pencil',HEX_C.s],['tray',HEX_C.g],['up',['#FF7FA6','#DE3A72']],['filings',['#A3AFBF','#64748B']]];
  $('culBars').innerHTML=T[L].culBars.map((b,n)=>'<li style="--n:'+n+';--c1:'+bars[n][1][0]+';--c:'+bars[n][1][1]+'">'+pic(bars[n][0])+'<strong>'+esc(b[0])+'</strong><span>'+esc(b[1])+'</span></li>').join('');
  const cards=[['search','analytics'],['pencil','drafting'],['doc','idf'],['bulb','innovation']];
  $('culCards').innerHTML=T[L].culCards.map((c,n)=>'<button type="button" class="cul-card" data-svc="'+cards[n][1]+'">'+pic(cards[n][0])+'<strong>'+esc(c[0])+'</strong><span>'+esc(c[1])+'</span><em>'+esc(c[2])+' →</em></button>').join('');
