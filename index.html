@@ -458,7 +458,6 @@ textarea{min-height:110px;resize:vertical}
 
 .hero .hero-tagline{display:flex;align-items:center;gap:8px;min-width:0}
 .hero-tagline svg{width:1.35em;height:1.35em;flex:none}
-#accessHomeBtn{display:inline-flex;align-items:center;justify-content:center;flex:none;width:44px;height:44px;padding:0;border:0;background:transparent;color:inherit;cursor:pointer;border-radius:6px;font:inherit}
 #accessHomeBtn:focus-visible{outline:2px solid white;outline-offset:2px}
 #filingDialog{max-height:85dvh;overflow-y:auto} #filingDialog [hidden]{display:none!important} #filingDialog select,#filingDialog textarea,#filingDialog input{width:100%;box-sizing:border-box}
 /* Entrance-only refinements; preserve the existing mobile typography and button sizes. */
@@ -684,8 +683,20 @@ button.hex:focus-visible{outline:0;filter:brightness(1.1)}button.hex:focus-visib
 @media(max-width:700px){.cul-bars li:has(.many){align-content:center;grid-template-columns:78px minmax(0,1fr)}.cul-bars svg.many{width:78px;height:91px;margin:0}.cul-bars svg.many *{stroke-width:1.1px}}
 /* One logo size on every page (the size on the login page); shorter, centred login buttons */
 :is(#top,#access) .hero-tagline,:is(#top,#access) .logo-line,#ask .tagline.logo-line,#dashboard .tagline.logo-line{font-size:12.5px}
-#top .hero-tagline,.logo-line,#ask .tagline.logo-line{gap:9px}#access #accessHomeBtn svg{width:22px;height:22px}#access .hero-tagline{gap:10px}#top .hero-tagline svg{width:2.7em;height:2.7em}
+#top .hero-tagline,.logo-line,#ask .tagline.logo-line{gap:9px}#access .hero-tagline{gap:12px}#top .hero-tagline svg{width:2.7em;height:2.7em}
 @media(max-width:480px){#top .tagline [data-t="tagline"]{letter-spacing:.1em}}
+/* Logo words: light, two close lines; capitals run from the top of the plant to its foot, centred on the home circle */
+.hero-tagline [data-t="tagline"],.logo-line [data-t="tagline"]{font-size:14px;font-weight:400;line-height:16.2px;letter-spacing:.22em;transform:translateY(-.45px)}
+.tagline>svg,.logo-line .logo-leaf{transform:translateY(-.7px)}
+@media(max-width:480px){:is(#top,#access,#ask) .tagline [data-t="tagline"]{letter-spacing:.1em}}
+@media(max-width:600px){#access .home-btn,#dashboard .home-btn,.home-wrap .home-btn{width:36px;height:36px}}
+@media(max-width:400px){#access .hero-tagline{gap:8px}:is(#top,#access,#ask) .tagline [data-t="tagline"]{letter-spacing:.05em}}
+#access .home-btn svg{width:20px;height:20px}
+/* Home circle: says Home on hover and on keyboard focus */
+.home-btn{position:relative}
+.home-btn::after{content:attr(data-tip);position:absolute;z-index:5;top:calc(100% + 7px);left:0;padding:4px 10px;border-radius:999px;background:var(--navy);color:#fff;font:600 12.5px/1.4 "Open Sans",Arial,sans-serif;letter-spacing:0;white-space:nowrap;opacity:0;visibility:hidden;transition:opacity .15s;pointer-events:none}
+.home-btn:focus-visible::after{opacity:1;visibility:visible}
+@media(hover:hover){.home-btn:hover::after{opacity:1;visibility:visible}}
 /* START pressed: bean to a lime green plant outline */
 #top .go .plant{position:absolute;left:50%;top:50%;width:104px;height:104px;margin:-56px 0 0 -52px;fill:none;stroke:#CCFF00;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
 #top .go .plant path{stroke-dasharray:1;animation:stemUp .4s .22s ease-out both}
@@ -783,7 +794,7 @@ input[type=file]::file-selector-button{border:1px solid var(--o);border-radius:9
 
 <section class="hero access-page" id="access" aria-label="Portal access" hidden>
   <div class="top">
-    <div class="tagline hero-tagline"><button type="button" id="accessHomeBtn" aria-label="Home" title="Home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5M5 9.5V20h5v-6h4v6h5V9.5"/></svg></button><span class="logo-line"><svg class="logo-leaf" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21v-9M12 15C5 15 3 11 3 6c5 0 9 2 9 9ZM12 12c0-5 4-8 9-8 0 5-3 9-9 9M7 21h10"/></svg><span data-t="tagline"></span></span></div>
+    <div class="tagline hero-tagline"><button type="button" class="home-btn" id="accessHomeBtn" aria-label="Home" data-tip="Home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20a1 1 0 0 0 1 1h4v-6h4v6h4a1 1 0 0 0 1-1V9.5"/></svg></button><span class="logo-line"><svg class="logo-leaf" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21v-9M12 15C5 15 3 11 3 6c5 0 9 2 9 9ZM12 12c0-5 4-8 9-8 0 5-3 9-9 9M7 21h10"/></svg><span data-t="tagline"></span></span></div>
     <div class="lang" role="group" aria-label="Language"><button data-l="en" class="on" aria-label="English">EN</button><button data-l="bm" aria-label="Bahasa Melayu">BM</button></div>
   </div>
   
@@ -814,7 +825,7 @@ input[type=file]::file-selector-button{border:1px solid var(--o);border-radius:9
 </section>
 <section class="q" id="ask" hidden><dialog id="sessionWarning" aria-labelledby="sessionWarningTitle" aria-describedby="sessionWarningText" style="box-sizing:border-box;position:fixed;inset:auto 16px 16px;width:min(520px,calc(100% - 32px));max-height:calc(100% - 32px);overflow:auto;margin:0 auto;z-index:1000;background:white;color:#19283e;border:2px solid #EE6A12;border-radius:12px;padding:16px;box-shadow:0 4px 24px #0003"><strong id="sessionWarningTitle"></strong><p id="sessionWarningText"></p><button type="button" class="btn ghost" id="sessionEnd"></button> <button type="button" class="btn o" id="sessionContinue"></button></dialog>
   <div class="qbox">
-<div class="ask-top"><button type="button" class="home-btn" id="askHomeBtn" aria-label="Home" title="Home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20a1 1 0 0 0 1 1h4v-6h4v6h4a1 1 0 0 0 1-1V9.5"/></svg></button><p class="tagline logo-line" id="askTagline"><svg class="logo-leaf" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21v-9M12 15C5 15 3 11 3 6c5 0 9 2 9 9ZM12 12c0-5 4-8 9-8 0 5-3 9-9 9M7 21h10"/></svg><span data-t="tagline"></span></p></div>
+<div class="ask-top"><button type="button" class="home-btn" id="askHomeBtn" aria-label="Home" data-tip="Home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20a1 1 0 0 0 1 1h4v-6h4v6h4a1 1 0 0 0 1-1V9.5"/></svg></button><p class="tagline logo-line" id="askTagline"><svg class="logo-leaf" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21v-9M12 15C5 15 3 11 3 6c5 0 9 2 9 9ZM12 12c0-5 4-8 9-8 0 5-3 9-9 9M7 21h10"/></svg><span data-t="tagline"></span></p></div>
 <section id="clinic" class="gate" hidden>
   <h2 data-t="clinicTitle"></h2><p class="clinic-human"><span class="fade-a" data-t="humanA"></span> <span class="fade-b" data-t="humanB"></span></p>
   <div class="opts">
@@ -992,7 +1003,7 @@ input[type=file]::file-selector-button{border:1px solid var(--o);border-radius:9
       <p class="login-back-row"><button type="button" class="btn ghost" id="loginBack" data-ta="back"><svg width="28" height="20" viewBox="0 0 33 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M30 12H5M11 6l-6 6 6 6"/></svg></button></p>
     </div>
     <div class="gate" id="dashboard" hidden>
-  <div class="client-head"><span class="home-wrap"><button type="button" class="home-btn" id="dashHomeBtn" aria-label="Home" title="Home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20a1 1 0 0 0 1 1h4v-6h4v6h4a1 1 0 0 0 1-1V9.5"/></svg></button><span class="tagline logo-line"><svg class="logo-leaf" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21v-9M12 15C5 15 3 11 3 6c5 0 9 2 9 9ZM12 12c0-5 4-8 9-8 0 5-3 9-9 9M7 21h10"/></svg><span data-t="tagline"></span></span></span><div class="lang" role="group" aria-label="Language"><button data-l="en">EN</button><button data-l="bm">BM</button></div><button type="button" class="btn ghost" data-out data-t="out"></button></div>
+  <div class="client-head"><span class="home-wrap"><button type="button" class="home-btn" id="dashHomeBtn" aria-label="Home" data-tip="Home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20a1 1 0 0 0 1 1h4v-6h4v6h4a1 1 0 0 0 1-1V9.5"/></svg></button><span class="tagline logo-line"><svg class="logo-leaf" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21v-9M12 15C5 15 3 11 3 6c5 0 9 2 9 9ZM12 12c0-5 4-8 9-8 0 5-3 9-9 9M7 21h10"/></svg><span data-t="tagline"></span></span></span><div class="lang" role="group" aria-label="Language"><button data-l="en">EN</button><button data-l="bm">BM</button></div><button type="button" class="btn ghost" data-out data-t="out"></button></div>
   <span class="cidtag" id="dashCid"></span>
   <div class="page-row"><h2 data-t="dashTitle"></h2><button type="button" class="btn ghost" id="dashCul" data-t="culTitle"></button></div>
   <div class="hive-wrap"><ul class="hive" id="hive"></ul></div>
@@ -2044,7 +2055,7 @@ function goHome(){
 $('homeConfirm').addEventListener('click', () => { $('homeDialog').close(); signOut(); showScreen('top'); });
 $('dashHomeBtn').addEventListener('click', goHome);
 $('askHomeBtn').addEventListener('click', goHome);
-const homeLabel = () => { ['askHomeBtn','dashHomeBtn','accessHomeBtn'].forEach(id => { $(id).title = T[L].homeIcon; $(id).setAttribute('aria-label', T[L].homeIcon); }); };
+const homeLabel = () => { ['askHomeBtn','dashHomeBtn','accessHomeBtn'].forEach(id => { $(id).dataset.tip = T[L].homeIcon; $(id).setAttribute('aria-label', T[L].homeIcon); }); };
 document.querySelectorAll('.lang button').forEach(b => b.addEventListener('click', homeLabel)); homeLabel();
 window.addEventListener('beforeunload', e => { if (enquiryInProgress() || idfDirty()) { e.preventDefault(); e.returnValue = ''; } });
 $('deadline').addEventListener('change',()=>{$('deadlineDateWrap').hidden=$('deadline').value!=='Specific target date';$('deadlineErr').textContent='';$('finalEnquiry').hidden=!!session&&!codeOnlySession&&$('deadline').value!=='Specific target date';});
