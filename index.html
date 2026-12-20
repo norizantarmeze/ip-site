@@ -699,6 +699,8 @@ button.hex:focus-visible{outline:0;filter:brightness(1.1)}button.hex:focus-visib
 /* Back to where the page was opened from */
 .from-back{display:block;width:max-content;max-width:100%;min-height:36px;margin:0 0 8px;text-align:left;font-size:15px;text-decoration:none}.from-back:hover{text-decoration:underline;text-underline-offset:4px}.from-back[hidden]{display:none}
 #meet .from-back:not([hidden])+p,.qs-backs .from-back:not([hidden])+#qsDash{display:none}
+@media(max-width:700px){#guide .nav{flex-wrap:wrap;gap:6px 18px}#guideAct{white-space:nowrap;flex:none}#guide #guideBack2{margin-left:0;white-space:nowrap}}
+.svc-box .svc-note{margin:12px 0 2px;font-size:14px;font-style:italic;color:#3B4658}
 .qs-backs{margin-right:auto}#guideBack2{margin-left:18px;min-height:44px;font-size:15px;text-underline-offset:4px}
 </style>
 </head>
@@ -1657,7 +1659,7 @@ const SVC={
  maintenance:{i:'renew',c:'s',x:1,y:1.5,mx:0,my:1.5,p:[['patent',[8]],['tm',[5]]]},
  cost:{i:'coins',c:'b',x:1,y:.5,mx:0,my:.5},
  foreign:{i:'globe',c:'g',x:4,y:0,mx:1,my:3,p:[['patent',[2],['P06','P03']]]},
- training:{i:'teach',c:'b',x:0,y:1,mx:0,my:2.5},
+ training:{i:'teach',c:'b',m:1,x:0,y:1,mx:0,my:2.5},
  status:{i:'eye',c:'s',m:1,x:0,y:2,mx:2,my:2.5},
  drafting:{i:'pencil',c:'o',x:5,y:.5,mx:0,my:4.15,p:[['patent',[1]]]},
  analytics:{i:'scope',c:'o',x:5,y:1.5,mx:2,my:4.15,p:[['patent',[0]]]},
@@ -1712,12 +1714,12 @@ function drawGuide(){
  // Totals shown to clients: professional fees plus 8% SST, plus official fees (no SST), without the split.
  // The Client Desk sends fees already combined (incl); the 8% applies only to data from a version before that.
  const SST=guideData.incl?0:0.08, inc=(p,o)=>Math.round(p*(1+SST))+o, total=(a,b,o)=>range(inc(a,o),inc(b,o));
- const feeTable=fees=>'<table class="gfees'+(hasX?' two':'')+'"><thead><tr><th>'+esc(T[L].guideItem)+'</th>'+(hasX?'<th>'+esc(T[L].guideFeeEx)+'</th>':'')+'<th>'+esc(T[L].guideFee)+'</th></tr></thead><tbody>'+
-  fees.map(f=>{const cell=v=>'<td>'+esc(f.atCost?T[L].guideAtCost:(f.from?T[L].svcFrom+' ':'')+v+(f.per?' '+f.per[i]:'')+(f.o===null?' '+T[L].guidePlusOff:''))+'</td>';return '<tr'+(f.core||f.per||f.atCost?'':' class="gopt"')+'><td>'+esc(f.l[i])+'</td>'+(hasX?cell(f.x?(f.of?range(f.x[0]-f.of,f.x[1]-f.of)+' + '+rm(f.of):range(f.x[0],f.x[1])):''):'')+cell(total(f.p[0],f.p[1],f.o||0))+'</tr>';}).join('')+'</tbody></table>';
+ const feeTable=(fees,own)=>'<table class="gfees'+(hasX?' two':'')+'"><thead><tr><th>'+esc(T[L].guideItem)+'</th>'+(hasX?'<th>'+esc(own?T[L].svcOurFee:T[L].guideFeeEx)+'</th>':'')+'<th>'+esc(T[L].guideFee)+'</th></tr></thead><tbody>'+
+  fees.map(f=>{const cell=v=>'<td>'+esc(f.free?T[L].svcFree:f.atCost?T[L].guideAtCost:(f.from?T[L].svcFrom+' ':'')+v+(f.per?' '+f.per[i]:'')+(f.o===null?' '+T[L].guidePlusOff:''))+'</td>';return '<tr'+(f.core||f.per||f.atCost?'':' class="gopt"')+'><td>'+esc(f.l[i])+'</td>'+(hasX?cell(f.x?(f.of?range(f.x[0]-f.of,f.x[1]-f.of)+' + '+rm(f.of):range(f.x[0],f.x[1])):''):'')+cell(total(f.p[0],f.p[1],f.o||0))+'</tr>';}).join('')+'</tbody></table>';
  // Services with one price line of their own (review, extraction, status).
  if(S.m){
   const m=(guideData.more||{})[svcKey];
-  box.innerHTML=m?'<div class="gbox svc-box"><p>'+esc(m.d[i])+'</p>'+feeTable(m.fees)+'</div>':'<p class="svc-quote">'+esc(T[L].svcQuote)+'</p>';
+  box.innerHTML=m?'<div class="gbox svc-box"><p>'+esc(m.d[i])+'</p>'+feeTable(m.fees,m.fees.every(f=>f.o!==null&&!f.of))+(m.n?'<p class="svc-note">'+esc(m.n[i])+'</p>':'')+'</div>':'<p class="svc-quote">'+esc(T[L].svcQuote)+'</p>';
   return;
  }
  // IP Process: a timeline only; each step opens its service.
@@ -1794,7 +1796,7 @@ Object.assign(T.en,{culTitle:'Culture of Innovation with NTA',culSub:'Let us wal
  culSteps:[['Search','Search for prior art and analyse it'],['Drafting','Draft the patent specification'],['Filing','File the application with the Patent Office'],['Examination','The examiner reviews the application'],['Prosecution','We respond to the examiner’s reports']],
  culNote:'The first two steps are crucial. They help to save time and cost in steps 3, 4 and 5. Help your patent searcher and drafter to fully understand your invention, so that they can identify and highlight its innovative features.',
  culLinks:['Contact Us','IP Talk / Clinic','Specialised Searches','Other Patent Services','Other IP Services'],
- culBase:'Our IP Team is based in Johor Bahru and Kuala Lumpur.',svcFrom:'From',hiveEss:'Essential Services',hiveSpec:'Specialised Services',quickT:'Talk to us',
+ culBase:'Our IP Team is based in Johor Bahru and Kuala Lumpur.',svcFrom:'From',svcFree:'Free',svcOurFee:'Our fee',hiveEss:'Essential Services',hiveSpec:'Specialised Services',quickT:'Talk to us',
  svcQuote:'The fee depends on the scope of work. Tell us what you need and we will send you a quotation.',backTo:'Back to',svcTap:'Select any step to see the details and fees.',svcSeeCost:'See the estimated total cost',svcFile:'Request an IP filing',svcMeet:'Request a meeting',
  svcGrey:'Items in grey are alternatives or apply only if needed.',
  svc:{process:['IP Process','The journey from idea to protection, at a glance.'],filing:['IP Filing in Malaysia','We prepare and file your application with MyIPO.'],foreign:['Foreign IP Filing','Protect your IP in other countries. For patents, you have 12 months from your first filing date to file overseas and claim that date.'],
@@ -1812,7 +1814,7 @@ Object.assign(T.bm,{culTitle:'Budaya Inovasi bersama NTA',culSub:'Biar kami memb
  culSteps:[['Carian','Mencari dan menganalisis seni terdahulu'],['Penyediaan','Menyediakan spesifikasi paten'],['Pemfailan','Memfailkan permohonan di Pejabat Paten'],['Pemeriksaan','Pemeriksa menyemak permohonan'],['Pengurusan Permohonan','Kami menjawab laporan pemeriksa']],
  culNote:'Dua langkah pertama amat penting. Ia membantu menjimatkan masa dan kos bagi langkah 3, 4 dan 5. Bantu pencari dan penyedia paten anda memahami ciptaan anda sepenuhnya, supaya mereka dapat mengenal pasti dan menonjolkan ciri inovatifnya.',
  culLinks:['Hubungi Kami','Ceramah / Klinik IP','Carian Khusus','Perkhidmatan Paten Lain','Perkhidmatan IP Lain'],
- culBase:'Pasukan Harta Intelek kami berpangkalan di Johor Bahru dan Kuala Lumpur.',svcFrom:'Dari',hiveEss:'Perkhidmatan Asas',hiveSpec:'Perkhidmatan Khusus',quickT:'Berhubung dengan kami',
+ culBase:'Pasukan Harta Intelek kami berpangkalan di Johor Bahru dan Kuala Lumpur.',svcFrom:'Dari',svcFree:'Percuma',svcOurFee:'Yuran kami',hiveEss:'Perkhidmatan Asas',hiveSpec:'Perkhidmatan Khusus',quickT:'Berhubung dengan kami',
  svcQuote:'Yuran bergantung pada skop kerja. Beritahu kami keperluan anda dan kami akan menghantar sebut harga.',backTo:'Kembali ke',svcTap:'Pilih mana-mana langkah untuk melihat butiran dan yuran.',svcSeeCost:'Lihat anggaran jumlah kos',svcFile:'Mohon pemfailan IP',svcMeet:'Mohon sesi pertemuan',
  svcGrey:'Item berwarna kelabu ialah pilihan lain atau hanya terpakai jika perlu.',
  svc:{process:['Proses IP','Perjalanan daripada idea kepada perlindungan, sepintas lalu.'],filing:['Pemfailan IP di Malaysia','Kami menyediakan dan memfailkan permohonan anda di MyIPO.'],foreign:['Pemfailan IP Luar Negara','Lindungi IP anda di negara lain. Bagi paten, anda mempunyai 12 bulan dari tarikh pemfailan pertama untuk memfailkan di luar negara dan menuntut tarikh tersebut.'],
