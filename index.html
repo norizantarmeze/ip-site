@@ -55,7 +55,6 @@ select{width:100%;font:inherit;padding:12px 14px;border:1px solid var(--line);bo
 .gtab.on{color:var(--navy);border-bottom-color:var(--o)}
 .guide-head{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
 .guide-head h2{margin-bottom:0}
-.guide-head #guideBack{margin-left:auto}
 .pnc{font-size:11.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#B42318;border:1.5px solid #B42318;border-radius:6px;padding:3px 8px}
 .gflow{display:flex;flex-wrap:wrap;gap:6px;list-style:none;margin:0 0 14px;padding:0}
 .gflow li{display:flex;align-items:center;gap:7px;font-size:13.5px;font-weight:600;color:var(--navy);background:var(--soft);border:1px solid var(--line);border-radius:999px;padding:5px 12px 5px 5px}
@@ -134,7 +133,7 @@ select{width:100%;font:inherit;padding:12px 14px;border:1px solid var(--line);bo
 .q{padding:clamp(40px,6vw,80px) max(5vw,18px);background:#fff}
 .qbox{max-width:860px;margin:0 auto}
 .qwm{margin-bottom:26px}.qwm i{background:var(--o)}.qwm small{color:var(--mut);opacity:1}
-.qhead{display:flex;justify-content:flex-end;margin-bottom:18px}.qhead #qsDash{margin-right:auto;align-self:flex-start}#clinicSend{margin-top:14px}.join-now{display:block;width:max-content;margin-top:10px;padding:8px 20px;border-radius:999px;background:#16A34A;color:#fff;font-weight:700;font-size:15px}.join-now[hidden]{display:none}
+.qhead{display:flex;justify-content:flex-end;margin-bottom:18px}#clinicSend{margin-top:14px}.join-now{display:block;width:max-content;margin-top:10px;padding:8px 20px;border-radius:999px;background:#16A34A;color:#fff;font-weight:700;font-size:15px}.join-now[hidden]{display:none}
 .bar{height:8px;background:#DCE4F3;border-radius:99px;overflow:hidden;margin:6px 0 24px}
 .bar i{display:block;height:100%;width:25%;background:var(--o);border-radius:99px;transition:width .4s}
 .step{display:none;background:#fff;border:1px solid var(--line);border-radius:16px;padding:clamp(20px,3.4vw,34px)}
@@ -417,8 +416,6 @@ textarea{min-height:110px;resize:vertical}
 
 /* IP Clinic: messaging-style chat, preserving NTA branding. */
 #clinicConversation{max-width:760px;margin:0 auto}
-#clinicConversation .chat-nav{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 12px}
-#clinicConversation .chat-nav .btn{min-height:40px;font-size:14px;padding:0 14px}
 .clinic-chat-shell{border:1px solid #e3e7e1;border-radius:20px;overflow:hidden;background:#fff;box-shadow:0 12px 32px #1f2a4412}
 #clinicConversation .consultant-mini{display:flex;gap:13px;align-items:center;background:#316b27;color:white;padding:16px 20px;margin:0}
 .clinic-chat-avatar{flex:none;width:48px;height:48px;border-radius:50%;background:#e5f3da;color:#316b27;display:grid;place-items:center;font-weight:700;font-size:18px;border:2px solid #ffffffb0}
@@ -531,7 +528,6 @@ body:has(> #ask:not([hidden]) #gate:not([hidden])) > #ask{flex:1 0 auto;min-heig
 /* Our IP Team: heading on the left, Back / Back to Dashboard on the right of the same row. */
 #team .team-head{display:flex;align-items:center;justify-content:space-between;gap:8px 16px;flex-wrap:wrap;margin-bottom:18px}
 #team .team-head h2{margin:0}
-#team .team-nav{margin:0 0 0 auto;display:flex;align-items:center;gap:12px}
 /* Inner pages (not landing or Start here): a smaller Culturing Innovation logo. */
 #ask .tagline.logo-line{font-size:12.5px;gap:9px}
 #ask .tagline.logo-line .logo-leaf{width:2.7em;height:2.7em}
@@ -714,9 +710,7 @@ button.hex:focus-visible{outline:0;filter:brightness(1.1)}button.hex:focus-visib
 .hex.t{position:relative;isolation:isolate;background:#2A5FA8}.hex.t.o2{background:#C9530A}
 .hex.t::before{content:"";position:absolute;z-index:-1;inset:2.5px 2.9px;background:#fff;clip-path:inherit}
 /* Back to where the page was opened from */
-.from-back{display:block;width:max-content;max-width:100%;min-height:36px;margin:0 0 8px;text-align:left;font-size:15px;text-decoration:none}.from-back:hover{text-decoration:underline;text-underline-offset:4px}.from-back[hidden]{display:none}
-#meet .from-back:not([hidden])+p,.qs-backs .from-back:not([hidden])+#qsDash{display:none}
-@media(max-width:700px){#guide .nav{flex-wrap:wrap;gap:6px 18px}#guideAct{white-space:nowrap;flex:none}#guide #guideBack2{margin-left:0;white-space:nowrap}}
+@media(max-width:700px){#guide .nav{flex-wrap:wrap;gap:6px 18px}#guideAct{white-space:nowrap;flex:none}}
 #clinic .clinic-foot{margin:18px 0 0;text-align:left}#clinic #clinicBack{font-size:15px}
 .gfees tr:has(+.gdesc) td{padding-bottom:0}.gfees .gdesc td{border-top:0;text-align:left;white-space:normal;padding-top:3px;font-size:13.5px;line-height:1.55;color:#475467}
 .tips{background:#fff;border:1px solid #F3CDB0;border-radius:16px;padding:20px 22px;margin:18px 0}.tips h3{display:flex;align-items:center;gap:8px;margin:0 0 8px;font-size:17px;color:var(--navy)}.tips svg{width:24px;height:24px;color:var(--od)}
@@ -778,7 +772,22 @@ input[type=file]::file-selector-button{border:1px solid var(--o);border-radius:9
 :is(#idfSave){--bi:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 3v12m-5-5 5 5 5-5M4 20h16'/%3E%3C/svg%3E")}
 :is(#idfSave)::before{content:""}
 @media(max-width:600px){.btn:not(.link-back,.arrow-back,.arrow-next,#loginBack){min-width:0}dialog .nav .btn{flex:1 1 0;max-width:200px;padding:0 12px;white-space:nowrap}}
-#guide .nav [hidden]{display:none}.qs-backs{margin-right:auto}#guideBack2{margin-left:18px;min-height:44px;font-size:15px;text-underline-offset:4px}
+#guide .nav [hidden]{display:none}
+/* Same frame on every signed-in page: one width, one header position, one back arrow at the bottom left */
+#ask:not(:has(#gate:not([hidden]))) .qbox{max-width:1050px}#qs{max-width:none}
+#ask.q:not(:has(#gate:not([hidden]))){padding-block:clamp(24px,4vh,48px)}
+.ask-top,.client-head{min-height:50px;box-sizing:border-box}.ask-top{margin-bottom:24px}.client-head{margin-bottom:24px}
+.page-back{margin:20px 0 0}#clinicBackRow{max-width:480px;margin:16px auto 0}#clinicConversation .page-back{max-width:760px;margin:16px auto 0}
+#guide .nav,#meet .nav{display:flex;align-items:center;justify-content:space-between}
+.done-pair{display:flex;justify-content:center;flex-wrap:wrap;gap:12px;margin-top:24px}
+#qs .step h3{font-size:clamp(26px,3.2vw,36px);font-weight:700;color:var(--navy);letter-spacing:-.01em}
+.pnc{font-size:14px;font-weight:400;letter-spacing:.02em;text-transform:none;color:var(--navy);border:1px solid #E6D3C0;background:#fff;border-radius:999px;padding:5px 14px}
+#sessionWarning{box-sizing:border-box;width:min(520px,calc(100% - 32px));max-height:calc(100% - 32px);overflow:auto;border:1px solid #e5e7eb;border-radius:16px;padding:28px;background:#fff;color:#19283e;box-shadow:0 16px 60px #0003}#sessionWarning::backdrop{background:rgba(20,30,45,.42)}#sessionWarning h2{margin:0 0 14px}#sessionWarning p{line-height:1.6}
+@media(max-width:700px){.guide-head{flex-wrap:wrap}.guide-head h2{flex:1 1 0;min-width:60%;font-size:24px}.ask-top{min-height:40px;margin-bottom:14px}}
+#dback{--bi:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.5' stroke-linejoin='round'%3E%3Cpath d='M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z'/%3E%3C/svg%3E")}#dback::before{content:""}
+:is(#qs,body) .btn.arrow-back,:is(#qs,body) .btn.arrow-next{line-height:0}
+#meet label+label,#meet label+.drop{margin-top:14px}#meet .grid2 label+label{margin-top:0}
+@media(max-width:600px){#ask.q:not(:has(#gate:not([hidden]))){padding-top:18px}#guideBody .gfees{table-layout:auto;font-size:13.5px}#qs .opts .opt,#qs .deadline-choice{height:auto;min-height:104px}}
 </style>
 </head>
 <body>
@@ -830,23 +839,24 @@ input[type=file]::file-selector-button{border:1px solid var(--o);border-radius:9
     <a href="https://www.malaysianbar.org.my/" target="_blank" rel="noopener noreferrer">Malaysian Bar</a>
   </footer>
 </section>
-<section class="q" id="ask" hidden><dialog id="sessionWarning" aria-labelledby="sessionWarningTitle" aria-describedby="sessionWarningText" style="box-sizing:border-box;position:fixed;inset:auto 16px 16px;width:min(520px,calc(100% - 32px));max-height:calc(100% - 32px);overflow:auto;margin:0 auto;z-index:1000;background:white;color:#19283e;border:2px solid #EE6A12;border-radius:12px;padding:16px;box-shadow:0 4px 24px #0003"><strong id="sessionWarningTitle"></strong><p id="sessionWarningText"></p><div class="nav"><button type="button" class="btn ghost" id="sessionEnd"></button><button type="button" class="btn ghost" id="sessionSave" hidden></button><button type="button" class="btn o" id="sessionContinue"></button></div></dialog>
+<section class="q" id="ask" hidden><dialog id="sessionWarning" aria-labelledby="sessionWarningTitle" aria-describedby="sessionWarningText"><h2 id="sessionWarningTitle"></h2><p id="sessionWarningText"></p><div class="nav"><button type="button" class="btn ghost" id="sessionEnd"></button><button type="button" class="btn ghost" id="sessionSave" hidden></button><button type="button" class="btn o" id="sessionContinue"></button></div></dialog>
   <div class="qbox">
-<div class="ask-top"><button type="button" class="home-btn" id="askHomeBtn" aria-label="Home" data-tip="Home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20a1 1 0 0 0 1 1h4v-6h4v6h4a1 1 0 0 0 1-1V9.5"/></svg></button><p class="tagline logo-line" id="askTagline"><svg class="logo-leaf" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21v-9M12 15C5 15 3 11 3 6c5 0 9 2 9 9ZM12 12c0-5 4-8 9-8 0 5-3 9-9 9M7 21h10"/></svg><span data-t="tagline"></span></p></div>
+<div class="ask-top"><button type="button" class="home-btn" id="askHomeBtn" aria-label="Home" data-tip="Home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20a1 1 0 0 0 1 1h4v-6h4v6h4a1 1 0 0 0 1-1V9.5"/></svg></button><p class="tagline logo-line" id="askTagline"><svg class="logo-leaf" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21v-9M12 15C5 15 3 11 3 6c5 0 9 2 9 9ZM12 12c0-5 4-8 9-8 0 5-3 9-9 9M7 21h10"/></svg><span data-t="tagline"></span></p><div class="lang" role="group" aria-label="Language"><button data-l="en" class="on">EN</button><button data-l="bm">BM</button></div></div>
 <section id="clinic" class="gate" hidden>
   <h2 data-t="clinicTitle"></h2><p class="clinic-human"><span class="fade-a" data-t="humanA"></span> <span class="fade-b" data-t="humanB"></span></p>
   <div class="opts">
     <button class="opt" id="clinicChat" type="button"><span class="opt-line"><span data-t="clinicChat"></span><span class="clinic-status" id="clinicStatus" role="status" hidden><span class="dot" aria-hidden="true"></span><span id="clinicStatusText"></span></span></span><small class="opt-sub" id="clinicChatNote" data-t="chatOfflineNote" hidden></small><span class="join-now" id="chatNowBtn" data-t="chatNow" hidden></span></button>
     <button class="opt" id="clinicMeet" type="button"><span class="opt-line"><span data-t="liveMeet"></span><span class="clinic-status" id="liveStatus" data-state="OFFLINE" role="status"><span class="dot" aria-hidden="true"></span><span id="liveStatusText"></span></span></span><small class="opt-sub" id="liveSub" data-t="liveDesc"></small><span class="join-now" id="liveJoinBtn" data-t="joinNow" hidden></span></button>
   </div>
-  <p class="clinic-foot"><button type="button" class="btn ghost link-back" id="clinicBack" data-t="dback"></button></p>
 </section>
+<p class="page-back" id="clinicBackRow" hidden><button type="button" class="btn ghost arrow-back" id="clinicBack" data-t="back"></button></p>
 <section id="team" class="gate" hidden>
-  <div class="team-head"><h2 data-t="clinicProfile"></h2><p class="team-nav"><button type="button" class="btn ghost arrow-back" id="teamBack" data-t="back"></button> <button type="button" class="btn ghost link-back" id="teamDash" data-t="dback"></button></p></div>
+  <div class="team-head"><h2 data-t="clinicProfile"></h2></div>
   <div class="team-cards">
-    <figure class="team-card"><img src="./assets/namecard-norizan.png?v=2" width="612" height="1020" alt="Name card: Norizan Binti Tarmeze @ Ghazali, Partner, Registered Trademark &amp; Patent Agent" loading="lazy" decoding="async"></figure>
-    <button type="button" class="team-card team-card-link" id="teamFaizul"><img src="./assets/namecard-faizul.png?v=2" width="612" height="1020" alt="Name card: Mohd Faizul Mohd Yin, IP Consultant, Registered Patent Agent" loading="lazy" decoding="async"><span class="team-hint" data-t="teamViewProfile"></span></button>
+    <figure class="team-card"><img src="./assets/namecard-norizan.png?v=3" width="612" height="1020" alt="Name card: Norizan Binti Tarmeze @ Ghazali, Partner, Registered Trademark &amp; Patent Agent" loading="lazy" decoding="async"></figure>
+    <button type="button" class="team-card team-card-link" id="teamFaizul"><img src="./assets/namecard-faizul.png?v=3" width="612" height="1020" alt="Name card: Mohd Faizul Mohd Yin, IP Consultant, Registered Patent Agent" loading="lazy" decoding="async"><span class="team-hint" data-t="teamViewProfile"></span></button>
   </div>
+  <p class="page-back"><button type="button" class="btn ghost arrow-back" id="teamBack" data-t="back"></button></p>
 </section>
 <section id="culture" class="gate" hidden>
   <div class="page-row"><div><h2 data-t="culTitle"></h2><p class="cul-sub" data-t="culSub"></p></div><button type="button" class="btn o" id="culGo" data-t="dashTitle"></button></div>
@@ -856,13 +866,12 @@ input[type=file]::file-selector-button{border:1px solid var(--o);border-radius:9
   <h3 class="cul-h" data-t="culMore"></h3><div class="cul-links" id="culLinks"></div><p class="cul-base" data-t="culBase"></p>
 </section>
 <section id="guide" class="gate" hidden>
-  <button type="button" class="linkish from-back" hidden></button>
-  <div class="guide-head"><span class="svc-ico" id="guideIcon"></span><h2 id="guideH"></h2><span class="pnc" id="guidePncTag" data-t="guidePnc"></span><button type="button" class="btn ghost link-back" id="guideBack" data-t="dback"></button></div>
+  <div class="guide-head"><span class="svc-ico" id="guideIcon"></span><h2 id="guideH"></h2><span class="pnc" id="guidePncTag" data-t="guidePnc"></span></div>
   <p class="hint" id="guideLeadP"></p>
   <div class="gnotice" role="note"><strong data-t="guideNoticeTitle"></strong><span data-t="guideNotice"></span></div>
   <div class="tabs" role="tablist" id="guideTabs"><button type="button" role="tab" class="gtab on" data-g="patent" data-t="guidePatent"></button><button type="button" role="tab" class="gtab" data-g="tm" data-t="guideTm"></button></div>
   <div id="guideBody" aria-live="polite"></div>
-  <p class="nav"><button type="button" class="btn ghost arrow-back" id="guideArrow" data-t="back" hidden></button><button type="button" class="btn o" id="guideAct"></button> <button type="button" class="linkish" id="guideBack2"></button></p>
+  <p class="nav"><button type="button" class="btn ghost arrow-back" id="guideArrow" data-t="back"></button><button type="button" class="btn o" id="guideAct"></button></p>
   <p class="guide-legal" id="guideLegalP" data-t="guideLegal"></p>
   <p class="guide-noprint" data-t="guideNoPrint"></p>
 </section>
@@ -883,7 +892,6 @@ input[type=file]::file-selector-button{border:1px solid var(--o);border-radius:9
   </form>
 </section>
 <section id="clinicConversation" class="gate" hidden>
-  <p class="chat-nav"><button type="button" class="btn ghost arrow-back" id="chatBack" data-t="back"></button> <button type="button" class="btn ghost link-back" id="chatDash" data-t="dback"></button></p>
   <div class="clinic-chat-shell">
     <div class="consultant-mini">
       <div class="clinic-chat-avatar" aria-hidden="true">FY</div>
@@ -897,11 +905,11 @@ input[type=file]::file-selector-button{border:1px solid var(--o);border-radius:9
     <div id="chatDemo" class="chat-demo" hidden><p data-t="chatDemoNotice"></p><button type="button" class="btn" id="chatDemoEnquiry" data-t="chatDemoBtn"></button></div>
     <p id="chatFeedback" role="status"></p>
   </div>
+  <p class="page-back"><button type="button" class="btn ghost arrow-back" id="chatBack" data-t="back"></button></p>
 </section>
 <section id="consultant" class="gate" hidden>
   <header class="consultant-header">
     <span class="wm"><span><b>Norizan Tarmeze &amp; Associates</b><small data-t="credentials"></small></span></span>
-    <span><button type="button" class="btn ghost arrow-back" id="consultantBack" data-t="back"></button> <button type="button" class="btn ghost link-back" id="consultantDash" data-t="dback"></button></span>
   </header>
   <div class="consultant-grid">
     <aside class="consultant-sidebar">
@@ -912,6 +920,7 @@ input[type=file]::file-selector-button{border:1px solid var(--o);border-radius:9
     </aside>
     <article id="consultantCopy"></article>
   </div>
+  <p class="page-back"><button type="button" class="btn ghost arrow-back" id="consultantBack" data-t="back"></button></p>
 </section>
 <template id="consultant-credentials-en">
   <section><h3>Qualifications</h3><ul>
@@ -1018,8 +1027,8 @@ input[type=file]::file-selector-button{border:1px solid var(--o);border-radius:9
   <h3 class="quick-h" data-t="quickT"></h3><div class="client-grid"><button type="button" class="client-card" id="dash-clinic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></svg><strong data-t="clinicTitle"></strong><small data-t="clinicHint"></small></button><button type="button" class="client-card" id="dash-filing"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h5l2 2h7a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M12 10v6m-3-3h6"/></svg><strong data-t="filingTitle"></strong><small data-t="filingHint"></small></button><button type="button" class="client-card" id="dash-meeting"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 10h18m-14 5h4"/></svg><strong data-t="tmeet"></strong><small data-t="meetingHint"></small></button><button type="button" class="client-card" id="dash-documents"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H5v18h14V8l-5-5v5h5M12 17v-6m-3 3 3-3 3 3"/></svg><strong data-t="tdocs"></strong><small data-t="documentsHint"></small></button><button type="button" class="client-card" id="dash-new"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6m-5 3h4M12 3a6 6 0 0 0-4 10.5c1 1 1 2 1 2.5h6c0-.5 0-1.5 1-2.5A6 6 0 0 0 12 3Z"/></svg><strong data-t="newTitle"></strong><small data-t="newHint"></small></button><button type="button" class="client-card" id="dash-team"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-9.3-9.4C1.5 7.9 3.4 4.5 6.8 4.5c2.1 0 3.6 1.2 5.2 3.2 1.6-2 3.1-3.2 5.2-3.2 3.4 0 5.3 3.4 4.1 6.6-1.8 4.8-9.3 9.4-9.3 9.4Z"/></svg><strong data-t="clinicProfile"></strong><small data-t="teamHint"></small></button></div>
   <footer class="client-foot"><div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18M5 7h14M5 17h14"/></svg>ip.norizantarmeze.com</div><div>© <span id="dashYear"></span> Norizan Tarmeze &amp; Associates</div></footer>
 </div>
-<div class="gate" id="meet" hidden><button type="button" class="linkish from-back" hidden></button>
-      <p><button type="button" class="btn ghost link-back" id="serviceBack" data-t="dback"></button></p><span class="cidtag" id="mtag"></span>
+<div class="gate" id="meet" hidden>
+      <span class="cidtag" id="mtag"></span>
       <h2 id="serviceHeading" data-t="tmeet"></h2>
       <div class="tabs" role="tablist"><button type="button" role="tab" class="tab on" data-p="pm" data-t="tmeet"></button><button type="button" role="tab" class="tab" data-p="pu" data-t="tdocs"></button></div>
       <div id="pm" class="pane">
@@ -1032,7 +1041,7 @@ input[type=file]::file-selector-button{border:1px solid var(--o);border-radius:9
         <label style="margin-top:14px"><span data-t="meetingPurpose"></span><input id="mtopic" maxlength="240" required></label><label><span data-t="note"></span><textarea id="meetingNote" maxlength="1500"></textarea></label>
         <label id="meetingReplyEmail" hidden><span data-t="email"></span><input id="meetingEmail" type="email" maxlength="200" autocomplete="email"></label>
         <p class="err" id="merr" role="alert"></p>
-        <div class="nav"><button type="button" class="btn ghost" data-out data-t="out"></button><button class="btn o" type="submit" id="msend" data-t="msend"></button></div>
+        <div class="nav"><button type="button" class="btn ghost arrow-back" data-from data-t="back"></button><button class="btn o" type="submit" id="msend" data-t="msend"></button></div>
       </form>
       </div>
       <div id="pu" class="pane" hidden>
@@ -1045,7 +1054,7 @@ input[type=file]::file-selector-button{border:1px solid var(--o);border-radius:9
         <label style="margin-top:14px"><span data-t="uref"></span><input id="uref" maxlength="80" data-tp="urefph"></label>
         <label style="margin-top:14px"><span data-t="umsg"></span><textarea id="umsg" maxlength="800" data-tp="umsgph"></textarea></label>
         <p class="err" id="uerr" role="alert"></p>
-        <div class="nav"><button type="button" class="btn ghost" data-out data-t="out"></button><button class="btn o" type="submit" id="usend" data-t="usend" disabled></button></div>
+        <div class="nav"><button type="button" class="btn ghost arrow-back" data-from data-t="back"></button><button class="btn o" type="submit" id="usend" data-t="usend" disabled></button></div>
       </form>
       </div>
       <p class="small" style="margin-top:18px"><a href="#ask" id="mnew" data-t="mnew"></a></p>
@@ -1053,9 +1062,9 @@ input[type=file]::file-selector-button{border:1px solid var(--o);border-radius:9
     <div class="gate" id="mdone" hidden><div class="done">
       <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="m7 12.5 3.2 3.2L17 9"/></svg>
       <h3 id="dok"></h3><p class="hint" id="dokh"></p><p class="small" id="mref"></p>
-      <button class="btn ghost link-back" id="dback" data-t="dback"></button> <button class="btn ghost" data-out data-t="out"></button></div></div>
+      <div class="done-pair"><button type="button" class="btn o" id="dback" data-t="dashTitle"></button><button type="button" class="btn ghost" data-out data-t="out"></button></div></div></div>
     <div id="qs" hidden>
-    <div class="qhead"><div class="qs-backs"><button type="button" class="linkish from-back" hidden></button><button type="button" class="btn ghost link-back" id="qsDash" data-t="dback" hidden></button></div><div style="display:grid;gap:8px;justify-items:end"><div class="lang" role="group" aria-label="Language"><button data-l="en" class="on">EN</button><button data-l="bm">BM</button></div><span class="small" id="cnt"></span></div></div>
+    <div class="qhead"><span class="small" id="cnt"></span></div>
     <div class="bar" aria-hidden="true"><i id="prog"></i><span></span><span></span><span></span><span></span><span></span></div>
 
     <div class="step on" data-s="0"><h3 data-t="s1"></h3><p class="hint" data-t="s1h"></p><div class="opts" id="o0"></div></div>
@@ -1287,7 +1296,7 @@ function draw() {
   const inDash = view === 'dashboard' || view === 'culture';
   $('askTagline').hidden = inDash;
   $('askHomeBtn').hidden = false;
-  $('qsDash').hidden = !session;
+  $('clinicBackRow').hidden = view !== 'clinic';
   drawFrom();
   document.querySelector('#ask .ask-top').hidden = inDash;
   if (inDash) $(view).prepend(document.querySelector('.client-head'), $('dashCid'));
@@ -1364,11 +1373,9 @@ function goFrom(){
 }
 function drawFrom(){
  const on=!!session&&!!(trail&&trail.length);
- document.querySelectorAll('.from-back').forEach(b=>{b.hidden=!on; if(on)b.textContent='← '+fromText();});
- if(session)$('guideBack2').textContent=on?fromText():T[L].dback;
  // Opened from the Culture page: one back arrow only, no dashboard link or request button.
- const cul=on&&trail[0].v==='culture'; $('guideArrow').hidden=!cul; $('guideArrow').title=cul?fromText():'';
- ['guideBack','guideAct','guideBack2'].forEach(id=>$(id).hidden=cul);
+ const cul=on&&trail[0].v==='culture'; ['guideArrow','idfBack'].forEach(id=>$(id).title=session?fromText():''); document.querySelectorAll('[data-from]').forEach(b=>b.title=session?fromText():'');
+ $('guideAct').hidden=cul;
 }
 const go = v => {
  if(['dashboard','culture','gate'].includes(v))trail=[];
@@ -1619,7 +1626,7 @@ document.querySelectorAll('[data-out]').forEach(b => b.addEventListener('click',
 $('signOutConfirm').addEventListener('click', signOut);
 const doneMsg = (h, p, ref) => { $('dok').textContent = T[L][h]; $('dokh').textContent = T[L][p]; $('mref').textContent = ref; go('mdone'); };
 $('dback').addEventListener('click', () => go(session ? 'dashboard' : 'gate'));
-$('serviceBack').addEventListener('click', () => go(session ? 'dashboard' : 'gate'));
+document.querySelectorAll('[data-from]').forEach(b=>b.addEventListener('click',goFrom));
 $('dash-meeting').addEventListener('click', openClinicMeeting);
 $('dash-documents').addEventListener('click', () => { if(!session)return; if(sessionScope!=='CLIENT'){dashNotice('registeredOnlyTitle','registeredOnlyMessage');return;} tab('pu');go('meet'); });
 const dashNotice = (title,message) => { if(!session)return; $('dashDialogTitle').textContent=T[L][title]; $('dashDialogText').textContent=T[L][message]; if(!$('dashDialog').open) $('dashDialog').showModal(); };
@@ -1638,7 +1645,7 @@ $('clinicBack').addEventListener('click',()=>go('dashboard'));
 $('consultantBack').addEventListener('click',()=>go('team'));
 let teamFrom='clinic';
 /* Back only when it leads somewhere other than the dashboard (opened from the IP Clinic). */
-const openTeam = from => { if(!session)return; teamFrom=from; $('teamBack').hidden = from==='dashboard'; go('team'); };
+const openTeam = from => { if(!session)return; teamFrom=from; go('team'); };
 $('dash-team').addEventListener('click',()=>openTeam('dashboard'));
 $('teamBack').addEventListener('click',()=>go(teamFrom));
 $('teamFaizul').addEventListener('click',()=>{if(session)go('consultant');});
@@ -1657,8 +1664,6 @@ for(const id of ['clinicChat'])$(id).addEventListener('click',()=>{
 });
 $('chatBack').addEventListener('click',()=>go('clinic'));
 $('chatDemoEnquiry').addEventListener('click',()=>openEnquiry());
-['chatDash','teamDash','consultantDash'].forEach(id=>$(id).addEventListener('click',()=>go('dashboard')));
-$('qsDash').addEventListener('click',()=>confirmLeave(()=>go('dashboard'), T[L].leaveDash));
 let chatFetching=false, chatSignature='', chatInterval=12000, chatRequestId='', chatAvailability='';
 function renderConversationAvailability(state){
  const online=state==='AVAILABLE', node=$('clinicAvailability');
@@ -1847,7 +1852,7 @@ function drawGuide(){
  // The Client Desk sends fees already combined (incl); the 8% applies only to data from a version before that.
  const SST=guideData.incl?0:0.08, inc=(p,o)=>Math.round(p*(1+SST))+o, total=(a,b,o)=>range(inc(a,o),inc(b,o));
  const feeTable=(fees,own)=>'<table class="gfees'+(hasX?' two':'')+'"><thead><tr><th>'+esc(T[L].guideItem)+'</th>'+(hasX?'<th>'+esc(own?T[L].svcOurFee:T[L].guideFeeEx)+'</th>':'')+'<th>'+esc(T[L].guideFee)+'</th></tr></thead><tbody>'+
-  fees.map(f=>{const cell=v=>'<td>'+esc(f.ask?T[L].svcAsk:f.free?T[L].svcFree:f.atCost?T[L].guideAtCost:(f.from?T[L].svcFrom+' ':'')+v+(f.per?' '+f.per[i]:'')+(f.o===null?' '+T[L].guidePlusOff:''))+'</td>';return '<tr'+(f.core||f.per||f.atCost?'':' class="gopt"')+'><td>'+esc(f.l[i])+'</td>'+(hasX?cell(f.x?(f.of?range(f.x[0]-f.of,f.x[1]-f.of)+' + '+rm(f.of):range(f.x[0],f.x[1])):''):'')+cell(total(f.p[0],f.p[1],f.o||0))+'</tr>'+(f.s?'<tr class="gdesc"><td colspan="3">'+esc(f.s[i])+'</td></tr>':'');}).join('')+'</tbody></table>';
+  fees.map(f=>{const cell=v=>'<td>'+esc(f.ask?T[L].svcAsk.replace(" ","\u00a0"):f.free?T[L].svcFree:f.atCost?T[L].guideAtCost:(f.from?T[L].svcFrom+'\u00a0':'')+v+(f.per?' '+f.per[i]:'')+(f.o===null?' '+T[L].guidePlusOff:''))+'</td>';return '<tr'+(f.core||f.per||f.atCost?'':' class="gopt"')+'><td>'+esc(f.l[i])+'</td>'+(hasX?cell(f.x?(f.of?range(f.x[0]-f.of,f.x[1]-f.of)+' + '+rm(f.of):range(f.x[0],f.x[1])):''):'')+cell(total(f.p[0],f.p[1],f.o||0))+'</tr>'+(f.s?'<tr class="gdesc"><td colspan="3">'+esc(f.s[i])+'</td></tr>':'');}).join('')+'</tbody></table>';
  // Services with one price line of their own (review, extraction, status).
  if(S.m){
   const m=(guideData.more||{})[svcKey];
@@ -1905,9 +1910,7 @@ function drawGuide(){
  const how=tm?'':'<div class="ghow"><h3>'+esc(T[L].guideHowTitle)+'</h3>'+T[L].guideHow.map((x,n)=>'<p class="ghow-pt"><span class="ghow-n" aria-hidden="true">'+(n+1)+'</span><span><b>'+esc(x[0])+'</b> '+esc(x[1])+'</span></p>').join('')+'<p class="ghow-q">'+esc(T[L].guideHowQuote)+'</p></div>';
  box.innerHTML=cost+how+plans+good;
 }
-$('guideBack').addEventListener('click',()=>go('dashboard'));
-['guideBack2','guideArrow'].forEach(id=>$(id).addEventListener('click',goFrom));
-document.querySelectorAll('.from-back').forEach(b=>b.addEventListener('click',()=>view==='qs'?confirmLeave(goFrom):goFrom()));
+$('guideArrow').addEventListener('click',goFrom);
 $('guideAct').addEventListener('click',()=>{if(svcKey==='filing'||svcKey==='foreign')$('dash-filing').click();else stepIn(openClinicMeeting);});
 ['hive','guideBody','culCards','culLinks'].forEach(id=>$(id).addEventListener('click',e=>{
  const b=e.target.closest('[data-svc]'); if(!b||!session)return;
