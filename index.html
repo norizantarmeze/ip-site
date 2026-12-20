@@ -627,7 +627,7 @@ body:has(> #ask:not([hidden]) #gate:not([hidden])) > #ask{flex:1 0 auto;min-heig
 .cul-links button:hover i{background:var(--o);color:#fff}
 .cul-links svg{width:28px;height:28px}
 .cul-base{margin:24px 0 0;text-align:center;font-size:15px;color:#3B4658}
-.cul-end{display:flex;justify-content:center;margin:30px 0 8px}
+
 .hive-wrap{container-type:inline-size;margin:26px auto 8px;max-width:1050px}
 .hive{--w:calc(100cqw/5.5);--h:calc(var(--w)*.866);position:relative;height:calc(var(--h)*3);list-style:none;margin:0;padding:0}
 .hive li{position:absolute;left:calc(var(--x)*var(--w)*.75);top:calc(var(--y)*var(--h));width:var(--w);height:var(--h);padding:2.5px 3px;pointer-events:none}
@@ -704,7 +704,7 @@ button.hex:focus-visible{outline:0;filter:brightness(1.1)}button.hex:focus-visib
 #clinic .clinic-foot{margin:18px 0 0;text-align:left}#clinic #clinicBack{font-size:15px}
 .gfees tr:has(+.gdesc) td{padding-bottom:0}.gfees .gdesc td{border-top:0;text-align:left;white-space:normal;padding-top:3px;font-size:13.5px;line-height:1.55;color:#475467}
 .svc-box .svc-note{margin:12px 0 2px;font-size:14px;font-style:italic;color:#3B4658}
-.qs-backs{margin-right:auto}#guideBack2{margin-left:18px;min-height:44px;font-size:15px;text-underline-offset:4px}
+#guide .nav [hidden]{display:none}.qs-backs{margin-right:auto}#guideBack2{margin-left:18px;min-height:44px;font-size:15px;text-underline-offset:4px}
 </style>
 </head>
 <body>
@@ -781,7 +781,6 @@ button.hex:focus-visible{outline:0;filter:brightness(1.1)}button.hex:focus-visib
   <h3 class="cul-h" data-t="culKnow"></h3><div class="cul-cards" id="culCards"></div>
   <h3 class="cul-h" data-t="culObtain"></h3><ol class="cul-steps" id="culSteps"></ol><p class="cul-note" data-t="culNote"></p>
   <h3 class="cul-h" data-t="culMore"></h3><div class="cul-links" id="culLinks"></div><p class="cul-base" data-t="culBase"></p>
-  <div class="cul-end"><button type="button" class="btn o" id="culGo2" data-t="dashTitle"></button></div>
 </section>
 <section id="guide" class="gate" hidden>
   <button type="button" class="linkish from-back" hidden></button>
@@ -790,7 +789,7 @@ button.hex:focus-visible{outline:0;filter:brightness(1.1)}button.hex:focus-visib
   <div class="gnotice" role="note"><strong data-t="guideNoticeTitle"></strong><span data-t="guideNotice"></span></div>
   <div class="tabs" role="tablist" id="guideTabs"><button type="button" role="tab" class="gtab on" data-g="patent" data-t="guidePatent"></button><button type="button" role="tab" class="gtab" data-g="tm" data-t="guideTm"></button></div>
   <div id="guideBody" aria-live="polite"></div>
-  <p class="nav"><button type="button" class="btn o" id="guideAct"></button> <button type="button" class="linkish" id="guideBack2"></button></p>
+  <p class="nav"><button type="button" class="btn ghost arrow-back" id="guideArrow" data-t="back" hidden></button><button type="button" class="btn o" id="guideAct"></button> <button type="button" class="linkish" id="guideBack2"></button></p>
   <p class="guide-legal" id="guideLegalP" data-t="guideLegal"></p>
   <p class="guide-noprint" data-t="guideNoPrint"></p>
 </section>
@@ -1277,6 +1276,9 @@ function drawFrom(){
  const on=!!session&&!!(trail&&trail.length);
  document.querySelectorAll('.from-back').forEach(b=>{b.hidden=!on; if(on)b.textContent='← '+fromText();});
  if(session)$('guideBack2').textContent=on?fromText():T[L].dback;
+ // Opened from the Culture page: one back arrow only, no dashboard link or request button.
+ const cul=on&&trail[0].v==='culture'; $('guideArrow').hidden=!cul; $('guideArrow').title=cul?fromText():'';
+ ['guideBack','guideAct','guideBack2'].forEach(id=>$(id).hidden=cul);
 }
 const go = v => {
  if(['dashboard','culture','gate'].includes(v))trail=[];
@@ -1681,7 +1683,7 @@ function drawCulture(){
  const cards=[['search','analytics'],['pencil','drafting'],['doc','drafting'],['bulb','new']];
  $('culCards').innerHTML=T[L].culCards.map((c,n)=>'<button type="button" class="cul-card" data-svc="'+cards[n][1]+'">'+pic(cards[n][0])+'<strong>'+esc(c[0])+'</strong><span>'+esc(c[1])+'</span><em>'+esc(c[2])+' →</em></button>').join('');
  $('culSteps').innerHTML=T[L].culSteps.map((s,n)=>'<li'+(n<2?' class="key"':'')+'><small>'+esc(T[L].step)+' '+(n+1)+'</small><strong>'+esc(s[0])+'</strong><span>'+esc(s[1])+'</span></li>').join('');
- const links=[['mail','contact'],['clinic','talk'],['search','analytics'],['nodes','review'],['hub','all']];
+ const links=[['mail','contact'],['clinic','training'],['search','analytics'],['nodes','review'],['hub','all']];
  $('culLinks').innerHTML=T[L].culLinks.map((t,n)=>'<button type="button" data-svc="'+links[n][1]+'"><i>'+pic(links[n][0])+'</i>'+esc(t)+'</button>').join('');
 }
 async function openSvc(key){
@@ -1775,15 +1777,15 @@ function drawGuide(){
  box.innerHTML=cost+how+plans+good;
 }
 $('guideBack').addEventListener('click',()=>go('dashboard'));
-$('guideBack2').addEventListener('click',goFrom);
+['guideBack2','guideArrow'].forEach(id=>$(id).addEventListener('click',goFrom));
 document.querySelectorAll('.from-back').forEach(b=>b.addEventListener('click',()=>view==='qs'?confirmLeave(goFrom):goFrom()));
 $('guideAct').addEventListener('click',()=>{if(svcKey==='filing'||svcKey==='foreign')$('dash-filing').click();else stepIn(openClinicMeeting);});
 ['hive','guideBody','culCards','culLinks'].forEach(id=>$(id).addEventListener('click',e=>{
  const b=e.target.closest('[data-svc]'); if(!b||!session)return;
  const k=b.dataset.svc;
- if(k==='new')stepIn(openEnquiry); else if(k==='talk')stepIn(openClinicMeeting); else if(k==='contact')$('contactDialog').showModal(); else if(k==='all')go('dashboard'); else stepIn(()=>openSvc(k));
+ if(k==='new')stepIn(openEnquiry); else if(k==='contact')$('contactDialog').showModal(); else if(k==='all')go('dashboard'); else stepIn(()=>openSvc(k));
 }));
-['culGo','culGo2'].forEach(id=>$(id).addEventListener('click',()=>go('dashboard')));
+$('culGo').addEventListener('click',()=>go('dashboard'));
 $('dashCul').addEventListener('click',()=>go('culture'));
 // Fees and guide texts are Private & Confidential: no copying, right-click or dragging of them.
 ['copy','cut','contextmenu','dragstart','selectstart'].forEach(ev=>$('guide').addEventListener(ev,e=>e.preventDefault()));
