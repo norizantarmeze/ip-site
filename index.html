@@ -685,6 +685,8 @@ button.hex:focus-visible{outline:0;filter:brightness(1.1)}button.hex:focus-visib
 :is(#top,#access) .hero-tagline,:is(#top,#access) .logo-line,#ask .tagline.logo-line,#dashboard .tagline.logo-line{font-size:12.5px}
 #top .hero-tagline,.logo-line,#ask .tagline.logo-line{gap:9px}#access .hero-tagline{gap:12px}#top .hero-tagline svg{width:2.7em;height:2.7em}
 @media(max-width:480px){#top .tagline [data-t="tagline"]{letter-spacing:.1em}}
+#sessionSave{--bi:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 3v12m-5-5 5 5 5-5M4 20h16'/%3E%3C/svg%3E")}#sessionSave::before{content:""}
+#idfOpen{--bi:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 15V3m-5 5 5-5 5 5M4 20h16'/%3E%3C/svg%3E")}#idfOpen::before{content:""}
 /* Logo words: light, two close lines; capitals run from the top of the plant to its foot, centred on the home circle */
 .hero-tagline [data-t="tagline"],.logo-line [data-t="tagline"]{font-size:14px;font-weight:400;line-height:16.2px;letter-spacing:.22em;transform:translateY(-.45px)}
 .tagline>svg,.logo-line .logo-leaf{transform:translateY(-.7px)}
@@ -733,6 +735,11 @@ button.hex:focus-visible{outline:0;filter:brightness(1.1)}button.hex:focus-visib
 .idf-form h3{margin:0;font-size:18px;color:var(--navy)}.idf-form h3 i{font-style:normal;color:var(--od);margin-right:10px}
 .idf-form label small,.idf-form .small{font-weight:400;color:var(--mut);line-height:1.5;font-size:13.5px}
 .idf-form textarea{min-height:88px}.idf-form .flist:empty{display:none}#idfGuest a{color:var(--od);font-weight:600}
+#idf{position:relative}.form-clock{position:sticky;top:10px;z-index:4;width:max-content;margin:0 0 -34px auto;display:flex;align-items:center;gap:7px;padding:6px 14px;border:1px solid #F3C9A8;border-radius:999px;background:#fff;color:var(--navy);font-size:14px;font-weight:600;font-variant-numeric:tabular-nums}.form-clock[hidden]{display:none}.form-clock svg{width:17px;height:17px;color:var(--od)}.form-clock.low{background:#B3261E;border-color:#B3261E;color:#fff}.form-clock.low svg{color:#fff}
+@media(max-width:700px){.form-clock{margin-bottom:8px}}
+#sessionWarning .nav{flex-wrap:wrap;justify-content:flex-end;gap:10px;margin-top:14px}#sessionWarning .nav .btn{flex:0 1 auto;max-width:none;min-width:0}
+.gnotice.idf-conf{background:#fff;border:1px solid #EFE3D6;color:var(--navy);padding:18px 22px}.idf-conf strong{font-size:22px;font-weight:400;line-height:1.3;color:var(--navy)}.idf-conf span{font-size:17px;font-weight:400;line-height:1.6}
+.idf-resume{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 20px;margin:18px 0;font-size:15px;color:#3B4658}#idfNote{margin:0;font-size:14.5px;color:#2C6B12;font-weight:600}#idfNote:empty{display:none}
 .idf-send{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center}
 @media(max-width:600px){.idf-form .gbox{padding:16px 14px 18px}.inv-tab td,.inv-tab th{padding-right:8px;font-size:13.5px}}
 .svc-box .svc-note{margin:12px 0 2px;font-size:14px;font-style:italic;color:#3B4658}
@@ -823,7 +830,7 @@ input[type=file]::file-selector-button{border:1px solid var(--o);border-radius:9
     <a href="https://www.malaysianbar.org.my/" target="_blank" rel="noopener noreferrer">Malaysian Bar</a>
   </footer>
 </section>
-<section class="q" id="ask" hidden><dialog id="sessionWarning" aria-labelledby="sessionWarningTitle" aria-describedby="sessionWarningText" style="box-sizing:border-box;position:fixed;inset:auto 16px 16px;width:min(520px,calc(100% - 32px));max-height:calc(100% - 32px);overflow:auto;margin:0 auto;z-index:1000;background:white;color:#19283e;border:2px solid #EE6A12;border-radius:12px;padding:16px;box-shadow:0 4px 24px #0003"><strong id="sessionWarningTitle"></strong><p id="sessionWarningText"></p><button type="button" class="btn ghost" id="sessionEnd"></button> <button type="button" class="btn o" id="sessionContinue"></button></dialog>
+<section class="q" id="ask" hidden><dialog id="sessionWarning" aria-labelledby="sessionWarningTitle" aria-describedby="sessionWarningText" style="box-sizing:border-box;position:fixed;inset:auto 16px 16px;width:min(520px,calc(100% - 32px));max-height:calc(100% - 32px);overflow:auto;margin:0 auto;z-index:1000;background:white;color:#19283e;border:2px solid #EE6A12;border-radius:12px;padding:16px;box-shadow:0 4px 24px #0003"><strong id="sessionWarningTitle"></strong><p id="sessionWarningText"></p><div class="nav"><button type="button" class="btn ghost" id="sessionEnd"></button><button type="button" class="btn ghost" id="sessionSave" hidden></button><button type="button" class="btn o" id="sessionContinue"></button></div></dialog>
   <div class="qbox">
 <div class="ask-top"><button type="button" class="home-btn" id="askHomeBtn" aria-label="Home" data-tip="Home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20a1 1 0 0 0 1 1h4v-6h4v6h4a1 1 0 0 0 1-1V9.5"/></svg></button><p class="tagline logo-line" id="askTagline"><svg class="logo-leaf" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21v-9M12 15C5 15 3 11 3 6c5 0 9 2 9 9ZM12 12c0-5 4-8 9-8 0 5-3 9-9 9M7 21h10"/></svg><span data-t="tagline"></span></p></div>
 <section id="clinic" class="gate" hidden>
@@ -860,16 +867,17 @@ input[type=file]::file-selector-button{border:1px solid var(--o);border-radius:9
   <p class="guide-noprint" data-t="guideNoPrint"></p>
 </section>
 <section id="idf" class="gate" hidden>
-  <button type="button" class="linkish from-back" hidden></button>
+  <p class="form-clock" id="formClock" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span id="formClockText"></span></p>
   <div class="guide-head"><span class="svc-ico" id="idfIcon"></span><h2 data-t="idfT"></h2></div>
   <p class="hint" data-t="idfLead"></p>
   <div class="tips" id="idfTips"></div>
-  <div class="gnotice" role="note"><strong data-t="idfSafeT"></strong><span data-t="idfSafe"></span></div>
+  <div class="gnotice idf-conf" role="note"><strong data-t="idfSafeT"></strong><span data-t="idfSafe"></span></div>
+  <div class="idf-resume"><span data-t="idfOpenH"></span><button type="button" class="btn ghost" id="idfOpen" data-t="idfOpen"></button><input type="file" id="idfOpenFile" accept=".pdf,application/pdf" hidden></div>
   <form id="idfForm" class="idf-form" novalidate>
     <div id="idfFields" class="idf-form" style="margin:0"></div>
     <div class="gbox" id="idfFileBox"><h3 data-t="idfFilesT"></h3><label><span data-t="idfFilesQ"></span><small data-t="idfFilesH"></small><input id="idfFiles" type="file" multiple accept=".pdf,.jpg,.jpeg,.png"></label><ul class="flist" id="idfList"></ul></div>
     <p class="svc-quote" id="idfGuest" style="margin:0" hidden><span data-t="idfGuest"></span> <a href="mailto:ipteam@norizantarmeze.com">ipteam@norizantarmeze.com</a></p>
-    <p class="err" id="idfErr" role="alert"></p>
+    <p class="err" id="idfErr" role="alert"></p><p class="small" id="idfNote" role="status"></p>
     <div class="idf-send"><button type="button" class="btn ghost arrow-back" id="idfBack" data-t="back"></button><button type="submit" class="btn o" id="idfSend" data-t="idfSend"></button><button type="button" class="btn ghost" id="idfSave" data-t="idfSave"></button></div>
     <p class="small" data-t="idfKeep"></p>
   </form>
@@ -1366,6 +1374,9 @@ const go = v => {
  if(['dashboard','culture','gate'].includes(v))trail=[];
  if($('dashDialog').open)$('dashDialog').close();
  if(v!=='clinicConversation')clearTimeout(chatTimer);
+ if(session&&!histIn){histIn=true;history.pushState({nta:1},'');}
+ if(session&&view==='idf'&&v!=='idf')idleUntil=Math.min(sessionUntil,Date.now()+IDLE_MS);
+ if(session&&v==='idf'&&view!=='idf'){formSynced=false;formTry=0;}
  view=v; draw(); showScreen('ask'); window.scrollTo(0,0);
  if(v==='clinic'||v==='dashboard')loadClinicStatus();
 };
@@ -1384,7 +1395,7 @@ function renderClinicStatus(){
 async function loadClinicStatus(){
  clearTimeout(liveTimer);
  // Also fetched on the dashboard, so the IP Clinic shows its status as soon as it opens.
- if(!session||(view!=='clinic'&&view!=='dashboard')||Date.now()>=Math.min(sessionUntil,idleUntil,serverIdle))return;
+ if(!session||(view!=='clinic'&&view!=='dashboard')||Date.now()>=sessionEnd())return;
  const token=session;
  try{
   const result=await desk({a:'clinic_read',token});
@@ -1417,8 +1428,14 @@ const EMAIL_RE = /^\S+@\S+\.\S+$/;
 const gv = () => ({ id: $('cid').value.trim().toUpperCase().replace(/\s+/g, ''), email: $('gem').value.trim().toLowerCase() });
 let codeOnlySession = false, demoSession = false;
 let sessionScope = '', challenge = '', session = '', sessionUntil = 0, idleUntil = 0, authBusy = false, resendAfter = 0;
-const IDLE_MS=30*60000, PULSE_MS=30*1000, SESSION_WARNING_MS=2*60000;
+const IDLE_MS=15*60000, PULSE_MS=30*1000, SESSION_WARNING_MS=2*60000;
 let lastActivity=0,lastSync=0,serverIdle=0,pulseBusy=false,sessionRenewError=false;
+/* The Invention Disclosure Form has its own clock: one hour, renewed on request up to formMax. Elsewhere the idle limit applies. */
+let formSynced=false, formTry=0, formMax=0, warnSeen=false, lastSeen=Date.now(), histIn=false, skipPop=false;
+const onForm=()=>view==='idf'&&formMax>0;
+const sessionEnd=()=>Math.min(sessionUntil,serverIdle,onForm()?Infinity:idleUntil);
+const warnMs=()=>onForm()?5*60000:SESSION_WARNING_MS;
+const atLimit=()=>onForm()?sessionUntil>=formMax-60000:sessionUntil-Date.now()<=SESSION_WARNING_MS;
 const authText = (en, bm) => L === 'en' ? en : bm;
 // Resend link (locked for a minute after each code, without a countdown).
 const resendText = () => authText('Resend code','Hantar semula kod');
@@ -1444,15 +1461,15 @@ function authUI() {
   try { invUI(); } catch (_) {}
 }
 $('otp').addEventListener('input', gok);
-function clearAuth() { guideData = null; guideFailed = false; codeOnlySession = demoSession = false; $('meetingEmail').value = ''; sessionScope = ''; challenge = ''; session = ''; sessionUntil = idleUntil = resendAfter = lastActivity = lastSync = serverIdle = 0; pulseBusy=false;sessionRenewError=false; if($('sessionWarning').open)$('sessionWarning').close(); $('otp').value = ''; authUI(); }
+function clearAuth() { guideData = null; guideFailed = false; codeOnlySession = demoSession = false; $('meetingEmail').value = ''; sessionScope = ''; challenge = ''; session = ''; sessionUntil = idleUntil = resendAfter = lastActivity = lastSync = serverIdle = formMax = formTry = 0; formSynced=warnSeen=false; pulseBusy=false;sessionRenewError=false; if($('sessionWarning').open)$('sessionWarning').close(); $('otp').value = ''; authUI(); }
 $('otpCancel').addEventListener('click', () => { clearAuth(); $('gerr').textContent = ''; });
 $('cid').addEventListener('input', gok); $('gem').addEventListener('input', gok);
 const desk = body => {
   if (!CLIENT_DESK_URL) return Promise.reject(new Error('Backend unavailable'));
-  return fetch(CLIENT_DESK_URL, { method: 'POST', credentials:'omit', cache:'no-store', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(body) }).then(r => r.json());
+  return fetch(CLIENT_DESK_URL, { method: 'POST', keepalive: /logout$/.test(body.a), credentials:'omit', cache:'no-store', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(body) }).then(r => r.json());
 };
 async function protectedDesk(body) {
-  if (!session || Date.now() >= Math.min(sessionUntil, idleUntil, serverIdle)) { signOut(); return {ok:false,error:'unauthorized'}; }
+  if (!session || Date.now() >= sessionEnd()) { signOut(); return {ok:false,error:'unauthorized'}; }
   const {id,email,...payload} = body;
   const token = session;
   const r = await desk({...payload, token});
@@ -1468,30 +1485,32 @@ function expireSession() {
 function recordActivity() {
   if (!session) return;
   const now=Date.now();
-  if(now>=Math.min(sessionUntil,idleUntil,serverIdle)) {expireSession();return;}
+  if(now>=sessionEnd()) {expireSession();return;}
   lastActivity=now; idleUntil=Math.min(sessionUntil,now+IDLE_MS);
 }
-async function pulse(force=false) {
+async function pulse(force=false, form=false) {
   if(!session || pulseBusy) return false;
   const now=Date.now();
-  if(now>=Math.min(sessionUntil,idleUntil,serverIdle)) {expireSession();return false;}
+  if(now>=sessionEnd()) {expireSession();return false;}
   if(!force && (lastActivity<=lastSync || now-lastSync<PULSE_MS)) return false;
-  if(force && sessionUntil-now<=SESSION_WARNING_MS) return false;
+  if(force && !form && sessionUntil-now<=SESSION_WARNING_MS) return false;
   const token=session;
   pulseBusy=true;
   if(force){sessionRenewError=false;$('sessionContinue').disabled=true;}
   try {
     // Activity requests are separate from passive polling. The server validates the token and returns its real deadline.
-    const r=await protectedDesk({a:'session_activity'});
+    const r=await protectedDesk(form?{a:'session_activity',form:true}:{a:'session_activity'});
     if(session!==token) return false;
     if(r.ok && Number.isFinite(r.idleExpiresAt) && Number.isFinite(r.expiresAt)) {
-      sessionUntil=Math.min(sessionUntil,r.expiresAt);
+      const longer=form&&Number.isFinite(r.formUntil);
+      if(longer){formMax=r.formUntil;formSynced=true;warnSeen=false;}
+      sessionUntil=longer?r.expiresAt:Math.min(sessionUntil,r.expiresAt);
       serverIdle=Math.min(sessionUntil,r.idleExpiresAt);
       lastSync=now;
       if(force){lastActivity=now;idleUntil=Math.min(sessionUntil,now+IDLE_MS);}
-      if(Date.now()>=Math.min(sessionUntil,idleUntil,serverIdle)){expireSession();return false;}
+      if(Date.now()>=sessionEnd()){expireSession();return false;}
       sessionRenewError=false;
-      if(Math.min(sessionUntil,idleUntil,serverIdle)-Date.now()>SESSION_WARNING_MS && $('sessionWarning').open) $('sessionWarning').close();
+      if(sessionEnd()-Date.now()>warnMs() && $('sessionWarning').open) $('sessionWarning').close();
       return true;
     }
     if(force)sessionRenewError=true;
@@ -1501,32 +1520,56 @@ async function pulse(force=false) {
 }
 // Use user input rather than scroll events, which can also be fired by programmatic chat scrolling.
 ['input','keydown','pointerdown','wheel','touchmove','change','drop'].forEach(event=>document.addEventListener(event,e=>{
+  if(e.isTrusted)lastSeen=Date.now();
   if(!e.isTrusted || !session || $('sessionWarning').open) return;
   recordActivity(); pulse();
 },{capture:true,passive:true}));
 $('sessionWarning').addEventListener('cancel',e=>e.preventDefault());
 $('sessionEnd').addEventListener('click', confirmSignOut);
+let savedAt=0;
+$('sessionSave').addEventListener('click',()=>{$('idfSave').click();if(!$('idfErr').textContent){savedAt=Date.now();sessionTick();}});
 $('sessionContinue').addEventListener('click',async()=>{
-  if(!session || pulseBusy || Date.now()>=sessionUntil-SESSION_WARNING_MS) return;
-  await pulse(true);
+  if(!session) return;
+  if(atLimit()){warnSeen=true;$('sessionWarning').close();return;}
+  if(!pulseBusy) await pulse(true,onForm());
 });
-setInterval(()=>{
+const clock=ms=>{const s=Math.max(0,Math.ceil(ms/1000)),h=Math.floor(s/3600),m=Math.floor(s/60)%60;return (h?h+':'+String(m).padStart(2,'0'):m)+':'+String(s%60).padStart(2,'0');};
+// Nobody signed in: typed details on the login page or the enquiry are cleared after the same idle time.
+function clearPublic(){
+  lastSeen=Date.now(); if(authBusy||invBusy||enquiryBusy)return;
+  document.querySelectorAll('dialog[open]').forEach(d=>d.close());
+  clearAuth(); $('gf').reset(); $('gerr').textContent=''; invClear(); openEnquiry(); $('f').reset(); $('deadline').value=''; showScreen('top');
+}
+function sessionTick(){
   if(challenge) $('otpResend').disabled=authBusy||Date.now()<resendAfter;
-  if(!session)return;
-  const remaining=Math.min(sessionUntil,idleUntil,serverIdle)-Date.now();
+  if(!session){$('formClock').hidden=true;if(activeScreen==='ask'&&Date.now()-lastSeen>=IDLE_MS)clearPublic();return;}
+  const remaining=sessionEnd()-Date.now();
   if(remaining<=0){expireSession();return;}
-  if(remaining<=SESSION_WARNING_MS){
-    const absolute=sessionUntil-Date.now()<=SESSION_WARNING_MS;
-    $('sessionWarningTitle').textContent=authText('Are you still there?','Adakah anda masih di sini?');
-    $('sessionWarningText').textContent=absolute
-      ? authText('Maximum session duration reached shortly. Submit your work if possible; sign in again after expiry.','Tempoh maksimum sesi hampir tamat. Hantar maklumat jika boleh; log masuk semula selepas tamat.')
-      : (sessionRenewError?authText('Could not extend the session. Please try again. ','Sesi tidak dapat dilanjutkan. Sila cuba lagi. '):'')+authText('For your security, you will be signed out in '+Math.ceil(remaining/1000)+' seconds.','Demi keselamatan, anda akan dilog keluar dalam '+Math.ceil(remaining/1000)+' saat.');
+  if(view==='idf'&&!formSynced&&Date.now()>=formTry&&!pulseBusy){formTry=Date.now()+15000;pulse(true,true);}
+  const form=onForm(), limit=atLimit(); $('formClock').hidden=!form;
+  if(form){$('formClockText').textContent=T[L].formLeft+' '+clock(remaining);$('formClock').classList.toggle('low',remaining<=warnMs());}
+  if(remaining<=warnMs()&&!(limit&&warnSeen)){
+    $('sessionWarningTitle').textContent=form&&!limit?T[L].formMoreT:authText('Are you still there?','Adakah anda masih di sini?');
+    $('sessionWarningText').textContent=(sessionRenewError?authText('We could not add more time. Please try again. ','Masa tidak dapat ditambah. Sila cuba lagi. '):'')+
+      (form?(limit?T[L].formMax:T[L].formMore):limit?authText('You have reached the maximum time for one visit. Please finish now. You will be signed out in {t}.','Anda telah mencapai tempoh maksimum bagi satu lawatan. Sila selesaikan sekarang. Anda akan dilog keluar dalam {t}.')
+      :authText('For your security, you will be signed out in {t}.','Demi keselamatan, anda akan dilog keluar dalam {t}.')).replace('{t}',clock(remaining));
     $('sessionEnd').textContent=authText('Sign out','Log keluar');
-    $('sessionContinue').textContent=authText('Stay signed in','Kekal log masuk');
-    $('sessionContinue').disabled=absolute||pulseBusy;
+    $('sessionContinue').textContent=limit?authText('Continue','Teruskan'):form?T[L].formAdd:authText('Stay signed in','Kekal log masuk');
+    $('sessionContinue').disabled=pulseBusy&&!limit; $('sessionSave').hidden=!form; $('sessionSave').textContent=Date.now()-savedAt<4000?T[L].formSaved:T[L].idfSave;
     if(!$('sessionWarning').open)$('sessionWarning').showModal();
   }else{if($('sessionWarning').open)$('sessionWarning').close();pulse();}
-},1000);
+}
+setInterval(sessionTick,1000);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)sessionTick();});
+/* Browser Back or Forward never reopens a signed-in page: the session ends and the login page is shown. */
+function backOut(){if(!session)return;signOut();$('gerr').textContent=authText('You used the browser’s Back button, so we signed you out for your security. Please sign in again.','Anda menggunakan butang Kembali pada pelayar, jadi kami telah melog keluar anda demi keselamatan. Sila log masuk semula.');}
+window.addEventListener('popstate',()=>{
+  if(skipPop){skipPop=false;return;}
+  if(!session)return;
+  if((enquiryInProgress()||idfDirty())&&!$('leaveDialog').open){history.pushState({nta:1},'');confirmLeave(backOut,authText("Sign out","Log keluar"),true);return;}
+  histIn=false; backOut();
+});
+window.addEventListener('pagehide',()=>{if(session){histIn=false;signOut();}});
 const deskErr = (r, el) => { $(el).textContent = T[L][r && r.error === 'locked' ? 'glock' : r && r.error === 'busy' ? 'gbusy' : el === 'gerr' ? 'gno' : 'gbusy']; };
 function openMeet(id) {
   CID = id; $('mtag').textContent = T[L].cidl + ': ' + id;
@@ -1571,7 +1614,7 @@ function confirmSignOut() {
   const dialog = $('signOutDialog');
   if (session && !dialog.open) dialog.showModal();
 }
-const signOut = () => { if ($('dashDialog').open) $('dashDialog').close(); clinicState = ''; liveLink = ''; clearTimeout(liveTimer); if ($('filingDialog').open) $('filingDialog').close(); if ($('homeDialog').open) $('homeDialog').close(); if ($('signOutDialog').open) $('signOutDialog').close(); clearTimeout(chatTimer); $('clinicMessages').replaceChildren(); $('clinicMessageForm').reset(); const token = session, scope = sessionScope; clearAuth(); if (token) desk({a:scope==='VISITOR'?'inv_logout':'logout',token}).catch(()=>{}); CID = ''; $('gf').reset(); $('mf').reset(); $('uf').reset(); FILES = []; flist(); clearIdf(); $('gerr').textContent = ''; $('uerr').textContent = ''; gok(); go('gate'); };
+const signOut = () => { lastSeen = Date.now(); if ($('dashDialog').open) $('dashDialog').close(); clinicState = ''; liveLink = ''; clearTimeout(liveTimer); if ($('filingDialog').open) $('filingDialog').close(); if ($('homeDialog').open) $('homeDialog').close(); if ($('signOutDialog').open) $('signOutDialog').close(); clearTimeout(chatTimer); $('clinicMessages').replaceChildren(); $('clinicMessageForm').reset(); const token = session, scope = sessionScope; if (histIn) { histIn = false; skipPop = true; history.back(); } clearAuth(); if (token) desk({a:scope==='VISITOR'?'inv_logout':'logout',token}).catch(()=>{}); CID = ''; $('gf').reset(); $('mf').reset(); $('uf').reset(); FILES = []; flist(); clearIdf(); $('gerr').textContent = ''; $('uerr').textContent = ''; gok(); go('gate'); };
 document.querySelectorAll('[data-out]').forEach(b => b.addEventListener('click', confirmSignOut));
 $('signOutConfirm').addEventListener('click', signOut);
 const doneMsg = (h, p, ref) => { $('dok').textContent = T[L][h]; $('dokh').textContent = T[L][p]; $('mref').textContent = ref; go('mdone'); };
@@ -1667,7 +1710,7 @@ $('clinicMessageForm').addEventListener('submit',async event=>{
  chatRequestId ||= crypto.randomUUID(); button.disabled=true;
  try{
   // Chat never sends the visitor back to the login page: a refused message stays in the box.
-  if(Date.now()>=Math.min(sessionUntil,idleUntil,serverIdle)){$('chatFeedback').textContent=T[L].chatNotSent;return;}
+  if(Date.now()>=sessionEnd()){$('chatFeedback').textContent=T[L].chatNotSent;return;}
   const token=session, result=await desk({a:'clinic_send',requestId:chatRequestId,message,token});
   if(session!==token)return;
   if(result.ok){
@@ -2229,16 +2272,16 @@ function drawIdf(){
  drawIdfFiles();
 }
 function drawIdfFiles(){$('idfList').innerHTML=idfExtra.map((f,i)=>'<li><span>'+esc(f.name)+'</span><span class="small">'+kb(f.size)+' <button type="button" data-rm="'+i+'">'+esc(T[L].rm)+'</button></span></li>').join('');}
-function clearIdf(){$('idfForm').reset(); idfExtra=[]; idfRequestId=''; $('idfErr').textContent=''; drawIdfFiles();}
+function clearIdf(){$('idfForm').reset(); idfExtra=[]; idfRequestId=''; $('idfErr').textContent=$('idfNote').textContent=''; drawIdfFiles();}
 // A plain text PDF (A4, Helvetica, Western characters). Characters outside that set are reported, never dropped silently.
 const PDF_SWAP={'≤':'<=','≥':'>=','≈':'~','−':'-','→':'->','←':'<-','Ω':'ohm','Ω':'ohm','μ':'µ','\u00a0':' ','\u202f':' ','\u2009':' ','\u2011':'-','\t':'  ','●':'•','▪':'•','✓':'v','₂':'2','₃':'3'};
 const PDF_1252='€\u0081‚ƒ„…†‡ˆ‰Š‹Œ\u008dŽ\u008f\u0090‘’“”•–—˜™š›œ\u009džŸ';
 const pdfClean=s=>[...s.normalize('NFC').replace(/\r\n?/g,'\n')].map(c=>PDF_SWAP[c]??c).join('');
 const pdfByte=c=>{const n=c.codePointAt(0); if((n>=32&&n<127)||(n>=160&&n<256))return n; const i=PDF_1252.indexOf(c); return i>=0&&n>255?128+i:-1;};
 const pdfBad=s=>[...new Set([...pdfClean(s)].filter(c=>c!=='\n'&&pdfByte(c)<0))];
-function idfPdf(){
+function idfPdf(draft){
  const ctx=document.createElement('canvas').getContext('2d'), W=595,H=842,M=56, pages=[[]]; let y=H-M;
- const hex=s=>'<'+[...s].map(c=>Math.max(pdfByte(c),32).toString(16).padStart(2,'0')).join('')+'>';
+ const hex=s=>'<'+[...s].map(c=>(pdfByte(c)<0?63:pdfByte(c)).toString(16).padStart(2,'0')).join('')+'>';
  const put=(text,size,bold,gap)=>{
   ctx.font=(bold?'bold ':'')+size+'px Helvetica, Arial, sans-serif'; const fits=t=>ctx.measureText(t).width<=W-2*M-4;
   pdfClean(text).split('\n').forEach(par=>{
@@ -2258,6 +2301,8 @@ function idfPdf(){
  pages.forEach((p,i)=>{const s=p.concat('BT /F1 8.5 Tf '+(W-M-30)+' 32 Td '+hex((i+1)+' / '+pages.length)+' Tj ET').join('\n');
   obj.push('<</Type/Page/Parent 2 0 R/MediaBox[0 0 '+W+' '+H+']/Resources<</Font<</F1 3 0 R/F2 4 0 R>>>>/Contents '+(6+i*2)+' 0 R>>','<</Length '+s.length+'>>stream\n'+s+'\nendstream');});
  let pdf='%PDF-1.4\n'; const at=[]; obj.forEach((o,i)=>{at.push(pdf.length);pdf+=(i+1)+' 0 obj\n'+o+'\nendobj\n';});
+ // A saved copy also carries the answers, so that the form can be opened again later. The copy sent to us does not need them.
+ if(draft)pdf+='%NTA-IDF:'+btoa(Array.from(new TextEncoder().encode(JSON.stringify(Object.fromEntries(idfKeys.map(k=>[k,$('idf_'+k).value])))),c=>String.fromCharCode(c)).join(''))+'\n';
  const x=pdf.length; pdf+='xref\n0 '+(obj.length+1)+'\n0000000000 65535 f \n'+at.map(a=>String(a).padStart(10,'0')+' 00000 n \n').join('')+'trailer\n<</Size '+(obj.length+1)+'/Root 1 0 R>>\nstartxref\n'+x+'\n%%EOF\n';
  return pdf;
 }
@@ -2273,11 +2318,24 @@ $('idfFiles').addEventListener('change',e=>{
  e.target.value=''; idfRequestId=''; $('idfErr').textContent=bad?T[L].idfBad:''; drawIdfFiles();
 });
 $('idfList').addEventListener('click',e=>{const b=e.target.closest('[data-rm]');if(!b||idfBusy)return;idfExtra.splice(+b.dataset.rm,1);idfRequestId='';drawIdfFiles();});
-$('idfForm').addEventListener('input',()=>{if(!idfBusy)idfRequestId='';});
+$('idfForm').addEventListener('input',()=>{if(!idfBusy)idfRequestId='';$('idfNote').textContent='';});
 $('idfBack').addEventListener('click',goFrom);
 $('idfSave').addEventListener('click',()=>{
- if(!session||!idfCheck())return;
- const a=document.createElement('a'); a.href=URL.createObjectURL(new Blob([idfPdf()],{type:'application/pdf'})); a.download='Invention_Disclosure_Form.pdf'; a.click(); setTimeout(()=>URL.revokeObjectURL(a.href),5000);
+ if(!session)return; $('idfErr').textContent='';
+ const odd=[...new Set(idfKeys.flatMap(k=>pdfBad(idfAnswer(k))))];
+ const a=document.createElement('a'); a.href=URL.createObjectURL(new Blob([idfPdf(true)],{type:'application/pdf'})); a.download='Invention_Disclosure_Form.pdf'; a.click(); setTimeout(()=>URL.revokeObjectURL(a.href),5000);
+ $('idfNote').textContent=T[L].idfSaved+(odd.length?' '+T[L].idfSavedOdd.replace('{c}',odd.slice(0,6).join(' ')):'');
+});
+$('idfOpen').addEventListener('click',()=>{if(!idfBusy)$('idfOpenFile').click();});
+$('idfOpenFile').addEventListener('change',async e=>{
+ const f=e.target.files[0], token=session; e.target.value=''; if(!f||!session||idfBusy)return;
+ $('idfErr').textContent=$('idfNote').textContent=''; let saved=null;
+ try{if(f.size<=MAXB){const m=new TextDecoder('latin1').decode(await f.arrayBuffer()).match(/%NTA-IDF:([A-Za-z0-9+\/=]+)/);if(m)saved=JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(m[1]),c=>c.charCodeAt(0))));}}catch(_){saved=null;}
+ if(session!==token||idfBusy)return;
+ if(!saved||typeof saved!=='object'){$('idfErr').textContent=T[L].idfNotOurs;$('idfErr').scrollIntoView({block:'center'});return;}
+ if(idfKeys.some(idfAnswer)&&!confirm(T[L].idfReplace))return;
+ idfKeys.forEach(k=>{const b=$('idf_'+k);b.value=typeof saved[k]==='string'?saved[k].slice(0,b.maxLength):'';});
+ idfRequestId=''; $('idfNote').textContent=T[L].idfOpened; $('idf_title').focus();
 });
 $('idfForm').addEventListener('submit',async e=>{
  e.preventDefault(); if(!session||sessionScope!=='CLIENT'||idfBusy||!idfCheck())return;
@@ -2302,9 +2360,9 @@ function innovationHtml(){
   '<h3 class="cul-h">'+esc(t.askT)+'</h3><div class="gbox"><ul>'+t.ask.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul></div>'+
   '<div class="tips">'+tipsHtml()+'</div><p class="inv-go"><button type="button" class="btn o" data-svc="idf">'+esc(T[L].idfT)+'</button></p></div>';
 }
-Object.assign(T.en,{tipsT:'Tips',tips:['Tell us, as simply as you can, what you want to protect or achieve.','You don’t need to be too technical. A brief explanation will do.','If keeping it short is hard, go ahead and say whatever you want to say.','There is no rush. Just get the message across, so that we are on the same page.'],tipsEnd:'We want to understand you, and we will walk you through it.',
- idfT:'Invention Disclosure Form',idfLead:'Tell us about your invention in your own words. Answer what you can; only the title and how it works are required.',idfSafeT:'Confidential',idfSafe:'What you write here goes only to our IP team. Please keep your invention confidential until it is filed.',
- idfFilesT:'Drawings and pictures',idfFilesQ:'Attach sketches, diagrams, flow charts or photos',idfFilesH:'PDF, JPG or PNG. Up to 9 files, 10 MB each, 18 MB in total. Labelled sketches help us most.',idfSend:'Send to our IP team',idfSave:'Save a copy (PDF)',idfKeep:'Your answers are cleared when you sign out. Save a copy if you want to finish later.',
+Object.assign(T.en,{tipsT:'Tips',tips:['Tell us, as simply as you can, what you want to protect or achieve.','You don’t need to be too technical. A brief explanation will do.','If keeping it short is hard, go ahead and say whatever you want to say.','Just get the message across, so that we are on the same page.','There is no rush. Take your time. If you need a break, save a copy and continue later.'],tipsEnd:'We want to understand you, and we will walk you through it.',
+ idfT:'Invention Disclosure Form',idfLead:'Tell us about your invention in your own words. Answer what you can.',idfSafeT:'Private & Confidential',idfSafe:'What you write here goes only to our IP team. Please keep your invention confidential until it is filed.',
+ idfFilesT:'Drawings and pictures',idfFilesQ:'Attach sketches, diagrams, flow charts or photos',idfFilesH:'PDF, JPG or PNG. Up to 9 files, 10 MB each, 18 MB in total. Labelled sketches help us most.',idfSend:'Send to our IP team',idfSave:'Save a copy (PDF)',idfKeep:'For your privacy, the portal does not keep drafts. Your answers are cleared when you sign out or when the time runs out. Before a break, save a copy to your own device and keep it private. Attached files are not saved in the copy, so please add them again when you continue.',formSaved:'Copy saved',formLeft:'Time left',formMoreT:'Do you need more time?',formMore:'This form will close in {t} and your answers will be cleared. Would you like more time?',formAdd:'Give me more time',formMax:'This form has been open for the longest time we allow. Please send it, or save a copy and continue later. You will be signed out in {t}.',idfOpen:'Open a saved copy',idfOpenH:'Started earlier? Open the PDF you saved here to continue.',idfSaved:'Your copy has been saved to your device. To continue later, choose “Open a saved copy” and pick this PDF.',idfSavedOdd:'These characters appear as “?” in the PDF: {c}. Your answers are kept as you wrote them when you open the copy here, but please use words before you send it to us.',idfOpened:'Your saved answers are back. Please add any drawings or pictures again.',idfNotOurs:'We could not find saved answers in this file. Please choose the PDF you saved from this form.',idfReplace:'Replace the answers on this page with the saved ones?',
  idfPdfConf:'Private & Confidential. Not to be disclosed to third parties.',idfNeed:'Please answer: {q}',idfChars:'We cannot send these characters: {c}. Please write them in words under “{q}”, or attach them as a file.',idfBad:'Some files were not added. Please use PDF, JPG or PNG, up to 10 MB each and 9 files at most.',idfGuest:'Please save your form as a PDF, then e-mail it to us with your sketches or photos:',idfBig:'The files are more than 18 MB in total. Please remove or reduce some.',
  idfFail:'We could not confirm that your form was sent. Your answers are still here. Please save a copy and contact our IP team before you send it again.',idfDone:'Our IP team has received your invention disclosure. We will contact you if we need more information.',
  idf:{idfS1:'Your invention',idfS2:'How it works',idfS3:'What makes it different',idfS4:'What already exists',idfS5:'People',
@@ -2319,9 +2377,9 @@ Object.assign(T.en,{tipsT:'Tips',tips:['Tell us, as simply as you can, what you 
   notT:'What cannot be patented',not:'Discoveries, scientific theories and mathematical methods; plant or animal varieties; business methods, rules of games and purely mental acts; and methods of treating the human or animal body. If you are unsure, ask us. Part of your idea may still be protected.',
   askT:'Three questions to ask yourself',ask:['What problem does it solve?','What is new compared with what people use today?','Have I shown it to anyone? If not, keep it confidential and talk to us first.']}});
 Object.assign(T.en.svc,{other:['Other Patent Services','Drawings, reviews and specialised patent searches.'],innovation:['What is Innovation?','Good ideas do not have to be big. They have to be useful.']});
-Object.assign(T.bm,{tipsT:'Tip',tips:['Beritahu kami, semudah yang boleh, apa yang anda mahu lindungi atau capai.','Tidak perlu terlalu teknikal. Penerangan ringkas sudah memadai.','Jika sukar untuk meringkaskannya, tulis sahaja apa yang anda ingin sampaikan.','Tidak perlu tergesa-gesa. Sampaikan sahaja maksud anda supaya kita sama-sama faham.'],tipsEnd:'Kami ingin memahami anda, dan kami akan membimbing anda.',
- idfT:'Borang Pendedahan Ciptaan',idfLead:'Ceritakan tentang ciptaan anda dengan kata-kata sendiri. Jawab yang mana boleh; hanya tajuk dan cara ia berfungsi yang wajib diisi.',idfSafeT:'Sulit',idfSafe:'Maklumat yang anda tulis di sini dihantar kepada pasukan IP kami sahaja. Sila rahsiakan ciptaan anda sehingga ia difailkan.',
- idfFilesT:'Lukisan dan gambar',idfFilesQ:'Lampirkan lakaran, rajah, carta alir atau gambar',idfFilesH:'PDF, JPG atau PNG. Sehingga 9 fail, 10 MB setiap satu, 18 MB keseluruhan. Lakaran berlabel paling membantu kami.',idfSend:'Hantar kepada pasukan IP kami',idfSave:'Simpan salinan (PDF)',idfKeep:'Jawapan anda akan dipadam apabila anda log keluar. Simpan salinan jika anda mahu menyambungnya kemudian.',
+Object.assign(T.bm,{tipsT:'Tip',tips:['Beritahu kami, semudah yang boleh, apa yang anda mahu lindungi atau capai.','Tidak perlu terlalu teknikal. Penerangan ringkas sudah memadai.','Jika sukar untuk meringkaskannya, tulis sahaja apa yang anda ingin sampaikan.','Sampaikan sahaja maksud anda supaya kita sama-sama faham.','Tidak perlu tergesa-gesa. Ambil masa anda. Jika perlu berehat, simpan salinan dan sambung kemudian.'],tipsEnd:'Kami ingin memahami anda, dan kami akan membimbing anda.',
+ idfT:'Borang Pendedahan Ciptaan',idfLead:'Ceritakan tentang ciptaan anda dengan kata-kata sendiri. Jawab yang mana boleh.',idfSafeT:'Persendirian & Sulit',idfSafe:'Maklumat yang anda tulis di sini dihantar kepada pasukan IP kami sahaja. Sila rahsiakan ciptaan anda sehingga ia difailkan.',
+ idfFilesT:'Lukisan dan gambar',idfFilesQ:'Lampirkan lakaran, rajah, carta alir atau gambar',idfFilesH:'PDF, JPG atau PNG. Sehingga 9 fail, 10 MB setiap satu, 18 MB keseluruhan. Lakaran berlabel paling membantu kami.',idfSend:'Hantar kepada pasukan IP kami',idfSave:'Simpan salinan (PDF)',idfKeep:'Demi privasi anda, portal tidak menyimpan draf. Jawapan anda dipadam apabila anda log keluar atau apabila masa tamat. Sebelum berehat, simpan salinan pada peranti anda sendiri dan pastikan ia selamat. Fail lampiran tidak disimpan dalam salinan, jadi sila tambah semula apabila anda menyambung.',formSaved:'Salinan disimpan',formLeft:'Baki masa',formMoreT:'Perlukan lebih masa?',formMore:'Borang ini akan ditutup dalam {t} dan jawapan anda akan dipadam. Adakah anda mahu lebih masa?',formAdd:'Tambah masa',formMax:'Borang ini telah dibuka selama tempoh maksimum yang dibenarkan. Sila hantar, atau simpan salinan dan sambung kemudian. Anda akan dilog keluar dalam {t}.',idfOpen:'Buka salinan disimpan',idfOpenH:'Sudah mula sebelum ini? Buka PDF yang anda simpan di sini untuk menyambung.',idfSaved:'Salinan anda telah disimpan pada peranti anda. Untuk menyambung kemudian, pilih “Buka salinan disimpan” dan pilih PDF ini.',idfSavedOdd:'Aksara ini dipaparkan sebagai “?” dalam PDF: {c}. Jawapan asal anda dikekalkan apabila salinan dibuka di sini, tetapi sila gunakan perkataan sebelum menghantarnya kepada kami.',idfOpened:'Jawapan anda telah dikembalikan. Sila tambah semula lukisan atau gambar anda.',idfNotOurs:'Tiada jawapan tersimpan dalam fail ini. Sila pilih PDF yang anda simpan daripada borang ini.',idfReplace:'Gantikan jawapan di halaman ini dengan jawapan yang disimpan?',
  idfPdfConf:'Persendirian & Sulit. Tidak boleh didedahkan kepada pihak ketiga.',idfNeed:'Sila jawab: {q}',idfChars:'Aksara ini tidak dapat dihantar: {c}. Sila tulis dengan perkataan di bawah “{q}”, atau lampirkan sebagai fail.',idfBad:'Sesetengah fail tidak ditambah. Sila gunakan PDF, JPG atau PNG, sehingga 10 MB setiap satu dan 9 fail sahaja.',idfGuest:'Sila simpan borang anda sebagai PDF, kemudian e-mel kepada kami bersama lakaran atau gambar anda:',idfBig:'Jumlah saiz fail melebihi 18 MB. Sila buang atau kecilkan sebahagiannya.',
  idfFail:'Kami tidak dapat mengesahkan penghantaran borang anda. Jawapan anda masih ada di sini. Sila simpan salinan dan hubungi pasukan IP kami sebelum menghantar semula.',idfDone:'Pasukan IP kami telah menerima pendedahan ciptaan anda. Kami akan menghubungi anda jika maklumat lanjut diperlukan.',
  idf:{idfS1:'Ciptaan anda',idfS2:'Cara ia berfungsi',idfS3:'Apa yang membezakannya',idfS4:'Apa yang telah wujud',idfS5:'Individu terlibat',
