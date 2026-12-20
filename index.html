@@ -596,14 +596,14 @@ body:has(> #ask:not([hidden]) #gate:not([hidden])) > #ask{flex:1 0 auto;min-heig
 .page-row h2{margin:0}
 .grow-art{margin:22px auto 30px;max-width:440px;text-align:center}.grow-art svg{display:block;width:100%;height:auto}.grow-art figcaption{margin-top:14px;font-size:24px;font-weight:700;line-height:1.3;color:var(--navy);text-wrap:balance}@media(min-width:701px){.grow-art figcaption{margin-inline:-80px}}
 @keyframes growIn{from{opacity:0;transform:translateY(6px)}}.gr1,.gr2,.gr3{animation:growIn .6s ease both}.gr2{animation-delay:.35s}.gr3{animation-delay:.7s}
-@media(max-width:700px){.grow-art{max-width:290px;margin:16px auto 24px}.grow-art figcaption{font-size:20px}}
+@media(max-width:700px){.grow-art{max-width:290px;margin:16px auto 24px}#culGrow .grow-art{max-width:260px;margin:28px auto 0}#culGrow figcaption{font-size:20px}.grow-art figcaption{font-size:20px}}
 @media(prefers-reduced-motion:reduce){.gr1,.gr2,.gr3{animation:none}}
 .cul-sub{margin:4px 0 0;color:var(--mut);font-size:16px}
 .cul-h{margin:44px 0 16px;font-size:13px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:#a85a24}
 .cul-bars{list-style:none;margin:0;padding:0 26px 0 0;display:flex;align-items:flex-end;gap:10px;position:relative;border-bottom:2px solid #C9BDB3}
 .cul-bars:after{content:'';position:absolute;right:0;bottom:-6px;width:10px;height:10px;border:solid #C9BDB3;border-width:2px 2px 0 0;transform:rotate(45deg)}
 .cul-bars li{flex:1;height:calc(156px + var(--n)*36px);background:linear-gradient(165deg,var(--c1),var(--c) 70%);color:#fff;border-radius:12px 12px 0 0;padding:16px 16px 14px;display:flex;flex-direction:column;gap:4px}
-.cul-bars svg{width:28px;height:28px;margin-bottom:auto}
+.cul-bars svg{width:28px;height:28px;margin-bottom:auto}#culGrow .grow-art{max-width:340px;margin:38px auto 4px}#culGrow figcaption{font-size:22px}
 .cul-bars strong{font-size:17px;line-height:1.25}.cul-bars span{font-size:13.5px;line-height:1.4}
 .cul-cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
 .cul-card{display:flex;flex-direction:column;align-items:flex-start;text-align:left;gap:8px;font:inherit;color:#3B4658;background:#fff;border:1px solid #F0E4DA;border-radius:16px;padding:20px 18px;cursor:pointer;transition:border-color .2s,transform .2s}
@@ -875,7 +875,7 @@ input[type=file]::file-selector-button{border:1px solid var(--o);border-radius:9
 </section>
 <section id="culture" class="gate" hidden>
   <div class="page-row"><div><h2 data-t="culTitle"></h2><p class="cul-sub" data-t="culSub"></p></div><button type="button" class="btn o" id="culGo" data-t="dashTitle"></button></div>
-  <h3 class="cul-h" data-t="culChart"></h3><ol class="cul-bars" id="culBars"></ol>
+  <h3 class="cul-h" data-t="culChart"></h3><ol class="cul-bars" id="culBars"></ol><div id="culGrow"></div>
   <h3 class="cul-h" data-t="culKnow"></h3><div class="cul-cards" id="culCards"></div>
   <h3 class="cul-h" data-t="culObtain"></h3><ol class="cul-steps" id="culSteps"></ol><p class="cul-note" data-t="culNote"></p>
   <h3 class="cul-h" data-t="culMore"></h3><div class="cul-links" id="culLinks"></div><p class="cul-base" data-t="culBase"></p>
@@ -1844,6 +1844,7 @@ function drawHive(){
 }
 function drawCulture(){
  const bars=[['search',HEX_C.b],['pencil',HEX_C.s],['tray',HEX_C.g],['up',HEX_C.p],['filings',HEX_C.n]];
+ $('culGrow').innerHTML=growArt('C');
  $('culBars').innerHTML=T[L].culBars.map((b,n)=>'<li style="--n:'+n+';--c1:'+bars[n][1][0]+';--c:'+bars[n][1][1]+'">'+pic(bars[n][0])+'<strong>'+esc(b[0])+'</strong><span>'+esc(b[1])+'</span></li>').join('');
  const cards=[['search','analytics'],['pencil','drafting'],['doc','idf'],['bulb','innovation']];
  $('culCards').innerHTML=T[L].culCards.map((c,n)=>'<button type="button" class="cul-card" data-svc="'+cards[n][1]+'">'+pic(cards[n][0])+'<strong>'+esc(c[0])+'</strong><span>'+esc(c[1])+'</span><em>'+esc(c[2])+' →</em></button>').join('');
@@ -2408,9 +2409,11 @@ $('idfForm').addEventListener('submit',async e=>{
 });
 /* Bean to plant, as on the NTA mug (own drawing) */
 const GROW_ART='<svg viewBox="0 0 84 39" aria-hidden="true" fill="none" stroke-linecap="round" stroke-linejoin="round"><defs><linearGradient id="growG" x1=".03" y1=".2" x2=".66" y2=".7"><stop offset="0" stop-color="#FF7452"/><stop offset="1" stop-color="#C60008"/></linearGradient><clipPath id="growC"><path transform="translate(0 6.5)" d="M142 14C174 12 190 38 186 68C181 106 142 126 104 125C60 123 16 96 14 57C12 32 33 17 56 19C78 21 84 32 101 32C117 32 124 15 142 14Z"/></clipPath></defs><g class="gr1"><g transform="translate(5 26.1) rotate(-10 8 5.6) scale(.083)"><path d="M142 14C174 12 190 38 186 68C181 106 142 126 104 125C60 123 16 96 14 57C12 32 33 17 56 19C78 21 84 32 101 32C117 32 124 15 142 14Z" fill="url(#growG)"/><ellipse cx="101" cy="37" rx="18" ry="14.5" fill="#fff" clip-path="url(#growC)"/></g></g><g class="gr2"><g transform="translate(39 37) scale(.72) translate(-12 -21)" stroke="#55A524" stroke-width="1.597"><path d="M12 21v-9"/><path d="M12 15C5 15 3 11 3 6c5 0 9 2 9 9Z"/><path d="M12 12c0-5 4-8 9-8 0 5-3 9-9 9Z"/></g></g><g class="gr3"><g transform="translate(66 37) scale(1.75) translate(-12 -21)" stroke="#55A524" stroke-width="0.657"><path d="M12 21v-9"/><path d="M12 15C5 15 3 11 3 6c5 0 9 2 9 9Z"/><path d="M12 12c0-5 4-8 9-8 0 5-3 9-9 9Z"/></g></g><path d="M2 37H82" stroke="#A85A24" stroke-width="1.15"/></svg>';
+/* k keeps the colour names apart when the picture is on two pages */
+function growArt(k){return '<figure class="grow-art">'+GROW_ART.replace(/grow([GC])(?=[")])/g,'grow$1'+k)+'<figcaption>'+esc(T[L].growCap)+'</figcaption></figure>';}
 function innovationHtml(){
  const t=T[L].inv;
- return '<figure class="grow-art">'+GROW_ART+'<figcaption>'+esc(T[L].growCap)+'</figcaption></figure>'+'<div class="inv"><div class="inv-two">'+t.two.map(x=>'<div class="gbox"><h3>'+esc(x[0])+'</h3><p>'+esc(x[1])+'</p></div>').join('')+'</div>'+
+ return growArt('I')+'<div class="inv"><div class="inv-two">'+t.two.map(x=>'<div class="gbox"><h3>'+esc(x[0])+'</h3><p>'+esc(x[1])+'</p></div>').join('')+'</div>'+
   '<h3 class="cul-h">'+esc(t.exT)+'</h3><div class="inv-two">'+t.ex.map(x=>'<div class="gbox"><h3>'+esc(x[0])+'</h3><p>'+esc(x[1])+'</p></div>').join('')+'</div>'+
   '<h3 class="cul-h">'+esc(t.whichT)+'</h3><div class="gbox"><table class="inv-tab"><thead><tr>'+t.head.map(x=>'<th>'+esc(x)+'</th>').join('')+'</tr></thead><tbody>'+t.rows.map(r=>'<tr><th>'+esc(r[0])+'</th><td>'+esc(r[1])+'</td><td>'+esc(r[2])+'</td></tr>').join('')+'</tbody></table></div>'+
   '<h3 class="cul-h">'+esc(t.notT)+'</h3><div class="gbox"><p>'+esc(t.not)+'</p></div>'+
