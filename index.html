@@ -696,6 +696,10 @@ button.hex:focus-visible{outline:0;filter:brightness(1.1)}button.hex:focus-visib
 /* Honeycomb centres: coloured outline */
 .hex.t{position:relative;isolation:isolate;background:#2A5FA8}.hex.t.o2{background:#C9530A}
 .hex.t::before{content:"";position:absolute;z-index:-1;inset:2.5px 2.9px;background:#fff;clip-path:inherit}
+/* Back to where the page was opened from */
+.from-back{display:block;width:max-content;max-width:100%;min-height:36px;margin:0 0 8px;text-align:left;font-size:15px;text-decoration:none}.from-back:hover{text-decoration:underline;text-underline-offset:4px}.from-back[hidden]{display:none}
+#meet .from-back:not([hidden])+p,.qs-backs .from-back:not([hidden])+#qsDash{display:none}
+.qs-backs{margin-right:auto}#guideBack2{margin-left:18px;min-height:44px;font-size:15px;text-underline-offset:4px}
 </style>
 </head>
 <body>
@@ -776,12 +780,13 @@ button.hex:focus-visible{outline:0;filter:brightness(1.1)}button.hex:focus-visib
   <div class="cul-end"><button type="button" class="btn o" id="culGo2" data-t="dashTitle"></button></div>
 </section>
 <section id="guide" class="gate" hidden>
+  <button type="button" class="linkish from-back" hidden></button>
   <div class="guide-head"><span class="svc-ico" id="guideIcon"></span><h2 id="guideH"></h2><span class="pnc" id="guidePncTag" data-t="guidePnc"></span><button type="button" class="btn ghost link-back" id="guideBack" data-t="dback"></button></div>
   <p class="hint" id="guideLeadP"></p>
   <div class="gnotice" role="note"><strong data-t="guideNoticeTitle"></strong><span data-t="guideNotice"></span></div>
   <div class="tabs" role="tablist" id="guideTabs"><button type="button" role="tab" class="gtab on" data-g="patent" data-t="guidePatent"></button><button type="button" role="tab" class="gtab" data-g="tm" data-t="guideTm"></button></div>
   <div id="guideBody" aria-live="polite"></div>
-  <p class="nav"><button type="button" class="btn o" id="guideAct"></button></p>
+  <p class="nav"><button type="button" class="btn o" id="guideAct"></button> <button type="button" class="linkish" id="guideBack2"></button></p>
   <p class="guide-legal" id="guideLegalP" data-t="guideLegal"></p>
   <p class="guide-noprint" data-t="guideNoPrint"></p>
 </section>
@@ -921,7 +926,7 @@ button.hex:focus-visible{outline:0;filter:brightness(1.1)}button.hex:focus-visib
   <h3 class="quick-h" data-t="quickT"></h3><div class="client-grid"><button type="button" class="client-card" id="dash-clinic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></svg><strong data-t="clinicTitle"></strong><small data-t="clinicHint"></small></button><button type="button" class="client-card" id="dash-filing"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h5l2 2h7a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M12 10v6m-3-3h6"/></svg><strong data-t="filingTitle"></strong><small data-t="filingHint"></small></button><button type="button" class="client-card" id="dash-meeting"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 10h18m-14 5h4"/></svg><strong data-t="tmeet"></strong><small data-t="meetingHint"></small></button><button type="button" class="client-card" id="dash-documents"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H5v18h14V8l-5-5v5h5M12 17v-6m-3 3 3-3 3 3"/></svg><strong data-t="tdocs"></strong><small data-t="documentsHint"></small></button><button type="button" class="client-card" id="dash-new"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6m-5 3h4M12 3a6 6 0 0 0-4 10.5c1 1 1 2 1 2.5h6c0-.5 0-1.5 1-2.5A6 6 0 0 0 12 3Z"/></svg><strong data-t="newTitle"></strong><small data-t="newHint"></small></button><button type="button" class="client-card" id="dash-team"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-9.3-9.4C1.5 7.9 3.4 4.5 6.8 4.5c2.1 0 3.6 1.2 5.2 3.2 1.6-2 3.1-3.2 5.2-3.2 3.4 0 5.3 3.4 4.1 6.6-1.8 4.8-9.3 9.4-9.3 9.4Z"/></svg><strong data-t="clinicProfile"></strong><small data-t="teamHint"></small></button></div>
   <footer class="client-foot"><div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18M5 7h14M5 17h14"/></svg>ip.norizantarmeze.com</div><div>© <span id="dashYear"></span> Norizan Tarmeze &amp; Associates</div></footer>
 </div>
-<div class="gate" id="meet" hidden>
+<div class="gate" id="meet" hidden><button type="button" class="linkish from-back" hidden></button>
       <p><button type="button" class="btn ghost link-back" id="serviceBack" data-t="dback"></button></p><span class="cidtag" id="mtag"></span>
       <h2 id="serviceHeading" data-t="tmeet"></h2>
       <div class="tabs" role="tablist"><button type="button" role="tab" class="tab on" data-p="pm" data-t="tmeet"></button><button type="button" role="tab" class="tab" data-p="pu" data-t="tdocs"></button></div>
@@ -958,7 +963,7 @@ button.hex:focus-visible{outline:0;filter:brightness(1.1)}button.hex:focus-visib
       <h3 id="dok"></h3><p class="hint" id="dokh"></p><p class="small" id="mref"></p>
       <button class="btn ghost link-back" id="dback" data-t="dback"></button> <button class="btn ghost" data-out data-t="out"></button></div></div>
     <div id="qs" hidden>
-    <div class="qhead"><button type="button" class="btn ghost link-back" id="qsDash" data-t="dback" hidden></button><div style="display:grid;gap:8px;justify-items:end"><div class="lang" role="group" aria-label="Language"><button data-l="en" class="on">EN</button><button data-l="bm">BM</button></div><span class="small" id="cnt"></span></div></div>
+    <div class="qhead"><div class="qs-backs"><button type="button" class="linkish from-back" hidden></button><button type="button" class="btn ghost link-back" id="qsDash" data-t="dback" hidden></button></div><div style="display:grid;gap:8px;justify-items:end"><div class="lang" role="group" aria-label="Language"><button data-l="en" class="on">EN</button><button data-l="bm">BM</button></div><span class="small" id="cnt"></span></div></div>
     <div class="bar" aria-hidden="true"><i id="prog"></i><span></span><span></span><span></span><span></span><span></span></div>
 
     <div class="step on" data-s="0"><h3 data-t="s1"></h3><p class="hint" data-t="s1h"></p><div class="opts" id="o0"></div></div>
@@ -1191,6 +1196,7 @@ function draw() {
   $('askTagline').hidden = inDash;
   $('askHomeBtn').hidden = false;
   $('qsDash').hidden = !session;
+  drawFrom();
   document.querySelector('#ask .ask-top').hidden = inDash;
   if (inDash) $(view).prepend(document.querySelector('.client-head'), $('dashCid'));
   if (view === 'dashboard') drawHive();
@@ -1233,7 +1239,7 @@ function draw() {
   draw(); setTimeout(() => { step = s + 1; draw(); }, 220);
 }));
 $('next').addEventListener('click', () => { if (pick[step] != null) { step++; draw(); } });
-document.querySelectorAll('[data-back]').forEach(b => b.addEventListener('click', () => { if (step === 0) { if(session)go('dashboard');else showScreen('access'); return; } else step--; draw(); }));
+document.querySelectorAll('[data-back]').forEach(b => b.addEventListener('click', () => { if (step === 0) { if(session)goFrom();else showScreen('access'); return; } else step--; draw(); }));
 let activeScreen = 'top';
 function showScreen(id, focus = true) {
   if (!['top','access','ask'].includes(id)) return;
@@ -1252,7 +1258,24 @@ function showScreen(id, focus = true) {
     if (target) { target.setAttribute('tabindex','-1'); target.focus({preventScroll:true}); }
   }
 }
+/* Where a service or form was opened from (IP Process, a service or the Culture page), so that Back returns there. */
+var trail = [];
+const here = () => ({v:view, k:svcKey, t:guideTrack, y:window.scrollY});
+const stepIn = open => { if (session && (view==='guide'||view==='culture')) trail.push(here()); open(); };
+const fromText = () => { const p=trail[trail.length-1]; return T[L].backTo+' '+(!p?T[L].dashTitle:p.v==='culture'?T[L].culTitle:T[L].svc[p.k][0]); };
+function goFrom(){
+ if(!session)return;
+ const p=trail.pop(); if(!p){go('dashboard');return;}
+ if(p.v==='guide'){svcKey=p.k; guideTrack=p.t;}
+ go(p.v); window.scrollTo(0,p.y);
+}
+function drawFrom(){
+ const on=!!session&&!!(trail&&trail.length);
+ document.querySelectorAll('.from-back').forEach(b=>{b.hidden=!on; if(on)b.textContent='← '+fromText();});
+ if(session)$('guideBack2').textContent=on?fromText():T[L].dback;
+}
 const go = v => {
+ if(['dashboard','culture','gate'].includes(v))trail=[];
  if($('dashDialog').open)$('dashDialog').close();
  if(v!=='clinicConversation')clearTimeout(chatTimer);
  view=v; draw(); showScreen('ask'); window.scrollTo(0,0);
@@ -1749,11 +1772,13 @@ function drawGuide(){
  box.innerHTML=cost+how+plans+good;
 }
 $('guideBack').addEventListener('click',()=>go('dashboard'));
-$('guideAct').addEventListener('click',()=>{$(svcKey==='filing'||svcKey==='foreign'?'dash-filing':'dash-meeting').click();});
+$('guideBack2').addEventListener('click',goFrom);
+document.querySelectorAll('.from-back').forEach(b=>b.addEventListener('click',()=>view==='qs'?confirmLeave(goFrom):goFrom()));
+$('guideAct').addEventListener('click',()=>{if(svcKey==='filing'||svcKey==='foreign')$('dash-filing').click();else stepIn(openClinicMeeting);});
 ['hive','guideBody','culCards','culLinks'].forEach(id=>$(id).addEventListener('click',e=>{
  const b=e.target.closest('[data-svc]'); if(!b||!session)return;
  const k=b.dataset.svc;
- if(k==='new')openEnquiry(); else if(k==='talk')$('dash-meeting').click(); else if(k==='contact')$('contactDialog').showModal(); else if(k==='all')go('dashboard'); else openSvc(k);
+ if(k==='new')stepIn(openEnquiry); else if(k==='talk')stepIn(openClinicMeeting); else if(k==='contact')$('contactDialog').showModal(); else if(k==='all')go('dashboard'); else stepIn(()=>openSvc(k));
 }));
 ['culGo','culGo2'].forEach(id=>$(id).addEventListener('click',()=>go('dashboard')));
 $('dashCul').addEventListener('click',()=>go('culture'));
@@ -1770,7 +1795,7 @@ Object.assign(T.en,{culTitle:'Culture of Innovation with NTA',culSub:'Let us wal
  culNote:'The first two steps are crucial. They help to save time and cost in steps 3, 4 and 5. Help your patent searcher and drafter to fully understand your invention, so that they can identify and highlight its innovative features.',
  culLinks:['Contact Us','IP Talk / Clinic','Specialised Searches','Other Patent Services','Other IP Services'],
  culBase:'Our IP Team is based in Johor Bahru and Kuala Lumpur.',svcFrom:'From',hiveEss:'Essential Services',hiveSpec:'Specialised Services',quickT:'Talk to us',
- svcQuote:'The fee depends on the scope of work. Tell us what you need and we will send you a quotation.',svcTap:'Select any step to see the details and fees.',svcSeeCost:'See the estimated total cost',svcFile:'Request an IP filing',svcMeet:'Request a meeting',
+ svcQuote:'The fee depends on the scope of work. Tell us what you need and we will send you a quotation.',backTo:'Back to',svcTap:'Select any step to see the details and fees.',svcSeeCost:'See the estimated total cost',svcFile:'Request an IP filing',svcMeet:'Request a meeting',
  svcGrey:'Items in grey are alternatives or apply only if needed.',
  svc:{process:['IP Process','The journey from idea to protection, at a glance.'],filing:['IP Filing in Malaysia','We prepare and file your application with MyIPO.'],foreign:['Foreign IP Filing','Protect your IP in other countries. For patents, you have 12 months from your first filing date to file overseas and claim that date.'],
   cost:['IP Cost Planning','Budget for searches, drafting, filings and renewals.'],maintenance:['IP Maintenance','We track your renewal dates and remind you, so that your protection stays in force.'],
@@ -1788,7 +1813,7 @@ Object.assign(T.bm,{culTitle:'Budaya Inovasi bersama NTA',culSub:'Biar kami memb
  culNote:'Dua langkah pertama amat penting. Ia membantu menjimatkan masa dan kos bagi langkah 3, 4 dan 5. Bantu pencari dan penyedia paten anda memahami ciptaan anda sepenuhnya, supaya mereka dapat mengenal pasti dan menonjolkan ciri inovatifnya.',
  culLinks:['Hubungi Kami','Ceramah / Klinik IP','Carian Khusus','Perkhidmatan Paten Lain','Perkhidmatan IP Lain'],
  culBase:'Pasukan Harta Intelek kami berpangkalan di Johor Bahru dan Kuala Lumpur.',svcFrom:'Dari',hiveEss:'Perkhidmatan Asas',hiveSpec:'Perkhidmatan Khusus',quickT:'Berhubung dengan kami',
- svcQuote:'Yuran bergantung pada skop kerja. Beritahu kami keperluan anda dan kami akan menghantar sebut harga.',svcTap:'Pilih mana-mana langkah untuk melihat butiran dan yuran.',svcSeeCost:'Lihat anggaran jumlah kos',svcFile:'Mohon pemfailan IP',svcMeet:'Mohon sesi pertemuan',
+ svcQuote:'Yuran bergantung pada skop kerja. Beritahu kami keperluan anda dan kami akan menghantar sebut harga.',backTo:'Kembali ke',svcTap:'Pilih mana-mana langkah untuk melihat butiran dan yuran.',svcSeeCost:'Lihat anggaran jumlah kos',svcFile:'Mohon pemfailan IP',svcMeet:'Mohon sesi pertemuan',
  svcGrey:'Item berwarna kelabu ialah pilihan lain atau hanya terpakai jika perlu.',
  svc:{process:['Proses IP','Perjalanan daripada idea kepada perlindungan, sepintas lalu.'],filing:['Pemfailan IP di Malaysia','Kami menyediakan dan memfailkan permohonan anda di MyIPO.'],foreign:['Pemfailan IP Luar Negara','Lindungi IP anda di negara lain. Bagi paten, anda mempunyai 12 bulan dari tarikh pemfailan pertama untuk memfailkan di luar negara dan menuntut tarikh tersebut.'],
   cost:['Perancangan Kos IP','Sediakan bajet untuk carian, penyediaan spesifikasi, pemfailan dan pembaharuan.'],maintenance:['Penyelenggaraan IP','Kami memantau tarikh pembaharuan dan mengingatkan anda, supaya perlindungan anda kekal berkuat kuasa.'],
