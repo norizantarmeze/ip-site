@@ -206,7 +206,6 @@ textarea{min-height:110px;resize:vertical}
 @media(min-width:601px){.access-brand h2{white-space:nowrap}}
 @media(max-width:600px){.access-brand .firm-br{display:inline}.access-brand h2{font-size:clamp(26px,8.6vw,34px)}}
 .access-brand p{margin:0;color:#fff;font-weight:400;font-size:clamp(13px,1.8vw,18px)}
-.access-brand p.firm-est{margin-top:-6px;font-size:clamp(11px,1.3vw,14px);letter-spacing:.2em;text-transform:uppercase;opacity:.85}
 .access-services{margin:0;color:#fff;text-align:center;font-size:clamp(13px,1.8vw,18px);font-weight:400;line-height:1.6}
 .access-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;width:min(100%,320px)}
 .access-option{display:grid;justify-items:center;align-content:center;gap:7px;border:1px solid #fff;border-radius:8px;padding:12px 10px;color:#A64000;background:#fff;text-decoration:none;font-weight:500;cursor:pointer;min-height:84px}
@@ -752,7 +751,6 @@ button.hex:focus-visible{outline:0;filter:brightness(1.1)}button.hex:focus-visib
   <div class="say">
     <div class="access-brand">
       <h2 class="firm">Norizan Tarmeze <br class="firm-br"><span class="firm-amp">&amp;</span> Associates</h2>
-      <p class="firm-est" data-t="firmEst"></p>
       <p data-t="credentials"></p>
     </div>
     <div class="access-options">
@@ -1131,14 +1129,14 @@ const T = {
   you:'Anda',want:'Soalan',stage:'Peringkat',practice:['Peguam Bela & Peguam Cara','Ejen Harta Intelek','Peguam Shariah'],office:'Pejabat',reach:'Hubungi kami',tel:'Tel',fax:'Faks'}
 };
 Object.assign(T.en,{"filingIntro": "Please provide some basic information about your intended filing.", "filingTypeLabel": "Type of IP", "filingChoose": "Please select", "filingCopyright": "Copyright", "filingNotSure": "Not sure", "filingJurisdiction": "Filing jurisdiction", "filingMalaysia": "Malaysia", "filingOverseas": "Overseas", "filingBoth": "Malaysia and Overseas", "filingNameLabel": "Title or name (optional)", "filingDateLabel": "Target filing date (optional)", "filingInfoLabel": "Additional information (optional)", "filingEmailLabel": "Email for reply", "filingConfirmNote": "Our IP team will contact you by email to confirm your instructions and advise you on the next steps. Submission does not initiate a filing.", "filingDocsText": "Once your instructions are confirmed, you may submit supporting documents through Send Us Documents on your dashboard.", "filingSubmit": "Submit Request", "filingSuccess": "Your filing request has been received. Reference:", "filingInvalid": "Please check the filing details."});
-Object.assign(T.en,{tagline:'Culturing Innovation',firmEst:'Est. 2011',aboutLink:'About us',aboutClose:'Close',
+Object.assign(T.en,{tagline:'Culturing Innovation',aboutLink:'About us',aboutClose:'Close',
 aboutLead:'Established in 2011, Norizan Tarmeze & Associates is rooted in decades of professional practice. We are Advocates & Solicitors, Intellectual Property Agents and Shariah Counsel, based in Johor Bahru and serving clients throughout Malaysia and internationally.',
 aboutIp:'Our Intellectual Property Department handles patents, trademarks, industrial designs, copyright and other IP rights, from searches and drafting, through local and international filing, to registration, renewals, licensing, assignments and other related matters.',
 aboutPeople:'You will work with Mohd Faizul Mohd Yin, IP Consultant and Registered Patent Agent.',
 aboutWay:'We treat every enquiry in confidence and reply within one working day.',
 aboutCall:'Call',aboutOr:'or e-mail',signOutTitle:'Sign out?',signOutPrompt:'Do you want to sign out of the client area?',copyrights:'Copyrights',home:'Back to home',again:'Send another enquiry',copyRef:'Copy reference',copied:'Copied',done:'✓ Done',leaveTitle:'Leave this page?',leavePrompt:'You will leave this page and your progress will not be saved.',homeIcon:'Home',homeTitle:'Go to the main page?',homePrompt:'This will take you to the main page. Please sign out first.',homeUnsaved:'Your progress on this enquiry will not be saved.',homeGo:'Sign out',dashTitle:'My Dashboard',leaveStay:'Stay',leaveGo:'Leave',leaveDash:'Go to Dashboard',thanksClient:'Your enquiry has been delivered.',thankshClient:'We will review it and reply by e-mail. Please check your e-mail for our response.',signOutCancel:'Cancel',go:'START',nr:'Enquiry',nrh:'Invitation access is not yet available in this preview.',gskip:'Coming soon'});
 Object.assign(T.bm,{"filingIntro": "Sila berikan maklumat asas mengenai pemfailan yang dirancang.", "filingTypeLabel": "Jenis harta intelek", "filingChoose": "Sila pilih", "filingCopyright": "Hak cipta", "filingNotSure": "Tidak pasti", "filingJurisdiction": "Bidang kuasa pemfailan", "filingMalaysia": "Malaysia", "filingOverseas": "Luar negara", "filingBoth": "Malaysia dan luar negara", "filingNameLabel": "Tajuk atau nama (pilihan)", "filingDateLabel": "Tarikh sasaran pemfailan (pilihan)", "filingInfoLabel": "Maklumat tambahan (pilihan)", "filingEmailLabel": "E-mel untuk maklum balas", "filingConfirmNote": "Pasukan harta intelek kami akan menghubungi anda melalui e-mel untuk mengesahkan arahan dan memaklumkan langkah seterusnya. Penghantaran permohonan ini tidak memulakan pemfailan.", "filingDocsText": "Setelah arahan disahkan, anda boleh menghantar dokumen sokongan melalui Hantar Dokumen pada papan pemuka anda.", "filingSubmit": "Hantar Permohonan", "filingSuccess": "Permohonan pemfailan anda telah diterima. Rujukan:", "filingInvalid": "Sila semak butiran pemfailan."});
-Object.assign(T.bm,{tagline:'Membudayakan Inovasi',firmEst:'Sejak 2011',aboutLink:'Tentang kami',aboutClose:'Tutup',
+Object.assign(T.bm,{tagline:'Membudayakan Inovasi',aboutLink:'Tentang kami',aboutClose:'Tutup',
 aboutLead:'Ditubuhkan pada tahun 2011, Norizan Tarmeze & Associates berteraskan amalan profesional selama beberapa dekad. Kami ialah Peguam Bela & Peguam Cara, Ejen Harta Intelek dan Peguam Shariah, berpangkalan di Johor Bahru dan berkhidmat kepada klien tempatan dan antarabangsa.',
 aboutIp:'Jabatan Harta Intelek kami mengendalikan paten, cap dagangan, reka bentuk perindustrian, hak cipta dan hak harta intelek yang lain, daripada carian dan penyediaan dokumen, pemfailan tempatan dan antarabangsa, hingga pendaftaran, pembaharuan, pelesenan, penyerahhakan dan perkara berkaitan yang lain.',
 aboutPeople:'Anda akan berurusan dengan Mohd Faizul Mohd Yin, Perunding Harta Intelek dan Ejen Paten Berdaftar.',
