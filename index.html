@@ -1419,7 +1419,7 @@ function drawFrom(){
  const on=!!session&&!!(trail&&trail.length);
  // Opened from the Culture page: one back arrow only, no dashboard link or request button.
  const cul=on&&trail[0].v==='culture'; ['guideArrow','idfBack'].forEach(id=>$(id).title=session?fromText():''); document.querySelectorAll('[data-from]').forEach(b=>b.title=session?fromText():'');
- $('guideAct').hidden=cul;
+ $('guideAct').hidden=cul||!['filing','foreign'].includes(svcKey);
 }
 const go = v => {
  if(['dashboard','culture','gate'].includes(v))trail=[];
