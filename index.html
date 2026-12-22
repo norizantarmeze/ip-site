@@ -790,6 +790,8 @@ input[type=file]::file-selector-button{border:1px solid var(--o);border-radius:9
 /* Same frame on every signed-in page: one width, one header position, one back arrow at the bottom left */
 #ask:not(:has(#gate:not([hidden]))) .qbox{max-width:1050px}#qs{max-width:none}
 #ask.q:not(:has(#gate:not([hidden]))){padding-block:clamp(24px,4vh,48px)}
+/* Culture page: back arrow beside Home; Sign out stays on My Dashboard. */
+#dashboard #culBack,#culture .client-head [data-out]{display:none}#culture .page-row>div{flex:1 1 320px;min-width:0}
 .ask-top,.client-head{min-height:50px;box-sizing:border-box}.ask-top{margin-bottom:24px}.client-head{margin-bottom:24px}
 .page-back{margin:20px 0 0}#clinicBackRow{max-width:1050px;margin:20px auto 0}#clinicConversation .page-back{max-width:760px;margin:16px auto 0}
 #guide .nav,#meet .nav{display:flex;align-items:center;justify-content:space-between}
@@ -1035,7 +1037,7 @@ input[type=file]::file-selector-button{border:1px solid var(--o);border-radius:9
       <p class="login-back-row"><button type="button" class="btn ghost" id="loginBack" data-ta="back"><svg width="28" height="20" viewBox="0 0 33 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M30 12H5M11 6l-6 6 6 6"/></svg></button></p>
     </div>
     <div class="gate" id="dashboard" hidden>
-  <div class="client-head"><span class="home-wrap"><button type="button" class="home-btn" id="dashHomeBtn" aria-label="Home" data-tip="Home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20a1 1 0 0 0 1 1h4v-6h4v6h4a1 1 0 0 0 1-1V9.5"/></svg></button><span class="tagline logo-line"><svg class="logo-leaf" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21v-9M12 15C5 15 3 11 3 6c5 0 9 2 9 9ZM12 12c0-5 4-8 9-8 0 5-3 9-9 9M7 21h10"/></svg><span data-t="tagline"></span></span></span><div class="lang" role="group" aria-label="Language"><button data-l="en">EN</button><button data-l="bm">BM</button></div><button type="button" class="btn ghost" data-out data-t="out"></button></div>
+  <div class="client-head"><span class="home-wrap"><button type="button" class="home-btn" id="dashHomeBtn" aria-label="Home" data-tip="Home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20a1 1 0 0 0 1 1h4v-6h4v6h4a1 1 0 0 0 1-1V9.5"/></svg></button><button type="button" class="home-btn" id="culBack" aria-label="Back" data-tip="Back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12H4m6-6-6 6 6 6"/></svg></button><span class="tagline logo-line"><svg class="logo-leaf" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21v-9M12 15C5 15 3 11 3 6c5 0 9 2 9 9ZM12 12c0-5 4-8 9-8 0 5-3 9-9 9M7 21h10"/></svg><span data-t="tagline"></span></span></span><div class="lang" role="group" aria-label="Language"><button data-l="en">EN</button><button data-l="bm">BM</button></div><button type="button" class="btn ghost" data-out data-t="out"></button></div>
   <span class="cidtag" id="dashCid"></span>
   <div class="page-row"><h2 data-t="dashTitle"></h2><button type="button" class="btn ghost" id="dashCul" data-t="culTitle"></button></div>
   <ul class="hive-key" id="hiveKey"></ul><div class="hive-wrap"><ul class="hive" id="hive"></ul></div>
@@ -1333,7 +1335,7 @@ function draw() {
   document.querySelector('#ask .ask-top').hidden = inDash;
   if (inDash) $(view).prepend(document.querySelector('.client-head'), $('dashCid'));
   if (view === 'dashboard') drawHive();
-  if (view === 'culture') drawCulture();
+  if (view === 'culture') { drawCulture(); const tip = culFrom ? T[L].backTo+' '+T[L].dashTitle : T[L].back; $('culBack').dataset.tip = tip; $('culBack').setAttribute('aria-label', tip); }
   if (view === 'idf') drawIdf();
   renderClinicStatus();
   applyMeetMode();
@@ -1409,7 +1411,10 @@ function drawFrom(){
  const cul=on&&trail[0].v==='culture'; ['guideArrow','idfBack'].forEach(id=>$(id).title=session?fromText():''); document.querySelectorAll('[data-from]').forEach(b=>b.title=session?fromText():'');
  $('guideAct').hidden=cul;
 }
+// The Culture page's back arrow: to My Dashboard if opened from there, otherwise out to the login page (asks first).
+var culFrom = false;
 const go = v => {
+ if(v==='culture'&&view==='dashboard')culFrom=true; else if(v==='culture'&&view==='gate')culFrom=false;
  if(['dashboard','culture','gate'].includes(v))trail=[];
  if($('dashDialog').open)$('dashDialog').close();
  if(v!=='clinicConversation')clearTimeout(chatTimer);
@@ -1972,10 +1977,11 @@ $('guideAct').addEventListener('click',()=>{if(svcKey==='filing'||svcKey==='fore
 }));
 $('culGo').addEventListener('click',()=>go('dashboard'));
 $('dashCul').addEventListener('click',()=>go('culture'));
+$('culBack').addEventListener('click',()=>{if(culFrom)go('dashboard');else confirmSignOut();});
 // Fees and guide texts are Private & Confidential: no copying, right-click or dragging of them.
 ['copy','cut','contextmenu','dragstart','selectstart'].forEach(ev=>$('guide').addEventListener(ev,e=>e.preventDefault()));
 document.querySelectorAll('.gtab').forEach(b=>b.addEventListener('click',()=>{guideTrack=b.dataset.g; drawGuide();}));
-Object.assign(T.en,{culTitle:'Culture of Innovation with NTA',culSub:'Let us walk you through the patent process.',culChart:'Grow your patent protection',culObtain:'Obtaining a patent',culKnow:'Know the essentials',culMore:'How we can help',
+Object.assign(T.en,{culTitle:'Culture of Innovation with NTA',culSub:'Let us walk you through the patent process, or click on My Dashboard to explore our services.',culChart:'Grow your patent protection',culObtain:'Obtaining a patent',culKnow:'Know the essentials',culMore:'How we can help',
  culBars:[['Search','See what already exists. Are you reinventing the wheel?'],['Drafting','Put ideas and solutions in writing'],['Filing','Apply for protection. Will you expand it?'],['Improve','Can it be better?'],['New Filing','Protect the new improvement']],
  culCards:[['Patentability Search','Knowing what already exists is important. It saves time and cost on drafting, and helps you avoid filing something that is not new.','See the search'],
   ['Patent Drafting','Drafting is a skilful writing process. It details the features of an invention and describes its technical advantages.','See drafting'],
@@ -1993,7 +1999,7 @@ Object.assign(T.en,{culTitle:'Culture of Innovation with NTA',culSub:'Let us wal
   training:['IP Training','Training on IP topics, personalised to your field of work, industry and needs.'],status:['IP Status','We watch the status of third-party IP for you, periodically or as a one-off check.'],
   drafting:['Patent Drafting','We translate technical ideas into clear patent specifications, and turn sketches into professional patent drawings.'],analytics:['Patent Analytics','Understand existing technologies and identify opportunities for protection, including patentability searches.'],
   review:['Patent Review','We review the patent specification you have written and prepare it properly for filing.'],registrability:['Trademark Registrability','Find out how likely your mark is to be registered, and which classes suit your protection.']}});
-Object.assign(T.bm,{culTitle:'Budaya Inovasi bersama NTA',culSub:'Biar kami membimbing anda melalui proses paten.',culChart:'Kembangkan perlindungan paten anda',culObtain:'Mendapatkan paten',culKnow:'Perkara penting untuk diketahui',culMore:'Bagaimana kami boleh membantu',
+Object.assign(T.bm,{culTitle:'Budaya Inovasi bersama NTA',culSub:'Biar kami membimbing anda melalui proses paten, atau klik Papan Pemuka Saya untuk meneroka perkhidmatan kami.',culChart:'Kembangkan perlindungan paten anda',culObtain:'Mendapatkan paten',culKnow:'Perkara penting untuk diketahui',culMore:'Bagaimana kami boleh membantu',
  culBars:[['Carian','Lihat apa yang telah wujud. Adakah ia sudah dicipta?'],['Penyediaan','Tuliskan idea dan penyelesaian'],['Pemfailan','Mohon perlindungan. Mahu meluaskannya?'],['Tambah baik','Bolehkah ia menjadi lebih baik?'],['Pemfailan Baharu','Lindungi penambahbaikan baharu']],
  culCards:[['Carian Kebolehpatenan','Mengetahui apa yang telah wujud amat penting. Ia menjimatkan masa dan kos penyediaan, serta membantu anda mengelak daripada memfailkan sesuatu yang tidak baharu.','Lihat carian'],
   ['Penyediaan Spesifikasi Paten','Penyediaan spesifikasi memerlukan kemahiran penulisan. Ia memperincikan ciri ciptaan dan menerangkan kelebihan teknikalnya.','Lihat penyediaan'],
