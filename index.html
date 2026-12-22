@@ -399,6 +399,9 @@ textarea{min-height:110px;resize:vertical}
 .team-card-link img{transition:transform .18s ease,box-shadow .18s ease}
 .team-card-link:hover img,.team-card-link:focus-visible img{transform:translateY(-3px);box-shadow:0 10px 24px rgba(0,0,0,.2)}
 .team-card-link:focus-visible{outline:none}.team-card-link:focus-visible img{outline:3px solid var(--od);outline-offset:3px}
+/* Contact icons on the IP Team page: phone opens WhatsApp, envelope opens the e-mail app */
+.team-foot{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.team-reach{display:flex;gap:22px}.team-reach a{display:inline-flex;align-items:center;gap:10px;color:var(--od);font-size:15px;font-weight:600;text-decoration:none}.team-reach i{width:50px;height:50px;box-sizing:border-box;border:1px solid #F3C9A8;border-radius:50%;background:#fff;display:grid;place-items:center}.team-reach svg{width:22px;height:22px}.team-reach a:hover i{background:#FFF1E6}.team-reach a:focus-visible{outline:2px solid var(--od);outline-offset:4px;border-radius:25px}
+@media(max-width:480px){.team-reach{gap:12px}.team-reach a{gap:7px;font-size:14px}}
 .team-hint{font-size:14px;font-weight:700;color:var(--od)}
 #clinicMessages{max-height:320px;overflow:auto;margin-bottom:15px}
 .chat-demo{padding:14px 16px;background:#fff;border:1px solid #EADFD5;border-radius:10px;margin-bottom:15px}.chat-demo p{margin:0 0 12px}#clinicMessages p{padding:10px 12px;background:#fff5ec;border-radius:8px;overflow-wrap:anywhere}
@@ -879,7 +882,8 @@ input[type=file]::file-selector-button{border:1px solid var(--o);border-radius:9
     <figure class="team-card"><img src="./assets/namecard-norizan.png?v=3" width="612" height="1020" alt="Name card: Norizan Binti Tarmeze @ Ghazali, Partner, Registered Trademark &amp; Patent Agent" loading="lazy" decoding="async"></figure>
     <button type="button" class="team-card team-card-link" id="teamFaizul"><img src="./assets/namecard-faizul.png?v=3" width="612" height="1020" alt="Name card: Mohd Faizul Mohd Yin, IP Consultant, Registered Patent Agent" loading="lazy" decoding="async"><span class="team-hint" data-t="teamViewProfile"></span></button>
   </div>
-  <p class="page-back"><button type="button" class="btn ghost arrow-back" id="teamBack" data-t="back"></button></p>
+  <div class="page-back team-foot"><button type="button" class="btn ghost arrow-back" id="teamBack" data-t="back"></button>
+    <div class="team-reach"><a href="https://wa.me/60197308891" target="_blank" rel="noopener noreferrer" title="019-730 8891"><i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 3.5h3l1.6 4.2-2 1.5a11.5 11.5 0 0 0 5.7 5.7l1.5-2 4.2 1.6v3a2 2 0 0 1-2.2 2A16.3 16.3 0 0 1 4.5 5.7a2 2 0 0 1 2-2.2Z"/></svg></i>WhatsApp</a><a href="mailto:ipteam@norizantarmeze.com" target="_blank" rel="noopener noreferrer" title="ipteam@norizantarmeze.com"><i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 5.5h17v13h-17zM4 6l8 6.5L20 6"/></svg></i><span data-t="email"></span></a></div></div>
 </section>
 <section id="culture" class="gate" hidden>
   <div class="page-row"><div><h2 data-t="culTitle"></h2><p class="cul-sub" data-t="culSub"></p></div><button type="button" class="btn o" id="culGo" data-t="dashTitle"></button></div>
