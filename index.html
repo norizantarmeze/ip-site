@@ -1704,8 +1704,8 @@ function openClinicMeeting(){
 function drawConsultant(){
  if(!session)return;
  $('consultantCopy').replaceChildren($('consultant-'+L).content.cloneNode(true));
- // Short introduction first: the first two paragraphs, the rest under Read more.
- const long=[...$('consultantCopy').querySelectorAll('p:not(.consultant-role)')].slice(2);
+ // Short introduction first: the first four paragraphs, the rest under Read more.
+ const long=[...$('consultantCopy').querySelectorAll('p:not(.consultant-role)')].slice(4);
  if(long.length){
   const more=document.createElement('div'), b=document.createElement('button'); more.id='bioRest'; more.hidden=true; long[0].before(more); more.append(...long); more.after(b);
   b.type='button'; b.className='btn ghost bio-more'; b.setAttribute('aria-controls','bioRest');
