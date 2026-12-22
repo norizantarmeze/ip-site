@@ -560,6 +560,7 @@ body:has(> #ask:not([hidden]) #gate:not([hidden])) > #ask{flex:1 0 auto;min-heig
 #privacyDialog{box-sizing:border-box;width:min(680px,calc(100% - 32px));max-width:680px;max-height:calc(100% - 32px);overflow:auto;border:1px solid #e5e7eb;border-radius:20px;padding:40px 44px 32px;background:#fff;color:#19283e;box-shadow:0 16px 60px #0003}#privacyDialog::backdrop{background:rgba(20,30,45,.42)}
 #privacyDialog .about-head{display:grid;justify-items:center;margin:0 0 20px}#privacyDialog .about-head h2{margin:0;font-size:15px;font-weight:600;letter-spacing:.2em;text-indent:.2em;text-transform:uppercase;color:#a85a24}#privacyDialog .about-rule{width:52px;height:2px;margin-top:14px;border-radius:2px;background:#EE6A12}
 #privacyDialog h3{margin:18px 0 4px;font-size:15px;color:var(--navy)}#privacyDialog p{margin:0;font-size:15px;line-height:1.65;color:#3B4658}#privacyDialog a{color:#C9560A;overflow-wrap:anywhere}#privacyDialog .nw{white-space:nowrap}#privacyDialog .pv-date{margin-top:20px;font-size:13px;color:#667085}
+.pv-line{margin:14px 0 0}.pv-line[hidden]{display:none}#filingForm .pv-line{margin:0}#filingForm .nav{margin-top:0}.pv-line .pv-link{padding:0;color:var(--od);font-weight:600}
 .pv-link{border:0;background:none;padding:4px 2px;margin:0;font:inherit;color:inherit;text-decoration:underline;text-underline-offset:3px;cursor:pointer}.pv-link:focus-visible{outline:2px solid currentColor;outline-offset:2px}
 @media(max-width:500px){#privacyDialog{padding:34px 20px 24px}}
 #aboutDialog .about-rule{width:52px;height:2px;margin-top:16px;border-radius:2px;background:#EE6A12}
@@ -922,7 +923,7 @@ input[type=file]::file-selector-button{border:1px solid var(--o);border-radius:9
     <div id="idfFields" class="idf-form" style="margin:0"></div>
     <div class="gbox" id="idfFileBox"><h3 data-t="idfFilesT"></h3><label><span data-t="idfFilesQ"></span><small data-t="idfFilesH"></small><input id="idfFiles" type="file" multiple accept=".pdf,.jpg,.jpeg,.png"></label><ul class="flist" id="idfList"></ul></div>
     <p class="svc-quote" id="idfGuest" style="margin:0" hidden><span data-t="idfGuest"></span> <a href="mailto:ipteam@norizantarmeze.com">ipteam@norizantarmeze.com</a></p>
-    <p class="err" id="idfErr" role="alert"></p><p class="small" id="idfNote" role="status"></p>
+    <p class="small pv-line"><button type="button" class="pv-link" data-privacy data-t="pvLine"></button></p><p class="err" id="idfErr" role="alert"></p><p class="small" id="idfNote" role="status"></p>
     <div class="idf-send"><button type="button" class="btn ghost arrow-back" id="idfBack" data-t="back"></button><button type="submit" class="btn o" id="idfSend" data-t="idfSend"></button><button type="button" class="btn ghost" id="idfSave" data-t="idfSave"></button></div>
     <p class="small" data-t="idfKeep"></p>
   </form>
@@ -1076,7 +1077,7 @@ input[type=file]::file-selector-button{border:1px solid var(--o);border-radius:9
           <label id="meetingLocation" hidden><span data-t="meetingLocation"></span><input id="mlocation" maxlength="120"></label></div>
         <label style="margin-top:14px"><span data-t="meetingPurpose"></span><input id="mtopic" maxlength="240" required></label><label><span data-t="note"></span><textarea id="meetingNote" maxlength="1500"></textarea></label>
         <label id="meetingReplyEmail" hidden><span data-t="email"></span><input id="meetingEmail" type="email" maxlength="200" autocomplete="email"></label>
-        <p class="err" id="merr" role="alert"></p>
+        <p class="small pv-line"><button type="button" class="pv-link" data-privacy data-t="pvLine"></button></p><p class="err" id="merr" role="alert"></p>
         <div class="nav"><button type="button" class="btn ghost arrow-back" data-from data-t="back"></button><button class="btn o" type="submit" id="msend" data-t="msend"></button></div>
       </form>
       </div>
@@ -1089,7 +1090,7 @@ input[type=file]::file-selector-button{border:1px solid var(--o);border-radius:9
         <ul class="flist" id="flist"></ul>
         <label style="margin-top:14px"><span data-t="uref"></span><input id="uref" maxlength="80" data-tp="urefph"></label>
         <label style="margin-top:14px"><span data-t="umsg"></span><textarea id="umsg" maxlength="800" data-tp="umsgph"></textarea></label>
-        <p class="err" id="uerr" role="alert"></p>
+        <p class="small pv-line"><button type="button" class="pv-link" data-privacy data-t="pvLine"></button></p><p class="err" id="uerr" role="alert"></p>
         <div class="nav"><button type="button" class="btn ghost arrow-back" data-from data-t="back"></button><button class="btn o" type="submit" id="usend" data-t="usend" disabled></button></div>
       </form>
       </div>
@@ -1106,7 +1107,7 @@ input[type=file]::file-selector-button{border:1px solid var(--o);border-radius:9
     <div class="step on" data-s="0"><h3 data-t="s1"></h3><p class="hint" data-t="s1h"></p><div class="opts" id="o0"></div></div>
     <div class="step" data-s="1"><h3 data-t="s2"></h3><p class="hint" data-t="s2h"></p><div class="opts" id="o1"></div></div>
     <div class="step" data-s="2"><h3 data-t="s3"></h3><p class="hint" data-t="s3h"></p><div class="opts" id="o2"></div></div>
-    <div class="step" data-s="3"><h3 data-t="deadlineQ"></h3><p class="hint" data-t="deadlineHint"></p><label><span data-t="deadlineLabel"></span><select id="deadline"><option value="" data-t="deadlineChoose"></option><option value="As soon as possible" data-t="deadlineUrgent"></option><option value="Within the next two months" data-t="deadlineMonths"></option><option value="Specific target date" data-t="deadlineSpecific"></option><option value="No fixed deadline" data-t="deadlineNone"></option><option value="I'm not sure" data-t="deadlineUnsure"></option></select></label><div id="deadlineCards" class="opts" style="margin-top:8px"></div><label id="deadlineDateWrap" style="margin-top:14px" hidden><span data-t="deadlineDateLabel"></span><input type="date" id="deadlineDate"></label><div id="enquiryOptional"></div><p class="err" id="deadlineErr" role="alert"></p><div class="nav"><button type="button" class="btn ghost arrow-back" data-back data-t="back"></button><button type="button" class="btn o" id="finalEnquiry" data-t="next"></button></div></div>
+    <div class="step" data-s="3"><h3 data-t="deadlineQ"></h3><p class="hint" data-t="deadlineHint"></p><label><span data-t="deadlineLabel"></span><select id="deadline"><option value="" data-t="deadlineChoose"></option><option value="As soon as possible" data-t="deadlineUrgent"></option><option value="Within the next two months" data-t="deadlineMonths"></option><option value="Specific target date" data-t="deadlineSpecific"></option><option value="No fixed deadline" data-t="deadlineNone"></option><option value="I'm not sure" data-t="deadlineUnsure"></option></select></label><div id="deadlineCards" class="opts" style="margin-top:8px"></div><label id="deadlineDateWrap" style="margin-top:14px" hidden><span data-t="deadlineDateLabel"></span><input type="date" id="deadlineDate"></label><div id="enquiryOptional"></div><p class="small pv-line" id="finalPv"><button type="button" class="pv-link" data-privacy data-t="pvLine"></button></p><p class="err" id="deadlineErr" role="alert"></p><div class="nav"><button type="button" class="btn ghost arrow-back" data-back data-t="back"></button><button type="button" class="btn o" id="finalEnquiry" data-t="next"></button></div></div>
     <div class="step" data-s="4"><h3 data-t="s4"></h3><p class="hint" data-t="s4h"></p>
       <div class="sum" id="sum"></div>
       <form id="f" novalidate>
@@ -1117,7 +1118,7 @@ input[type=file]::file-selector-button{border:1px solid var(--o);border-radius:9
         <input id="enquiryWebsite" type="text" tabindex="-1" autocomplete="off" hidden>
         <label id="enquiryNote" style="margin-top:14px"><span data-t="note"></span><textarea id="m" data-tp="noteph"></textarea></label>
         <p class="small" data-t="conf"></p>
-        <p class="err" id="err" role="alert"></p>
+        <p class="small pv-line"><button type="button" class="pv-link" data-privacy data-t="pvLine"></button></p><p class="err" id="err" role="alert"></p>
         <div class="nav"><button type="button" class="btn ghost arrow-back" data-back data-t="back"></button><button class="btn o" id="enquirySend" type="submit" data-t="send"></button></div>
       </form>
     </div>
@@ -1154,7 +1155,7 @@ input[type=file]::file-selector-button{border:1px solid var(--o);border-radius:9
     <label><span data-t="filingInfoLabel"></span><textarea id="filingInfo" maxlength="2000" rows="3"></textarea></label>
     <label id="filingEmailWrap" hidden><span data-t="filingEmailLabel"></span><input id="filingEmail" type="email" maxlength="254"></label>
     <p class="small" data-t="filingConfirmNote"></p><p class="small" id="filingDocsNote" data-t="filingDocsText" hidden></p>
-    <p class="err" id="filingErr" role="alert"></p>
+    <p class="small pv-line"><button type="button" class="pv-link" data-privacy data-t="pvLine"></button></p><p class="err" id="filingErr" role="alert"></p>
     <div class="nav"><button type="submit" class="btn ghost" value="cancel" formnovalidate data-t="signOutCancel"></button>
     <button type="submit" class="btn" id="filingSend" value="continue" data-t="filingSubmit"></button></div>
   </form>
@@ -1381,7 +1382,7 @@ function draw() {
   $('enquiryContacts').hidden=!needsContact;
   $('meetingReplyEmail').hidden=!codeOnlySession;
   if(!needsContact){$('enquiryOptional').append($('enquiryNote'));}else{$('enquiryContacts').after($('enquiryNote'));}
-  $('finalEnquiry').textContent=needsContact?T[L].next:T[L].send;$('finalEnquiry').classList.toggle('arrow-next',needsContact);
+  $('finalEnquiry').textContent=needsContact?T[L].next:T[L].send;$('finalEnquiry').classList.toggle('arrow-next',needsContact);$('finalPv').hidden=needsContact;
   $('n').required=publicEnquiry(); $('e').required=needsContact;
   // Only public visitors fill in full details. Code-only invites give an e-mail; demo users a name and e-mail.
   $('n').closest('label').hidden=!publicEnquiry(); $('p').closest('.grid2').hidden=!!session;
@@ -2487,7 +2488,7 @@ Object.assign(T.en,{humanA:'Real people.',humanB:'Real conversation.',liveDesc:'
 Object.assign(T.bm,{humanA:'Orang sebenar.',humanB:'Perbualan sebenar.',liveDesc:'Berinteraksi dengan kami semasa kami dalam talian. Setiap Selasa & Khamis, 11 pagi–12 tengah hari.',chatPending:'Mesej dihantar. Kami akan membalas apabila kami kembali dalam talian.',chatNotSent:'Mesej anda tidak dapat dihantar sekarang. Ia masih dalam kotak. Sila cuba lagi sebentar lagi, atau log masuk semula jika masalah berterusan.',timeChoose:'Pilih masa',meetNeed:'Masukkan tarikh, masa dan tujuan, serta lokasi jika berjumpa secara bersemuka.'});
 Object.assign(T.bm,{clinicProfile:'Pasukan Harta Intelek Kami',teamHint:'Kenali pasukan yang menguruskan harta intelek anda.',teamViewProfile:'Lihat profil →',teamChat:'Sembang langsung',teamMeet:'Temu dalam talian',clinicChat:'Sembang langsung',clinicMeet:'Pertemuan dalam talian',meetSessions:'Sesi: Selasa & Khamis, 11 pagi–12 tengah hari',chatOfflineNote:'Tinggalkan mesej — kami akan membalas apabila kembali.',amSession:'Sesi 11 pagi–12 tengah hari',meetDayErr:'Pertemuan dalam talian diadakan pada hari Selasa dan Khamis. Sila pilih salah satu hari tersebut.',clinicHint:'Sesi santai bersama perunding IP kami. Kongsi isu IP anda dan dapatkan jawapan terus.',clinicHuman:'Orang sebenar. Perbualan sebenar.',filingTitle:'Pemfailan IP Baharu',filingHint:'Pilih satu atau lebih jenis harta intelek untuk difailkan',filingNone:'Sila pilih sekurang-kurangnya satu.',filingNote:'Harta intelek untuk difailkan',filingOther:'Lain-lain',filingOtherPh:'Sila nyatakan',filingOtherNeed:'Sila nyatakan jenis harta intelek lain.',filingPatent:'Paten',filingUtility:'Inovasi utiliti',filingDesign:'Reka bentuk perindustrian',filingTrademark:'Cap dagangan',filingClientNotice:'Permohonan pemfailan IP baharu tersedia untuk klien berdaftar. Sila log masuk dengan ID Klien anda.',meetingDemoNotice:'Permohonan pertemuan tidak tersedia dalam demonstrasi baca sahaja. Log masuk sebagai klien berdaftar atau hantar pertanyaan.',chatDemoNotice:'Sembang langsung tersedia untuk klien berdaftar. Hantar pertanyaan kepada kami untuk bermula.',chatDemoBtn:'Hantar pertanyaan'});
 /* Privacy Notice (Personal Data Protection Act 2010, section 7): opened from the foot of every page, in both languages */
-Object.assign(T.en,{pvT:'Privacy Notice',pvLead:'Norizan Tarmeze & Associates (“NTA”, “we”) respects your privacy. This notice is given under the Personal Data Protection Act 2010. It explains how we handle your personal data on this portal.',pv:[
+Object.assign(T.en,{pvT:'Privacy Notice',pvLine:'Our Privacy Notice',pvLead:'Norizan Tarmeze & Associates (“NTA”, “we”) respects your privacy. This notice is given under the Personal Data Protection Act 2010. It explains how we handle your personal data on this portal.',pv:[
  ['What we collect','Your name, e-mail, phone number, company and website; your Client ID or invitation code; your messages, chats and meeting requests; and the documents and invention details you send us. We also keep a record of sign-ins and requests.'],
  ['Where it comes from','From you, or from someone who acts for you, such as your company or a colleague.'],
  ['Why we need it','To answer your enquiry, sign you in, arrange meetings, advise you, prepare, file and look after your IP matters, send quotations and bills, and meet our legal duties. We do not sell your personal data.'],
@@ -2497,7 +2498,7 @@ Object.assign(T.en,{pvT:'Privacy Notice',pvLead:'Norizan Tarmeze & Associates (�
  ['How long we keep it','For as long as we need it for the purposes above, or as the law requires. Only people who need it for their work may use it.'],
  ['Your rights and choices','You may ask to see or correct your personal data, limit how we use it, or withdraw your consent. If you do, we may not be able to continue some of our work for you, and we may still keep what the law requires.']],
  pvAskT:'Questions, requests or complaints',pvAsk:'Contact our IP Team:',pvDate:'Last updated: December 2026'});
-Object.assign(T.bm,{pvT:'Notis Privasi',pvLead:'Norizan Tarmeze & Associates (“NTA”, “kami”) menghormati privasi anda. Notis ini diberikan di bawah Akta Perlindungan Data Peribadi 2010. Notis ini menerangkan cara kami mengendalikan data peribadi anda di portal ini.',pv:[
+Object.assign(T.bm,{pvT:'Notis Privasi',pvLine:'Notis Privasi Kami',pvLead:'Norizan Tarmeze & Associates (“NTA”, “kami”) menghormati privasi anda. Notis ini diberikan di bawah Akta Perlindungan Data Peribadi 2010. Notis ini menerangkan cara kami mengendalikan data peribadi anda di portal ini.',pv:[
  ['Data yang kami kumpul','Nama, e-mel, nombor telefon, syarikat dan laman web anda; ID Klien atau kod jemputan anda; mesej, sembang dan permohonan pertemuan anda; serta dokumen dan butiran ciptaan yang anda hantar kepada kami. Kami juga menyimpan rekod log masuk dan permohonan.'],
  ['Sumber data','Daripada anda, atau daripada pihak yang bertindak bagi pihak anda, seperti syarikat atau rakan sekerja anda.'],
  ['Tujuan kami memerlukannya','Untuk menjawab pertanyaan anda, membolehkan anda log masuk, mengatur pertemuan, memberi nasihat, menyediakan, memfailkan dan menguruskan urusan harta intelek anda, menghantar sebut harga dan bil, serta memenuhi kewajipan undang-undang kami. Kami tidak menjual data peribadi anda.'],
