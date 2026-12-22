@@ -1894,11 +1894,11 @@ async function openSvc(key){
  finally{guideBusy=false; if(view==='guide')drawGuide();}
 }
 function drawGuide(){
- const S=SVC[svcKey], box=$('guideBody'), tabs=svcKey==='process'||svcKey==='cost', parts=S.p||[], needs=tabs||parts.length>0||!!S.m;
+ const S=SVC[svcKey], box=$('guideBody'), parts=S.p||[], tabs=svcKey==='process'||svcKey==='cost'||parts.length>1, needs=tabs||parts.length>0||!!S.m;
  $('guideIcon').innerHTML=pic(S.i); $('guideH').textContent=T[L].svc[svcKey][0]; $('guideLeadP').textContent=T[L].svc[svcKey][1];
  $('guideTabs').style.display=tabs?'':'none';
  document.querySelectorAll('.gtab').forEach(b=>{const on=b.dataset.g===guideTrack; b.classList.toggle('on',on); b.setAttribute('aria-selected',String(on));});
- const tm=guideTrack==='tm', patentFees=svcKey==='cost'?!tm:parts.some(p=>p[0]==='patent');
+ const tm=guideTrack==='tm', patentFees=svcKey==='cost'||parts.length>1?!tm:parts.some(p=>p[0]==='patent');
  document.querySelector('.gnotice').style.display=patentFees?'':'none';
  $('guideLegalP').hidden=!needs; $('guidePncTag').hidden=!needs;
  $('guideAct').textContent=T[L][svcKey==='filing'||svcKey==='foreign'?'svcFile':'svcMeet'];
@@ -1935,7 +1935,7 @@ function drawGuide(){
  }
  if(svcKey!=='cost'){
   const abroad=svcKey==='foreign'; let grey=false;
-  const h=parts.map(([track,idx,codes])=>(parts.length>1?'<h3 class="svc-track">'+esc(T[L][track==='tm'?'guideTm':'guidePatent'])+'</h3>':'')+idx.map(n=>{
+  const h=(tabs?parts.filter(p=>p[0]===guideTrack):parts).map(([track,idx,codes])=>idx.map(n=>{
    const s=(guideData[track]||[])[n]; if(!s)return '';
    const fees=(codes?s.fees.filter(f=>codes.includes(f.c)):s.fees).map(f=>abroad?{...f,core:true,l:f.l.map(t=>{t=t.replace(/^(Optional|Pilihan): /,'');return t[0].toUpperCase()+t.slice(1);})}:f); grey=grey||fees.some(f=>!f.core&&!f.per&&!f.atCost);
    return '<div class="gbox svc-box">'+(idx.length>1?'<h3>'+esc(s.t[i])+'</h3>':'')+(abroad?'':'<p>'+esc(s.d[i])+'</p><div class="gmeta"><span><b>'+esc(T[L].guideTime)+':</b> '+esc(s.time[i])+'</span><span><b>'+esc(T[L].guideYou)+':</b> '+esc(s.you[i])+'</span></div>')+
@@ -2050,7 +2050,7 @@ Object.assign(T.en,{guideTitle:'IP Process Guide',guideHint:'How patents and tra
  guideAssumeP:'Based on one examination report with a simple response. The courier charge for sending the original patent documents, if required, is billed at cost. Not inclusive of annual renewals.',guideAssumeT:'Based on goods or services chosen from MyIPO\'s pre-approved list, not your own specification, with no objections or opposition. Not inclusive of renewals, which are due every 10 years.',
  guideGreyNote:'Items in grey are alternatives or apply only if needed. They are not included in the estimated typical cost.',
  guideLoading:'Loading the guide…',guideError:'The guide could not be loaded. Please go back and try again.',
- guideLegal:'© 2026 Norizan Tarmeze & Associates. All rights reserved. Private & Confidential: for NTA clients and invited guests only, not to be copied or shared without NTA\'s written consent. Fees are in Malaysian ringgit for Malaysian applicants, based on NTA\'s Schedule of Charges (December 2026). Fees include 8% SST, which applies to professional fees only (no SST on official fees); disbursements and foreign agents\' fees are extra. Official fees are set by MyIPO and may change. This guide is general information, not legal advice. A formal quotation is issued before any work starts.'});
+ guideLegal:'Private & Confidential: for NTA clients and invited guests only. Please do not copy or share it without our written consent. Fees are in Malaysian ringgit for Malaysian applicants (Schedule of Charges, December 2026) and include 8% SST on our professional fees. Disbursements and foreign agents\' fees are extra. Official fees are set by MyIPO and may change. This is general information, not legal advice. We issue a formal quotation before any work starts.'});
 Object.assign(T.bm,{guideTitle:'Panduan Proses IP',guideHint:'Cara paten dan cap dagangan berfungsi, langkah demi langkah, berserta cadangan yuran kami.',guidePnc:'Persendirian & Sulit',guideNoPrint:'Panduan Proses IP ini adalah Persendirian & Sulit dan tidak boleh dicetak. Untuk salinan, sila hubungi ipteam@norizantarmeze.com.',
  guideLead:'Kami memberikan laluan paling jelas untuk melindungi harta intelek anda: apa yang berlaku pada setiap langkah, tempoh masa, apa yang kami perlukan daripada anda, dan kosnya.',
  guideNoticeTitle:'Jadual caj, bukan sebut harga',
@@ -2063,7 +2063,7 @@ Object.assign(T.bm,{guideTitle:'Panduan Proses IP',guideHint:'Cara paten dan cap
  guideAssumeP:'Berdasarkan satu laporan pemeriksaan dengan jawapan mudah. Caj kurier bagi penghantaran dokumen asal paten, jika diperlukan, dikenakan mengikut kos sebenar. Tidak termasuk pembaharuan tahunan.',guideAssumeT:'Berdasarkan barangan atau perkhidmatan yang dipilih daripada senarai pra-lulus MyIPO, bukan spesifikasi sendiri, dan tiada bantahan. Tidak termasuk pembaharuan, yang perlu dibuat setiap 10 tahun.',
  guideGreyNote:'Item berwarna kelabu ialah pilihan lain atau hanya terpakai jika perlu. Ia tidak termasuk dalam anggaran kos lazim.',
  guideLoading:'Memuatkan panduan…',guideError:'Panduan tidak dapat dimuatkan. Sila kembali dan cuba lagi.',
- guideLegal:'© 2026 Norizan Tarmeze & Associates. Hak cipta terpelihara. Persendirian & Sulit: untuk klien dan tetamu jemputan NTA sahaja, tidak boleh disalin atau dikongsi tanpa kebenaran bertulis NTA. Yuran dalam ringgit Malaysia bagi pemohon Malaysia, berdasarkan Jadual Caj NTA (Disember 2026). Yuran termasuk SST 8%, yang dikenakan ke atas yuran profesional sahaja (tiada SST ke atas yuran rasmi); perbelanjaan luar dan yuran ejen luar negara adalah berasingan. Yuran rasmi ditetapkan oleh MyIPO dan boleh berubah. Panduan ini ialah maklumat umum, bukan nasihat undang-undang. Sebut harga rasmi dikeluarkan sebelum sebarang kerja dimulakan.'});
+ guideLegal:'Persendirian & Sulit: untuk klien dan tetamu jemputan NTA sahaja. Sila jangan salin atau kongsi tanpa kebenaran bertulis kami. Yuran dalam ringgit Malaysia bagi pemohon Malaysia (Jadual Caj, Disember 2026) dan termasuk SST 8% ke atas yuran profesional kami. Perbelanjaan luar dan yuran ejen luar negara adalah berasingan. Yuran rasmi ditetapkan oleh MyIPO dan boleh berubah. Ini ialah maklumat umum, bukan nasihat undang-undang. Kami mengeluarkan sebut harga rasmi sebelum sebarang kerja dimulakan.'});
 $('dashClose').addEventListener('click',()=>$('dashDialog').close());
 /* documents */
 let FILES = [];
