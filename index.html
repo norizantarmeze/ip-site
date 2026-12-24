@@ -1985,6 +1985,12 @@ function drawGuide(){
   const line=(label,a,b,o)=>'<div><em>'+esc(label)+'</em><strong>'+total(a,b,o)+'</strong></div>';
   return '<div class="gclasses">'+line(T[L].guideClass1,pMin,pMax,off)+(add.every(Boolean)?line(T[L].guideClass2,pMin+sum(f=>f.p[0]),pMax+sum(f=>f.p[1]),off+sum(f=>f.o||0)):'')+'</div>';
  };
+ // Trademark filing only, without a search: first class (T02) and each additional class (T12); registration (T05) is paid later.
+ const tmFiling=()=>{
+  const all=steps.flatMap(s=>s.fees), [a,b,r]=['T02','T12','T05'].map(c=>all.find(f=>f.c===c)); if(!a||!b||!r)return '';
+  const cell=(label,f)=>'<div><em>'+esc(label)+'</em><strong>'+total(f.p[0],f.p[1],f.o||0)+'</strong></div>';
+  return '<div class="gtotal"><span>'+esc(T[L].guideFileT)+'</span><div class="gclasses">'+cell(T[L].guideFile1,a)+cell(T[L].guideFile2,b)+'</div><small>'+esc(T[L].guideIncl+' '+T[L].guideFileNote.replace('{r}',total(r.p[0],r.p[1],r.o||0)))+'</small></div>';
+ };
  const good='<div class="ggood" style="margin:0 0 18px"><h3>'+esc(T[L].guideGoodTitle)+'</h3><ul>'+T[L].guideGood.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul></div>';
  const cost='<div class="gtotal"><span>'+esc(T[L][tm?'guideTotalT':'guideTotalP'])+'</span>'+(tm?tmCosts():'<strong>'+total(pMin,pMax,off)+'</strong>')+'<small>'+
   esc(T[L].guideIncl+' '+T[L][tm?'guideAssumeT':'guideAssumeP']+' '+T[L].guideBreakdown)+'</small></div>';
@@ -2019,7 +2025,7 @@ function drawGuide(){
   }
  }
  const how=tm?'':'<div class="ghow"><h3>'+esc(T[L].guideHowTitle)+'</h3>'+T[L].guideHow.map((x,n)=>'<p class="ghow-pt"><span class="ghow-n" aria-hidden="true">'+(n+1)+'</span><span><b>'+esc(x[0])+'</b> '+esc(x[1])+'</span></p>').join('')+'<p class="ghow-q">'+esc(T[L].guideHowQuote)+'</p></div>';
- box.innerHTML=good+cost+how+plans;
+ box.innerHTML=good+cost+(tm?tmFiling():'')+how+plans;
 }
 $('guideArrow').addEventListener('click',goFrom);
 $('guideIdf').addEventListener('click',()=>{if(session)stepIn(()=>go('idf'));});
@@ -2078,7 +2084,7 @@ Object.assign(T.en,{guideTitle:'IP Process Guide',guideHint:'How patents and tra
  guideGoodTitle:'Good to know',guideGood:['No consultation fees. Our charges are based on the work scope agreed with you.','All fees shown include MyIPO official fees, unless stated otherwise, and 8% SST. SST applies to professional fees only; there is no SST on official fees.','Any change to official fees issued by MyIPO will apply from its effective date, and we will keep you informed.'],
  guidePatent:'Patent',guideTm:'Trademark',guidePhasesP:['Before filing','Filing','Examination','Grant','After grant'],guidePhasesT:['Before filing','Filing','Examination','Registration','After registration'],
  guideTime:'Time',guideYou:'Your part',guideItem:'Item',guideFeeEx:'Our fee + official fee',guideFee:'Fee, including SST',guidePlusOff:'+ official fees',guideAtCost:'At cost',guideNoFee:'No fee at this step.',
- guideTotalP:'Estimated typical cost for a smooth, straightforward application, from search to grant',guideClass1:'1 class',guideClass2:'2 classes',guideTotalT:'Estimated typical cost for a smooth, straightforward application, from search to registration',guideIncl:'Total cost, including MyIPO official fees and 8% SST on professional fees.',guideInclShort:'including official fees and SST',guideBreakdown:'A full breakdown will be given in your quotation.',
+ guideTotalP:'Estimated typical cost for a smooth, straightforward application, from search to grant',guideClass1:'1 class',guideClass2:'2 classes',guideFileT:'Filing only, without a search',guideFile1:'First class',guideFile2:'Each additional class',guideFileNote:'Based on goods or services chosen from MyIPO\'s pre-approved list. The registration and certificate, {r} per application, is paid later, when the mark is registered.',guideTotalT:'Estimated typical cost for a smooth, straightforward application, from search to registration',guideIncl:'Total cost, including MyIPO official fees and 8% SST on professional fees.',guideInclShort:'including official fees and SST',guideBreakdown:'A full breakdown will be given in your quotation.',
  guideAssumeP:'Based on one examination report with a simple response. The courier charge for sending the original patent documents, if required, is billed at cost. Not inclusive of annual renewals.',guideAssumeT:'Based on goods or services chosen from MyIPO\'s pre-approved list, not your own specification, with no objections or opposition. Not inclusive of renewals, which are due every 10 years.',
  guideGreyNote:'Items in grey are alternatives or apply only if needed. They are not included in the estimated typical cost.',
  guideLoading:'Loading the guide…',guideError:'The guide could not be loaded. Please go back and try again.',
@@ -2091,7 +2097,7 @@ Object.assign(T.bm,{guideTitle:'Panduan Proses IP',guideHint:'Cara paten dan cap
  guideGoodTitle:'Perlu diketahui',guideGood:['Tiada yuran konsultasi. Caj kami berdasarkan skop kerja yang dipersetujui bersama anda.','Semua yuran yang ditunjukkan termasuk yuran rasmi MyIPO, melainkan dinyatakan sebaliknya, dan SST 8%. SST dikenakan ke atas yuran profesional sahaja; tiada SST ke atas yuran rasmi.','Sebarang perubahan yuran rasmi yang dikeluarkan oleh MyIPO akan terpakai mulai tarikh kuat kuasanya, dan kami akan sentiasa memaklumkan anda.'],
  guidePatent:'Paten',guideTm:'Cap dagangan',guidePhasesP:['Sebelum pemfailan','Pemfailan','Pemeriksaan','Pemberian paten','Selepas pemberian'],guidePhasesT:['Sebelum pemfailan','Pemfailan','Pemeriksaan','Pendaftaran','Selepas pendaftaran'],
  guideTime:'Tempoh',guideYou:'Peranan anda',guideItem:'Perkara',guideFeeEx:'Yuran kami + yuran rasmi',guideFee:'Yuran, termasuk SST',guidePlusOff:'+ yuran rasmi',guideAtCost:'Mengikut kos sebenar',guideNoFee:'Tiada yuran pada langkah ini.',
- guideTotalP:'Anggaran kos lazim bagi permohonan yang lancar dan mudah, dari carian hingga pemberian paten',guideClass1:'1 kelas',guideClass2:'2 kelas',guideTotalT:'Anggaran kos lazim bagi permohonan yang lancar dan mudah, dari carian hingga pendaftaran',guideIncl:'Jumlah kos, termasuk yuran rasmi MyIPO dan SST 8% ke atas yuran profesional.',guideInclShort:'termasuk yuran rasmi dan SST',guideBreakdown:'Pecahan penuh akan diberikan dalam sebut harga anda.',
+ guideTotalP:'Anggaran kos lazim bagi permohonan yang lancar dan mudah, dari carian hingga pemberian paten',guideClass1:'1 kelas',guideClass2:'2 kelas',guideFileT:'Pemfailan sahaja, tanpa carian',guideFile1:'Kelas pertama',guideFile2:'Setiap kelas tambahan',guideFileNote:'Berdasarkan barangan atau perkhidmatan yang dipilih daripada senarai pra-lulus MyIPO. Pendaftaran dan sijil, {r} setiap permohonan, dibayar kemudian apabila cap didaftarkan.',guideTotalT:'Anggaran kos lazim bagi permohonan yang lancar dan mudah, dari carian hingga pendaftaran',guideIncl:'Jumlah kos, termasuk yuran rasmi MyIPO dan SST 8% ke atas yuran profesional.',guideInclShort:'termasuk yuran rasmi dan SST',guideBreakdown:'Pecahan penuh akan diberikan dalam sebut harga anda.',
  guideAssumeP:'Berdasarkan satu laporan pemeriksaan dengan jawapan mudah. Caj kurier bagi penghantaran dokumen asal paten, jika diperlukan, dikenakan mengikut kos sebenar. Tidak termasuk pembaharuan tahunan.',guideAssumeT:'Berdasarkan barangan atau perkhidmatan yang dipilih daripada senarai pra-lulus MyIPO, bukan spesifikasi sendiri, dan tiada bantahan. Tidak termasuk pembaharuan, yang perlu dibuat setiap 10 tahun.',
  guideGreyNote:'Item berwarna kelabu ialah pilihan lain atau hanya terpakai jika perlu. Ia tidak termasuk dalam anggaran kos lazim.',
  guideLoading:'Memuatkan panduan…',guideError:'Panduan tidak dapat dimuatkan. Sila kembali dan cuba lagi.',
