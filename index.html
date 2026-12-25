@@ -65,7 +65,6 @@ select{width:100%;font:inherit;padding:12px 14px;border:1px solid var(--line);bo
 .gtotal small{display:block;font-size:13.5px;color:#475467;line-height:1.5}
 .gclasses{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px 24px;margin:8px 0 10px}
 .gclasses em{font-style:normal;font-weight:600;font-size:14px;color:var(--navy)}
-.gclasses strong i{font-style:normal;font-weight:400;font-size:13.5px;letter-spacing:0;color:var(--mut)}
 .gtotal span b{font-weight:700;color:var(--navy)}
 .gsteps{list-style:none;margin:0;padding:0;position:relative}
 .gsteps:before{content:'';position:absolute;left:17px;top:10px;bottom:10px;width:2px;background:var(--line)}
@@ -1997,8 +1996,8 @@ function drawGuide(){
  const good='<div class="ggood" style="margin:0 0 18px"><h3>'+esc(T[L].guideGoodTitle)+'</h3><ul>'+T[L].guideGood.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul></div>';
  // Patent, first box: filing only (the client has the specification) beside search to filing; search to grant has the second box.
  const patentFiling=()=>{
-  const cell=(label,from,note)=>{let a=0,b=0,o=0; steps.slice(from,3).forEach(s=>s.fees.forEach(f=>{if(f.core){a+=f.p[0];b+=f.p[1];o+=f.o||0;}})); return '<div><em>'+esc(label)+'</em><strong>'+total(a,b,o)+(note?' <i>('+esc(note[0])+')</i>':'')+'</strong>'+(note?'<small>('+esc(note[1])+')</small>':'')+'</div>';};
-  return '<div class="gtotal"><span>'+strong(T[L].guideToFile)+'</span><div class="gclasses">'+cell(T[L].guideToFile1,2,T[L].guideToFileRev)+cell(T[L].guideToFile2,0)+'</div><small>'+esc(T[L].guideIncl+' '+T[L].guideToFileNote)+'</small></div>';
+  const cell=(label,from,notes)=>{let a=0,b=0,o=0; steps.slice(from,3).forEach(s=>s.fees.forEach(f=>{if(f.core){a+=f.p[0];b+=f.p[1];o+=f.o||0;}})); return '<div><em>'+esc(label)+'</em><strong>'+total(a,b,o)+'</strong>'+notes.map(x=>'<small>('+esc(x)+')</small>').join('')+'</div>';};
+  return '<div class="gtotal"><span>'+strong(T[L].guideToFile)+'</span><div class="gclasses">'+cell(T[L].guideToFile1,2,T[L].guideToFileRev)+cell(T[L].guideToFile2,0,T[L].guideToFileRev.slice(0,1))+'</div><small>'+esc(T[L].guideIncl+' '+T[L].guideToFileNote)+'</small></div>';
  };
  const cost='<div class="gtotal"><span>'+strong(T[L][tm?'guideTotalT':'guideTotalP'])+'</span>'+(tm?tmCosts():'<strong>'+total(pMin,pMax,off)+'</strong>')+'<small>'+
   esc(T[L].guideIncl+' '+T[L][tm?'guideAssumeT':'guideAssumeP']+' '+T[L].guideBreakdown)+'</small></div>';
