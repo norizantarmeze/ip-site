@@ -1194,8 +1194,7 @@ input[type=file]::file-selector-button{border:1px solid var(--o);border-radius:9
   <header class="about-head"><h2 id="pvTitle" data-t="pvT"></h2><i class="about-rule" aria-hidden="true"></i></header>
   <p data-t="pvLead"></p>
   <div id="pvBody"></div>
-  <h3 data-t="pvAskT"></h3>
-  <p><span data-t="pvAsk"></span> <a href="mailto:ipteam@norizantarmeze.com" target="_blank" rel="noopener noreferrer">ipteam@norizantarmeze.com</a>, <span class="nw">07-237 8878</span>.<br>5A, Jalan Padi Emas 6/2, Bandar Baru Uda, 81200 Johor Bahru, Johor Darul Ta'zim.</p>
+  <p style="margin-top:14px"><span data-t="pvAsk"></span> <a href="mailto:ipteam@norizantarmeze.com" target="_blank" rel="noopener noreferrer">ipteam@norizantarmeze.com</a> <span data-t="pvOr"></span> <span class="nw">07-237 8878</span>.</p>
   <p class="pv-date" data-t="pvDate"></p>
 </dialog>
 <dialog id="aboutDialog" aria-labelledby="aboutTitle">
@@ -2547,7 +2546,7 @@ Object.assign(T.en,{feeOur:'our fee',feeOff:'official fee',guideDesign:'Industri
  ['Other people’s details','If you give us details of other people, such as inventors or colleagues, please make sure they know and agree.'],
  ['How long we keep it','For as long as we need it for the purposes above, or as the law requires. Only people who need it for their work may use it.'],
  ['Your rights and choices','You may ask to see or correct your personal data, limit how we use it, or withdraw your consent. If you do, we may not be able to continue some of our work for you, and we may still keep what the law requires.']],
- pvAskT:'Questions, requests or complaints',pvAsk:'Contact our IP Team:',pvDate:'Last updated: December 2026'});
+ pvAsk:'If you have any questions or concerns about your personal data, please contact our IP Team at',pvOr:'or',pvDate:'Last updated: December 2026'});
 Object.assign(T.bm,{feeOur:'yuran kami',feeOff:'yuran rasmi',guideDesign:'Reka bentuk perindustrian',guideCopy:'Hak cipta',costDesign:{t:'*Caj lazim* bagi satu reka bentuk, *dari carian hingga pendaftaran*',k:['1 pandangan','7 pandangan'],a:'MyIPO mengenakan yuran penerbitan bagi setiap pandangan reka bentuk, jadi jumlahnya bergantung pada bilangan pandangan. Tujuh pandangan ialah hadapan, belakang, kiri, kanan, atas, bawah dan perspektif. Berdasarkan tiada bantahan. Tidak termasuk lanjutan, yang perlu dibuat setiap 5 tahun, sehingga 25 tahun kesemuanya.'},costCopy:{t:'*Caj lazim* bagi pemberitahuan sukarela kepada MyIPO',k:['1 karya','2 karya'],a:'Berdasarkan karya bersaiz sehingga 3GB setiap satu.'},bioMore:'Baca lagi',bioLess:'Tutup',planMore:'Lihat butiran pelan',planLess:'Sembunyikan butiran pelan',pvT:'Notis Privasi',pvLine:'Notis Privasi Kami',pvLead:'Norizan Tarmeze & Associates (“NTA”, “kami”) menghormati privasi anda. Notis ini diberikan di bawah Akta Perlindungan Data Peribadi 2010. Notis ini menerangkan cara kami mengendalikan data peribadi anda di portal ini.',pv:[
  ['Data yang kami kumpul','Nama, e-mel, nombor telefon, syarikat dan laman web anda; ID Klien atau kod jemputan anda; mesej, sembang dan permohonan pertemuan anda; serta dokumen dan butiran ciptaan yang anda hantar kepada kami. Kami juga menyimpan rekod log masuk dan permohonan.'],
  ['Sumber data','Daripada anda, atau daripada pihak yang bertindak bagi pihak anda, seperti syarikat atau rakan sekerja anda.'],
@@ -2557,7 +2556,7 @@ Object.assign(T.bm,{feeOur:'yuran kami',feeOff:'yuran rasmi',guideDesign:'Reka b
  ['Butiran orang lain','Jika anda memberikan butiran orang lain, seperti pereka cipta atau rakan sekerja, sila pastikan mereka mengetahui dan bersetuju.'],
  ['Tempoh simpanan','Selama yang diperlukan bagi tujuan di atas, atau seperti yang dikehendaki undang-undang. Hanya mereka yang memerlukannya untuk tugas mereka boleh menggunakannya.'],
  ['Hak dan pilihan anda','Anda boleh memohon untuk melihat atau membetulkan data peribadi anda, mengehadkan penggunaannya, atau menarik balik persetujuan anda. Jika anda berbuat demikian, kami mungkin tidak dapat meneruskan sebahagian kerja kami untuk anda, dan kami masih boleh menyimpan data yang dikehendaki undang-undang.']],
- pvAskT:'Pertanyaan, permohonan atau aduan',pvAsk:'Hubungi Pasukan IP kami:',pvDate:'Kemas kini terakhir: Disember 2026'});
+ pvAsk:'Sekiranya anda mempunyai sebarang pertanyaan atau perkara yang ingin dibangkitkan mengenai data peribadi anda, sila hubungi Pasukan IP kami di',pvOr:'atau',pvDate:'Kemas kini terakhir: Disember 2026'});
 const drawPrivacy=()=>{$('pvBody').innerHTML=T[L].pv.map(x=>'<h3>'+esc(x[0])+'</h3><p>'+esc(x[1])+'</p>').join('');};
 document.querySelectorAll('[data-privacy]').forEach(b=>b.addEventListener('click',()=>{drawPrivacy();$('privacyDialog').showModal();$('privacyDialog').scrollTop=0;}));
 Object.assign(T.en,{"aboutSign": "Yours sincerely,", "aboutTeam": "IP Team", "contactTitle": "Contact Us", "contactIntro": "Have a question about intellectual property?", "contactHoursT": "Operating hours", "contactHours": "Monday to Friday, 8.30 am – 5.30 pm", "contactBase": "Our IP Team is based in Johor\u00a0Bahru and Kuala\u00a0Lumpur.", "contactTail": "Or simply tell us about your needs in 5 quick questions.", "contactEmail": "Email Us", "contactStart": "Get Started", "aboutExclusive": "This IP Portal is exclusive to our clients.", "aboutContact": "For any enquiries, please select Contact Us on the portal’s main page. Thank you.", "registeredOnlyTitle": "Clients only", "registeredOnlyMessage": "This facility is available exclusively to clients of Norizan Tarmeze & Associates."});
