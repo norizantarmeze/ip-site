@@ -194,7 +194,10 @@ textarea{min-height:110px;resize:vertical}
 .hero .go:hover{background:#FFF1E6;color:#A64000}
 .herofoot{display:flex;flex-wrap:wrap;gap:10px 20px;align-items:center;justify-content:space-between;color:#fff;font-size:12px}
 .herofoot a{color:#fff;text-decoration:underline;text-underline-offset:3px}
-.herofoot .site{display:inline-flex;align-items:center;gap:7px}
+/* Opening pages: Privacy Notice left, copyright centred, Malaysian Bar right; on a phone the copyright is on its own line. */
+.herofoot .pv-link{padding-inline:0}
+@media(min-width:601px){.herofoot{display:grid;grid-template-columns:1fr auto 1fr}.herofoot .pv-link{justify-self:start}.herofoot>a{justify-self:end}}
+@media(max-width:600px){.herofoot>span{order:-1;flex-basis:100%}}
 @media(max-width:600px){.hero .go{width:auto}.herofoot{justify-content:center;text-align:center}.hero .top{flex-wrap:wrap}}
 /* V3 access selection screen */
 .access-page .say{gap:24px;max-width:1000px}
@@ -282,7 +285,7 @@ textarea{min-height:110px;resize:vertical}
 @media(max-width:620px){.client-layout{grid-template-columns:minmax(0,1fr);gap:18px}}
 
 /* Desktop entrance footer sizing */
-@media(min-width:821px){.herofoot{font-size:16px}.herofoot .site svg{width:20px;height:20px}}
+@media(min-width:821px){.herofoot{font-size:16px}}
 
 #access .access-options{margin-top:24px}
 .invite-entry{width:min(100%,390px);display:grid;gap:8px;text-align:center;color:#fff}
@@ -855,9 +858,8 @@ input[type=file]::file-selector-button{border:1px solid var(--o);border-radius:9
     <a class="go grow" id="heroGo" href="#access" data-t="go"></a>
   </div>
   <footer class="herofoot">
-    <span class="site"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4" ry="10"/><path d="M2 12h20"/></svg>ip.norizantarmeze.com</span>
-    <span>© <span id="heroYear">2026</span> Norizan Tarmeze &amp; Associates. <span data-t="allRights"></span></span>
     <button type="button" class="pv-link" data-privacy data-t="pvT"></button>
+    <span>© <span id="heroYear">2026</span> Norizan Tarmeze &amp; Associates. <span data-t="allRights"></span></span>
     <a href="https://www.malaysianbar.org.my/" target="_blank" rel="noopener noreferrer">Malaysian Bar</a>
   </footer>
 </section>
@@ -889,9 +891,8 @@ input[type=file]::file-selector-button{border:1px solid var(--o);border-radius:9
     <p class="access-links"><a class="access-about" href="#about" id="aboutLink" data-t="aboutLink"></a></p>
   </div>
   <footer class="herofoot">
-    <span class="site"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4" ry="10"/><path d="M2 12h20"/></svg>ip.norizantarmeze.com</span>
-    <span>© <span id="accessYear">2026</span> Norizan Tarmeze &amp; Associates. <span data-t="allRights"></span></span>
     <button type="button" class="pv-link" data-privacy data-t="pvT"></button>
+    <span>© <span id="accessYear">2026</span> Norizan Tarmeze &amp; Associates. <span data-t="allRights"></span></span>
     <a href="https://www.malaysianbar.org.my/" target="_blank" rel="noopener noreferrer">Malaysian Bar</a>
   </footer>
 </section>
