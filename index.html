@@ -536,6 +536,8 @@ body:has(> #ask:not([hidden]) #gate:not([hidden])) > #ask{flex:1 0 auto;min-heig
 /* Our IP Team: heading on the left, Back / Back to Dashboard on the right of the same row. */
 #team .team-head{display:flex;align-items:center;justify-content:space-between;gap:8px 16px;flex-wrap:wrap;margin-bottom:18px}
 #team .team-head h2{margin:0}
+/* "IP Portal" above the heading on the two opening pages. */
+.portal-tag{margin:0 0 18px;font-size:clamp(17px,1.5vw,21px);font-weight:600;line-height:1.3;letter-spacing:.26em;text-indent:.26em;text-transform:uppercase;text-align:center;color:#fff}
 /* Inner pages (not landing or Start here): a smaller Culturing Innovation logo. */
 #ask .tagline.logo-line{font-size:12.5px;gap:9px}
 #ask .tagline.logo-line .logo-leaf{width:2.7em;height:2.7em}
@@ -849,7 +851,7 @@ input[type=file]::file-selector-button{border:1px solid var(--o);border-radius:9
     <div class="lang" role="group" aria-label="Language"><button data-l="en" class="on" aria-label="English">EN</button><button data-l="bm" aria-label="Bahasa Melayu">BM</button></div>
   </div>
   <div class="say">
-    <div class="words"><h1 id="v3Greeting">Hello</h1><p id="v3Typed" aria-hidden="true"></p><span id="v3Accessible" style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap"></span></div>
+    <div class="words"><div class="portal-tag" data-t="portalTag">IP Portal</div><h1 id="v3Greeting">Hello</h1><p id="v3Typed" aria-hidden="true"></p><span id="v3Accessible" style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap"></span></div>
     <a class="go grow" id="heroGo" href="#access" data-t="go"></a>
   </div>
   <footer class="herofoot">
@@ -868,6 +870,7 @@ input[type=file]::file-selector-button{border:1px solid var(--o);border-radius:9
   
   <div class="say">
     <div class="access-brand">
+      <div class="portal-tag" data-t="portalTag">IP Portal</div>
       <h2 class="firm">Norizan Tarmeze <br class="firm-br"><span class="firm-amp">&amp;</span> Associates</h2>
       <p data-t="credentials"></p>
     </div>
@@ -1263,14 +1266,14 @@ const T = {
   you:'Anda',want:'Soalan',stage:'Peringkat',practice:['Peguam Bela & Peguam Cara','Ejen Harta Intelek','Peguam Syariah'],office:'Pejabat',reach:'Hubungi kami',tel:'Tel',fax:'Faks'}
 };
 Object.assign(T.en,{"filingIntro": "Please provide some basic information about your intended filing.", "filingTypeLabel": "Type of IP", "filingChoose": "Please select", "filingCopyright": "Copyright", "filingNotSure": "Not sure", "filingJurisdiction": "Filing jurisdiction", "filingMalaysia": "Malaysia", "filingOverseas": "Overseas", "filingBoth": "Malaysia and Overseas", "filingNameLabel": "Title or name (optional)", "filingDateLabel": "Target filing date (optional)", "filingInfoLabel": "Additional information (optional)", "filingEmailLabel": "Email for reply", "filingConfirmNote": "Our IP Team will contact you by email to confirm your instructions and advise you on the next steps. Submission does not initiate a filing.", "filingDocsText": "Once your instructions are confirmed, you may submit supporting documents through Send Us Documents on your dashboard.", "filingSubmit": "Submit Request", "filingSuccess": "Your filing request has been received. Reference:", "filingInvalid": "Please check the filing details."});
-Object.assign(T.en,{tagline:'Culturing Innovation',aboutLink:'About Us',aboutClose:'Close',
+Object.assign(T.en,{tagline:'Culturing Innovation',portalTag:'IP Portal',aboutLink:'About Us',aboutClose:'Close',
 aboutLead:'Established in 2011, Norizan Tarmeze & Associates is rooted in decades of professional practice. We are Advocates & Solicitors, Intellectual Property Agents and Shariah Counsel, based in Johor Bahru and serving clients throughout Malaysia and internationally.',
 aboutIp:'Our Intellectual Property Department handles patents, trademarks, industrial designs, copyright and other IP rights, from searches and drafting, through local and international filing, to registration, renewals, licensing, assignments and other related matters.',
 aboutPeople:'You will work with Mohd Faizul Mohd Yin, IP Consultant and Registered Patent Agent.',
 aboutWay:'We treat every enquiry in confidence and reply within one working day.',
 aboutCall:'Call',aboutOr:'or email',signOutTitle:'Sign out?',signOutPrompt:'Do you want to sign out of the client area?',copyrights:'Copyrights',home:'Back to home',again:'Send another enquiry',copyRef:'Copy reference',copied:'Copied',done:'✓ Done',leaveTitle:'Leave this page?',leavePrompt:'You will leave this page and your progress will not be saved.',homeIcon:'Home',homeTitle:'Go to the main page?',homePrompt:'This will take you to the main page. Please sign out first.',homeUnsaved:'Your progress on this enquiry will not be saved.',homeGo:'Sign out',dashTitle:'My Dashboard',leaveStay:'Stay',leaveGo:'Leave',leaveDash:'Go to Dashboard',thanksClient:'Your enquiry has been delivered.',thankshClient:'We will review it and reply by email. Please check your email for our response.',signOutCancel:'Cancel',go:'START',nr:'Enquiry',nrh:'Invitation access is not yet available in this preview.',gskip:'Coming soon'});
 Object.assign(T.bm,{"filingIntro": "Sila berikan maklumat asas mengenai pemfailan yang dirancang.", "filingTypeLabel": "Jenis harta intelek", "filingChoose": "Sila pilih", "filingCopyright": "Hak cipta", "filingNotSure": "Tidak pasti", "filingJurisdiction": "Bidang kuasa pemfailan", "filingMalaysia": "Malaysia", "filingOverseas": "Luar negara", "filingBoth": "Malaysia dan luar negara", "filingNameLabel": "Tajuk atau nama (pilihan)", "filingDateLabel": "Tarikh sasaran pemfailan (pilihan)", "filingInfoLabel": "Maklumat tambahan (pilihan)", "filingEmailLabel": "E-mel untuk maklum balas", "filingConfirmNote": "Pasukan harta intelek kami akan menghubungi anda melalui e-mel untuk mengesahkan arahan dan memaklumkan langkah seterusnya. Penghantaran permohonan ini tidak memulakan pemfailan.", "filingDocsText": "Setelah arahan disahkan, anda boleh menghantar dokumen sokongan melalui Hantar Dokumen pada papan pemuka anda.", "filingSubmit": "Hantar Permohonan", "filingSuccess": "Permohonan pemfailan anda telah diterima. Rujukan:", "filingInvalid": "Sila semak butiran pemfailan."});
-Object.assign(T.bm,{tagline:'Membudayakan Inovasi',aboutLink:'Tentang Kami',aboutClose:'Tutup',
+Object.assign(T.bm,{tagline:'Membudayakan Inovasi',portalTag:'Portal IP',aboutLink:'Tentang Kami',aboutClose:'Tutup',
 aboutLead:'Ditubuhkan pada tahun 2011, Norizan Tarmeze & Associates berteraskan amalan profesional selama beberapa dekad. Kami ialah Peguam Bela & Peguam Cara, Ejen Harta Intelek dan Peguam Syariah, berpangkalan di Johor Bahru dan berkhidmat kepada klien tempatan dan antarabangsa.',
 aboutIp:'Jabatan Harta Intelek kami mengendalikan paten, cap dagangan, reka bentuk perindustrian, hak cipta dan hak harta intelek yang lain, daripada carian dan penyediaan dokumen, pemfailan tempatan dan antarabangsa, hingga pendaftaran, pembaharuan, pelesenan, penyerahhakan dan perkara berkaitan yang lain.',
 aboutPeople:'Anda akan berurusan dengan Mohd Faizul Mohd Yin, Perunding Harta Intelek dan Ejen Paten Berdaftar.',
