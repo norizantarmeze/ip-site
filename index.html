@@ -888,7 +888,6 @@ input[type=file]::file-selector-button{border:1px solid var(--o);border-radius:9
     </div>
 
     
-    <p class="access-links"><a class="access-about" href="#about" id="aboutLink" data-t="aboutLink"></a></p>
   </div>
   <footer class="herofoot">
     <button type="button" class="pv-link" data-privacy data-t="pvT"></button>
@@ -1208,14 +1207,6 @@ input[type=file]::file-selector-button{border:1px solid var(--o);border-radius:9
   <p style="margin-top:14px"><span data-t="pvAsk"></span> <a href="mailto:ipteam@norizantarmeze.com" target="_blank" rel="noopener noreferrer">ipteam@norizantarmeze.com</a> <span data-t="pvOr"></span> <span class="nw">07-237 8878</span>.</p>
   <p class="pv-date" data-t="pvDate"></p>
 </dialog>
-<dialog id="aboutDialog" aria-labelledby="aboutTitle">
-  <form method="dialog"><button type="submit" class="dlg-x" data-ta="aboutClose"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></form>
-  <header class="about-head"><h2 id="aboutTitle" data-t="aboutLink"></h2><p class="about-firm">Norizan Tarmeze <span style="white-space:nowrap"><span class="firm-amp">&amp;</span> Associates</span></p><i class="about-rule" aria-hidden="true"></i></header>
-  <p data-t="aboutLead"></p>
-  <p data-t="aboutIp"></p>
-  <p><strong class="about-excl" data-t="aboutExclusive"></strong></p>
-  <p data-t="aboutContact"></p>
-</dialog>
 <dialog id="contactDialog" aria-labelledby="contactTitle">
   <form method="dialog"><button type="submit" class="dlg-x" data-ta="aboutClose"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></form>
   <header class="about-head"><h2 id="contactTitle" data-t="contactTitle"></h2></header>
@@ -1521,7 +1512,6 @@ $('heroGo').addEventListener('click', e => {
 });
 
 $('accessHomeBtn').addEventListener('click', () => showScreen('top'));
-$('aboutLink').addEventListener('click', e => { e.preventDefault(); $('aboutDialog').showModal(); });
 $('accessLogin').addEventListener('click', e => { e.preventDefault(); go(session ? 'dashboard' : 'gate'); });
 $('loginBack').addEventListener('click', e => { e.preventDefault(); if (!authBusy && !session) { clearAuth(); $('gf').reset(); $('gerr').textContent=''; authUI(); if (typeof setLoginMode === 'function') setLoginMode('client'); showScreen('access'); } });
 const openContact=()=>{$('contactDialog').classList.toggle('signed',!!session);$('contactDialog').showModal();};
